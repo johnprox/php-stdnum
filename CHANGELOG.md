@@ -4,6 +4,16 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Added
+
+- Present typed validation failures in English or Romanian with the optional plain PHP `Stdnum\Localization\ValidationMessages` API and application-owned overrides.
+- Localize dedicated Laravel and Symfony CNP messages, including age requirements. The dedicated providers can load translations independently.
+
+### Fixed
+
+- Clarify validation refusals, Resource input errors and Romanian checksum wording. Applications can continue to override the original Symfony phrases. Without a catalogue, literal Form and CNP paths retain the original English text.
+- Protect package validation messages from Laravel expanding an input placeholder introduced by a wildcard field name. Use trusted field labels and review application-defined messages separately.
+
 ## [0.2.1] - 2026-12-08
 
 ### Fixed
