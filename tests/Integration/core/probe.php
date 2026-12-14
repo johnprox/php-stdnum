@@ -15,6 +15,7 @@ use Stdnum\Gs1\Validation;
 use Stdnum\IN\Vid;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\IdentifierPresenter;
+use Stdnum\Localization\ValidationMessages;
 use Stdnum\MA\Ice;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
@@ -209,6 +210,24 @@ $expectedCounts['fakers'] = count(array_filter($reviewed, static fn (array $row)
 if ($counts !== $expectedCounts) {
     throw new RuntimeException('The core consumer executed an incomplete population.');
 }
+$loadedLanguages = static fn (): array => array_values(array_filter(
+    get_included_files(),
+    static fn (string $file): bool => str_contains($file, '/resources/lang/'),
+));
+if ($loadedLanguages() !== [] || class_exists(ValidationMessages::class, false)) {
+    throw new RuntimeException('Core use loaded validation message resources.');
+}
+$messages = new ValidationMessages('ro-RO', ['ro' => ['invalid_format' => 'App override.']]);
+if ((new ReflectionClass($messages))->getFileName() !== $sourceRoot.'/Localization/ValidationMessages.php'
+    || $messages->message(GenericInvalidReason::InvalidFormat) !== 'App override.' || $loadedLanguages() !== []) {
+    throw new RuntimeException('The isolated presenter failed its lazy application override.');
+}
+if ($messages->message(GenericInvalidReason::InvalidChecksum) !== 'Suma de control a identificatorului este incorectă.'
+    || $loadedLanguages() !== [$installationRoot.'/resources/lang/ro/validation.php']
+    || (new ValidationMessages('zz'))->message('cnp.min_age', ['min_age' => 18]) !== 'The age calculated from the CNP must be at least 18.'
+    || $loadedLanguages() !== [$installationRoot.'/resources/lang/ro/validation.php', $installationRoot.'/resources/lang/en/validation.php']) {
+    throw new RuntimeException('The isolated presenter failed catalogue resolution.');
+}
 foreach ([
     'Illuminate\\Foundation\\Application',
     'Illuminate\\Contracts\\Validation\\ValidationRule',
@@ -250,6 +269,7 @@ echo json_encode([
     'gs1_roundtrip' => true,
     'vid_transient_check' => true,
     'ice_enterprise_component' => true,
+    'lazy_validation_messages' => true,
     'production_packages' => $graph,
     'optional_framework_classes_loaded' => $optional,
     'source_root' => $sourceRoot,
