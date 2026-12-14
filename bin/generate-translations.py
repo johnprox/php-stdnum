@@ -55,7 +55,7 @@ def read(locale):
     for key, required in SLOTS.items():
         text = messages[key]
         where = f"{locale}.{key}"
-        if not isinstance(text, str) or not text.strip() or text != text.strip():
+        if not isinstance(text, str) or not text.replace("\u200c", "").replace("\u200d", "").strip() or text != text.strip():
             raise ValueError(f"{where}: empty, padded or non-string target")
         if not unicodedata.is_normalized("NFC", text) or any(
                 unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or

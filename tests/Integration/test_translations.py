@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Independent corruptions of disposable contributor inputs and generated outputs."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,8 @@ class TranslationTests(unittest.TestCase):
             ('"identificator"', '"{{ value }}"', "parameters"),
             ('"identificator"', '"<b>input</b>"', "unsafe"),
             ('"identificator"', '"invalid_checksum"', "unsafe"),
+            ('"identificator"', '"\u200d"', "empty"),
+            ("CNP-ul", "ZZZ-ul", "preserve"),
             ("symfony/serializer", "another/serializer", "preserve"),
             ("stdnum.serializer.enabled", "stdnum.serializer.invalid", "preserve"),
         ]:
@@ -88,7 +91,6 @@ class TranslationTests(unittest.TestCase):
     def test_quotes_backslashes_and_xml(self):
         original = self.source.read_bytes()
         hostile = b"""CNP ' " & \\\\ $variable"""
-        import json
         data = json.loads(original)
         data["messages"]["invalid_format"] = hostile.decode()
         self.source.write_text(json.dumps(data), encoding="utf-8")

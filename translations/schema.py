@@ -54,6 +54,11 @@ SLOTS.update({
     "cnp.max_age": ("{{ max_age }}",),
 })
 
+for key in SLOTS:
+    if key.startswith("cnp_requirement_") or key in {
+            "cnp_invalid", "cnp_male", "cnp_female", "cnp.invalid", "cnp.gender_mismatch"}:
+        PROTECTED[key] = ("CNP",)
+
 # Retain the original key order and individually overridable component keys.
 FIELDS = ("invalid_identifier", "invalid_format", "invalid_length", "invalid_checksum",
           "invalid_component", "invalid_date", *COMPONENTS, "invalid_type", "identifier_object_required",
