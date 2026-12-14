@@ -697,6 +697,61 @@ final class ApplicationSuite extends TestCase
         self::assertStringStartsNotWith($project, $cache);
     }
 
+    #[DataProvider('bundleModes')]
+    public function testDedicatedTranslationsAndNativeApplicationPrecedence(string $mode): void
+    {
+        $translated = class_exists(Translator::class);
+        $kernel = new Kernel($mode, translation: $translated, locale: 'ro_RO', overrides: $translated);
+        $large = str_repeat('x', 129);
+        $sample = IdentifierSamples::all()[Cnp::class];
+        $constraint = new CnpConstraint(minAge: 42, now: IdentifierSamples::now());
+        $app = [
+            'ro' => "'The value is not a valid CNP: {{ reason }}.': 'Application {{ reason }}.'\n",
+            'zz' => "'stdnum.invalid_checksum': 'Application checksum.'\n'The value is not a valid CNP: {{ reason }}.': 'Local CNP.'\n",
+        ];
+        $translations = $kernel->getProjectDir().'/translations';
+        if ($translated) {
+            (new \Symfony\Component\Filesystem\Filesystem())->mkdir($translations);
+            foreach ($app as $locale => $contents) {
+                file_put_contents($translations.'/validators.'.$locale.'.yaml', $contents);
+            }
+        }
+        try {
+            $kernel->boot();
+            $validator = $kernel->getContainer()->get('stdnum_test.validator');
+            $refusal = $validator->validate($large, $constraint)[0];
+            self::assertSame('input_too_large', $refusal->getCode());
+            self::assertNull($refusal->getInvalidValue());
+            if (! $translated) {
+                self::assertSame('The value is not a valid CNP: input_too_large.', (string) $refusal->getMessage());
+
+                return;
+            }
+            $translator = $kernel->getContainer()->get('stdnum_test.translator');
+            self::assertSame('ro_RO', $translator->getLocale());
+            self::assertSame('Application input_too_large.', (string) $refusal->getMessage());
+            self::assertSame('Vârsta minimă admisă (în ani) este 42.', (string) $validator->validate($sample['valid'], $constraint)[0]->getMessage());
+            $stock = $validator->validate(false, $constraint)[0];
+            self::assertSame($translator->trans('This value should be of type {{ type }}.', ['{{ type }}' => 'string'], 'validators'), (string) $stock->getMessage());
+            $translator->setLocale('zz');
+            self::assertSame('Local CNP.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            if ($mode !== 'old') {
+                self::assertSame('Application checksum.', (string) $validator->validate($sample['invalid'], new Identifier(type: 'ro.cnp'))[0]->getMessage());
+                // The English type override wins over the active locale's reason override.
+                self::assertSame('Application override.', (string) $validator->validate('11111111', new Identifier(type: 'ro.vat'))[0]->getMessage());
+            }
+            $translator->setLocale('xx');
+            self::assertSame('The CNP could not be validated.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            $translator->setLocale('ro_RO');
+            self::assertSame('Application invalid_checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
+            foreach ($app as $locale => $contents) {
+                self::assertSame($contents, file_get_contents($translations.'/validators.'.$locale.'.yaml'));
+            }
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
     public function testTranslationsUseActualKernelLocaleAndPreserveMachineCode(): void
     {
         $installed = class_exists(Translator::class);
