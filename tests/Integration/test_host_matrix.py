@@ -43,11 +43,13 @@ class HostMatrixTests(unittest.TestCase):
     def test_supported_application_population(self):
         rows = host_matrix.graphs()
         self.assertEqual(50, len(rows))
-        laravel = [r for r in rows if r['kind'] == 'laravel']
-        self.assertEqual({(f'--framework={major}', php)
-                          for major in [12, 13] for php in ['8.3', '8.4', '8.5']},
-                         {(r['arguments'][0], r['php']) for r in laravel})
-        self.assertTrue(any('--framework=13' in r['arguments'] and '--fakerphp=1.24.1' in r['arguments'] for r in laravel))
+        expected = {
+            f'laravel{major}-php{php}-current': (php, [f'--framework={major}', f'--framework-version={version}'])
+            for major, version in [(12, '12.77.0'), (13, '13.46.0')]
+            for php in ['8.3', '8.4', '8.5']
+        }
+        expected['laravel13-faker-php8.4'] = ('8.4', ['--framework=13', '--fakerphp=1.24.1'])
+        self.assertEqual(expected, {r['name']: (r['php'], r['arguments']) for r in rows if r['kind'] == 'laravel'})
         self.assertEqual(14, sum(r['kind'] == 'symfony' for r in rows))
         self.assertEqual(29, sum(r['kind'] == 'doctrine' for r in rows))
         self.assertEqual({'symfony', 'doctrine'}, {r['kind'] for r in rows if '--symfony=8.2' in r['arguments']})
