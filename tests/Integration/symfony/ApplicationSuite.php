@@ -420,7 +420,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -451,7 +451,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -487,7 +487,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $violations[0]->getCode());
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                         self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                         self::assertNull($violations[0]->getInvalidValue());
                         self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -519,7 +519,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                 }
@@ -716,7 +716,7 @@ final class ApplicationSuite extends TestCase
             return;
         }
 
-        $messages = ['en' => 'The identifier has an invalid checksum.', 'ro' => 'Identificatorul are o cifră de control invalidă.'];
+        $messages = ['en' => 'The identifier has an invalid checksum.', 'ro' => 'Suma de control a identificatorului este incorectă.'];
         foreach ($messages as $locale => $message) {
             $kernel = new Kernel(translation: true, locale: $locale);
             try {
@@ -766,7 +766,7 @@ final class ApplicationSuite extends TestCase
         $violations = $validator->validate($dto);
         self::assertCount(1, $violations);
         self::assertSame('invalid_checksum', $violations[0]->getCode());
-        self::assertSame(class_exists(Translator::class) ? 'Identificatorul are o cifră de control invalidă.' : 'The identifier has an invalid checksum.', (string) $violations[0]->getMessage());
+        self::assertSame(class_exists(Translator::class) ? 'Suma de control a identificatorului este incorectă.' : 'The identifier has an invalid checksum.', (string) $violations[0]->getMessage());
     }
 
     public function testActualAutoloadUsesOnlyThePhysicallyInstalledPackageSources(): void

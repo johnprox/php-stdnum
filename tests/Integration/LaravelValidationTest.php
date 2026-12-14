@@ -132,12 +132,12 @@ it('preserves declarative presence behavior and custom message precedence', func
 it('keeps reasons separate across fields, repeated validation and validators', function (): void {
     $factory = genericLaravel('ro');
     $a = $factory->make(['a' => '1850314011233', 'b' => []], ['a' => 'stdnum:ro.cnp', 'b' => 'stdnum:ro.cnp']);
-    expect($a->errors()->first('a'))->toBe('Câmpul a are o cifră de control incorectă.')
-        ->and($a->errors()->first('b'))->toBe('Câmpul b trebuie să fie un șir de caractere sau un identificator de tipul cerut.');
+    expect($a->errors()->first('a'))->toBe('Suma de control pentru câmpul a este incorectă.')
+        ->and($a->errors()->first('b'))->toBe('Valoarea din câmpul b are un tip incorect.');
     $a->setData(['a' => [], 'b' => '1850314011233']);
     expect($a->fails())->toBeTrue();
-    expect($a->errors()->first('a'))->toContain('șir de caractere')
-        ->and($a->errors()->first('b'))->toContain('cifră de control')
+    expect($a->errors()->first('a'))->toContain('tip incorect')
+        ->and($a->errors()->first('b'))->toContain('Suma de control')
         ->and($factory->make(['a' => '1850327414665'], ['a' => 'stdnum:ro.cnp'])->passes())->toBeTrue();
 });
 

@@ -6,7 +6,7 @@
     <body>
       <trans-unit id="invalid_identifier" resname="stdnum.invalid_identifier">
         <source>The identifier could not be validated.</source>
-        <target>Valoarea nu este un identificator valid.</target>
+        <target>Identificatorul nu a putut fi validat.</target>
       </trans-unit>
       <trans-unit id="invalid_format" resname="stdnum.invalid_format">
         <source>The identifier has an invalid format.</source>
@@ -18,7 +18,7 @@
       </trans-unit>
       <trans-unit id="invalid_checksum" resname="stdnum.invalid_checksum">
         <source>The identifier has an invalid checksum.</source>
-        <target>Identificatorul are o cifră de control invalidă.</target>
+        <target>Suma de control a identificatorului este incorectă.</target>
       </trans-unit>
       <trans-unit id="invalid_date" resname="stdnum.invalid_date">
         <source>The identifier has an invalid date.</source>
@@ -30,11 +30,11 @@
       </trans-unit>
       <trans-unit id="unsupported_identifier_class" resname="stdnum.unsupported_identifier_class">
         <source>This identifier is not supported here.</source>
-        <target>Acest identificator aparține unei clase de identificatori neimplementate.</target>
+        <target>Acest identificator nu este acceptat aici.</target>
       </trans-unit>
       <trans-unit id="input_too_large" resname="stdnum.input_too_large">
         <source>The input is too large to check.</source>
-        <target>Valoarea identificatorului depășește limita de verificare.</target>
+        <target>Valoarea introdusă este prea mare pentru a fi verificată.</target>
       </trans-unit>
       <trans-unit id="invalid_gender" resname="stdnum.invalid_gender">
         <source>The identifier has an invalid component.</source>
@@ -58,11 +58,11 @@
       </trans-unit>
       <trans-unit id="wrong_identifier_type" resname="stdnum.wrong_identifier_type">
         <source>The identifier is of a different type.</source>
-        <target>Obiectul identificator are un alt tip înregistrat.</target>
+        <target>Identificatorul este de alt tip.</target>
       </trans-unit>
       <trans-unit id="standalone_0">
         <source>The value is not a valid identifier.</source>
-        <target>Valoarea nu este un identificator valid.</target>
+        <target>Identificatorul nu a putut fi validat.</target>
       </trans-unit>
       <trans-unit id="standalone_1">
         <source>The identifier has an invalid format.</source>
@@ -74,7 +74,7 @@
       </trans-unit>
       <trans-unit id="standalone_3">
         <source>The identifier has an invalid checksum.</source>
-        <target>Identificatorul are o cifră de control invalidă.</target>
+        <target>Suma de control a identificatorului este incorectă.</target>
       </trans-unit>
       <trans-unit id="standalone_4">
         <source>The identifier has an invalid date.</source>
@@ -86,11 +86,11 @@
       </trans-unit>
       <trans-unit id="standalone_6">
         <source>This identifier belongs to an unsupported identifier class.</source>
-        <target>Acest identificator aparține unei clase de identificatori neimplementate.</target>
+        <target>Acest identificator nu este acceptat aici.</target>
       </trans-unit>
       <trans-unit id="standalone_7">
         <source>The identifier input exceeds the inspection limit.</source>
-        <target>Valoarea identificatorului depășește limita de verificare.</target>
+        <target>Valoarea introdusă este prea mare pentru a fi verificată.</target>
       </trans-unit>
       <trans-unit id="standalone_8">
         <source>The value must be a string or a matching identifier object.</source>
@@ -98,7 +98,7 @@
       </trans-unit>
       <trans-unit id="standalone_9">
         <source>The identifier object has the wrong registered type.</source>
-        <target>Obiectul identificator are un alt tip înregistrat.</target>
+        <target>Identificatorul este de alt tip.</target>
       </trans-unit>
       <trans-unit id="unsupported_representation" resname="stdnum.unsupported_representation">
         <source>The identifier presentation format is not supported.</source>
@@ -106,11 +106,11 @@
       </trans-unit>
       <trans-unit id="invalid_target" resname="stdnum.invalid_target">
         <source>The target must match the registered identifier class exactly.</source>
-        <target>Tipul țintă al identificatorului trebuie să fie o clasă înregistrată exactă.</target>
+        <target>Clasa țintă trebuie să coincidă cu clasa înregistrată pentru identificator.</target>
       </trans-unit>
       <trans-unit id="invalid_context" resname="stdnum.invalid_context">
         <source>The identifier configuration is invalid.</source>
-        <target>Configurația prezentării identificatorului este invalidă.</target>
+        <target>Configurația identificatorului este incorectă.</target>
       </trans-unit>
       <trans-unit id="presentation_failed" resname="stdnum.presentation_failed">
         <source>The identifier could not be presented safely.</source>

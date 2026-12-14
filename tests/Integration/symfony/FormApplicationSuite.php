@@ -738,7 +738,7 @@ final class FormApplicationSuite extends TestCase
 
     public function testBundleFormMessagesUseActualEnglishAndRomanianCatalogues(): void
     {
-        foreach (['en' => 'The identifier could not be validated.', 'ro' => 'Valoarea nu este un identificator valid.'] as $locale => $message) {
+        foreach (['en' => 'The identifier could not be validated.', 'ro' => 'Identificatorul nu a putut fi validat.'] as $locale => $message) {
             $kernel = new Kernel(translation: true, locale: $locale, forms: true);
             try {
                 $kernel->boot();
@@ -753,7 +753,7 @@ final class FormApplicationSuite extends TestCase
                     'invalid_message' => 'stdnum.invalid_checksum',
                 ]);
                 $custom->submit('11111111');
-                self::assertSame($locale === 'en' ? 'The identifier has an invalid checksum.' : 'Identificatorul are o cifră de control invalidă.', $custom->getErrors()[0]->getMessage());
+                self::assertSame($locale === 'en' ? 'The identifier has an invalid checksum.' : 'Suma de control a identificatorului este incorectă.', $custom->getErrors()[0]->getMessage());
             } finally {
                 $kernel->shutdown();
             }

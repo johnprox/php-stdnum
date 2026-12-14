@@ -409,7 +409,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $rule->failureCode($input));
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The id has an invalid format.', 'invalid_length' => 'The id has an invalid length.', 'invalid_component' => 'The id has an invalid component.', 'invalid_checksum' => 'The id has an invalid checksum.']
-                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Câmpul id are o cifră de control incorectă.'];
+                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Suma de control pentru câmpul id este incorectă.'];
                     self::assertSame($messages[$reason], $validation->errors()->first('id'));
                     self::assertStringNotContainsString($input, $validation->errors()->first('id'));
                 }
@@ -440,7 +440,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $rule->failureCode($input));
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The id has an invalid format.', 'invalid_length' => 'The id has an invalid length.', 'invalid_component' => 'The id has an invalid component.', 'invalid_checksum' => 'The id has an invalid checksum.']
-                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Câmpul id are o cifră de control incorectă.'];
+                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Suma de control pentru câmpul id este incorectă.'];
                     self::assertSame($messages[$reason], $validation->errors()->first('id'));
                     self::assertStringNotContainsString($input, $validation->errors()->first('id'));
                 }
@@ -476,7 +476,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $rule->failureCode($input));
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The id has an invalid format.', 'invalid_length' => 'The id has an invalid length.', 'invalid_component' => 'The id has an invalid component.', 'invalid_checksum' => 'The id has an invalid checksum.']
-                            : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Câmpul id are o cifră de control incorectă.'];
+                            : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_component' => 'Câmpul id are o componentă incorectă.', 'invalid_checksum' => 'Suma de control pentru câmpul id este incorectă.'];
                         self::assertSame($messages[$reason], $validation->errors()->first('id'));
                         self::assertStringNotContainsString($input, $validation->errors()->first('id'));
                     }
@@ -509,7 +509,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $rule->failureCode($input));
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The id has an invalid format.', 'invalid_length' => 'The id has an invalid length.', 'invalid_checksum' => 'The id has an invalid checksum.']
-                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_checksum' => 'Câmpul id are o cifră de control incorectă.'];
+                        : ['invalid_format' => 'Câmpul id are un format incorect.', 'invalid_length' => 'Câmpul id are o lungime incorectă.', 'invalid_checksum' => 'Suma de control pentru câmpul id este incorectă.'];
                     self::assertSame($messages[$reason], $validation->errors()->first('id'));
                 }
                 foreach (['NO 000 000 019 MVA (VAT)', '100000040MVA', '123 456 785 MVA'] as $input) {
@@ -632,7 +632,7 @@ final class ApplicationSuite extends TestCase
                 }
                 $app->setLocale('ro');
                 $factory = $app->make('validator');
-                self::assertSame('Câmpul id are o cifră de control incorectă.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'));
+                self::assertSame('Suma de control pentru câmpul id este incorectă.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'));
                 self::assertSame('Custom id.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'], ['id.stdnum' => 'Custom :attribute.'])->errors()->first('id'));
                 self::assertSame('The id must be a valid CNP that encodes a female and an age of at least 18.', $factory->make(['id' => '1850314011233'], ['id' => 'cnp:adult,female,no-nif'])->errors()->first('id'));
             } finally {

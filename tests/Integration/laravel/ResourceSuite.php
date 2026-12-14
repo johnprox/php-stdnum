@@ -861,7 +861,7 @@ final class ResourceSuite extends TestCase
     {
         self::assertTrue(class_exists(IdentifierResource::class));
         $invalid = '1850327414660';
-        foreach (['en' => 'The identifier has an invalid checksum.', 'ro' => 'Câmpul identifier are o cifră de control incorectă.'] as $locale => $message) {
+        foreach (['en' => 'The identifier has an invalid checksum.', 'ro' => 'Suma de control pentru câmpul identifier este incorectă.'] as $locale => $message) {
             $this->app->setLocale($locale);
             try {
                 IdentifierResource::fromString('ro.cnp', $invalid);
@@ -875,7 +875,7 @@ final class ResourceSuite extends TestCase
                 self::fail('Wrong PHP type accepted.');
             } catch (IdentifierResourceException $exception) {
                 self::assertSame('invalid_type', $exception->reason);
-                self::assertSame($locale === 'en' ? 'The identifier has an incorrect input type.' : 'Câmpul identifier trebuie să fie un șir de caractere sau un identificator de tipul cerut.', $exception->getMessage());
+                self::assertSame($locale === 'en' ? 'The identifier has an incorrect input type.' : 'Valoarea din câmpul identifier are un tip incorect.', $exception->getMessage());
             }
             $foreign = (new IdentifierCodec('pl.pesel'))->parse(IdentifierSamples::all()[\Stdnum\PL\Pesel\Pesel::class]['valid']);
             try {
@@ -883,11 +883,11 @@ final class ResourceSuite extends TestCase
                 self::fail('A different identifier target must not be accepted.');
             } catch (IdentifierResourceException $exception) {
                 self::assertSame('wrong_identifier_type', $exception->reason);
-                self::assertSame($locale === 'en' ? 'The identifier has the wrong identifier type.' : 'Câmpul identifier este un identificator de alt tip.', $exception->getMessage());
+                self::assertSame($locale === 'en' ? 'The identifier has the wrong identifier type.' : 'Câmpul identifier conține un identificator de alt tip.', $exception->getMessage());
             }
             $fallback = new IdentifierResourceException('safe_unmapped_reason', 'ro.cnp');
             self::assertSame('safe_unmapped_reason', $fallback->reason);
-            self::assertSame($locale === 'en' ? 'The identifier could not be validated.' : 'Câmpul identifier nu este un identificator valid.', $fallback->getMessage());
+            self::assertSame($locale === 'en' ? 'The identifier could not be validated.' : 'Valoarea din câmpul identifier nu a putut fi validată.', $fallback->getMessage());
             try {
                 IdentifierResource::native((new IdentifierCodec('ro.cnp'))->parse('1850327414665'), 'unsupported');
                 self::fail('Unsupported representation accepted.');
