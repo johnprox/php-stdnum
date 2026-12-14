@@ -16,6 +16,6 @@ final class IdentifierResourceConfigurationException extends InvalidArgumentExce
 {
     public function __construct(public readonly string $reason, public readonly ?string $type = null)
     {
-        parent::__construct(str_replace(':attribute', 'identifier', Messages::text($type ?? '', $reason)));
+        parent::__construct(Messages::resource($type ?? '', $reason));
     }
 }

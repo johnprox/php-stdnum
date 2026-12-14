@@ -8,9 +8,12 @@ declare(strict_types=1);
 
 namespace Stdnum\RO\Cnp\Laravel;
 
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
-use Stdnum\RO\Cnp\Enum\Gender;
+use Illuminate\Validation\Factory;
+use Illuminate\Validation\Validator;
+use Stdnum\InputRejection;
+use Stdnum\Laravel\Validation\Messages;
+use WeakMap;
 
 /**
  * Registers a string-based `cnp` validator that accepts comma-separated tags:
@@ -34,70 +37,57 @@ use Stdnum\RO\Cnp\Enum\Gender;
  * let `cnp:adlut` validate less than the developer wrote with nothing saying so —
  * fail-open, in the direction that lets bad input through.
  *
- * A failing value shows {@see MESSAGE} — "The cnp must be a valid CNP.", or for
- * `cnp:adult` "The cnp must be a valid CNP that encodes an age of at least 18." —
- * unless the application defines its own message: an inline one,
- * `validation.custom.<attribute>.cnp`, or `validation.cnp` (which may use the
- * `:requirement` placeholder too). Without a default, Laravel would show the bare
- * key "validation.cnp".
+ * Application rule and field messages retain Laravel precedence. They can
+ * include :requirement for the localized description of the configured policy.
  */
 final class CnpServiceProvider extends ServiceProvider
 {
-    /**
-     * The rule's default message. `:requirement` is replaced with what the rule's
-     * tags ask for ({@see CnpRule::requirement()}).
-     */
+    /** English template retained for direct callers. */
     public const MESSAGE = 'The :attribute must be :requirement.';
+
+    private const DEFAULT_MESSAGE = ':stdnum_cnp_message';
 
     public function boot(): void
     {
-        // The third argument of Validator::extend() is the rule's default message
-        // (Illuminate\Contracts\Validation\Factory::extend($rule, $extension,
-        // $message = null)). Laravel uses it only when no inline message,
-        // `validation.custom.<attribute>.cnp` or `validation.cnp` exists.
-        //
-        // Both closures declare every argument Laravel passes, and mark each that holds the
-        // input (docs/development/architecture.md#privacy-and-disclosure): PHP records the arguments a caller passes beyond the declared
-        // ones too, in this frame, and only a declared parameter can be marked. Laravel
-        // calls the extension with ($attribute, $value, $parameters, $validator) and the
-        // replacer with ($message, $attribute, $rule, $parameters, $validator); the
-        // validator holds the whole request, and the message is filled in before the
-        // replacer sees it — an application message may name the value with `:input`.
-        // Wildcard attributes can include submitted array keys. The rule name and its tags
-        // come from the application's validation configuration.
-        Validator::extend('cnp', function (#[\SensitiveParameter] string $attribute, #[\SensitiveParameter] mixed $value, array $parameters, #[\SensitiveParameter] mixed $validator = null): bool {
-            return self::ruleFromTags(self::tags($parameters))->failureMessage($value) === null;
-        }, self::MESSAGE);
+        $this->loadTranslationsFrom(__DIR__.'/../../../../resources/lang', 'stdnum');
+        /** @var Factory $factory */
+        $factory = $this->app->make('validator');
 
-        // A replacer fills `:requirement` from the tags, as Laravel's own rules fill
-        // `:min` or `:format`. It replaces that placeholder and nothing else, so a
-        // message the application wrote without it is shown as written.
-        Validator::replacer('cnp', function (#[\SensitiveParameter] string $message, #[\SensitiveParameter] string $attribute, string $rule, array $parameters, #[\SensitiveParameter] mixed $validator = null): string {
-            return str_replace(':requirement', self::ruleFromTags(self::tags($parameters))->requirement(), $message);
+        // Laravel runs the replacer synchronously per failure. Retain only the
+        // latest outcome until then, without a reference to the request.
+        /** @var WeakMap<Validator, string|null> $outcomes */
+        $outcomes = new WeakMap();
+        $factory->extend('cnp', function (#[\SensitiveParameter] string $attribute, #[\SensitiveParameter] mixed $value, array $parameters, #[\SensitiveParameter] Validator $validator) use ($outcomes): bool {
+            $failure = self::ruleFromTags($parameters)->failure($value);
+            $outcomes[$validator] = $failure;
+
+            return $failure === null;
+        }, self::DEFAULT_MESSAGE);
+
+        $factory->replacer('cnp', function (#[\SensitiveParameter] string $message, #[\SensitiveParameter] string $attribute, string $rule, array $parameters, #[\SensitiveParameter] Validator $validator) use ($outcomes): string {
+            $failure = $outcomes[$validator] ?? null;
+            unset($outcomes[$validator]);
+            $translator = $validator->getTranslator();
+            if ($message === self::DEFAULT_MESSAGE) {
+                $text = match ($failure) {
+                    InputRejection::TooLarge->value => Messages::text('ro.cnp', $failure, $translator),
+                    'string' => Messages::cnp('string', $translator),
+                    default => Messages::cnp('summary', $translator),
+                };
+                $text = Messages::protectAttribute($text, $attribute, $validator);
+                $message = $validator->makeReplacements($text, $attribute, '', []);
+            }
+            if (!str_contains($message, ':requirement')) {
+                return $message;
+            }
+
+            return str_replace(':requirement', self::ruleFromTags($parameters)->localizedRequirement($translator), $message);
         });
     }
 
-    /**
-     * Laravel hands rule parameters as a plain array; keep only the string tags so
-     * ruleFromTags() receives the list<string> it expects.
-     *
-     * @param array<mixed> $parameters
-     *
-     * @return list<string>
-     */
-    private static function tags(array $parameters): array
+    /** @param array<mixed> $parameters */
+    private static function ruleFromTags(array $parameters): CnpRule
     {
-        return array_values(array_filter($parameters, is_string(...)));
+        return CnpRule::fromTags(array_values(array_filter($parameters, is_string(...))));
     }
-
-    /**
-     * @param list<string> $tags
-     */
-    private static function ruleFromTags(array $tags): CnpRule
-    {
-        // The vocabulary and the refusal live on CnpRule, so the string-rule path
-        // and a directly-constructed rule cannot drift apart.
-        return CnpRule::fromTags($tags);
-    }
-
 }

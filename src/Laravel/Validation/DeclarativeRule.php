@@ -67,6 +67,7 @@ final class DeclarativeRule
 
         $outcome = $this->outcomes[$validator][self::key($attribute, $validator)] ?? ['id' => '', 'reason' => 'invalid_identifier'];
         $text = Messages::text($outcome['id'], $outcome['reason'], $validator->getTranslator());
+        $text = Messages::protectAttribute($text, $attribute, $validator);
         // Apply Laravel's standard placeholders to the translated fragment without invoking this rule's replacer again.
         $text = $validator->makeReplacements($text, $attribute, '', []);
 

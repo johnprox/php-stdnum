@@ -13,10 +13,14 @@ use Illuminate\Translation\FileLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory;
 use Stdnum\Integration\IdentifierCodec;
+use Stdnum\Laravel\Resources\IdentifierResourceConfigurationException;
+use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
+use Stdnum\RO\Cnp\Laravel\CnpRule;
+use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 function genericLaravel(string $locale = 'en'): Factory
@@ -190,4 +194,63 @@ it('formats translated reason text with Laravel wildcard positions and attribute
         ->toBe('Field 2 # 2 (1)')
         ->and($factory->make($data, $rule, ['items.*.id.stdnum' => 'Custom :position'], $labels)->errors()->first('items.1.id'))
         ->toBe('Custom 2');
+});
+
+it('prevents wildcard keys injecting :input into package messages and preserves trusted labels', function (string $key, string $rule): void {
+    $factory = genericLaravel();
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    $data = ['rows' => [$key => 'synthetic-canary']];
+    $rules = ['rows.*' => [match ($rule) {
+        IdentifierRule::class => IdentifierRule::for('ro.cnp'),
+        CnpRule::class => new CnpRule(),
+        default => $rule,
+    }]];
+    $errors = $factory->make($data, $rules)->errors();
+    expect($errors->keys())->toBe(['rows.'.$key])
+        ->and($errors->first())->not->toContain('synthetic-canary')
+        ->and($errors->first())->toContain('identifier');
+    $trusted = $factory->make($data, $rules, [], ['rows.'.$key => 'account']);
+    expect($trusted->errors()->first())->toContain('account');
+})->with([':input', ':Input', ':INPUT', 'a:input', 'a.:input*b'])->with([
+    IdentifierRule::class,
+    'generic string' => 'stdnum:ro.cnp',
+    CnpRule::class,
+    'dedicated string' => 'cnp',
+]);
+
+it('leaves explicit application input placeholders with Laravel', function (): void {
+    $factory = genericLaravel();
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+        $custom = 'id.'.(is_string($rule) ? explode(':', $rule)[0] : $rule::class);
+        $validator = $factory->make(['id' => 'synthetic-canary'], ['id' => [$rule]], [$custom => 'App :attribute / :input']);
+        expect($validator->errors()->first())->toBe('App id / synthetic-canary');
+    }
+});
+
+it('localizes Resource labels on both data and configuration errors without masking invalid_type overrides', function (): void {
+    $factory = genericLaravel('ro');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Valoarea din câmpul identificator are un tip incorect.');
+    $translator = $factory->getTranslator();
+    $translator->addLines(['validation.invalid_type' => 'Tip :attribute.', 'validation.invalid_context' => 'Context :attribute.'], 'ro', 'stdnum');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Tip identificator.')
+        ->and((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())->toBe('Context identificator.');
+    $translator->addLines(['validation.resource_label' => 'cod'], 'ro', 'stdnum');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Tip cod.')
+        ->and((new IdentifierResourceException('invalid_type'))->getMessage())->toContain('cod');
+    $translator->setLocale('unexpected');
+    $translator->setFallback('en');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('The identifier has an incorrect input type.');
+});
+
+it('protects a decoded wildcard label when Laravel removes whitespace from its token', function (): void {
+    $factory = genericLaravel();
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    $token = ":in\u{2009}put";
+    $data = ['rows' => ["a.$token" => 'bad', 'a' => [$token => 'nested-canary']]];
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+        $error = $factory->make($data, ['rows.*' => [$rule]])->errors()->first("rows.a.$token");
+        expect($error)->not->toContain('nested-canary')
+            ->and($error)->toContain('identifier');
+    }
 });

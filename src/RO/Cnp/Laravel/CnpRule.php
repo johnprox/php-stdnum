@@ -10,10 +10,14 @@ namespace Stdnum\RO\Cnp\Laravel;
 
 use Closure;
 use DateTimeImmutable;
+use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\ValidatorAwareRule;
+use Illuminate\Validation\Validator;
 use InvalidArgumentException;
 use Stdnum\InputRejection;
 use Stdnum\Laravel\Validation\Messages;
+use Stdnum\Laravel\Validation\RuleContext;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\Gender;
 use Stdnum\RO\Cnp\Exception\InvalidCnpException;
@@ -24,8 +28,10 @@ use Stdnum\Support\Clock;
  * and gender constraints. Requires `illuminate/contracts` to be installed
  * (provided automatically by any Laravel app).
  */
-final class CnpRule implements ValidationRule
+final class CnpRule implements ValidationRule, ValidatorAwareRule
 {
+    private readonly RuleContext $context;
+
     /**
      * Tags the string-rule syntax understands, and what each sets.
      *
@@ -101,14 +107,13 @@ final class CnpRule implements ValidationRule
         private readonly ?Gender $gender = null,
         private readonly ?DateTimeImmutable $now = null,
     ) {
+        $this->context = new RuleContext();
     }
 
     /**
      * What this rule asks of a value, as the object of "must be": `a valid CNP`,
      * then what it must encode — `a valid CNP that encodes a female and an age of
-     * at least 18`. The string rule's default message is built from it
-     * ({@see CnpServiceProvider::MESSAGE}), so a tagged rule such as `cnp:adult`
-     * names its constraint instead of calling a valid CNP of a minor invalid.
+     * at least 18`. Kept in English for direct callers.
      */
     public function requirement(): string
     {
@@ -130,6 +135,13 @@ final class CnpRule implements ValidationRule
         return $encodes === [] ? 'a valid CNP' : 'a valid CNP that encodes '.implode(' and ', $encodes);
     }
 
+    public function setValidator(#[\SensitiveParameter] Validator $validator): static
+    {
+        $this->context->attach($validator);
+
+        return $this;
+    }
+
     /**
      * Laravel calls this with ($attribute, $value, $fail). `$fail` is Laravel's closure,
      * bound to the rule wrapper that holds the validator and so the whole request: it is
@@ -137,51 +149,82 @@ final class CnpRule implements ValidationRule
      */
     public function validate(#[\SensitiveParameter] string $attribute, #[\SensitiveParameter] mixed $value, #[\SensitiveParameter] Closure $fail): void
     {
-        $message = $this->failureMessage($value);
-        if ($message !== null) {
-            $fail($message);
+        $validator = $this->context->take();
+        $failure = $this->failure($value);
+        if ($failure !== null) {
+            $text = $failure === InputRejection::TooLarge->value
+                ? Messages::text('ro.cnp', $failure)
+                : $this->withBounds(Messages::cnp($failure));
+            $fail(Messages::protectAttribute($text, $attribute, $validator));
         }
     }
 
-    /**
-     * The first validation-failure message for `$value`, or `null` when it
-     * passes every configured constraint. The single source of truth shared by
-     * the Laravel `ValidationRule` contract ({@see validate()}) and the
-     * string-rule provider ({@see CnpServiceProvider}), so neither needs to
-     * drive the other through a stand-in `$fail` closure.
-     */
+    /** Preserve legacy English helper output and the existing localized size refusal. */
     public function failureMessage(#[\SensitiveParameter] mixed $value): ?string
     {
+        return match ($this->failure($value)) {
+            null => null,
+            'string' => 'The :attribute must be a string.',
+            'invalid' => 'The :attribute is not a valid CNP.',
+            'male' => 'The :attribute must encode a male CNP.',
+            'female' => 'The :attribute must encode a female CNP.',
+            'min_age' => sprintf('The :attribute must encode an age of at least %d.', $this->minAge),
+            'max_age' => sprintf('The :attribute must encode an age of at most %d.', $this->maxAge),
+            InputRejection::TooLarge->value => Messages::text('ro.cnp', InputRejection::TooLarge->value),
+        };
+    }
+
+    /**
+     * @internal A single evaluation shared by the object and string rules.
+     *
+     * @return 'string'|'invalid'|'male'|'female'|'min_age'|'max_age'|'input_too_large'|null
+     */
+    public function failure(#[\SensitiveParameter] mixed $value): ?string
+    {
         if (!is_string($value)) {
-            return 'The :attribute must be a string.';
+            return 'string';
         }
 
         $reference = Clock::now($this->now);
         try {
             $cnp = Cnp::parse($value, $reference);
         } catch (InvalidCnpException $exception) {
-            return $exception->reason === InputRejection::TooLarge
-                ? Messages::text('ro.cnp', InputRejection::TooLarge->value)
-                : 'The :attribute is not a valid CNP.';
+            return $exception->reason === InputRejection::TooLarge ? InputRejection::TooLarge->value : 'invalid';
         }
 
         if ($this->gender !== null && $cnp->gender !== $this->gender) {
-            return sprintf(
-                'The :attribute must encode a %s CNP.',
-                strtolower($this->gender->name),
-            );
+            return $this->gender === Gender::Male ? 'male' : 'female';
         }
 
         if ($this->minAge !== null || $this->maxAge !== null) {
             $age = $cnp->getAgeInYears($reference);
             if ($this->minAge !== null && $age < $this->minAge) {
-                return sprintf('The :attribute must encode an age of at least %d.', $this->minAge);
+                return 'min_age';
             }
             if ($this->maxAge !== null && $age > $this->maxAge) {
-                return sprintf('The :attribute must encode an age of at most %d.', $this->maxAge);
+                return 'max_age';
             }
         }
 
         return null;
+    }
+
+    /** @internal The provider uses complete phrases, never translated fragments. */
+    public function localizedRequirement(#[\SensitiveParameter] Translator $translator): string
+    {
+        $gender = strtolower($this->gender->name ?? 'any');
+        $bounds = match (true) {
+            $this->minAge !== null && $this->maxAge !== null => 'both',
+            $this->minAge !== null => 'min',
+            $this->maxAge !== null => 'max',
+            default => 'none',
+        };
+
+        return $this->withBounds(Messages::cnp("requirement_{$gender}_$bounds", $translator));
+    }
+
+    private function withBounds(string $text): string
+    {
+        return strtr($text, [':min_age' => (string) $this->minAge, ':max_age' => (string) $this->maxAge]);
     }
 }

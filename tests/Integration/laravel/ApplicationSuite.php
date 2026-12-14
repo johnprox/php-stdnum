@@ -9,9 +9,11 @@ declare(strict_types=1);
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Stdnum\Integration\IdentifierCodec;
+use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
 use Stdnum\Registry\Registry;
+use Stdnum\RO\Cnp\Laravel\CnpRule;
 use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
@@ -634,10 +636,91 @@ final class ApplicationSuite extends TestCase
                 $factory = $app->make('validator');
                 self::assertSame('Suma de control pentru câmpul id este incorectă.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'])->errors()->first('id'));
                 self::assertSame('Custom id.', $factory->make(['id' => '1850314011233'], ['id' => 'stdnum:ro.cnp'], ['id.stdnum' => 'Custom :attribute.'])->errors()->first('id'));
-                self::assertSame('The id must be a valid CNP that encodes a female and an age of at least 18.', $factory->make(['id' => '1850314011233'], ['id' => 'cnp:adult,female,no-nif'])->errors()->first('id'));
+                self::assertSame('Câmpul id trebuie să conțină un CNP valid al unei persoane de sex feminin cu vârsta de cel puțin 18 ani.', $factory->make(['id' => '1850314011233'], ['id' => 'cnp:adult,female,no-nif'])->errors()->first('id'));
             } finally {
                 removeIdentifierTestApp($app, $this);
             }
+        }
+    }
+
+    public function testNativeAppOverlaysAndFallbacksInDefaultAndCustomLanguageRoots(): void
+    {
+        foreach ([null, 'custom-languages'] as $root) {
+            $app = identifierTestApp(languageRoot: $root);
+            try {
+                self::assertSame($app->basePath($root ?? 'lang'), $app->langPath());
+                $catalogues = [
+                    'ro' => [
+                        'types.ro.cnp.invalid_checksum' => 'Dotted :attribute',
+                        'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Nested'], 'vat' => ['invalid_format' => 'Nested :attribute']]],
+                        'invalid_type' => 'Grouped :attribute',
+                        'cnp_requirement_any_min' => 'App :min_age',
+                        'cnp_invalid' => 'CNP :attribute',
+                    ],
+                    'en' => ['types.ro.cnp.invalid_format' => 'Fallback type :attribute'],
+                    'eo' => ['invalid_checksum' => 'Local :attribute', 'cnp_summary' => ':requirement / :attribute', 'cnp_requirement_any_none' => 'Local CNP'],
+                ];
+                $files = [];
+                foreach ($catalogues as $locale => $catalogue) {
+                    $path = $app->langPath("vendor/stdnum/$locale");
+                    mkdir($path, 0700, true);
+                    $files[$path.'/validation.php'] = '<?php return '.var_export($catalogue, true).';';
+                }
+                $files[$app->langPath('ro.json')] = '{"stdnum::validation.invalid_type":"JSON :attribute"}';
+                foreach ($files as $path => $contents) {
+                    file_put_contents($path, $contents);
+                }
+                $factory = $app->make('validator');
+                $message = static fn ($value, $rule): string => $factory->make(['id' => $value], ['id' => [$rule]])->errors()->first();
+                $app->setLocale('ro');
+                self::assertSame('Dotted id', $message('1850314011233', 'stdnum:ro.cnp'));
+                self::assertSame('Nested id', $message('?', IdentifierRule::for('ro.vat')));
+                self::assertSame('Fallback type id', $message('?', 'stdnum:ro.cnp'));
+                self::assertSame('JSON id', $message(false, 'stdnum:ro.cnp'));
+                self::assertSame('JSON identificator', (new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage());
+                self::assertSame('CNP id', $message('?', new CnpRule()));
+                self::assertSame('Câmpul id trebuie să conțină App 18.', $message('?', 'cnp:adult'));
+                self::assertSame('Câmpul id are o lungime incorectă.', $message('DE89', 'stdnum:global.iban'));
+
+                $app->setLocale('eo');
+                self::assertSame('Local id', $message('1850314011233', IdentifierRule::for('ro.cnp')));
+                self::assertSame('Local CNP / id', $message('?', 'cnp'));
+                self::assertSame('The id has an invalid length.', $message('DE89', 'stdnum:global.iban'));
+                foreach (['ro_RO', 'ro-RO', 'zz'] as $locale) {
+                    $app->setLocale($locale);
+                    self::assertSame('The id has an invalid checksum.', $message('1850314011233', 'stdnum:ro.cnp'));
+                    self::assertSame('The id must be a valid CNP.', $message('?', 'cnp'));
+                }
+                $app->setLocale('ro');
+                self::assertSame('Dotted id', $message('1850314011233', 'stdnum:ro.cnp'));
+                self::assertSame('ro', $app->getLocale());
+                foreach ($files as $path => $contents) {
+                    self::assertSame($contents, file_get_contents($path));
+                }
+            } finally {
+                removeIdentifierTestApp($app, $this);
+            }
+        }
+    }
+
+    public function testPackageMessagesKeepWildcardInputOutAndUseTrustedLabels(): void
+    {
+        $app = identifierTestApp();
+        try {
+            $factory = $app->make('validator');
+            $app->setLocale('ro');
+            foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+                $data = ['rows' => [':input' => 'synthetic-canary']];
+                $rules = ['rows.*' => [$rule]];
+                $errors = $factory->make($data, $rules)->errors();
+                self::assertSame(['rows.:input'], $errors->keys());
+                self::assertStringContainsString('identificator', $errors->first());
+                self::assertStringNotContainsString('synthetic-canary', $errors->first());
+                $labels = ['rows.*' => 'cod'];
+                self::assertStringContainsString('cod', $factory->make($data, $rules, [], $labels)->errors()->first());
+            }
+        } finally {
+            removeIdentifierTestApp($app, $this);
         }
     }
 }
