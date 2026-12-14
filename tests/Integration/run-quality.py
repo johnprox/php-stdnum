@@ -88,7 +88,7 @@ def main():
     reflection = r'''require 'vendor/autoload.php'; $files=[];foreach(Stdnum\Registry\Registry::all() as $e){$p=realpath((new ReflectionClass($e['class']))->getFileName());if(!str_starts_with($p,realpath('src').'/'))throw new RuntimeException('Foreign executed source');$files[$e['id']]=['path'=>$p,'sha256'=>hash_file('sha256',$p)];}echo json_encode($files,JSON_THROW_ON_ERROR);'''
     executed = json.loads(run([php, '-r', reflection], 'executed-source'))
     registered = len(executed)
-    for name in ['check-doctrine-types', 'check-inventory', 'check-provenance', 'check-faker-quality', 'check-iban-profiles']:
+    for name in ['check-doctrine-types', 'check-translations', 'check-inventory', 'check-provenance', 'check-faker-quality', 'check-iban-profiles']:
         run([php, composer, name], name)
     run(['python3', 'bin/generate-nace.py'], 'nace-catalog-drift')
     run(['python3', 'bin/generate-caen.py', '--php', php], 'caen-catalog-and-domain')

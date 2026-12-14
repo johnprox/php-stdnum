@@ -4,6 +4,7 @@
 /bin                    export-ignore
 /docs                   export-ignore
 /tests                  export-ignore
+/translations           export-ignore
 /src/Doctrine/TypeGenerator.php         export-ignore
 /src/Registry/FakerQualityGenerator.php export-ignore
 /src/Registry/InventoryDoc.php          export-ignore

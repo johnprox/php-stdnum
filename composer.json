@@ -120,6 +120,8 @@
             "@php bin/generate-manifest",
             "@generate-doctrine-types"
         ],
+        "generate-translations": "python3 bin/generate-translations.py",
+        "check-translations": "python3 bin/generate-translations.py --check",
         "generate-inventory": "@php bin/generate-inventory",
         "check-inventory": "@php bin/generate-inventory --check",
         "generate-provenance": "@php bin/generate-provenance",

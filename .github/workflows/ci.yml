@@ -65,6 +65,11 @@ jobs:
       - name: Doctrine generated types are up to date
         run: composer check-doctrine-types
 
+      - name: Check translation catalogues and corruption probes
+        run: |
+          composer check-translations
+          python3 tests/Integration/test_translations.py
+
       - name: Identifier inventory is up to date
         run: composer check-inventory
 
