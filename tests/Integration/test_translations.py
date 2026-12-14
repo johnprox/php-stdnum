@@ -65,6 +65,21 @@ class TranslationTests(unittest.TestCase):
         self.source.write_bytes(original + b"\xff")
         self.compile("--check", error="utf-8")
 
+    def test_schema_cannot_rename_frozen_lookups_during_regeneration(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        for old, new in [
+            (b"The value is not a valid identifier.", b"The identifier could not be validated."),
+            (b"{{ reason }}.", b"{{ error }}."),
+            (b"standalone_{n}", b"standalone_{n + 1}"),
+            (b'"plain_" + key.replace', b'"plain_other_" + key.replace'),
+        ]:
+            with self.subTest(old=old):
+                damaged = original.replace(old, new, 1)
+                self.assertNotEqual(damaged, original)
+                schema.write_bytes(damaged)
+                self.compile(error="compatibility")
+
     def test_drift_and_repeatability(self):
         def files():
             return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
