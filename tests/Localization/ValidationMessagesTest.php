@@ -329,11 +329,13 @@ it('loads only required files and distinguishes missing resources from missing e
         copy(dirname(__DIR__, 2).'/src/Localization/BundledLocales.php', $index);
         expect($run('invalid_date'))->toBe('Override.')
             ->and($run('invalid_format'))->toBe(MissingResourceException::class.' ro');
-        file_put_contents($ro, "<?php return ['plain_invalid_format' => 'First.'];");
+        file_put_contents($ro, "<?php return ['plain_invalid_format' => 'First.', 'plain_invalid_length' => ''];");
         expect($run('invalid_format'))->toBe('First.')
             ->and($run('invalid_length'))->toBe(MissingResourceException::class.' en');
-        file_put_contents($en, "<?php return ['plain_invalid_length' => 'Fallback.'];");
-        expect($run('invalid_length'))->toBe('Fallback.')
+        file_put_contents($ro, "<?php return ['plain_invalid_format' => false];");
+        file_put_contents($en, "<?php return ['plain_invalid_length' => 'Fallback.', 'plain_invalid_format' => 'Format.'];");
+        expect($run('invalid_format'))->toBe('Format.')
+            ->and($run('invalid_length'))->toBe('Fallback.')
             ->and($run('input_too_large'))->toBe(MissingResourceException::class.' en');
     } finally {
         foreach ([$index, $en, $ro] as $file) {
