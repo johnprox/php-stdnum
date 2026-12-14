@@ -135,7 +135,7 @@ it('accepts native editable serializer representations and rejects foreign forma
             ->toThrow(SerializationConfigurationException::class, 'The identifier presentation format is not supported.');
     }
     foreach ([null, 'data', new stdClass()] as $target) {
-        expect(fn () => $normalizer->normalize($target))->toThrow(SerializationConfigurationException::class, 'The identifier target must be an exact registered class.');
+        expect(fn () => $normalizer->normalize($target))->toThrow(SerializationConfigurationException::class, 'The target must match the registered identifier class exactly.');
     }
 })->skip(! interface_exists(NormalizerInterface::class), 'Optional Symfony Serializer is absent.');
 

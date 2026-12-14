@@ -899,7 +899,7 @@ final class SerializerApplicationSuite extends TestCase
                         self::assertSame('invalid_checksum', $exception->reason);
                     }
                     $configurationMessages = $locale === 'en'
-                        ? ['unsupported_representation' => 'The identifier presentation format is not supported.', 'invalid_target' => 'The identifier target must be an exact registered class.']
+                        ? ['unsupported_representation' => 'The identifier presentation format is not supported.', 'invalid_target' => 'The target must match the registered identifier class exactly.']
                         : ['unsupported_representation' => 'Formatul de prezentare al identificatorului nu este acceptat.', 'invalid_target' => 'Tipul țintă al identificatorului trebuie să fie o clasă înregistrată exactă.'];
                     foreach ([['stdnum_representation' => 'unknown'], ['stdnum_type' => 'pl.pesel']] as $context) {
                         try {
@@ -912,13 +912,13 @@ final class SerializerApplicationSuite extends TestCase
                     }
                     $translator = $kernel->getContainer()->get('stdnum_test.translator');
                     self::assertSame(
-                        $locale === 'en' ? 'The value is not a valid identifier.' : 'Valoarea nu este un identificator valid.',
+                        $locale === 'en' ? 'The identifier could not be validated.' : 'Valoarea nu este un identificator valid.',
                         \Stdnum\Symfony\Serializer\Messages::text('ro.vat', 'unknown_marker_reason', $translator),
                     );
                     $wrong = new Cnp(IdentifierSamples::all()[Cnp::class]['valid'], IdentifierSamples::now());
                     foreach ([['input' => false, 'reason' => 'invalid_type'], ['input' => $wrong, 'reason' => 'wrong_identifier_type']] as $case) {
                         $expected = $locale === 'en'
-                            ? ['invalid_type' => 'The value must be a string or a matching identifier object.', 'wrong_identifier_type' => 'The identifier object has the wrong registered type.']
+                            ? ['invalid_type' => 'The value must be a string or a matching identifier object.', 'wrong_identifier_type' => 'The identifier is of a different type.']
                             : ['invalid_type' => 'Valoarea trebuie să fie un șir de caractere sau un obiect identificator de tipul cerut.', 'wrong_identifier_type' => 'Obiectul identificator are un alt tip înregistrat.'];
                         try {
                             $serializer->denormalize($case['input'], \Stdnum\RO\Vat::class, 'json');

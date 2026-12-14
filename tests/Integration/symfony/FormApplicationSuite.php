@@ -738,7 +738,7 @@ final class FormApplicationSuite extends TestCase
 
     public function testBundleFormMessagesUseActualEnglishAndRomanianCatalogues(): void
     {
-        foreach (['en' => 'The value is not a valid identifier.', 'ro' => 'Valoarea nu este un identificator valid.'] as $locale => $message) {
+        foreach (['en' => 'The identifier could not be validated.', 'ro' => 'Valoarea nu este un identificator valid.'] as $locale => $message) {
             $kernel = new Kernel(translation: true, locale: $locale, forms: true);
             try {
                 $kernel->boot();

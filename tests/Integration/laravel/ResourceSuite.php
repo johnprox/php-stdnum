@@ -875,7 +875,7 @@ final class ResourceSuite extends TestCase
                 self::fail('Wrong PHP type accepted.');
             } catch (IdentifierResourceException $exception) {
                 self::assertSame('invalid_type', $exception->reason);
-                self::assertSame($locale === 'en' ? 'The identifier must be a string or an identifier of the selected type.' : 'Câmpul identifier trebuie să fie un șir de caractere sau un identificator de tipul cerut.', $exception->getMessage());
+                self::assertSame($locale === 'en' ? 'The identifier has an incorrect input type.' : 'Câmpul identifier trebuie să fie un șir de caractere sau un identificator de tipul cerut.', $exception->getMessage());
             }
             $foreign = (new IdentifierCodec('pl.pesel'))->parse(IdentifierSamples::all()[\Stdnum\PL\Pesel\Pesel::class]['valid']);
             try {
@@ -883,11 +883,11 @@ final class ResourceSuite extends TestCase
                 self::fail('A different identifier target must not be accepted.');
             } catch (IdentifierResourceException $exception) {
                 self::assertSame('wrong_identifier_type', $exception->reason);
-                self::assertSame($locale === 'en' ? 'The identifier is an identifier of a different type.' : 'Câmpul identifier este un identificator de alt tip.', $exception->getMessage());
+                self::assertSame($locale === 'en' ? 'The identifier has the wrong identifier type.' : 'Câmpul identifier este un identificator de alt tip.', $exception->getMessage());
             }
             $fallback = new IdentifierResourceException('safe_unmapped_reason', 'ro.cnp');
             self::assertSame('safe_unmapped_reason', $fallback->reason);
-            self::assertSame($locale === 'en' ? 'The identifier is not a valid identifier.' : 'Câmpul identifier nu este un identificator valid.', $fallback->getMessage());
+            self::assertSame($locale === 'en' ? 'The identifier could not be validated.' : 'Câmpul identifier nu este un identificator valid.', $fallback->getMessage());
             try {
                 IdentifierResource::native((new IdentifierCodec('ro.cnp'))->parse('1850327414665'), 'unsupported');
                 self::fail('Unsupported representation accepted.');
