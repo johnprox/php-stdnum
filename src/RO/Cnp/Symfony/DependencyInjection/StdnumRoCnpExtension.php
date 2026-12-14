@@ -13,7 +13,6 @@ use Symfony\Bundle\FullStack;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
-use Symfony\Component\Translation\Translator;
 
 final class StdnumRoCnpExtension extends Extension implements PrependExtensionInterface
 {
@@ -26,7 +25,7 @@ final class StdnumRoCnpExtension extends Extension implements PrependExtensionIn
         // A translator section alone can enable Translation. When the host
         // omitted it, follow FrameworkBundle's own default activation guard.
         if (array_column($container->getExtensionConfig('framework'), 'translator') === []
-            && (class_exists(FullStack::class) || ! ContainerBuilder::willBeAvailable('symfony/translation', Translator::class, ['symfony/framework-bundle']))) {
+            && (class_exists(FullStack::class) || ! ContainerBuilder::willBeAvailable('symfony/translation', 'Symfony\Component\Translation\Translator', ['symfony/framework-bundle']))) {
             return;
         }
 

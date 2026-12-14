@@ -79,3 +79,27 @@ it('prepends shared resources only where needed, before application paths', func
     'automatic discovery by generic bundle' => [true, true],
     'Translation is dev-only in the package checkout and no translator was enabled' => [false, false],
 ]);
+
+it('discovers shared resources when both FrameworkBundle and Translation are development dependencies', function (): void {
+    // Model a development-only kernel without changing the test worker's Composer state.
+    $probe = <<<'PHP'
+        require $argv[1];
+        Composer\InstalledVersions::reload([
+            'root' => ['name' => 'example/application'],
+            'versions' => [
+                'symfony/framework-bundle' => ['dev_requirement' => true],
+                'symfony/translation' => ['dev_requirement' => true],
+            ],
+        ]);
+        $container = new Symfony\Component\DependencyInjection\ContainerBuilder();
+        $container->registerExtension(new class extends Symfony\Component\DependencyInjection\Extension\Extension {
+            public function getAlias(): string { return 'framework'; }
+            public function load(array $configs, Symfony\Component\DependencyInjection\ContainerBuilder $container): void {}
+        });
+        (new Stdnum\RO\Cnp\Symfony\DependencyInjection\StdnumRoCnpExtension())->prepend($container);
+        echo $container->getExtensionConfig('framework')[0]['translator']['paths'][0] ?? '';
+        PHP;
+    $root = dirname(__DIR__, 4);
+    $process = new Symfony\Component\Process\Process([PHP_BINARY, '-r', $probe, '--', $root.'/vendor/autoload.php']);
+    expect($process->mustRun()->getOutput())->toBe($root.'/src/Symfony/translations');
+});
