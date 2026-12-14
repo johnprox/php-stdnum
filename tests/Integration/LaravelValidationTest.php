@@ -218,6 +218,22 @@ it('prevents wildcard keys injecting :input into package messages and preserves 
     'dedicated string' => 'cnp',
 ]);
 
+it('uses the localized wildcard label in every attribute case and leaves ordinary field labels alone', function (): void {
+    $factory = genericLaravel('ro');
+    $factory->getTranslator()->addLines([
+        'validation.types.ro.cnp.invalid_format' => ':Attribute / :ATTRIBUTE / :attribute',
+        'validation.resource_label' => 'cod',
+    ], 'ro', 'stdnum');
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp'] as $rule) {
+        $message = $factory->make(['rows' => [':input' => 'synthetic-canary']], ['rows.*' => [$rule]])->errors()->first();
+        expect($message)->toBe('Cod / COD / cod');
+        $custom = $factory->make(['id' => 'synthetic-canary'], ['id' => [$rule]], [], ['id' => ':input']);
+        // Host patch versions differ on nested placeholders in trusted display names.
+        $native = $custom->makeReplacements(':Attribute / :ATTRIBUTE / :attribute', 'id', '', []);
+        expect($custom->errors()->first())->toBe($native);
+    }
+});
+
 it('leaves explicit application input placeholders with Laravel', function (): void {
     $factory = genericLaravel();
     (new CnpServiceProvider(Container::getInstance()))->boot();
@@ -237,7 +253,14 @@ it('localizes Resource labels on both data and configuration errors without mask
         ->and((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())->toBe('Context identificator.');
     $translator->addLines(['validation.resource_label' => 'cod'], 'ro', 'stdnum');
     expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Tip cod.')
-        ->and((new IdentifierResourceException('invalid_type'))->getMessage())->toContain('cod');
+        ->and((new IdentifierResourceException('invalid_type'))->getMessage())->toBe('Câmpul cod trebuie să fie un obiect identificator de un tip înregistrat.');
+    $translator->addLines([
+        'validation.types.ro.cnp.invalid_type' => 'Tip CNP.',
+        'validation.types.ro.cnp.invalid_context' => 'Context CNP.',
+    ], 'ro', 'stdnum');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Tip CNP.')
+        ->and((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())->toBe('Context CNP.')
+        ->and((new IdentifierResourceConfigurationException('invalid_context'))->getMessage())->toBe('Context cod.');
     $translator->setLocale('unexpected');
     $translator->setFallback('en');
     expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('The identifier has an incorrect input type.');
