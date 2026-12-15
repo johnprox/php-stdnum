@@ -3,7 +3,7 @@
 
 # Only these locales have bundled catalogues.
 LOCALES = (
-    "en", "ro", "fr",
+    "en", "ro", "fr", "de",
 )
 
 # Plain PHP script policy for application overrides and planned catalogues.
