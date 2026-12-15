@@ -80,6 +80,7 @@ final class BundledLocales
         'mn' => __DIR__.'/../../resources/lang/mn/validation.php',
         'fil' => __DIR__.'/../../resources/lang/fil/validation.php',
         'am' => __DIR__.'/../../resources/lang/am/validation.php',
+        'sw' => __DIR__.'/../../resources/lang/sw/validation.php',
     ];
 
     /** Plain PHP lookup policy, independent of catalogue availability. */
