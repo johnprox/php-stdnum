@@ -90,6 +90,7 @@ def main():
     registered = len(executed)
     for name in ['check-doctrine-types', 'check-translations', 'check-inventory', 'check-provenance', 'check-faker-quality', 'check-iban-profiles']:
         run([php, composer, name], name)
+    run(['python3', 'tests/Integration/test_translations.py'], 'translation-corruption')
     run(['python3', 'bin/generate-nace.py'], 'nace-catalog-drift')
     run(['python3', 'bin/generate-caen.py', '--php', php], 'caen-catalog-and-domain')
     run(['python3', 'bin/generate-naics.py'], 'naics-catalog-drift')
