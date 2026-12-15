@@ -30,7 +30,7 @@ return [
     'presentation_failed' => 'အမှတ်အသားကုဒ်ကို လုံခြုံစွာ ဖော်ပြ၍ မရပါ။',
     'serializer_unavailable' => 'stdnum.serializer.enabled ကို မဖွင့်မီ symfony/serializer ကို ထည့်သွင်းပါ။',
     'resource_label' => 'အမှတ်အသားကုဒ်',
-    'cnp_string' => '“:attribute” အကွက်ရှိ တန်ဖိုးသည် စာလုံးတွဲ ဖြစ်ရပါမည်။',
+    'cnp_string' => '“:attribute” အကွက်ရှိ တန်ဖိုးသည် စာသား (string) ဖြစ်ရပါမည်။',
     'cnp_invalid' => '“:attribute” အကွက်ရှိ တန်ဖိုးသည် မှန်ကန်သော CNP မဟုတ်ပါ။',
     'cnp_male' => '“:attribute” အကွက်ရှိ CNP တွင် ကျား၊ မ အမျိုးအစားကို “ကျား” ဟု ဖော်ပြထားရပါမည်။',
     'cnp_female' => '“:attribute” အကွက်ရှိ CNP တွင် ကျား၊ မ အမျိုးအစားကို “မ” ဟု ဖော်ပြထားရပါမည်။',

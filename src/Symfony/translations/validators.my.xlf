@@ -54,7 +54,7 @@
       </trans-unit>
       <trans-unit id="invalid_type" resname="stdnum.invalid_type">
         <source>The value must be a string or a matching identifier object.</source>
-        <target>တန်ဖိုးသည် စာလုံးတွဲ သို့မဟုတ် သတ်မှတ်ထားသော အမျိုးအစားနှင့် ကိုက်ညီသည့် အမှတ်အသားကုဒ် အော့ဘ်ဂျက် ဖြစ်ရပါမည်။</target>
+        <target>တန်ဖိုးသည် စာသား (string) သို့မဟုတ် သတ်မှတ်ထားသော အမျိုးအစားနှင့် ကိုက်ညီသည့် အမှတ်အသားကုဒ် အော့ဘ်ဂျက် ဖြစ်ရပါမည်။</target>
       </trans-unit>
       <trans-unit id="wrong_identifier_type" resname="stdnum.wrong_identifier_type">
         <source>The identifier is of a different type.</source>
@@ -94,7 +94,7 @@
       </trans-unit>
       <trans-unit id="standalone_8">
         <source>The value must be a string or a matching identifier object.</source>
-        <target>တန်ဖိုးသည် စာလုံးတွဲ သို့မဟုတ် သတ်မှတ်ထားသော အမျိုးအစားနှင့် ကိုက်ညီသည့် အမှတ်အသားကုဒ် အော့ဘ်ဂျက် ဖြစ်ရပါမည်။</target>
+        <target>တန်ဖိုးသည် စာသား (string) သို့မဟုတ် သတ်မှတ်ထားသော အမျိုးအစားနှင့် ကိုက်ညီသည့် အမှတ်အသားကုဒ် အော့ဘ်ဂျက် ဖြစ်ရပါမည်။</target>
       </trans-unit>
       <trans-unit id="standalone_9">
         <source>The identifier object has the wrong registered type.</source>
