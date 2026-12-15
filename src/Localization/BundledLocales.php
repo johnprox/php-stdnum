@@ -25,6 +25,7 @@ final class BundledLocales
         'ja' => __DIR__.'/../../resources/lang/ja/validation.php',
         'zh_CN' => __DIR__.'/../../resources/lang/zh_CN/validation.php',
         'zh_TW' => __DIR__.'/../../resources/lang/zh_TW/validation.php',
+        'ko' => __DIR__.'/../../resources/lang/ko/validation.php',
     ];
 
     /** Plain PHP lookup policy, independent of catalogue availability. */
