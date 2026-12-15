@@ -348,3 +348,61 @@ it('loads only required files and distinguishes missing resources from missing e
         }
     }
 });
+
+it('keeps Serbian regional overrides on the requested or default script', function (): void {
+    $overrides = [
+        'sr' => ['invalid_date' => 'Cyrillic.', 'invalid_length' => 'Cyrillic.'],
+        'sr_Latn' => ['invalid_date' => 'Latin.'],
+        'sr_ME' => ['invalid_length' => 'Regional Latin.'],
+        'sr_Cyrl_ME' => ['invalid_date' => 'Exact Cyrillic.'],
+        'en' => ['invalid_date' => 'English.', 'invalid_length' => 'English.'],
+    ];
+    $regional = new ValidationMessages('SR-me', $overrides);
+    $latin = new ValidationMessages('sr-Latn-ME', $overrides);
+    $cyrillic = new ValidationMessages('sr-Cyrl-ME', $overrides);
+    expect($regional->message('invalid_date'))->toBe('Latin.')
+        ->and($regional->message('invalid_length'))->toBe('Regional Latin.')
+        ->and($latin->message('invalid_date'))->toBe('Latin.')
+        ->and($latin->message('invalid_length'))->toBe('Regional Latin.')
+        ->and($cyrillic->message('invalid_date'))->toBe('Exact Cyrillic.')
+        ->and($cyrillic->message('invalid_length'))->toBe('Cyrillic.')
+        ->and((new ValidationMessages('sr-Arab-ME', $overrides))->message('invalid_length'))->toBe('English.');
+    unset($overrides['sr_Latn']);
+    expect((new ValidationMessages('sr_ME', $overrides))->message('invalid_date'))->toBe('English.');
+});
+
+it('tries legacy and canonical tags at each compatible level of specificity', function (string $legacy, string $canonical, string $script, string $region): void {
+    $legacyOnly = new ValidationMessages("$legacy-$region", [$legacy => ['invalid_date' => 'Legacy.']]);
+    expect($legacyOnly->message('invalid_date'))->toBe('Legacy.');
+    $overrides = [
+        $legacy => ['invalid_format' => 'Legacy.', 'invalid_length' => 'Legacy.'],
+        $canonical => ['invalid_format' => 'Canonical.', 'invalid_date' => 'Canonical.'],
+        "$legacy-$region" => ['invalid_checksum' => 'Exact region.', 'invalid_identifier' => 'Legacy region.'],
+        "$canonical-$region" => ['invalid_checksum' => 'Canonical region.', 'invalid_length' => 'Canonical region.', 'cnp.invalid' => 'Canonical region.'],
+        "$legacy-$script" => ['invalid_length' => 'Legacy script.'],
+        "$canonical-$script" => ['invalid_length' => 'Canonical script.', 'invalid_checksum' => 'Canonical script.'],
+        "$legacy-$script-$region" => ['invalid_component' => 'Exact script and region.'],
+        "$canonical-$script-$region" => ['invalid_component' => 'Canonical script and region.', 'invalid_date' => 'Canonical script and region.'],
+        'en' => ['invalid_format' => 'English.'],
+    ];
+    $regional = new ValidationMessages("$legacy-$region", $overrides);
+    $explicit = new ValidationMessages("$legacy-$script-$region", $overrides);
+    expect($regional->message('invalid_format'))->toBe('Legacy.')
+        ->and($regional->message('invalid_date'))->toBe('Canonical.')
+        ->and($regional->message('invalid_checksum'))->toBe('Exact region.')
+        ->and($regional->message('invalid_length'))->toBe('Canonical region.')
+        ->and($explicit->message('invalid_length'))->toBe('Legacy script.')
+        ->and($explicit->message('invalid_checksum'))->toBe('Canonical script.')
+        ->and($explicit->message('invalid_format'))->toBe('Legacy.')
+        ->and($explicit->message('invalid_component'))->toBe('Exact script and region.')
+        ->and($explicit->message('invalid_date'))->toBe('Canonical script and region.')
+        ->and($explicit->message('invalid_identifier'))->toBe('Legacy region.')
+        ->and($explicit->message('cnp.invalid'))->toBe('Canonical region.')
+        ->and((new ValidationMessages("$legacy-Xxxx-$region", $overrides))->message('invalid_format'))->toBe('English.')
+        ->and((new ValidationMessages($legacy, $overrides))->message('invalid_format'))->toBe('Legacy.')
+        ->and((new ValidationMessages($canonical, $overrides))->message('invalid_format'))->toBe('Canonical.');
+})->with([
+    ['iw', 'he', 'Hebr', 'IL'],
+    ['in', 'id', 'Latn', 'ID'],
+    ['tl', 'fil', 'Latn', 'PH'],
+]);

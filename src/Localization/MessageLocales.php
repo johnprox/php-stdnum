@@ -39,12 +39,15 @@ final class MessageLocales
         $exact = self::normalize($locale);
         $candidates = [$exact];
         $parts = explode('_', $exact);
-        $language = self::ALIASES[$parts[0]] ?? $parts[0];
+        // Prefer the requested spelling over its alias at each level of specificity.
+        $requested = $parts[0];
+        $language = self::ALIASES[$requested] ?? $requested;
         $parts[0] = $language;
         $candidates[] = implode('_', $parts);
         $script = strlen($parts[1] ?? '') === 4 ? $parts[1] : null;
         $region = $parts[$script === null ? 1 : 2] ?? null;
         if ($script !== null) {
+            $candidates[] = $requested.'_'.$script;
             $candidates[] = $language.'_'.$script;
         }
         if ($language === 'zh') {
@@ -56,10 +59,21 @@ final class MessageLocales
             if ($variant !== null) {
                 $candidates[] = $variant;
             }
+        } elseif ($language === 'sr' && $region === 'ME') {
+            // The regional default is Latin. An explicit Cyrillic request must skip sr_ME.
+            if ($script === null) {
+                $candidates[] = 'sr_Latn';
+            } elseif ($script === 'Latn') {
+                $candidates[] = 'sr_ME';
+            } elseif ($script === 'Cyrl') {
+                $candidates[] = 'sr';
+            }
         } elseif ($script === null || (self::SCRIPTS[$language] ?? null) === $script) {
             if ($region !== null) {
+                $candidates[] = $requested.'_'.$region;
                 $candidates[] = $language.'_'.$region;
             }
+            $candidates[] = $requested;
             $candidates[] = $language;
         }
         $candidates[] = 'en';
