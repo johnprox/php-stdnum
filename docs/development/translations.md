@@ -10,6 +10,12 @@ The package ships English (`en`) and Romanian (`ro`). A validation message descr
 4. Run `vendor/bin/pest --parallel --processes=28` and the [applicable installed hosts and quality checks](testing.md). The native catalogue test covers every shipped locale. Exercise new script and regional distinctions explicitly. Correct a key's meaning in English first and revisit every affected locale before shipping.
 5. Record drafting method, technical checks, semantic review, independent fluent review and any attested native review separately. Review complete rendered sentences with field names, fallback labels and ages 0, 1, 2, 17, 18 and custom bounds. Resolve missing or materially uncertain translations before including a locale. A passing checker establishes structure only.
 
+## Punctuation and visible text
+
+An attached colon can mark an inflection, as in `CNP:n` or `CNP:tä`. Keep placeholder names exact. The checks recognize colon tokens at word boundaries and reserve names such as `:attribute`, `:input`, `:requirement` and compound parameter names even within words. Plain PHP overrides support only the two age parameters described below. Keep the spaces inside their double braces.
+
+Give every message visible content. Separators, combining marks, join controls, Hangul fillers and Braille blank alone do not suffice. Keep combining marks and the zero-width joiner or non-joiner where the writing system needs them. Join controls cannot conceal a placeholder. Source catalogues require NFC. The plain PHP presenter checks UTF-8 without normalizing the supplied text.
+
 ## Message context
 
 | Source slots | Meaning and audience | Required parameters |

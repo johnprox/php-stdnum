@@ -227,6 +227,41 @@ it('rejects path-like or malformed locale tags without echoing caller data', fun
     }
 });
 
+it('preserves lexical colons, combining marks and script joiners in overrides', function (string $locale, string $text): void {
+    $messages = new ValidationMessages($locale, [$locale => ['cnp.invalid' => $text]]);
+    expect($messages->message('cnp.invalid'))->toBe($text);
+})->with([
+    ['sv', 'CNP:n kunde inte valideras.'],
+    ['fi', 'CNP:tä ei voitu vahvistaa.'],
+    ['fa', "بررسی نمی\u{200c}شود"],
+    ['hi', "क्\u{200d}ष"],
+    ['bn', "ক্\u{200c}ষ"],
+    ['ar', 'رَقْم'],
+]);
+
+it('rejects placeholders disguised as suffixes or added to a bound', function (): void {
+    foreach ([
+        'CNP:input', 'CNP:InputValue', 'CNP:ATTRIBUTE', 'CNP:min_age', "CNP:in\u{200d}put",
+        'CNP :unknown', 'CNP {{min_age}}', 'CNP %value%', 'CNP {{ reason }}',
+    ] as $bad) {
+        expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.invalid' => $bad]]))
+            ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+    }
+    foreach (['CNP:n', 'CNP:n {{min_age}}', 'CNP:n {{ min_age }} {{ min_age }}', 'CNP:n {{ min_age }}:input'] as $bad) {
+        expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.min_age' => $bad]]))
+            ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+    }
+});
+
+it('rejects overrides made entirely of fillers, blanks or unattached marks', function (string $blank): void {
+    expect(fn () => new ValidationMessages('en', ['en' => ['invalid_date' => $blank]]))
+        ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+})->with([
+    "\u{3164}", "\u{2800}", "\u{115f}", "\u{1160}", "\u{ffa0}",
+    "\u{034f}", "\u{0301}", "\u{093e}", "\u{20dd}", "\u{fe0f}",
+    "\u{a0}\u{3164}\u{200c}\u{0301}\u{2800}", "\u{200b}", "\u{3000}",
+]);
+
 it('validates even unused overrides before accepting a configuration', function (): void {
     foreach ([
         ['EN-au' => [], 'en_AU' => []], [1 => []], ['fr' => false], ['fr' => [1 => 'Bad.']],

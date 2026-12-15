@@ -65,6 +65,60 @@ class TranslationTests(unittest.TestCase):
         self.source.write_bytes(original + b"\xff")
         self.compile("--check", error="utf-8")
 
+    def test_suffixes_and_complex_scripts_survive_both_formats(self):
+        data = json.loads(self.source.read_bytes())
+        data["messages"].update({
+            "cnp.invalid": "CNP:tä ei voitu vahvistaa.",
+            "cnp.gender_mismatch": "CNP:n",
+            "cnp_invalid": ":attribute / CNP:n",
+            "cnp.min_age": "CNP:n {{ min_age }}",
+            "field.invalid_date": "項目:attributeが無効です。",
+            "invalid_component": "بررسی نمی\u200cشود / क्\u200dष / ক্\u200cষ / رَقْم",
+        })
+        self.source.write_text(json.dumps(data), encoding="utf-8")
+        self.compile()
+        self.compile("--check")
+        for path in ("resources/lang/ro/validation.php", "src/Symfony/translations/validators.ro.xlf"):
+            result = (self.root / path).read_text(encoding="utf-8")
+            for key in ("cnp.invalid", "cnp.gender_mismatch", "cnp.min_age", "invalid_component"):
+                self.assertIn(data["messages"][key], result)
+        php = self.root / "resources/lang/ro/validation.php"
+        self.assertIn(data["messages"]["field.invalid_date"], php.read_text(encoding="utf-8"))
+
+    def test_lexical_colons_do_not_hide_template_corruption(self):
+        data = json.loads(self.source.read_bytes())
+        for key, bad, error in [
+            ("cnp.invalid", "CNP:n :unknown", "parameters"),
+            ("cnp.invalid", "CNP:InputValue", "parameters"),
+            ("cnp.invalid", "CNP:ATTRIBUTE", "parameters"),
+            ("cnp.invalid", "CNP:in\u200dput", "parameters"),
+            ("cnp.invalid", "CNP:n {{ reason }}", "parameters"),
+            ("cnp.invalid", "CNP:n %value%", "unsafe"),
+            ("cnp.invalid", "Cnp:n", "preserve"),
+            ("cnp_invalid", "CNP:n :attribute_typo", "parameters"),
+            ("cnp_invalid", "CNP:n :attr\u200dibute", "parameters"),
+            ("cnp_invalid", "CNP:n :attribute :attribute", "parameters"),
+            ("cnp_invalid", "CNP:n", "parameters"),
+            ("cnp.min_age", "CNP:n {{min_age}}", "parameters"),
+            ("cnp.min_age", "CNP:n {{ min_age }} {{ min_age }}", "parameters"),
+        ]:
+            with self.subTest(key=key, bad=bad):
+                original = data["messages"][key]
+                self.assertNotEqual(bad, original)
+                data["messages"][key] = bad
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile(error=error)
+                data["messages"][key] = original
+
+    def test_blank_or_non_rendering_only(self):
+        data = json.loads(self.source.read_bytes())
+        for blank in ("\u3164", "\u2800", "\u115f", "\u1160", "\uffa0", "\u034f", "\u0301",
+                      "\u093e", "\u20dd", "\ufe0f", "\u3164\u200c\u0301\u2800", "\u3000"):
+            with self.subTest(blank=blank):
+                data["messages"]["invalid_date"] = blank
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile(error="empty")
+
     def test_schema_cannot_rename_frozen_lookups_during_regeneration(self):
         schema = self.root / "translations/schema.py"
         original = schema.read_bytes()

@@ -112,8 +112,12 @@ final readonly class ValidationMessages
         // Ignore join controls during inspection only. Keep them in the displayed text.
         $text = str_replace(["\u{200c}", "\u{200d}"], '', $text);
 
-        return preg_match('/[^\p{Z}]/u', $text) === 1
-            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|[:%][a-zA-Z_]/u', $text) === 0;
+        // Require a visible base, discounting Hangul fillers and Braille blank.
+        // As in the generator, allow word suffixes but keep reserved names
+        // and compound placeholders recognizable even without a word boundary.
+        return preg_match('/(?![\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}])[\p{L}\p{N}\p{P}\p{S}]/u', $text) === 1
+            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $text) === 0
+            && preg_match('/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/iu', $text) === 0;
     }
 
     private static function id(#[SensitiveParameter] InvalidReason|string $reason): string
