@@ -85,6 +85,38 @@ class TranslationTests(unittest.TestCase):
         php = self.root / "resources/lang/ro/validation.php"
         self.assertIn(data["messages"]["field.invalid_date"], php.read_text(encoding="utf-8"))
 
+    def test_protected_literals_against_unspaced_scripts(self):
+        data = json.loads((SOURCE / "translations/ro.json").read_bytes())
+        for phrase in ("CNPを確認", "无法验证CNP。", "CNP未表明", "CNP를", "ตรวจCNPได้",
+                       "ពិនិត្យCNP", "ກວດCNP", "CNPကို", "الـCNP"):
+            with self.subTest(phrase=phrase):
+                data["messages"]["cnp.invalid"] = phrase
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile()
+        data["messages"]["serializer_unavailable"] = "symfony/serializerを導入してstdnum.serializer.enabledを設定"
+        self.source.write_text(json.dumps(data), encoding="utf-8")
+        self.compile()
+
+    def test_protected_literals_are_complete_ascii_tokens(self):
+        for literal, corrupt in [
+            ("CNP", "ACNP"), ("CNP", "CNP2"), ("CNP", "CNP_extra"), ("CNP", "CNP.CNP"),
+            ("CNP", "CNP CNP"), ("CNP", "CNp"), ("CNP", "C/N/P"),
+            ("symfony/serializer", "vendor/symfony/serializer"),
+            ("symfony/serializer", "symfony/serializer/extra"),
+            ("symfony/serializer", "symfony/serializers"),
+            ("stdnum.serializer.enabled", "stdnum.serializer.enabled.option"),
+            ("stdnum.serializer.enabled", "x.stdnum.serializer.enabled"),
+            ("stdnum.serializer.enabled", "stdnum.serializer.enabled_1"),
+        ]:
+            with self.subTest(corrupt=corrupt):
+                data = json.loads((SOURCE / "translations/ro.json").read_bytes())
+                key = "cnp.invalid" if literal == "CNP" else "serializer_unavailable"
+                original = data["messages"][key]
+                data["messages"][key] = original.replace(literal, corrupt)
+                self.assertNotEqual(data["messages"][key], original)
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile(error="preserve " + literal)
+
     def test_lexical_colons_do_not_hide_template_corruption(self):
         data = json.loads(self.source.read_bytes())
         for key, bad, error in [

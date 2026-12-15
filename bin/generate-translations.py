@@ -85,7 +85,7 @@ def read(locale):
         if FORBIDDEN.search(TOKEN.sub("", unjoined)):
             raise ValueError(f"{where}: unsafe text or interpolation")
         for token in PROTECTED.get(key, ()):
-            if len(re.findall(r"(?<![\w./])" + re.escape(token) + r"(?![\w/]|\.\w)", text)) != 1:
+            if len(re.findall(r"(?<![\w./])" + re.escape(token) + r"(?![\w/]|\.\w)", text, re.ASCII)) != 1:
                 raise ValueError(f"{where}: preserve {token}")
     return messages
 
