@@ -17,6 +17,7 @@ vendor/bin/pest tests/DE/VatTest.php --parallel
 ## 2. Make a change
 
 - **Documentation** belongs in the [user guides, integration guides, reference or development guides](docs/README.md). Edit a catalogue's generator or reviewed input when its output needs a correction.
+- **Translations** follow the [translation guide](docs/development/translations.md). Fluent speakers can suggest a correction with the locale, message ID, intended meaning and a synthetic example. Include generated files with catalogue edits.
 - **Identifier rules** need an issuing authority, the exact field and an applicable edition or period. Derive a synthetic vector independently or use an explicitly fictional issuer specimen. Change one field to exercise the rejection, assert the typed reason and see the assertion fail before editing the validator. After the change, run the focused test again. [Researching identifier rules](docs/development/research.md)
 - **New identifiers** follow a neighbouring value object. Declare the country or global scheme, purpose and stable selector. Add the contract and adapter fixtures. **New generators** also need independent seeded vectors, option boundaries and a reviewed generation domain. [Implementation contracts](docs/development/architecture.md) · [Generated files and fixtures](docs/development/testing.md#generated-files-and-fixtures)
 
