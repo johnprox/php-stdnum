@@ -74,6 +74,14 @@ def read(locale):
         unjoined = text.replace("\u200c", "").replace("\u200d", "")
         if any(sorted(TOKEN.findall(form)) != sorted(required) for form in (text, unjoined)):
             raise ValueError(f"{where}: expected parameters {required}")
+        # Historical Laravel scans replacements again. Protect both edges
+        # of every substitution, including the requirement in the wrapper
+        # and bounds inside a phrase. TOKEN already consumes ASCII suffixes.
+        # Neither a colon fragment nor another parameter may touch the left
+        # edge, even when joiners conceal the adjacency.
+        for parameter in required:
+            if parameter.startswith(":") and re.search(r":[A-Za-z0-9_-]*" + re.escape(parameter), unjoined):
+                raise ValueError(f"{where}: unsafe parameter boundary")
         if FORBIDDEN.search(TOKEN.sub("", unjoined)):
             raise ValueError(f"{where}: unsafe text or interpolation")
         for token in PROTECTED.get(key, ()):

@@ -112,6 +112,33 @@ class TranslationTests(unittest.TestCase):
                 self.compile(error=error)
                 data["messages"][key] = original
 
+    def test_laravel_parameter_boundaries(self):
+        # A display name, fallback label or phrase may complete an active
+        # token during a later pass of historical Laravel interpolation.
+        for key, bad in [
+            ("field.invalid_format", "x::attribute"),
+            ("field.invalid_type", "x:i:attribute"),
+            ("field.invalid_length", "x:inp:attribute"),
+            ("field.input_too_large", "x:INpU:attribute"),
+            ("cnp_string", "x:AttR:attribute"),
+            ("cnp_invalid", "CNP x:in\u200dpu:attribute"),
+            ("cnp_female", "CNP x:\u200c:attribute"),
+            ("cnp_summary", ":attribute:requirement"),
+            ("cnp_summary", ":requirement:attribute"),
+            ("cnp_summary", ":requirement\u200d:attribute"),
+            ("cnp_summary", ":attribute x:in:requirement"),
+            ("cnp_min_age", ":min_age:attribute"),
+            ("cnp_max_age", ":attribute x::max_age"),
+            ("cnp_requirement_any_min", "CNP x:inp:min_age"),
+            ("cnp_requirement_female_both", "CNP :max_age:min_age"),
+        ]:
+            with self.subTest(key=key, bad=bad):
+                data = json.loads((SOURCE / "translations/ro.json").read_bytes())
+                self.assertNotEqual(data["messages"][key], bad)
+                data["messages"][key] = bad
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile(error="parameter boundary")
+
     def test_blank_or_non_rendering_only(self):
         data = json.loads(self.source.read_bytes())
         for blank in ("\u3164", "\u2800", "\u115f", "\u1160", "\uffa0", "\u034f", "\u0301",
