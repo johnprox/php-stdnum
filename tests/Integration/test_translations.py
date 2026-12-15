@@ -99,6 +99,7 @@ class TranslationTests(unittest.TestCase):
 
     def test_protected_literals_are_complete_ascii_tokens(self):
         for literal, corrupt in [
+            ("CNP", "A\u200dCNP"), ("CNP", "CNP\u034fX"), ("CNP", "C\u200cNP"),
             ("CNP", "ACNP"), ("CNP", "CNP2"), ("CNP", "CNP_extra"), ("CNP", "CNP.CNP"),
             ("CNP", "CNP CNP"), ("CNP", "CNp"), ("CNP", "C/N/P"),
             ("symfony/serializer", "vendor/symfony/serializer"),
@@ -127,6 +128,9 @@ class TranslationTests(unittest.TestCase):
             ("cnp.invalid", "CNP:n {{ reason }}", "parameters"),
             ("cnp.invalid", "CNP:n %value%", "unsafe"),
             ("cnp.invalid", "Cnp:n", "preserve"),
+            ("cnp_invalid", "CNP :attribute-nak", "parameters"),
+            ("cnp_invalid", "CNP :attributenya", "parameters"),
+            ("cnp_invalid", "CNP :attribute\u034fut", "parameters"),
             ("cnp_invalid", "CNP:n :attribute_typo", "parameters"),
             ("cnp_invalid", "CNP:n :attr\u200dibute", "parameters"),
             ("cnp_invalid", "CNP:n :attribute :attribute", "parameters"),
@@ -170,6 +174,36 @@ class TranslationTests(unittest.TestCase):
                 data["messages"][key] = bad
                 self.source.write_text(json.dumps(data), encoding="utf-8")
                 self.compile(error="parameter boundary")
+
+    def test_contextual_breaks_and_marks(self):
+        data = json.loads(self.source.read_bytes())
+        text = ("ភាសា\u200bខ្មែរ / ภาษา\u200bไทย / ພາສາ\u200bລາວ / မြန်မာ\u200bစာ / "
+                "ᠠ\u180b / 漢\U000e0100 / שָׁלוֹם / رَقْم")
+        data["messages"]["invalid_date"] = text
+        data["messages"]["cnp_min_age"] = "項目:attributeの年齢は:min_age歳以上です。"
+        data["messages"]["field.invalid_type"] = ":attribute'ın türü"
+        self.source.write_text(json.dumps(data), encoding="utf-8")
+        self.compile()
+        self.compile("--check")
+        for path in ("resources/lang/ro/validation.php", "src/Symfony/translations/validators.ro.xlf"):
+            self.assertIn(text, (self.root / path).read_text(encoding="utf-8"))
+
+    def test_controls_cannot_hide_interpolation_or_literals(self):
+        for text, error in [
+            ("\u200bខ្មែរ", "control"), ("ខ្មែរ\u200b", "control"),
+            ("ខ្មែរ\u200b\u200bខ្មែរ", "control"), ("ខ្មែរ\u200bไทย", "control"),
+            ("\u17b6\u200bខ្មែរ", "control"), ("ខ្មែរ\u200b។", "control"), ("ខ្មែរ\u200b\u17b6", "control"),
+            ("x\u200by", "control"), ("CNP:in\u200bput", "control"),
+            ("\u061cنص", "control"), ("\u200fשלום", "control"), ("\u200eabc", "control"),
+            ("\u2066abc\u2069", "control"), ("\u202dabc", "control"),
+            ("CNP:in\u034fput", "parameters"), ("CNP:in\ufe0fput", "parameters"),
+            ("CNP:in\u3164put", "parameters"), ("CNP:in\u0332put", "parameters"),
+        ]:
+            with self.subTest(text=text):
+                data = json.loads((SOURCE / "translations/ro.json").read_bytes())
+                data["messages"]["invalid_date"] = text
+                self.source.write_text(json.dumps(data), encoding="utf-8")
+                self.compile(error=error)
 
     def test_blank_or_non_rendering_only(self):
         data = json.loads(self.source.read_bytes())

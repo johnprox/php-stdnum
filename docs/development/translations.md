@@ -12,9 +12,15 @@ The package ships English (`en`) and Romanian (`ro`). A validation message descr
 
 ## Punctuation and visible text
 
-An attached colon can mark an inflection, as in `CNP:n` or `CNP:tä`. Keep placeholder names exact. The checks recognize colon tokens at word boundaries and reserve names such as `:attribute`, `:input`, `:requirement` and compound parameter names even within words. Plain PHP overrides support only the two age parameters described below. Keep the spaces inside their double braces.
+Write protected literals exactly once. They may touch other scripts, as in `CNPを` or `CNP를`. Keep ASCII word, package and configuration names distinct. An attached colon can mark an inflection, as in `CNP:n` or `CNP:tä`. Reserved names such as `:input` and `:attribute` remain tokens even inside a word.
 
-Give every message visible content. Separators, combining marks, join controls, Hangul fillers and Braille blank alone do not suffice. Keep combining marks and the zero-width joiner or non-joiner where the writing system needs them. Join controls cannot conceal a placeholder. Source catalogues require NFC. The plain PHP presenter checks UTF-8 without normalizing the supplied text.
+Keep Laravel parameters lowercase and separate from each other. A colon or colon-prefixed ASCII fragment before a parameter can combine with the substituted field name, label or requirement to create a new placeholder on older hosts. Use `項目:attributeの` or `:attribute'ın` where natural. Rephrase suffixes such as `:attribute-nak` or `:attributenya` that extend the ASCII token. Check both the wrapper and each complete requirement. Application messages and display names remain the application's responsibility.
+
+Give every message visible content. Keep combining marks, variation selectors and ZWJ or ZWNJ where the script needs them. Fillers, marks, join controls and separators alone do not suffice. The generator and presenter check token boundaries with these marks and controls removed as well as in the original text. Neither accepts bidi controls. Set direction and isolate mixed-direction labels in the renderer.
+
+For [word breaks](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/) in Khmer, Lao, Thai and Myanmar, a single U+200B zero-width space may occur between letters of the same basic script block, after any attached marks on the first letter. Keep it away from placeholders, punctuation and message edges. Check segmentation in context with a fluent reviewer.
+
+The generator requires NFC and checks the package's protected literals, parameter inventory and forbidden content. Plain PHP overrides are trusted application text. The presenter checks UTF-8 without normalizing or enforcing package wording. It supports only the two age parameters below. Keep the spaces inside their double braces. Ordinary percentages are allowed in overrides, placeholder syntax such as `%s` is forbidden.
 
 ## Message context
 

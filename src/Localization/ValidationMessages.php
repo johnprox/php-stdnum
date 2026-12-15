@@ -110,18 +110,33 @@ final readonly class ValidationMessages
             }
         }
 
-        // Ignore join controls during inspection only. Keep them in the displayed text.
-        $unjoined = str_replace(["\u{200c}", "\u{200d}"], '', $text);
+        // A word break needs letters from the same Thai, Lao, Myanmar
+        // or Khmer block. The preceding letter can end in a combining mark.
+        if (str_contains($text, "\u{200b}")) {
+            foreach (['[\x{0e00}-\x{0e7f}]', '[\x{0e80}-\x{0eff}]', '[\x{1000}-\x{109f}]', '[\x{1780}-\x{17ff}]'] as $block) {
+                $letter = '(?=\p{L})'.$block;
+                $mark = '(?=\p{M})'.$block;
+                // Remove only valid breaks for inspection. Remaining Cf characters fail below.
+                $text = preg_replace('/'.$letter.'(?:'.$mark.')*\K\x{200b}(?='.$letter.')/u', '', $text);
+                if ($text === null) {
+                    return false;
+                }
+            }
+        }
 
-        // Require a visible base, discounting Hangul fillers and Braille blank.
+        // Check visible bases as well as the original token boundaries.
+        // Leave the actual message, including join controls and marks, intact.
+        $bases = preg_replace('/[\p{M}\x{200c}\x{200d}\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}]/u', '', $text);
+
         // As in the generator, allow word suffixes but keep reserved names
         // and compound placeholders recognizable even without a word boundary.
         $colonToken = '/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/iu';
 
-        return preg_match('/(?![\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}])[\p{L}\p{N}\p{P}\p{S}]/u', $unjoined) === 1
-            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $unjoined) === 0
-            && preg_match($colonToken, $unjoined) === 0
-            && ($unjoined === $text || preg_match($colonToken, $text) === 0);
+        return $bases !== null
+            && preg_match('/[\p{L}\p{N}\p{P}\p{S}]/u', $bases) === 1
+            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $bases) === 0
+            && preg_match($colonToken, $bases) === 0
+            && ($bases === $text || preg_match($colonToken, $text) === 0);
     }
 
     private static function id(#[SensitiveParameter] InvalidReason|string $reason): string

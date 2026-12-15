@@ -40,6 +40,21 @@ FORBIDDEN = re.compile(r"[<>{}%]|\b(?:invalid|input|unsupported|wrong|defunct)_[
 FILLERS = "\u115f\u1160\u2800\u3164\uffa0"  # Hangul fillers and Braille blank
 
 
+def word_break(text, index):
+    # U+200B may separate words in Thai, Lao, Myanmar or Khmer.
+    if index + 1 == len(text) or not unicodedata.category(text[index + 1]).startswith("L"):
+        return False
+    for start, end in ((0x0E00, 0x0E7F), (0x0E80, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF)):
+        if start <= ord(text[index + 1]) <= end:
+            while index and start <= ord(text[index - 1]) <= end:
+                index -= 1
+                category = unicodedata.category(text[index])[0]
+                if category != "M":
+                    return category == "L"
+            return False
+    return False
+
+
 def unique(pairs):
     result = {}
     for key, value in pairs:
@@ -68,24 +83,28 @@ def read(locale):
             raise ValueError(f"{where}: empty, padded or non-string target")
         if not unicodedata.is_normalized("NFC", text) or any(
                 unicodedata.category(c) in {"Cc", "Cs", "Zl", "Zp"} or
-                (unicodedata.category(c) == "Cf" and c not in "\u200c\u200d") for c in text):
+                (unicodedata.category(c) == "Cf" and c not in "\u200c\u200d"
+                 and not (c == "\u200b" and word_break(text, i))) for i, c in enumerate(text)):
             raise ValueError(f"{where}: expected NFC text without control characters")
-        # A joiner must neither hide a forbidden token nor repair a broken one.
-        unjoined = text.replace("\u200c", "").replace("\u200d", "")
-        if any(sorted(TOKEN.findall(form)) != sorted(required) for form in (text, unjoined)):
+        # Inspect the original and the visible bases. Marks, fillers and
+        # format characters must neither disguise nor repair a token.
+        bases = "".join(c for c in text if c not in FILLERS and unicodedata.category(c) != "Cf"
+                        and not unicodedata.category(c).startswith("M"))
+        if any(sorted(TOKEN.findall(form)) != sorted(required) for form in (text, bases)):
             raise ValueError(f"{where}: expected parameters {required}")
         # Historical Laravel scans replacements again. Protect both edges
         # of every substitution, including the requirement in the wrapper
         # and bounds inside a phrase. TOKEN already consumes ASCII suffixes.
         # Neither a colon fragment nor another parameter may touch the left
-        # edge, even when joiners conceal the adjacency.
+        # edge, even when marks conceal the adjacency.
         for parameter in required:
-            if parameter.startswith(":") and re.search(r":[A-Za-z0-9_-]*" + re.escape(parameter), unjoined):
+            if parameter.startswith(":") and re.search(r":[A-Za-z0-9_-]*" + re.escape(parameter), bases):
                 raise ValueError(f"{where}: unsafe parameter boundary")
-        if FORBIDDEN.search(TOKEN.sub("", unjoined)):
+        if any(FORBIDDEN.search(TOKEN.sub("", form)) for form in (text, bases)):
             raise ValueError(f"{where}: unsafe text or interpolation")
         for token in PROTECTED.get(key, ()):
-            if len(re.findall(r"(?<![\w./])" + re.escape(token) + r"(?![\w/]|\.\w)", text, re.ASCII)) != 1:
+            literal = re.compile(r"(?<![\w./])" + re.escape(token) + r"(?![\w/]|\.\w)", re.ASCII)
+            if any(len(literal.findall(form)) != 1 for form in (text, bases)):
                 raise ValueError(f"{where}: preserve {token}")
     return messages
 
