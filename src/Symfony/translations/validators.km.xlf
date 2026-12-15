@@ -134,7 +134,7 @@
       </trans-unit>
       <trans-unit id="cnp_max_age">
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
-        <target>អាយុដែលគណនាតាម CNP ត្រូវមានយ៉ាងច្រើន {{ max_age }} ឆ្នាំ។</target>
+        <target>អាយុដែលគណនាតាម CNP មិនត្រូវលើសពី {{ max_age }} ឆ្នាំទេ។</target>
       </trans-unit>
     </body>
   </file>
