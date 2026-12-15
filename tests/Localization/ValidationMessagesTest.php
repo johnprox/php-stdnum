@@ -251,7 +251,7 @@ it('rejects misplaced breaks, directional controls and hidden tokens', function 
         ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
 })->with([
     "\u{200b}ខ្មែរ", "ខ្មែរ\u{200b}", "ខ្មែរ\u{200b}\u{200b}ខ្មែរ", "ខ្មែរ\u{200b}ไทย",
-    "\u{17b6}\u{200b}ខ្មែរ", "ខ្មែរ\u{200b}។", "ខ្មែរ\u{200b}\u{17b6}", "x\u{200b}y", "CNP:in\u{200b}put",
+    "\u{17b6}\u{200b}ខ្មែរ", "ខ្មែរ។\u{200b}ខ្មែរ", "ខ្មែរ\u{200b}។", "ខ្មែរ\u{200b}\u{17b6}", "x\u{200b}y", "CNP:in\u{200b}put",
     "\u{061c}نص", "\u{200f}שלום", "\u{200e}abc", "\u{2066}abc\u{2069}", "\u{202d}abc",
     "CNP:in\u{034f}put", "CNP:in\u{fe0f}put", "CNP:in\u{3164}put", "CNP:in\u{0301}put",
 ]);

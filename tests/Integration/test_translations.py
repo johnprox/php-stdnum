@@ -197,7 +197,7 @@ class TranslationTests(unittest.TestCase):
         for text, error in [
             ("\u200bខ្មែរ", "control"), ("ខ្មែរ\u200b", "control"),
             ("ខ្មែរ\u200b\u200bខ្មែរ", "control"), ("ខ្មែរ\u200bไทย", "control"),
-            ("\u17b6\u200bខ្មែរ", "control"), ("ខ្មែរ\u200b។", "control"), ("ខ្មែរ\u200b\u17b6", "control"),
+            ("\u17b6\u200bខ្មែរ", "control"), ("ខ្មែរ។\u200bខ្មែរ", "control"), ("ខ្មែរ\u200b។", "control"), ("ខ្មែរ\u200b\u17b6", "control"),
             ("x\u200by", "control"), ("CNP:in\u200bput", "control"),
             ("\u061cنص", "control"), ("\u200fשלום", "control"), ("\u200eabc", "control"),
             ("\u2066abc\u2069", "control"), ("\u202dabc", "control"),
