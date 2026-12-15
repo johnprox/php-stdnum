@@ -67,7 +67,10 @@ def unique(pairs):
 def read(locale):
     if not re.fullmatch(r"[a-z]{2,3}(?:_[A-Z][a-z]{3})?(?:_(?:[A-Z]{2}|[0-9]{3}))?", locale):
         raise ValueError("invalid resource locale")
-    raw = (ROOT / "translations" / f"{locale}.json").read_bytes().decode("utf-8")
+    path = ROOT / "translations" / f"{locale}.json"
+    if not path.is_file():
+        raise ValueError(f"missing catalogue source: translations/{locale}.json")
+    raw = path.read_bytes().decode("utf-8")
     data = json.loads(raw, object_pairs_hook=unique)
     if not isinstance(data, dict) or set(data) != {"locale", "messages"} or data["locale"] != locale:
         raise ValueError(f"{locale}: invalid metadata")

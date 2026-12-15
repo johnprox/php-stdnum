@@ -32,6 +32,13 @@ class TranslationTests(unittest.TestCase):
         else:
             self.assertNotEqual(run.returncode, 0)
             self.assertIn(error, run.stderr)
+            self.assertNotIn("Traceback", run.stderr)
+
+    def test_missing_registered_source(self):
+        path = self.root / "translations/tg.json"
+        path.unlink()
+        self.assertFalse(path.exists())
+        self.compile(error="missing catalogue source: translations/tg.json")
 
     def test_single_english_copy_needs_a_justified_exception_for_that_slot(self):
         path = self.root / "translations/de.json"
