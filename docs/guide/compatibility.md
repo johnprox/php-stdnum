@@ -14,6 +14,15 @@ composer require php-stdnum/php-stdnum
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## Upgrading validation messages from v0.2.1
+
+The development version adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
+
+- **[Laravel](../integrations/laravel.md#dedicated-cnp-messages)** now describes the required sex and calculated age in English CNP errors. A custom string-rule message containing `:requirement` receives the localized phrase. Override the wrapper, phrases and label together where necessary. The public `CnpServiceProvider::MESSAGE` is unchanged. The provider uses a private marker for its own default. Use validation for localized errors. Direct `CnpRule::failureMessage()` calls still give legacy English for ordinary failures and localize size refusals.
+- **[Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides)** keeps the original English phrase keys for builder-only, Form and CNP errors. Check the `validators` domain, including on a standalone Validator builder. The dedicated CNP bundle discovers shared resources when used alone. Bundled CNP targets omit `{{ reason }}` and `{{ expected_gender }}` from display. Custom translations may still interpolate them.
+
+Without a usable Symfony catalogue, literal keys may surface as English messages, including the original CNP reason. The injected generic validator falls back to legacy English. Serializer reads the generated English XLIFF. Test native fallback settings independently of the plain PHP locale resolver.
+
 ## Application profiles
 
 Install the framework components your application uses. The table records the combinations exercised by php-stdnum. Upstream projects publish their own support policies.
