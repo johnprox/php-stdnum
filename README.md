@@ -85,7 +85,7 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 
 ## Localized validation messages
 
-The unreleased version includes 76 locales across 73 primary language codes, covering all 24 official EU languages. [Plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md) needs no additional dependencies. Laravel and Symfony use their native translators.
+Version 0.3.0 includes 76 locales across 73 primary language codes, covering all 24 official EU languages. [Plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md) needs no additional dependencies. Laravel and Symfony use their native translators.
 
 ```php
 $reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
@@ -95,7 +95,7 @@ if ($reason !== null) {
 }
 ```
 
-The additional translations were AI-drafted and independently AI-reviewed. Fluent speakers are welcome to [review the locale list and suggest corrections](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md).
+The additional translations were AI-drafted and independently AI-reviewed. Fluent human review remains outstanding, and [corrections are welcome](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md).
 
 ## Framework integrations
 

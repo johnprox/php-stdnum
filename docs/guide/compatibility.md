@@ -16,7 +16,7 @@ Use `composer check-platform-reqs --no-dev` under the PHP binary that will run y
 
 ## Upgrading validation messages from v0.2.1
 
-The development version adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
+Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
 
 - **[Laravel](../integrations/laravel.md#dedicated-cnp-messages)** now describes the required sex and calculated age in English CNP errors. A custom string-rule message containing `:requirement` receives the localized phrase. Override the wrapper, phrases and label together where necessary. The public `CnpServiceProvider::MESSAGE` is unchanged. The provider uses a private marker for its own default. Use validation for localized errors. Direct `CnpRule::failureMessage()` calls still give legacy English for ordinary failures and localize size refusals.
 - **[Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides)** keeps the original English phrase keys for builder-only, Form and CNP errors. Check the `validators` domain, including on a standalone Validator builder. The dedicated CNP bundle discovers shared resources when used alone. Bundled CNP targets omit `{{ reason }}` and `{{ expected_gender }}` from display. Custom translations may still interpolate them.
@@ -29,7 +29,7 @@ Install the framework components your application uses. The table records the co
 
 | Integration | Locally tested combinations | PHP 8.6.0 coverage |
 | --- | --- | --- |
-| [Laravel](../integrations/laravel.md) | Framework 12 and 13 on PHP 8.3–8.5 | Laravel 13.44.1 |
+| [Laravel](../integrations/laravel.md) | Framework 12 and 13 on PHP 8.3–8.5 | Laravel 13.46.0 |
 | [Symfony](../integrations/symfony.md) | Symfony 6.4 and 7.4 on PHP 8.3–8.5, Symfony 8.1 on PHP 8.4–8.5 and Symfony 8.2 on PHP 8.4 | FrameworkBundle 8.1.12 with Form and Serializer 8.1.13 |
 | [Doctrine](../integrations/doctrine.md) | DBAL 3.10 and 4.5 on PHP 8.3–8.5, plus DBAL 4.6.0 with ORM 3.8.0, DoctrineBundle 3.4.2 and FrameworkBundle 8.1.12 | DBAL 4.5.1 and ORM 3.8.0 on SQLite |
 | [FakerPHP](../integrations/fakerphp.md) | FakerPHP 1.24.0 and 1.24.1 | Both versions |
