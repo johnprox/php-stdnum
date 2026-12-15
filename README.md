@@ -83,6 +83,20 @@ echo $faker->stdnumIdentifier('global.isbn10', seed: 42)->compact(), PHP_EOL; //
 
 Generated values can repeat or coincide with real identifiers. Each type documents whether its generator constructs a pattern, satisfies a control calculation or draws from published specimens. [Native generation](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/generation.md) · [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md)
 
+## Localized validation messages
+
+The unreleased version includes 76 locales across 73 primary language codes, covering all 24 official EU languages. [Plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md) needs no additional dependencies. Laravel and Symfony use their native translators.
+
+```php
+$reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
+if ($reason !== null) {
+    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason);
+    // Suma de control a identificatorului este incorectă.
+}
+```
+
+The additional translations were AI-drafted and independently AI-reviewed. Fluent speakers are welcome to [review the locale list and suggest corrections](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md).
+
 ## Framework integrations
 
 | Guide | What it provides |

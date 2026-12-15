@@ -7,6 +7,7 @@ Start with the [installation and quick start](../README.md#installation). To fin
 | Guide | Use it to |
 | --- | --- |
 | [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), preserve leading zeros and handle ambiguous matches |
+| [Localized validation messages](guide/localization.md) | Display typed reasons, choose a [locale](development/translations.md#bundled-locales) and override application text |
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
@@ -31,6 +32,7 @@ Start with the [installation and quick start](../README.md#installation). To fin
 ## Development
 
 - [Contributing](../CONTRIBUTING.md) and [research methodology](development/research.md) for a first change or an identifier rule
+- [Translation contributions](development/translations.md) for message context, editorial review and catalogue generation
 - [Architecture](development/architecture.md) for shared mechanisms, registry design and deterministic generation
 - [Testing and verification](development/testing.md) for local development and maintainer checks
 - [Roadmap](development/roadmap.md) and [release maintenance](development/releasing.md)
