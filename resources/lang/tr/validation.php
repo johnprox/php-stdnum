@@ -25,7 +25,7 @@ return [
     'unsupported_identifier_class' => '“:attribute” alanındaki tanımlayıcı burada desteklenmiyor.',
     'input_too_large' => '“:attribute” alanındaki değer kontrol edilemeyecek kadar uzun.',
     'unsupported_representation' => 'Tanımlayıcının gösterim biçimi desteklenmiyor.',
-    'invalid_target' => 'Hedef sınıf, tanımlayıcı için kayıtlı sınıfla birebir aynı olmalıdır.',
+    'invalid_target' => 'Hedef sınıf, tanımlayıcı için kayıtlı sınıfla bire bir aynı olmalıdır.',
     'invalid_context' => 'Tanımlayıcının yapılandırması geçersiz.',
     'presentation_failed' => 'Tanımlayıcı güvenli bir şekilde gösterilemedi.',
     'serializer_unavailable' => 'stdnum.serializer.enabled ayarını etkinleştirmeden önce symfony/serializer paketini yükleyin.',

@@ -106,7 +106,7 @@
       </trans-unit>
       <trans-unit id="invalid_target" resname="stdnum.invalid_target">
         <source>The target must match the registered identifier class exactly.</source>
-        <target>Hedef sınıf, tanımlayıcı için kayıtlı sınıfla birebir aynı olmalıdır.</target>
+        <target>Hedef sınıf, tanımlayıcı için kayıtlı sınıfla bire bir aynı olmalıdır.</target>
       </trans-unit>
       <trans-unit id="invalid_context" resname="stdnum.invalid_context">
         <source>The identifier configuration is invalid.</source>

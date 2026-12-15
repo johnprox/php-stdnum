@@ -23,7 +23,7 @@
         "invalid_type": "Değer bir karakter dizisi veya uygun türde bir tanımlayıcı nesnesi olmalıdır.",
         "wrong_identifier_type": "Tanımlayıcı farklı bir türe ait.",
         "unsupported_representation": "Tanımlayıcının gösterim biçimi desteklenmiyor.",
-        "invalid_target": "Hedef sınıf, tanımlayıcı için kayıtlı sınıfla birebir aynı olmalıdır.",
+        "invalid_target": "Hedef sınıf, tanımlayıcı için kayıtlı sınıfla bire bir aynı olmalıdır.",
         "invalid_context": "Tanımlayıcının yapılandırması geçersiz.",
         "presentation_failed": "Tanımlayıcı güvenli bir şekilde gösterilemedi.",
         "serializer_unavailable": "stdnum.serializer.enabled ayarını etkinleştirmeden önce symfony/serializer paketini yükleyin.",
