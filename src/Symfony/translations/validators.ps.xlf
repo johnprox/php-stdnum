@@ -114,7 +114,7 @@
       </trans-unit>
       <trans-unit id="presentation_failed" resname="stdnum.presentation_failed">
         <source>The identifier could not be presented safely.</source>
-        <target>پېژندکوډ په خوندي ډول ونه ښودل شو.</target>
+        <target>دا ممکنه نه وه چې پېژندکوډ په خوندي ډول وښودل شي.</target>
       </trans-unit>
       <trans-unit id="serializer_unavailable" resname="stdnum.serializer_unavailable">
         <source>Install symfony/serializer before enabling stdnum.serializer.enabled.</source>

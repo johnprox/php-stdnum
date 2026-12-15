@@ -25,7 +25,7 @@
         "unsupported_representation": "د پېژندکوډ د ښودلو د دې بڼې ملاتړ نه کېږي.",
         "invalid_target": "ټاکل شوی کلاس باید کټ مټ هغه کلاس وي چې د پېژندکوډ لپاره ثبت شوی دی.",
         "invalid_context": "د پېژندکوډ امستنې ناسمې دي.",
-        "presentation_failed": "پېژندکوډ په خوندي ډول ونه ښودل شو.",
+        "presentation_failed": "دا ممکنه نه وه چې پېژندکوډ په خوندي ډول وښودل شي.",
         "serializer_unavailable": "د stdnum.serializer.enabled تر فعالولو مخکې symfony/serializer نصب کړئ.",
         "resource_label": "پېژندکوډ",
         "cnp_string": "د «:attribute» په ډګر کې ارزښت باید د کرکټرونو لړۍ وي.",
