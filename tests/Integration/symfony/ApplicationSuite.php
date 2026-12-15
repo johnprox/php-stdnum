@@ -298,7 +298,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -337,7 +337,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -380,7 +380,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $violations[0]->getCode());
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.']
-                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.'];
+                            : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.'];
                         self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                         self::assertNull($violations[0]->getInvalidValue());
                         self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -420,7 +420,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -451,7 +451,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -487,7 +487,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $violations[0]->getCode());
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
+                            : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                         self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                         self::assertNull($violations[0]->getInvalidValue());
                         self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -519,7 +519,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                 }
@@ -548,7 +548,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $expected = $locale === 'en'
                         ? ($reason === 'invalid_format' ? 'The identifier has an invalid format.' : 'The identifier has an invalid length.')
-                        : ($reason === 'invalid_format' ? 'Identificatorul are un format invalid.' : 'Identificatorul are o lungime invalidă.');
+                        : ($reason === 'invalid_format' ? 'Identificatorul are un format incorect.' : 'Identificatorul are o lungime incorectă.');
                     self::assertSame($expected, (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                 }

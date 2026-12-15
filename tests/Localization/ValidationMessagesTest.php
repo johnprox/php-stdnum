@@ -82,13 +82,13 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
     $romanian = new ValidationMessages('ro-RO');
     foreach ([
         'invalid_identifier' => ['The identifier could not be validated.', 'Identificatorul nu a putut fi validat.'],
-        'invalid_format' => ['The identifier has an invalid format.', 'Identificatorul are un format invalid.'],
-        'invalid_length' => ['The identifier has an invalid length.', 'Identificatorul are o lungime invalidă.'],
+        'invalid_format' => ['The identifier has an invalid format.', 'Identificatorul are un format incorect.'],
+        'invalid_length' => ['The identifier has an invalid length.', 'Identificatorul are o lungime incorectă.'],
         'invalid_checksum' => ['The identifier has an invalid checksum.', 'Suma de control a identificatorului este incorectă.'],
-        'invalid_component' => ['The identifier has an invalid component.', 'Identificatorul conține o componentă invalidă.'],
-        'invalid_date' => ['The identifier has an invalid date.', 'Identificatorul conține o dată invalidă.'],
+        'invalid_component' => ['The identifier has an invalid component.', 'Identificatorul conține o componentă incorectă.'],
+        'invalid_date' => ['The identifier has an invalid date.', 'Identificatorul conține o dată incorectă.'],
         'unsupported_identifier_class' => ['This identifier is not supported here.', 'Acest identificator nu este acceptat aici.'],
-        'input_too_large' => ['The input is too long to check.', 'Valoarea introdusă este prea mare pentru a fi verificată.'],
+        'input_too_large' => ['The input is too long to check.', 'Valoarea introdusă este prea lungă pentru a fi verificată.'],
         'cnp.invalid' => ['The CNP could not be validated.', 'CNP-ul nu a putut fi validat.'],
         'cnp.gender_mismatch' => ['The CNP does not indicate the required sex.', 'CNP-ul nu îndeplinește cerința privind sexul.'],
     ] as $id => [$en, $ro]) {
@@ -98,7 +98,7 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
     }
     foreach (['invalid_gender', 'invalid_county', 'defunct_county', 'invalid_sequence'] as $id) {
         expect($english->message($id))->toBe('The identifier has an invalid component.')
-            ->and($romanian->message($id))->toBe('Identificatorul conține o componentă invalidă.');
+            ->and($romanian->message($id))->toBe('Identificatorul conține o componentă incorectă.');
     }
     foreach ([0, 1, 2, 17, 18, 123] as $age) {
         expect($english->message('cnp.min_age', ['min_age' => $age]))->toBe("The age calculated from the CNP must be at least $age.")
@@ -158,9 +158,9 @@ it('resolves partial overrides per locale before advancing to parents', function
     expect($messages->message('invalid_gender'))->toBe('Exact.')
         ->and($messages->message('invalid_county'))->toBe('Shared.')
         ->and($messages->message('invalid_date'))->toBe('Parent date.')
-        ->and($messages->message('invalid_length'))->toBe('Identificatorul are o lungime invalidă.')
+        ->and($messages->message('invalid_length'))->toBe('Identificatorul are o lungime incorectă.')
         ->and($messages->message('foreign'))->toBe('Generic.')
-        ->and($messages->message(InputRejection::TooLarge))->toBe('Valoarea introdusă este prea mare pentru a fi verificată.')
+        ->and($messages->message(InputRejection::TooLarge))->toBe('Valoarea introdusă este prea lungă pentru a fi verificată.')
         ->and($messages->message('unsupported_identifier_class'))->toBe('Acest identificator nu este acceptat aici.');
     $other = new ValidationMessages('eo', $overrides);
     expect($other->message('invalid_date'))->toBe('App locale.')

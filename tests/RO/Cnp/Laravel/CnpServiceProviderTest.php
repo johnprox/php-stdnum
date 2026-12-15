@@ -173,7 +173,7 @@ it('reports dedicated failures through the live locale while retaining direct En
         [new CnpRule(gender: Gender::Male), $female, 'CNP-ul din câmpul id trebuie să indice sexul masculin.'],
         [new CnpRule(minAge: 42, now: $now), $male, 'Pentru câmpul id, vârsta minimă admisă (în ani) este 42.'],
         [$max, $male, 'Pentru câmpul id, vârsta maximă admisă (în ani) este 1.'],
-        [new CnpRule(), str_repeat('x', 129), 'Valoarea din câmpul id este prea mare pentru a fi verificată.'],
+        [new CnpRule(), str_repeat('x', 129), 'Valoarea din câmpul id este prea lungă pentru a fi verificată.'],
     ] as [$rule, $value, $expected]) {
         expect($factory->make(['id' => $value], ['id' => [$rule]])->errors()->first())->toBe($expected);
     }
@@ -189,7 +189,7 @@ it('keeps refusal separate from requirements across wildcard fields and repeated
     expect($factory->make(['id' => 42], ['id' => 'cnp:adult'])->errors()->first())
         ->toBe('Câmpul id trebuie să conțină un șir de caractere.');
     $large = str_repeat('x', 129);
-    $failure = 'Valoarea din câmpul items.a.b* este prea mare pentru a fi verificată.';
+    $failure = 'Valoarea din câmpul items.a.b* este prea lungă pentru a fi verificată.';
     $ordinary = 'Câmpul items.test trebuie să conțină un CNP valid.';
     $validator = $factory->make(['items' => ['a.b*' => $large, 'test' => '?']], ['items.*' => 'cnp']);
     expect($validator->errors()->all())->toBe([$failure, $ordinary]);
@@ -197,7 +197,7 @@ it('keeps refusal separate from requirements across wildcard fields and repeated
     expect($validator->fails())->toBeTrue()
         ->and($validator->errors()->all())->toBe([
             'Câmpul items.a.b* trebuie să conțină un CNP valid.',
-            'Valoarea din câmpul items.test este prea mare pentru a fi verificată.',
+            'Valoarea din câmpul items.test este prea lungă pentru a fi verificată.',
         ])
         ->and(cnpMessage($factory, $large, 'cnp:adult', ['cnp.cnp' => 'App :attribute / :requirement']))->toBe('App cnp / un CNP valid al unei persoane cu vârsta de cel puțin 18 ani');
     $factory->getTranslator()->addLines(['validation.types.ro.cnp.input_too_large' => 'Limits :attribute.'], 'ro', 'stdnum');

@@ -133,7 +133,7 @@ final class DiscoverySuite extends TestCase
                     self::assertSame($expected, $app->getProvider($provider) !== null);
                     self::assertSame($expected, array_key_exists($rule, $extensions));
                     if ($expected) {
-                        self::assertSame('Valoarea din câmpul id este prea mare pentru a fi verificată.', $factory->make(['id' => str_repeat('x', 129)], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->errors()->first());
+                        self::assertSame('Valoarea din câmpul id este prea lungă pentru a fi verificată.', $factory->make(['id' => str_repeat('x', 129)], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->errors()->first());
                         self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->passes());
                     }
                 }
