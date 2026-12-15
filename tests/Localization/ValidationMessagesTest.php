@@ -438,18 +438,19 @@ it('keeps Serbian regional overrides on the requested or default script', functi
         'sr_Cyrl_ME' => ['invalid_date' => 'Exact Cyrillic.'],
         'en' => ['invalid_date' => 'English.', 'invalid_length' => 'English.'],
     ];
+    $bundled = require BundledLocales::FILES['sr_Latn'];
     $regional = new ValidationMessages('SR-me', $overrides);
     $latin = new ValidationMessages('sr-Latn-ME', $overrides);
     $cyrillic = new ValidationMessages('sr-Cyrl-ME', $overrides);
     expect($regional->message('invalid_date'))->toBe('Latin.')
         ->and($regional->message('invalid_length'))->toBe('Regional Latin.')
         ->and($latin->message('invalid_date'))->toBe('Latin.')
-        ->and($latin->message('invalid_length'))->toBe('Regional Latin.')
+        ->and($latin->message('invalid_length'))->toBe($bundled['plain_invalid_length'])
         ->and($cyrillic->message('invalid_date'))->toBe('Exact Cyrillic.')
         ->and($cyrillic->message('invalid_length'))->toBe('Cyrillic.')
         ->and((new ValidationMessages('sr-Arab-ME', $overrides))->message('invalid_length'))->toBe('English.');
     unset($overrides['sr_Latn']);
-    expect((new ValidationMessages('sr_ME', $overrides))->message('invalid_date'))->toBe('English.');
+    expect((new ValidationMessages('sr_ME', $overrides))->message('invalid_date'))->toBe($bundled['plain_invalid_date']);
 });
 
 it('tries legacy and canonical tags at each compatible level of specificity', function (string $legacy, string $canonical, string $script, string $region): void {
