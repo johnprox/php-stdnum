@@ -30,8 +30,8 @@
         "resource_label": "identifikationskode",
         "cnp_string": "Feltet »:attribute« skal indeholde en tegnstreng.",
         "cnp_invalid": "Feltet »:attribute« indeholder ikke en gyldig CNP.",
-        "cnp_male": "CNP i feltet »:attribute« skal angive mandligt køn.",
-        "cnp_female": "CNP i feltet »:attribute« skal angive kvindeligt køn.",
+        "cnp_male": "CNP’en i feltet »:attribute« skal angive mandligt køn.",
+        "cnp_female": "CNP’en i feltet »:attribute« skal angive kvindeligt køn.",
         "cnp_min_age": "Alderen beregnet ud fra feltet »:attribute« skal være mindst :min_age år.",
         "cnp_max_age": "Alderen beregnet ud fra feltet »:attribute« må højst være :max_age år.",
         "cnp_summary": "Feltet »:attribute« skal indeholde :requirement.",
@@ -47,9 +47,9 @@
         "cnp_requirement_female_min": "en gyldig CNP, der angiver kvindeligt køn og en alder på mindst :min_age år",
         "cnp_requirement_female_max": "en gyldig CNP, der angiver kvindeligt køn og en alder på højst :max_age år",
         "cnp_requirement_female_both": "en gyldig CNP, der angiver kvindeligt køn og en alder på mindst :min_age år og højst :max_age år",
-        "cnp.invalid": "CNP kunne ikke valideres.",
-        "cnp.gender_mismatch": "Det køn, der er angivet i CNP, svarer ikke til det krævede køn.",
-        "cnp.min_age": "Alderen beregnet ud fra CNP skal være mindst {{ min_age }} år.",
-        "cnp.max_age": "Alderen beregnet ud fra CNP må højst være {{ max_age }} år."
+        "cnp.invalid": "CNP’en kunne ikke valideres.",
+        "cnp.gender_mismatch": "Det køn, der er angivet i CNP’en, svarer ikke til det krævede køn.",
+        "cnp.min_age": "Alderen beregnet ud fra CNP’en skal være mindst {{ min_age }} år.",
+        "cnp.max_age": "Alderen beregnet ud fra CNP’en må højst være {{ max_age }} år."
     }
 }

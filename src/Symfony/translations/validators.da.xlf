@@ -122,19 +122,19 @@
       </trans-unit>
       <trans-unit id="cnp_invalid">
         <source>The value is not a valid CNP: {{ reason }}.</source>
-        <target>CNP kunne ikke valideres.</target>
+        <target>CNP’en kunne ikke valideres.</target>
       </trans-unit>
       <trans-unit id="cnp_gender_mismatch">
         <source>The CNP must encode a {{ expected_gender }} person.</source>
-        <target>Det køn, der er angivet i CNP, svarer ikke til det krævede køn.</target>
+        <target>Det køn, der er angivet i CNP’en, svarer ikke til det krævede køn.</target>
       </trans-unit>
       <trans-unit id="cnp_min_age">
         <source>The CNP must encode an age of at least {{ min_age }}.</source>
-        <target>Alderen beregnet ud fra CNP skal være mindst {{ min_age }} år.</target>
+        <target>Alderen beregnet ud fra CNP’en skal være mindst {{ min_age }} år.</target>
       </trans-unit>
       <trans-unit id="cnp_max_age">
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
-        <target>Alderen beregnet ud fra CNP må højst være {{ max_age }} år.</target>
+        <target>Alderen beregnet ud fra CNP’en må højst være {{ max_age }} år.</target>
       </trans-unit>
     </body>
   </file>
