@@ -33,6 +33,35 @@ class TranslationTests(unittest.TestCase):
             self.assertNotEqual(run.returncode, 0)
             self.assertIn(error, run.stderr)
 
+    def test_single_english_copy_needs_a_justified_exception_for_that_slot(self):
+        path = self.root / "translations/de.json"
+        data = json.loads(path.read_bytes())
+        english = json.loads((self.root / "translations/en.json").read_bytes())["messages"]
+        key = "field.invalid_format"
+        self.assertNotEqual(data["messages"][key], english[key])
+        data["messages"][key] = english[key]
+        path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(json.loads(path.read_bytes())["messages"][key], english[key])
+        self.compile(error="de.field.invalid_format: untranslated")
+
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        for locale, slot, reason in [
+            ("ro", key, "Different locale"),
+            ("de", "invalid_format", "Different ID"),
+            ("de", key, "   "),
+            ("de", key, "Shared wording in this test catalogue"),
+        ]:
+            with self.subTest(locale=locale, slot=slot, reason=reason):
+                entry = f"\nENGLISH_COPY_EXCEPTIONS[{locale!r}, {slot!r}] = {reason!r}\n"
+                schema.write_bytes(original + entry.encode())
+                self.assertNotEqual(schema.read_bytes(), original)
+                if locale == "de" and slot == key and reason.strip():
+                    self.compile()
+                    self.compile("--check")
+                else:
+                    self.compile(error="de.field.invalid_format: untranslated")
+
     def test_bad_source(self):
         original = self.source.read_bytes()
         for old, new, error in [

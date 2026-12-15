@@ -13,6 +13,9 @@ LOCALES = (
     "tk", "uz", "ht", "ps", "dz", "dv",
 )
 
+# (locale, canonical message ID) -> why the entire English text is also idiomatic here.
+ENGLISH_COPY_EXCEPTIONS = {}
+
 # Plain PHP script policy for application overrides and planned catalogues.
 # Explicit scripts (sr_Latn) are self-describing. Include regional exceptions
 # so e.g. mn_Cyrl_CN never consults a traditional Mongolian mn_CN override.

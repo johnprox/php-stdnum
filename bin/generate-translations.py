@@ -16,7 +16,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "translations"))
-from schema import DEFAULT_SCRIPTS, LOCALES, NEUTRAL, PHP, PROTECTED, SLOTS, UNITS
+from schema import DEFAULT_SCRIPTS, ENGLISH_COPY_EXCEPTIONS, LOCALES, NEUTRAL, PHP, PROTECTED, SLOTS, UNITS
 
 HEADER = """<?php
 
@@ -190,8 +190,14 @@ def generate():
     outputs = {}
     paths = []
     for locale, messages in sources.items():
-        if locale != "en" and messages == sources["en"]:
-            raise ValueError(f"{locale}: untranslated English copy")
+        if locale != "en":
+            if messages == sources["en"]:
+                raise ValueError(f"{locale}: untranslated English copy")
+            for key, text in messages.items():
+                if text == sources["en"][key]:
+                    reason = ENGLISH_COPY_EXCEPTIONS.get((locale, key))
+                    if not isinstance(reason, str) or not reason.strip():
+                        raise ValueError(f"{locale}.{key}: untranslated English copy")
         path = f"resources/lang/{locale}/validation.php"
         outputs[path] = php_catalogue(messages)
         outputs[f"src/Symfony/translations/validators.{locale}.xlf"] = xliff(locale, messages, sources["en"])
