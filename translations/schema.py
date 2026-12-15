@@ -14,7 +14,9 @@ LOCALES = (
 )
 
 # (locale, canonical message ID) -> why the entire English text is also idiomatic here.
-ENGLISH_COPY_EXCEPTIONS = {}
+ENGLISH_COPY_EXCEPTIONS = {
+    ("fil", "resource_label"): "The Filipino ISBN User’s Manual uses the loanword identifier for standard numbers.",
+}
 
 # Plain PHP script policy for application overrides and planned catalogues.
 # Explicit scripts (sr_Latn) are self-describing. Include regional exceptions
