@@ -195,6 +195,38 @@ class TranslationTests(unittest.TestCase):
                 schema.write_bytes(damaged)
                 self.compile(error="compatibility")
 
+    def test_script_metadata_is_required_and_unambiguous(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        for change in (
+            'DEFAULT_SCRIPTS.pop("Latn")',
+            'DEFAULT_SCRIPTS["Cyrl"] += ("ro",)',
+            'DEFAULT_SCRIPTS["latn"] = ("zz",)',
+            'DEFAULT_SCRIPTS["Latn"] += ("zz-XX",)',
+        ):
+            with self.subTest(change=change):
+                schema.write_bytes(original + b"\n" + change.encode() + b"\n")
+                self.assertNotEqual(schema.read_bytes(), original)
+                self.compile(error="script metadata")
+
+    def test_application_script_metadata_does_not_bundle_a_catalogue(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        schema.write_bytes(original + b'\nDEFAULT_SCRIPTS["Latn"] += ("zz",)\n')
+        self.assertNotEqual(schema.read_bytes(), original)
+        self.compile("--check", error="drift")
+        self.compile()
+        self.compile("--check")
+        probe = r"""
+            require 'src/Localization/BundledLocales.php';
+            require $argv[1];
+            echo json_encode([Stdnum\Localization\MessageLocales::candidates('zz-Latn'),
+                isset(Stdnum\Localization\BundledLocales::FILES['zz'])], JSON_THROW_ON_ERROR);
+        """
+        run = subprocess.run(["php", "-n", "-r", probe, str(SOURCE / "src/Localization/MessageLocales.php")],
+                             cwd=self.root, capture_output=True, check=True)
+        self.assertEqual(json.loads(run.stdout), [["zz_Latn", "zz", "en"], False])
+
     def test_drift_and_repeatability(self):
         def files():
             return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}

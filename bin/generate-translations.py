@@ -16,7 +16,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "translations"))
-from schema import LOCALES, NEUTRAL, PHP, PROTECTED, SLOTS, UNITS
+from schema import DEFAULT_SCRIPTS, LOCALES, NEUTRAL, PHP, PROTECTED, SLOTS, UNITS
 
 HEADER = """<?php
 
@@ -134,6 +134,21 @@ def xliff(locale, messages, english):
     return data
 
 
+def script_index():
+    scripts = {}
+    for script, locales in DEFAULT_SCRIPTS.items():
+        if not re.fullmatch(r"[A-Z][a-z]{3}", script):
+            raise ValueError(f"invalid script metadata: {script}")
+        for locale in locales:
+            if locale in scripts or not re.fullmatch(r"[a-z]{2,3}(?:_(?:[A-Z]{2}|[0-9]{3}))?", locale):
+                raise ValueError(f"invalid or duplicate script metadata: {locale}")
+            scripts[locale] = script
+    for locale in LOCALES:
+        if locale not in scripts and not re.search(r"_[A-Z][a-z]{3}(?:_|$)", locale):
+            raise ValueError(f"missing script metadata: {locale}")
+    return "".join(f"        '{key}' => '{scripts[key]}',\n" for key in sorted(scripts))
+
+
 def generate():
     if len(set(LOCALES)) != len(LOCALES) or not {"en", "ro"} <= set(LOCALES):
         raise ValueError("duplicate locale or absent reference locale")
@@ -165,7 +180,11 @@ def generate():
 final class BundledLocales
 {
     public const FILES = [
-""" + "".join(paths) + "    ];\n}\n").encode()
+""" + "".join(paths) + """    ];
+
+    /** Plain PHP lookup policy, independent of catalogue availability. */
+    public const DEFAULT_SCRIPTS = [
+""" + script_index() + "    ];\n}\n").encode()
     return outputs
 
 

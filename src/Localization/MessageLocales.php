@@ -16,12 +16,6 @@ final class MessageLocales
 {
     private const ALIASES = ['iw' => 'he', 'in' => 'id', 'tl' => 'fil'];
 
-    /** Drop explicit script subtags only for known compatible parents. */
-    private const SCRIPTS = [
-        'en' => 'Latn', 'ro' => 'Latn', 'pt' => 'Latn', 'sr' => 'Cyrl',
-        'he' => 'Hebr', 'id' => 'Latn', 'fil' => 'Latn',
-    ];
-
     public static function normalize(#[SensitiveParameter] string $locale): string
     {
         if (preg_match('/\A([a-zA-Z]{2,3})(?:[-_]([a-zA-Z]{4}))?(?:[-_]([a-zA-Z]{2}|[0-9]{3}))?\z/', $locale, $parts) !== 1) {
@@ -59,22 +53,20 @@ final class MessageLocales
             if ($variant !== null) {
                 $candidates[] = $variant;
             }
-        } elseif ($language === 'sr' && $region === 'ME') {
-            // The regional default is Latin. An explicit Cyrillic request must skip sr_ME.
-            if ($script === null) {
-                $candidates[] = 'sr_Latn';
-            } elseif ($script === 'Latn') {
-                $candidates[] = 'sr_ME';
-            } elseif ($script === 'Cyrl') {
-                $candidates[] = 'sr';
-            }
-        } elseif ($script === null || (self::SCRIPTS[$language] ?? null) === $script) {
-            if ($region !== null) {
+        } else {
+            // A region can use a different script from the language default (sr_ME, mn_CN).
+            $base = BundledLocales::DEFAULT_SCRIPTS[$language] ?? null;
+            $regional = BundledLocales::DEFAULT_SCRIPTS[$language.'_'.$region] ?? $base;
+            if ($script === null && $regional !== $base) {
+                $candidates[] = $language.'_'.$regional;
+            } elseif ($script !== null && $region !== null && $script === $regional) {
                 $candidates[] = $requested.'_'.$region;
                 $candidates[] = $language.'_'.$region;
             }
-            $candidates[] = $requested;
-            $candidates[] = $language;
+            if (($script ?? $regional) === $base) {
+                $candidates[] = $requested;
+                $candidates[] = $language;
+            }
         }
         $candidates[] = 'en';
 

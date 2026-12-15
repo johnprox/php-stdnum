@@ -1,7 +1,44 @@
 # SPDX-License-Identifier: MIT
 """Authoring slots, caller context and projections. Alias sources are public lookup IDs."""
 
+# Only these locales have bundled catalogues.
 LOCALES = ("en", "ro")
+
+# Plain PHP script policy for application overrides and planned catalogues.
+# Explicit scripts (sr_Latn) are self-describing. Include regional exceptions
+# so e.g. mn_Cyrl_CN never consults a traditional Mongolian mn_CN override.
+# Reviewed against Unicode CLDR 49 likely subtags (© 1991–2026 Unicode, Inc.,
+# LICENSES/Unicode-3.0.txt). Chinese retains its narrower product mappings.
+# https://cdn.jsdelivr.net/npm/cldr-core@49.0.0/supplemental/likelySubtags.json
+DEFAULT_SCRIPTS = {
+    "Arab": ("ar", "fa", "ps", "ur", "az_IQ", "az_IR", "kk_AF", "kk_CN", "kk_IR",
+             "kk_MN", "ky_CN", "ms_CC", "tg_PK", "uz_AF"),
+    "Armn": ("hy",),
+    "Beng": ("bn",),
+    "Cyrl": ("be", "bg", "kk", "ky", "mk", "mn", "ru", "sr", "tg", "uk", "az_RU", "uz_CN"),
+    "Deva": ("hi", "ne"),
+    "Ethi": ("am",),
+    "Geor": ("ka",),
+    "Grek": ("el",),
+    "Hans": ("zh_CN",),
+    "Hant": ("zh_TW",),
+    "Hebr": ("he",),
+    "Jpan": ("ja",),
+    "Khmr": ("km",),
+    "Kore": ("ko",),
+    "Laoo": ("lo",),
+    "Latn": ("az", "bs", "ca", "cs", "da", "de", "en", "es", "et", "fi", "fil", "fo", "fr",
+             "ga", "hr", "ht", "hu", "id", "is", "it", "lb", "lt", "lv", "ms", "mt", "nb",
+             "nl", "nn", "pl", "pt", "pt_BR", "ro", "sk", "sl", "sq", "sv", "sw", "tk", "tr",
+             "uz", "vi", "ky_TR", "sr_ME", "sr_RO", "sr_TR"),
+    "Mong": ("mn_CN",),
+    "Mymr": ("my",),
+    "Sinh": ("si",),
+    "Taml": ("ta",),
+    "Thaa": ("dv",),
+    "Thai": ("th",),
+    "Tibt": ("dz",),
+}
 
 # Field messages need an attribute. Neutral equivalents double as Symfony targets.
 # Order fixes standalone_0 through standalone_9, independent of the display wording.
