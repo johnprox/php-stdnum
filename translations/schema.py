@@ -8,7 +8,7 @@ LOCALES = (
     "el", "vi", "ar", "he", "bg", "hr", "ca", "da", "sv", "nb",
     "nn", "sk", "sl", "sr", "sr_Latn", "bs", "mk", "bn", "ms", "th",
     "fa", "ur", "is", "fo", "fi", "et", "lv", "lt", "hu", "ga",
-    "mt", "lb", "be", "sq", "hy", "ka", "az", "ne", "si",
+    "mt", "lb", "be", "sq", "hy", "ka", "az", "ne", "si", "ta",
 )
 
 # Plain PHP script policy for application overrides and planned catalogues.
