@@ -40,17 +40,22 @@ Laravel's `required`, `nullable` and `sometimes` rules determine presence. The p
 
 `IdentifierRule::for('ro.cnp')->failureCode($value)` yields null, the native reason token, `invalid_type` or `wrong_identifier_type`. Codes, including `input_too_large` and `unsupported_identifier_class`, are independent of locale. Package defaults omit submitted values and decoded data. Older Laravel versions can expand a wildcard key into an input placeholder over several replacement passes. When a colon-bearing field's display name contains `:input` in any case, `:ATTRIBUTE` or `:Attribute`, the package uses its translated neutral label. Other colons are allowed. Use trusted wildcard labels and keep the framework patched.
 
-The English and Romanian catalogues use the `stdnum` namespace. For a type-specific override, put `stdnum::validation.types.ro.cnp.invalid_checksum` in the application's vendor catalogue. Reason fallback uses `stdnum::validation.invalid_checksum`, then `stdnum::validation.invalid_identifier`. Overrides belong in `lang/vendor/stdnum/<locale>/validation.php`. The loader accepts a fully nested array or a single fully dotted key. With a nested array, give `ro` and `cnp` separate keys.
+Both providers load the `stdnum` namespace from the package's `resources/lang`. Set `locale` and `fallback_locale` in `config/app.php`, or select a locale for a request with `App::setLocale('ro')` using `Illuminate\Support\Facades\App`. Choose one of the [76 catalogue codes](../development/translations.md#bundled-locales). Laravel controls fallback. Stock lookup does not infer `ro` from `ro_RO`. Configure the fallback explicitly. The [plain PHP script and region rules](../guide/localization.md#locale-lookup-order) are separate.
+
+For a generic rule such as `stdnum:ro.cnp`, the package asks Laravel for `stdnum::validation.types.ro.cnp.invalid_checksum`, then `stdnum::validation.invalid_checksum`, then `stdnum::validation.invalid_identifier`. Each key gets Laravel's full locale fallback before the next key is tried. A type-specific fallback can therefore win over a general reason in the current locale.
+
+Put application overrides in `vendor/stdnum/<locale>/validation.php` under the application's language directory. For example, in `lang/vendor/stdnum/ro/validation.php` you can customize the generic rule and the dedicated CNP string rule separately.
 
 ```php
 return [
-    'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Check the control digit.']]],
+    'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Verificați cifra de control.']]],
+    'cnp_summary' => 'Pentru :attribute este necesar :requirement.',
 ];
 ```
 
-The equivalent flat entry is `'types.ro.cnp.invalid_checksum' => 'Check the control digit.'`.
+A single flat key `'types.ro.cnp.invalid_checksum'` also works. In a nested array give `ro` and `cnp` separate keys. Override just the entries you need. Check the language of `resource_label`, the summary and the phrases together when using partial catalogues.
 
-Laravel's inline, attribute and rule message overrides keep their usual precedence. Use the `IdentifierRule` class key for the object-rule message. Object rules and Resources use the container translator when available. String rules use the validator's translator. Each uses the same translation context for package text and the neutral label, with bundled English as a last resort. Laravel can expand application-defined `:input` placeholders and retains request data. Review custom text and logging separately. Avoid serializing validators or whole error bags.
+Laravel's inline, attribute and rule message overrides keep their usual precedence. Use the `IdentifierRule` class key for the object-rule message. Object rules and Resources use the container translator when available. String rules use the validator's translator. Each uses the same translation context for package text and the neutral label, with bundled English as a last resort. Laravel can expand application-defined `:input` placeholders and retains request data. Review custom text and logging separately. Avoid serializing validators or whole error bags. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
 
 ## Manual registration and existing CNP applications
 
@@ -82,7 +87,24 @@ use Stdnum\RO\Cnp\Laravel\CnpRule;
 $rules = ['number' => ['required', new CnpRule(minAge: 21, now: $referenceTime)]];
 ```
 
-Both CNP rules have English and Romanian defaults. Override the object rule with a class key such as `'number.'.CnpRule::class => '…'`. The string rule supports an inline `number.cnp` message, `validation.custom.number.cnp` or `validation.cnp`. Its optional `:requirement` expands to a localized description of the current tags. The package expands this token in its own summary template before Laravel inserts the field name. Laravel supplies application messages to the replacer after native interpolation, so use a trusted label there too.
+### Dedicated CNP messages
+
+The object rule localizes the failed condition, using keys such as `cnp_male` and `cnp_min_age`. To replace the entire object-rule error, use a class key such as `'number.'.CnpRule::class`. The string rule uses `cnp_string` for a wrong input type and `cnp_summary` for ordinary CNP failures. Both use the generic size refusal for oversized strings.
+
+```php
+use Illuminate\Support\Facades\Validator;
+
+$errors = Validator::make(
+    ['number' => 'synthetic-canary'],
+    ['number' => 'cnp:adult'],
+    ['number.cnp' => 'Pentru :attribute este necesar :requirement.'],
+)->errors();
+echo $errors->first('number');
+```
+
+At locale `ro` the phrase is `un CNP valid al unei persoane cu vârsta de cel puțin 18 ani`. The replacer selects a complete phrase such as `cnp_requirement_any_min` for `adult` (at least 18) or `cnp_requirement_female_max` for `female,minor` (at most 17). Match the phrase's grammatical position when writing a custom wrapper. The package expands `:requirement` before inserting the field name in its default summary. Laravel interpolates custom messages first, including `number.cnp`, `validation.custom.number.cnp` and `validation.cnp`. The replacer then expands any remaining `:requirement` in the validator's language, even in a wrapper written in another language. Use trusted labels.
+
+**Upgrading from v0.2.1.** English framework messages now describe the required sex and the age calculated from the field. The public `CnpServiceProvider::MESSAGE` remains `The :attribute must be :requirement.` for compatibility. The provider registers a private marker to recognize its own defaults. Do not copy that marker into application messages. Direct calls to `CnpRule::requirement()` retain English. `CnpRule::failureMessage()` returns null on success, legacy English templates for ordinary failures and the localized size refusal for oversized input. Use framework validation to obtain localized errors.
 
 ## Eloquent identifier attributes
 
@@ -141,7 +163,7 @@ return IdentifierResource::collection($identifiers);
 
 Each envelope contains `type`, `value` and optional requested `metadata`. Root resources use Laravel's `data` wrapper. Nested resources keep the envelope. `wrap()` and `withoutWrapping()` apply independently of the application's base resource. Collections preserve keys where supported and retain pagination metadata. Pass a representation as the second argument for every member, for example `IdentifierResource::collection($identifiers, 'masked')`.
 
-`masked(null)` and `canonical(null)` return null for nullable fields. For a literal JSON null at the root, use `response('null', 200, ['Content-Type' => 'application/json'])`. Choose `native($identifier, $format)` for an explicit native format or `fromString($type, $value, …)` to parse a typed string first. Invalid data raises `IdentifierResourceException` with a safe reason and type. Invalid setup raises `IdentifierResourceConfigurationException`. EN/RO messages follow type, reason and safe English fallback. The resource retains presented text only. For a scalar inside an existing resource, use the presenter. [Representations, metadata and disclosure](../guide/serialization.md)
+`masked(null)` and `canonical(null)` return null for nullable fields. For a literal JSON null at the root, use `response('null', 200, ['Content-Type' => 'application/json'])`. Choose `native($identifier, $format)` for an explicit native format or `fromString($type, $value, …)` to parse a typed string first. Invalid data raises `IdentifierResourceException` with a safe reason and type. Invalid setup raises `IdentifierResourceConfigurationException`. Resource errors use the same type and reason lookup with the localized `resource_label` for `:attribute` and a bundled English fallback. The resource retains presented text only. For a scalar inside an existing resource, use the presenter. [Representations, metadata and disclosure](../guide/serialization.md)
 
 ## FakerPHP in Eloquent factories
 

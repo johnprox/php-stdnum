@@ -30,6 +30,10 @@ ANAF assigns the *număr de identificare fiscală* to individuals who need a Rom
 
 `ro.cnp` · `Stdnum\RO\Cnp\Cnp`
 
+**Localized failures.** In [plain PHP](../guide/localization.md), pass a non-null result of `Cnp::check($input)` to `$messages->message($reason)`. Use `cnp.invalid` for a neutral refusal or `cnp.gender_mismatch`, `cnp.min_age` and `cnp.max_age` after applying a separate policy. A policy failure does not invalidate the number itself.
+
+[Laravel’s dedicated rules](../integrations/laravel.md#dedicated-cnp-messages) localize requirements and inclusive age limits. The [Symfony CNP constraint](../integrations/symfony.md#cnp-parameters-and-privacy) keeps its original translation keys in the `validators` domain. Select the reader’s locale independently of Romania. The bundled messages disclose neither a submitted CNP nor its decoded attributes.
+
 The constructor and [shared parsing and validation methods](api.md#validation) take an optional `now`. Supply the same reference date when reading a historic record or reproducing a fixture. For categories 7 and 8, keep the possible birth dates alongside the inferred date.
 
 ```php
