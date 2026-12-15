@@ -111,6 +111,21 @@ it('fills :requirement in a message the application defines', function (): void 
         ->toBe('Needs a valid CNP indicating female sex.');
 });
 
+it('does not interpolate application CNP messages a second time', function (): void {
+    $factory = localizedCnpFactory();
+    $factory->getTranslator()->setLocale('en');
+    $render = static fn (string $message) => $factory->make(
+        ['a:input' => 'synthetic-canary'],
+        ['a:input' => 'cnp'],
+        ['a:input.cnp' => $message],
+    )->errors()->first();
+
+    $message = $render('App :attribute / :requirement');
+    expect($message)->not->toContain('synthetic-canary')
+        ->and($message)->toBe('App a:input / a valid CNP')
+        ->and($render('App :input / :requirement'))->toBe('App synthetic-canary / a valid CNP');
+});
+
 it('passes a valid CNP, plain and tagged', function (): void {
     $validation = laravelValidation();
     $adultMale = Cnp::fake(gender: Gender::Male, minAge: 30, maxAge: 30, seed: 5)->value;
