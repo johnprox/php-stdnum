@@ -21,12 +21,13 @@ final class Kernel extends BaseKernel
 {
     public function __construct(
         private readonly string $bundleMode = 'new',
-        private readonly bool $translation = false,
+        private readonly ?bool $translation = false,
         private readonly string $locale = 'en',
         private readonly bool $overrides = false,
         private readonly bool $forms = false,
         private readonly bool $serializer = false,
         private readonly bool $stdnumSerializer = true,
+        private readonly ?bool $overrideBundleFirst = null,
     ) {
         parent::__construct('test', true);
         (new Filesystem())->mkdir($this->getProjectDir().'/config');
@@ -35,6 +36,12 @@ final class Kernel extends BaseKernel
     public function registerBundles(): iterable
     {
         yield new FrameworkBundle();
+        if ($this->overrideBundleFirst !== null) {
+            require_once __DIR__.'/application/OverrideBundle.php';
+        }
+        if ($this->overrideBundleFirst === true) {
+            yield new OverrideBundle();
+        }
         if ($this->bundleMode === 'old' || $this->bundleMode === 'both') {
             yield new StdnumRoCnpBundle();
         }
@@ -44,13 +51,27 @@ final class Kernel extends BaseKernel
         if ($this->bundleMode === 'both-new-first') {
             yield new StdnumRoCnpBundle();
         }
+        if ($this->overrideBundleFirst === false) {
+            yield new OverrideBundle();
+        }
+    }
+
+    private function translationMode(): string
+    {
+        $mode = $this->translation === null ? 'implicit' : ($this->translation ? 'translated' : 'plain');
+
+        return $mode.match ($this->overrideBundleFirst) {
+            true => '_app_first',
+            false => '_app_last',
+            null => '',
+        };
     }
 
     public function getCacheDir(): string
     {
         $base = getenv('STDNUM_SYMFONY_ENV') ?: sys_get_temp_dir();
 
-        return $base.'/var/cache/'.PHP_VERSION_ID.'/'.getmypid().'/'.$this->bundleMode.'-'.($this->translation ? 'translated' : 'plain').'-'.$this->locale.'-'.($this->overrides ? 'overrides' : 'defaults').'-'.($this->forms ? 'forms' : 'validation').'-'.($this->serializer ? 'serializer' : 'no_serializer').'-'.($this->stdnumSerializer ? 'enabled' : 'disabled');
+        return $base.'/var/cache/'.PHP_VERSION_ID.'/'.getmypid().'/'.$this->bundleMode.'-'.$this->translationMode().'-'.$this->locale.'-'.($this->overrides ? 'overrides' : 'defaults').'-'.($this->forms ? 'forms' : 'validation').'-'.($this->serializer ? 'serializer' : 'no_serializer').'-'.($this->stdnumSerializer ? 'enabled' : 'disabled');
     }
 
     public function getLogDir(): string
@@ -70,7 +91,7 @@ final class Kernel extends BaseKernel
         // Symfony caches a compiled class by name within the PHP process. Each
         // fixture configuration needs its own class, as well as its own files.
         return parent::getContainerClass().'_'.str_replace('-', '_', $this->bundleMode)
-            .'_'.($this->translation ? 'translated' : 'plain').'_'.$this->locale.'_'.($this->overrides ? 'overrides' : 'defaults').'_'.($this->forms ? 'forms' : 'validation').'_'.($this->serializer ? 'serializer' : 'no_serializer').'_'.($this->stdnumSerializer ? 'enabled' : 'disabled');
+            .'_'.$this->translationMode().'_'.$this->locale.'_'.($this->overrides ? 'overrides' : 'defaults').'_'.($this->forms ? 'forms' : 'validation').'_'.($this->serializer ? 'serializer' : 'no_serializer').'_'.($this->stdnumSerializer ? 'enabled' : 'disabled');
     }
 
     protected function build(ContainerBuilder $container): void
@@ -78,6 +99,10 @@ final class Kernel extends BaseKernel
         $container->addCompilerPass(new class () implements CompilerPassInterface {
             public function process(ContainerBuilder $container): void
             {
+                $resources = $container->hasDefinition('translator.default')
+                    ? $container->getDefinition('translator.default')->getArgument(4)['resource_files'] ?? []
+                    : [];
+                $container->setParameter('stdnum_test.translation_files', $resources);
                 $tags = [];
                 foreach ($container->findTaggedServiceIds('validator.constraint_validator') as $id => $attributes) {
                     if (str_starts_with($id, 'Stdnum\\')) {
@@ -110,7 +135,9 @@ final class Kernel extends BaseKernel
                 'http_method_override' => false,
                 'validation' => ['enabled' => true, 'enable_attributes' => true],
             ];
-            $framework['translator'] = ['enabled' => $translation, 'fallbacks' => ['en']];
+            if ($translation !== null) {
+                $framework['translator'] = ['enabled' => $translation, 'fallbacks' => ['en']];
+            }
             if ($overrides) {
                 $framework['translator']['paths'] = [__DIR__.'/overrides'];
             }

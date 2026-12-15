@@ -42,64 +42,50 @@ it('Bundle::build does not throw on an empty container', function (): void {
     expect($container)->toBeInstanceOf(ContainerBuilder::class);
 });
 
-it('leaves a container without FrameworkBundle alone', function (): void {
+it('changes only the dedicated bundle resource path when it owns discovery', function (bool $framework, bool $generic, ?string $path, bool $discover): void {
     $container = new ContainerBuilder();
-    $container->prependExtensionConfig('framework', ['translator' => true]);
-    (new StdnumRoCnpExtension())->prepend($container);
-    expect($container->getExtensionConfig('framework'))->toBe([['translator' => true]]);
-});
+    if ($framework) {
+        $container->registerExtension(new class () extends Symfony\Component\DependencyInjection\Extension\Extension {
+            public function getAlias(): string
+            {
+                return 'framework';
+            }
 
-it('prepends shared resources only where needed, before application paths', function (bool $generic, bool $configured): void {
-    $container = new ContainerBuilder();
-    $framework = new class () extends Symfony\Component\DependencyInjection\Extension\Extension {
-        public array $configs = [];
-
-        public function getAlias(): string
-        {
-            return 'framework';
-        }
-
-        public function load(array $configs, ContainerBuilder $container): void
-        {
-            $this->configs = $configs;
-        }
-    };
-    $container->registerExtension($framework);
-    $container->registerExtension(new StdnumRoCnpExtension());
+            public function load(array $configs, ContainerBuilder $container): void
+            {
+            }
+        });
+    }
     if ($generic) {
         $container->registerExtension(new Stdnum\Symfony\DependencyInjection\StdnumExtension());
     }
-    $app = $configured ? ['translator' => ['paths' => ['application'], 'fallbacks' => ['ro']]] : [];
-    $container->loadFromExtension('framework', $app);
-    (new Symfony\Component\DependencyInjection\Compiler\MergeExtensionConfigurationPass())->process($container);
-    $shared = ['translator' => ['paths' => [dirname(__DIR__, 4).'/src/Symfony/translations']]];
-    expect($framework->configs)->toBe($configured && ! $generic ? [$shared, $app] : [$app]);
-})->with([
-    'dedicated only' => [false, true],
-    'automatic discovery by generic bundle' => [true, true],
-    'Translation is dev-only in the package checkout and no translator was enabled' => [false, false],
-]);
 
-it('discovers shared resources when both FrameworkBundle and Translation are development dependencies', function (): void {
-    // Model a development-only kernel without changing the test worker's Composer state.
-    $probe = <<<'PHP'
-        require $argv[1];
-        Composer\InstalledVersions::reload([
-            'root' => ['name' => 'example/application'],
-            'versions' => [
-                'symfony/framework-bundle' => ['dev_requirement' => true],
-                'symfony/translation' => ['dev_requirement' => true],
-            ],
-        ]);
-        $container = new Symfony\Component\DependencyInjection\ContainerBuilder();
-        $container->registerExtension(new class extends Symfony\Component\DependencyInjection\Extension\Extension {
-            public function getAlias(): string { return 'framework'; }
-            public function load(array $configs, Symfony\Component\DependencyInjection\ContainerBuilder $container): void {}
-        });
-        (new Stdnum\RO\Cnp\Symfony\DependencyInjection\StdnumRoCnpExtension())->prepend($container);
-        echo $container->getExtensionConfig('framework')[0]['translator']['paths'][0] ?? '';
-        PHP;
-    $root = dirname(__DIR__, 4);
-    $process = new Symfony\Component\Process\Process([PHP_BINARY, '-r', $probe, '--', $root.'/vendor/autoload.php']);
-    expect($process->mustRun()->getOutput())->toBe($root.'/src/Symfony/translations');
-});
+    $bundle = new StdnumRoCnpBundle();
+    $app = ['translator' => ['paths' => ['application'], 'fallbacks' => ['ro']]];
+    $container->prependExtensionConfig('framework', $app);
+    $metadata = [
+        'Before' => ['path' => 'early'],
+        $bundle->getName() => ['path' => $path, 'namespace' => $bundle->getNamespace()],
+        'After' => ['path' => 'late'],
+    ];
+    if ($path !== null) {
+        $container->setParameter('kernel.bundles_metadata', $metadata);
+    }
+    $bundle->build($container);
+    expect($container->getExtensionConfig('framework'))->toBe([$app]);
+    if ($path === null) {
+        expect($container->hasParameter('kernel.bundles_metadata'))->toBeFalse();
+
+        return;
+    }
+    if ($discover) {
+        $metadata[$bundle->getName()]['path'] = dirname(__DIR__, 4).'/src/Symfony';
+    }
+    expect($container->getParameter('kernel.bundles_metadata'))->toBe($metadata);
+})->with([
+    'dedicated only' => [true, false, dirname(__DIR__, 4).'/src/RO/Cnp/Symfony', true],
+    'generic bundle owns discovery' => [true, true, dirname(__DIR__, 4).'/src/RO/Cnp/Symfony', false],
+    'without FrameworkBundle' => [false, false, dirname(__DIR__, 4).'/src/RO/Cnp/Symfony', false],
+    'without kernel metadata' => [true, false, null, false],
+    'nonstandard resource path' => [true, false, 'application-resources', false],
+]);
