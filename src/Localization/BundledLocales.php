@@ -16,6 +16,7 @@ final class BundledLocales
     public const FILES = [
         'en' => __DIR__.'/../../resources/lang/en/validation.php',
         'ro' => __DIR__.'/../../resources/lang/ro/validation.php',
+        'fr' => __DIR__.'/../../resources/lang/fr/validation.php',
     ];
 
     /** Plain PHP lookup policy, independent of catalogue availability. */

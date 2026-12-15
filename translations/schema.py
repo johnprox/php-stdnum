@@ -2,7 +2,9 @@
 """Authoring slots, caller context and projections. Alias sources are public lookup IDs."""
 
 # Only these locales have bundled catalogues.
-LOCALES = ("en", "ro")
+LOCALES = (
+    "en", "ro", "fr",
+)
 
 # Plain PHP script policy for application overrides and planned catalogues.
 # Explicit scripts (sr_Latn) are self-describing. Include regional exceptions
