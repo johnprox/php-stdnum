@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Stdnum\Contract\InvalidReason;
 use Stdnum\GenericInvalidReason;
 use Stdnum\InputRejection;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Localization\MessageLocales;
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\MissingResourceException;
@@ -62,6 +63,29 @@ it('routes all typed failures by case with separate overrides for sensitive CNP 
         'cnp.invalid' => [],
         'cnp.gender_mismatch' => [],
     ];
+    foreach (BundledLocales::FILES as $locale => $path) {
+        $catalogue = require $path;
+        $presenter = new ValidationMessages(str_replace('_', '-', $locale));
+        foreach ($cases as $id => $reasons) {
+            $slot = match ($id) {
+                'invalid_county', 'defunct_county', 'invalid_sequence', 'invalid_gender' => 'invalid_component',
+                default => str_replace('.', '_', $id),
+            };
+            foreach ([$id, ...$reasons] as $reason) {
+                expect($presenter->message($reason))->toBe($catalogue['plain_'.$slot], "$locale $id");
+            }
+        }
+        foreach (['min_age', 'max_age'] as $bound) {
+            foreach ([0, 1, 2, 17, 18, 123] as $age) {
+                expect($presenter->message('cnp.'.$bound, [$bound => $age]))
+                    ->toBe(str_replace('{{ '.$bound.' }}', (string) $age, $catalogue['plain_cnp_'.$bound]));
+            }
+        }
+        $app = new ValidationMessages($locale, [$locale => ['invalid_date' => 'App.']]);
+        expect($app->message(GenericInvalidReason::InvalidDate))->toBe('App.')
+            ->and($app->message('invalid_checksum'))->toBe($catalogue['plain_invalid_checksum']);
+    }
+
     $markers = array_combine(array_keys($cases), array_keys($cases));
     $messages = new ValidationMessages('en', ['en' => $markers]);
     $checked = [];

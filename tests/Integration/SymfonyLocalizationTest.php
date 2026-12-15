@@ -6,6 +6,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: MIT
  */
 
+use Stdnum\Localization\BundledLocales;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\Gender;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
@@ -27,12 +28,25 @@ function standaloneValidationTranslator(string $locale): Translator
     $translator = new Translator($locale);
     $translator->addLoader('xlf', new XliffFileLoader());
     $translator->addLoader('array', new ArrayLoader());
-    foreach (['en', 'ro'] as $language) {
+    foreach (array_keys(BundledLocales::FILES) as $language) {
         $translator->addResource('xlf', dirname(__DIR__, 2).'/src/Symfony/translations/validators.'.$language.'.xlf', $language, 'validators');
     }
 
     return $translator;
 }
+
+it('renders each bundled catalogue through the Symfony validator and honors overrides', function (string $locale): void {
+    $translator = standaloneValidationTranslator($locale);
+    $validator = Validation::createValidatorBuilder()->setTranslator($translator)->setTranslationDomain('validators')->getValidator();
+    $catalogue = require BundledLocales::FILES[$locale];
+    $constraint = new CnpConstraint();
+    $input = 'synthetic-canary';
+    $generic = new Identifier(type: 'ro.cnp');
+    expect((string) $validator->validate($input, $generic)[0]->getMessage())->toBe($catalogue['plain_invalid_format'])
+        ->and((string) $validator->validate($input, $constraint)[0]->getMessage())->toBe($catalogue['plain_cnp_invalid']);
+    $translator->addResource('array', [$constraint->message => 'App.'], $locale, 'validators');
+    expect((string) $validator->validate($input, $constraint)[0]->getMessage())->toBe('App.');
+})->with(fn (): array => array_keys(BundledLocales::FILES));
 
 it('translates dedicated policies without exposing a value or a reason in the default copy', function (string $locale, array $messages): void {
     $translator = standaloneValidationTranslator($locale);

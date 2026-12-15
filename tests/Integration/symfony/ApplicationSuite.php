@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\ReasonCode;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
@@ -837,6 +838,23 @@ final class ApplicationSuite extends TestCase
             }
 
             return;
+        }
+
+        $kernel = new Kernel(translation: true);
+        try {
+            $kernel->boot();
+            $validator = $kernel->getContainer()->get('stdnum_test.validator');
+            $translator = $kernel->getContainer()->get('stdnum_test.translator');
+            foreach (BundledLocales::FILES as $locale => $path) {
+                $translator->setLocale($locale);
+                $catalogue = require $path;
+                $generic = $validator->validate('synthetic-canary', new Identifier(type: 'ro.cnp'))[0];
+                $dedicated = $validator->validate('synthetic-canary', new CnpConstraint())[0];
+                self::assertSame($catalogue['plain_invalid_format'], (string) $generic->getMessage(), $locale);
+                self::assertSame($catalogue['plain_cnp_invalid'], (string) $dedicated->getMessage(), $locale);
+            }
+        } finally {
+            $kernel->shutdown();
         }
 
         $messages = ['en' => 'The identifier has an invalid checksum.', 'ro' => 'Suma de control a identificatorului este incorectă.'];

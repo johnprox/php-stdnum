@@ -246,6 +246,35 @@ function historicalLaravel(string $locale): Factory
     return $factory;
 }
 
+it('renders each bundled catalogue and all twelve CNP summaries through Laravel', function (string $locale): void {
+    $factory = genericLaravel($locale);
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    $translator = $factory->getTranslator();
+    $catalogue = require BundledLocales::FILES[$locale];
+    foreach ($catalogue as $key => $text) {
+        expect($translator->get('stdnum::validation.'.$key))->toBe($text);
+    }
+
+    $render = static fn (string $rule, array $messages = []): string => $factory->make(
+        ['id' => 'synthetic-canary'],
+        ['id' => $rule],
+        $messages,
+    )->errors()->first();
+    expect($render('stdnum:ro.cnp'))->toBe(str_replace(':attribute', 'id', $catalogue['invalid_format']))
+        ->and((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())
+        ->toBe(str_replace(':attribute', $catalogue['resource_label'], $catalogue['invalid_type']));
+
+    foreach (['any' => '', 'male' => 'male', 'female' => 'female'] as $sex => $tag) {
+        foreach (['none' => '', 'min' => 'adult', 'max' => 'minor', 'both' => 'adult,minor'] as $bounds => $ages) {
+            $tags = trim($tag.','.$ages, ',');
+            $rule = $tags === '' ? 'cnp' : 'cnp:'.$tags;
+            $phrase = strtr($catalogue["cnp_requirement_{$sex}_$bounds"], [':min_age' => '18', ':max_age' => '17']);
+            expect($render($rule))->toBe(strtr($catalogue['cnp_summary'], [':attribute' => 'id', ':requirement' => $phrase]))
+                ->and($render($rule, ['id.cnp' => 'App :requirement']))->toBe('App '.$phrase);
+        }
+    }
+})->with(fn (): array => array_keys(BundledLocales::FILES));
+
 it('protects defaults under successive Laravel attribute and input passes', function (string $key, string $locale): void {
     $factory = historicalLaravel($locale);
     $catalogue = require BundledLocales::FILES[$locale];

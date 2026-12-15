@@ -12,6 +12,7 @@ use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Laravel\CnpRule;
 use Stdnum\RO\Cnp\Laravel\CnpServiceProvider;
@@ -708,8 +709,12 @@ final class ApplicationSuite extends TestCase
         $app = identifierTestApp();
         try {
             $factory = $app->make('validator');
-            foreach (['en' => 'identifier', 'ro' => 'identificator'] as $locale => $label) {
+            foreach (BundledLocales::FILES as $locale => $path) {
                 $app->setLocale($locale);
+                $catalogue = require $path;
+                $label = $catalogue['resource_label'];
+                $failure = $factory->make(['id' => 'synthetic-canary'], ['id' => 'stdnum:ro.cnp'])->errors()->first();
+                self::assertSame(str_replace(':attribute', 'id', $catalogue['invalid_format']), $failure);
                 foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
                     $rules = ['rows.*' => [$rule]];
                     foreach ([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'] as $key) {
@@ -723,6 +728,7 @@ final class ApplicationSuite extends TestCase
                     }
                 }
             }
+            $app->setLocale('ro');
             $data = ['rows' => [':requirement' => '?']];
             self::assertSame('Câmpul rows.:requirement trebuie să conțină un CNP valid.', $factory->make($data, ['rows.*' => 'cnp'])->errors()->first());
             $app['translator']->addLines(['validation.invalid_type' => ':Attribute (:ATTRIBUTE)'], 'ro', 'stdnum');

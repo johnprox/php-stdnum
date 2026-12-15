@@ -15,6 +15,7 @@ use Stdnum\Gs1\Validation;
 use Stdnum\IN\Vid;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\IdentifierPresenter;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\MA\Ice;
 use Stdnum\Registry\Registry;
@@ -227,6 +228,14 @@ if ($messages->message(GenericInvalidReason::InvalidChecksum) !== 'Suma de contr
     || (new ValidationMessages('zz'))->message('cnp.min_age', ['min_age' => 18]) !== 'The age calculated from the CNP must be at least 18.'
     || $loadedLanguages() !== [$installationRoot.'/resources/lang/ro/validation.php', $installationRoot.'/resources/lang/en/validation.php']) {
     throw new RuntimeException('The isolated presenter failed catalogue resolution.');
+}
+foreach (BundledLocales::FILES as $locale => $path) {
+    $expected = $installationRoot.'/resources/lang/'.$locale.'/validation.php';
+    $actual = (new ValidationMessages($locale))->message(GenericInvalidReason::InvalidFormat);
+    if (realpath($path) !== $expected || !in_array($expected, $loadedLanguages(), true)
+        || $actual !== (require $expected)['plain_invalid_format']) {
+        throw new RuntimeException('Incorrect production catalogue for '.$locale);
+    }
 }
 foreach ([
     'Illuminate\\Foundation\\Application',
