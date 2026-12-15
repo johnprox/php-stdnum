@@ -19,6 +19,7 @@ use Stdnum\Laravel\Resources\IdentifierResourceConfigurationException;
 use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\Laravel\StdnumServiceProvider;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Laravel\CnpRule;
@@ -220,7 +221,8 @@ it('prevents wildcard keys injecting :input into package messages and preserves 
     'dedicated string' => 'cnp',
 ])->with(['en', 'ro']);
 
-it('protects defaults under successive Laravel attribute and input passes', function (string $key, string $locale): void {
+function historicalLaravel(string $locale): Factory
+{
     $factory = genericLaravel($locale);
     (new CnpServiceProvider(Container::getInstance()))->boot();
     // Model only the historical passes involved. Use real wildcard expansion,
@@ -241,19 +243,68 @@ it('protects defaults under successive Laravel attribute and input passes', func
         }
     });
 
+    return $factory;
+}
+
+it('protects defaults under successive Laravel attribute and input passes', function (string $key, string $locale): void {
+    $factory = historicalLaravel($locale);
+    $catalogue = require BundledLocales::FILES[$locale];
+    $attribute = 'rows.'.$key;
+    $labels = ['rows.*' => 'account:code'];
     $data = ['rows' => [$key => 'synthetic-canary']];
-    $results = [];
-    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+    if (str_starts_with($key, 'a.')) {
+        // A decoded literal dot causes Laravel to normalize the name and look up a nested value.
+        $data['rows']['a'] = [substr($key, 2) => 'synthetic-canary'];
+        $labels = [$attribute => 'account:code'];
+    }
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp', 'cnp:adult'] as $rule) {
         $rules = ['rows.*' => [$rule]];
         $validator = $factory->make($data, $rules);
         // Positive control: an unprotected template discloses the synthetic value.
-        expect($validator->makeReplacements(':attribute', 'rows.'.$key, '', []))->toContain('synthetic-canary');
-        $results[] = $validator->errors()->first();
-        $trusted = $factory->make($data, $rules, [], ['rows.*' => 'account:code']);
-        expect($trusted->errors()->first())->toContain('account:code');
+        expect($validator->makeReplacements(':attribute', $attribute, '', []))->toContain('synthetic-canary');
+        $message = $validator->errors()->first($attribute);
+        expect($message)->not->toContain('synthetic-canary')
+            ->and($message)->toContain($catalogue['resource_label']);
+        $trusted = $factory->make($data, $rules, [], $labels);
+        expect($trusted->errors()->first($attribute))->toContain('account:code');
     }
-    expect($results)->each->not->toContain('synthetic-canary');
-})->with([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'])->with(['en', 'ro']);
+})->with([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i', "a.:in\u{2009}put"])->with(fn (): array => array_keys(BundledLocales::FILES));
+
+it('keeps ordinary field names separate from every bundled Laravel template under historical interpolation', function (string $locale): void {
+    $factory = historicalLaravel($locale);
+    $catalogue = require BundledLocales::FILES[$locale];
+    foreach (['input', 'nput', 'put', 'ut', 't'] as $attribute) {
+        $validator = $factory->make([$attribute => 'synthetic-canary'], []);
+        foreach ($catalogue as $key => $text) {
+            if (str_starts_with($key, 'cnp_requirement_')) {
+                $text = str_replace(':requirement', $text, $catalogue['cnp_summary']);
+            } elseif (!str_contains($text, ':attribute') || $key === 'cnp_summary') {
+                continue;
+            }
+            $template = strtr($text, [':min_age' => '18', ':max_age' => '17']);
+            expect($validator->makeReplacements($template, $attribute, '', []))
+                ->toBe(str_replace(':attribute', $attribute, $template));
+        }
+    }
+})->with(fn (): array => array_keys(BundledLocales::FILES));
+
+it('exposes unsafe template joins in the historical model with ordinary field names', function (string $rule, string $template, string $attribute, string $expected): void {
+    $factory = historicalLaravel('en');
+    // Controlled overrides bypass the generator to prove the risk it must exclude.
+    $factory->getTranslator()->addLines([
+        'validation.invalid_format' => $template,
+        'validation.cnp_summary' => $template,
+        'validation.cnp_requirement_any_none' => 'CNP x:inp',
+    ], 'en', 'stdnum');
+    expect($factory->make([$attribute => 'synthetic-canary'], [$attribute => $rule])->errors()->first())->toBe($expected);
+})->with([
+    ['stdnum:ro.cnp', 'x::attribute', 'input', 'xsynthetic-canary'],
+    ['stdnum:ro.cnp', 'x:i:attribute', 'nput', 'xsynthetic-canary'],
+    ['stdnum:ro.cnp', 'x:inp:attribute', 'ut', 'xsynthetic-canary'],
+    ['stdnum:ro.cnp', 'x: :attribute', 'input', 'x: input'],
+    ['cnp', ':requirement:attribute', 'ut', 'CNP xsynthetic-canary'],
+    ['cnp', ':requirement :attribute', 'ut', 'CNP x:inp ut'],
+]);
 
 it('uses one translation context for object templates and their protected labels', function (): void {
     $factory = genericLaravel('ro');
@@ -330,12 +381,12 @@ it('substitutes Resource attribute cases once using the translated label', funct
     $translator->addLines([
         'validation.invalid_type' => ':Attribute / :attribute / :ATTRIBUTE',
         'validation.invalid_context' => ':ATTRIBUTE',
-        'validation.resource_label' => 'înregistrare :attribute',
+        'validation.resource_label' => 'înregistrare :attribute :ATTRIBUTE',
     ], 'ro', 'stdnum');
     expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())
-        ->toBe('Înregistrare :attribute / înregistrare :attribute / ÎNREGISTRARE :ATTRIBUTE')
+        ->toBe('Înregistrare :attribute :ATTRIBUTE / înregistrare :attribute :ATTRIBUTE / ÎNREGISTRARE :ATTRIBUTE :ATTRIBUTE')
         ->and((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())
-        ->toBe('ÎNREGISTRARE :ATTRIBUTE');
+        ->toBe('ÎNREGISTRARE :ATTRIBUTE :ATTRIBUTE');
 });
 
 it('uses the localized wildcard label in every attribute case and leaves ordinary field labels alone', function (): void {

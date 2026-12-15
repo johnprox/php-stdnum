@@ -88,16 +88,19 @@ it('names what a tagged form requires in its message', function (string $rule, C
     'a compatibility spelling' => ['cnp:no-nif', fn () => '1850314011233', 'The cnp must be a valid CNP.'],
 ]);
 
-it('renders sex and both inclusive bounds in complete English CNP requirements', function (string $sex, string $ageTags, string $age): void {
-    $requirement = "a valid CNP indicating $sex sex".$age;
-    $rule = 'cnp:'.$sex.$ageTags;
-    expect(cnpMessage(laravelValidation(), '?', $rule))->toBe("The cnp must be $requirement.")
-        ->and(cnpMessage(laravelValidation(), '?', $rule, ['cnp.cnp' => 'Needs :requirement.']))->toBe("Needs $requirement.");
-})->with(['male', 'female'])->with([
-    ['', ''],
-    [',adult', ' and an age of at least 18'],
-    [',minor', ' and an age of at most 17'],
-    [',adult,minor', ' and an age of at least 18 and at most 17'],
+it('renders all twelve complete English CNP requirements', function (string $sex, string $ageTags, string $age, string $ageWithSex): void {
+    $factory = localizedCnpFactory();
+    $factory->getTranslator()->setLocale('en');
+    $requirement = 'a valid CNP'.($sex === '' ? $age : " indicating $sex sex".$ageWithSex);
+    $tags = trim($sex.$ageTags, ',');
+    $rule = $tags === '' ? 'cnp' : 'cnp:'.$tags;
+    expect(cnpMessage($factory, '?', $rule))->toBe("The cnp must be $requirement.")
+        ->and(cnpMessage($factory, '?', $rule, ['cnp.cnp' => 'Needs :requirement.']))->toBe("Needs $requirement.");
+})->with(['', 'male', 'female'])->with([
+    ['', '', ''],
+    [',adult', ' for someone aged at least 18', ' and an age of at least 18'],
+    [',minor', ' for someone aged at most 17', ' and an age of at most 17'],
+    [',adult,minor', ' for someone aged at least 18 and at most 17', ' and an age of at least 18 and at most 17'],
 ]);
 
 it('leaves a message the application defines as the application wrote it', function (): void {
