@@ -192,19 +192,22 @@ def generate():
         raise ValueError("unexpected source locale")
     outputs = {}
     paths = []
+    unused = dict(ENGLISH_COPY_EXCEPTIONS)
     for locale, messages in sources.items():
         if locale != "en":
             if messages == sources["en"]:
                 raise ValueError(f"{locale}: untranslated English copy")
             for key, text in messages.items():
                 if text == sources["en"][key]:
-                    reason = ENGLISH_COPY_EXCEPTIONS.get((locale, key))
-                    if not isinstance(reason, str) or not reason.strip():
-                        raise ValueError(f"{locale}.{key}: untranslated English copy")
+                    reason = unused.pop((locale, key), None)
+                    if not isinstance(reason, str) or not any(c.isalnum() and c not in FILLERS for c in reason):
+                        raise ValueError(f"{locale}.{key}: untranslated English copy without a justification")
         path = f"resources/lang/{locale}/validation.php"
         outputs[path] = php_catalogue(messages)
         outputs[f"src/Symfony/translations/validators.{locale}.xlf"] = xliff(locale, messages, sources["en"])
         paths.append(f"        '{locale}' => __DIR__.'/../../{path}',\n")
+    if unused:
+        raise ValueError(f"unused English copy exception: {next(iter(unused))!r}")
     outputs["src/Localization/BundledLocales.php"] = (HEADER + """namespace Stdnum\\Localization;
 
 /** @internal */

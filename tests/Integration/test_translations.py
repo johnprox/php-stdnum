@@ -69,6 +69,41 @@ class TranslationTests(unittest.TestCase):
                 else:
                     self.compile(error="de.field.invalid_format: untranslated")
 
+    def test_english_copy_exceptions_must_name_current_copies(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        self.compile("--check")  # The justified Filipino resource label is a current copy.
+        for key in [("zz", "resource_label"), ("en", "invalid_format"),
+                    ("de", "unknown"), ("de", "invalid_format"), "de"]:
+            with self.subTest(key=key):
+                entry = f"\nENGLISH_COPY_EXCEPTIONS[{key!r}] = 'Unused exception'\n"
+                schema.write_bytes(original + entry.encode())
+                self.assertNotEqual(schema.read_bytes(), original)
+                self.compile("--check", error=f"unused English copy exception: {key!r}")
+
+    def test_english_copy_exceptions_require_a_justification(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        for reason in [None, "", "   ", "\u200b"]:
+            with self.subTest(reason=reason):
+                entry = f"\nENGLISH_COPY_EXCEPTIONS['fil', 'resource_label'] = {reason!r}\n"
+                schema.write_bytes(original + entry.encode())
+                self.assertNotEqual(schema.read_bytes(), original)
+                self.compile(error="fil.resource_label: untranslated English copy")
+
+    def test_exceptions_cannot_authorize_an_entire_english_catalogue(self):
+        path = self.root / "translations/de.json"
+        original = path.read_bytes()
+        data = json.loads((self.root / "translations/en.json").read_bytes())
+        data["locale"] = "de"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertNotEqual(path.read_bytes(), original)
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        schema.write_bytes(original + b"\nENGLISH_COPY_EXCEPTIONS.update({('de', k): 'Shared' for k in SLOTS})\n")
+        self.assertNotEqual(schema.read_bytes(), original)
+        self.compile(error="de: untranslated English copy")
+
     def test_bad_source(self):
         original = self.source.read_bytes()
         for old, new, error in [
