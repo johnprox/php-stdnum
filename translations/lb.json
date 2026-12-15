@@ -22,7 +22,7 @@
         "input_too_large": "De Wäert ass ze laang, fir iwwerpréift ze ginn.",
         "invalid_type": "De Wäert muss eng Zeecheketten oder en Objet sinn, deen en Identifikatiounscode vum richtegen Typ duerstellt.",
         "wrong_identifier_type": "Den Identifikatiounscode ass vun engem aneren Typ.",
-        "unsupported_representation": "Dëst Format fir den Identifikatiounscode duerzestelle gëtt net ënnerstëtzt.",
+        "unsupported_representation": "Dëst Format fir d’Duerstellung vum Identifikatiounscode gëtt net ënnerstëtzt.",
         "invalid_target": "D’Zilklass muss genee där Klass entspriechen, déi fir den Identifikatiounscode registréiert ass.",
         "invalid_context": "D’Astellunge fir den Identifikatiounscode si falsch.",
         "presentation_failed": "Den Identifikatiounscode konnt net sécher duergestallt ginn.",

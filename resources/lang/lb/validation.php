@@ -24,7 +24,7 @@ return [
     'wrong_identifier_type' => 'Am Feld „:attribute“ steet en Identifikatiounscode vum falschen Typ.',
     'unsupported_identifier_class' => 'Den Identifikatiounscode am Feld „:attribute“ gëtt hei net ënnerstëtzt.',
     'input_too_large' => 'De Wäert am Feld „:attribute“ ass ze laang, fir iwwerpréift ze ginn.',
-    'unsupported_representation' => 'Dëst Format fir den Identifikatiounscode duerzestelle gëtt net ënnerstëtzt.',
+    'unsupported_representation' => 'Dëst Format fir d’Duerstellung vum Identifikatiounscode gëtt net ënnerstëtzt.',
     'invalid_target' => 'D’Zilklass muss genee där Klass entspriechen, déi fir den Identifikatiounscode registréiert ass.',
     'invalid_context' => 'D’Astellunge fir den Identifikatiounscode si falsch.',
     'presentation_failed' => 'Den Identifikatiounscode konnt net sécher duergestallt ginn.',

@@ -102,7 +102,7 @@
       </trans-unit>
       <trans-unit id="unsupported_representation" resname="stdnum.unsupported_representation">
         <source>The identifier presentation format is not supported.</source>
-        <target>Dëst Format fir den Identifikatiounscode duerzestelle gëtt net ënnerstëtzt.</target>
+        <target>Dëst Format fir d’Duerstellung vum Identifikatiounscode gëtt net ënnerstëtzt.</target>
       </trans-unit>
       <trans-unit id="invalid_target" resname="stdnum.invalid_target">
         <source>The target must match the registered identifier class exactly.</source>
