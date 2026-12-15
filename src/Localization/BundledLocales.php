@@ -30,6 +30,7 @@ final class BundledLocales
         'pt_BR' => __DIR__.'/../../resources/lang/pt_BR/validation.php',
         'tr' => __DIR__.'/../../resources/lang/tr/validation.php',
         'ru' => __DIR__.'/../../resources/lang/ru/validation.php',
+        'uk' => __DIR__.'/../../resources/lang/uk/validation.php',
     ];
 
     /** Plain PHP lookup policy, independent of catalogue availability. */
