@@ -100,8 +100,12 @@ class TranslationTests(unittest.TestCase):
     def test_protected_literals_are_complete_ascii_tokens(self):
         for literal, corrupt in [
             ("CNP", "A\u200dCNP"), ("CNP", "CNP\u034fX"), ("CNP", "C\u200cNP"),
+            ("CNP", "A\u200dCNP C\u200dNP"),
             ("CNP", "ACNP"), ("CNP", "CNP2"), ("CNP", "CNP_extra"), ("CNP", "CNP.CNP"),
             ("CNP", "CNP CNP"), ("CNP", "CNp"), ("CNP", "C/N/P"),
+            ("symfony/serializer", "custom-symfony/serializer"),
+            ("symfony/serializer", "symfony/serializer-extra"),
+            ("stdnum.serializer.enabled", "stdnum.serializer.enabled-extra"),
             ("symfony/serializer", "vendor/symfony/serializer"),
             ("symfony/serializer", "symfony/serializer/extra"),
             ("symfony/serializer", "symfony/serializers"),
@@ -126,6 +130,7 @@ class TranslationTests(unittest.TestCase):
             ("cnp.invalid", "CNP:ATTRIBUTE", "parameters"),
             ("cnp.invalid", "CNP:in\u200dput", "parameters"),
             ("cnp.invalid", "CNP:n {{ reason }}", "parameters"),
+            ("cnp.invalid", "文字invalid_checksumをCNP", "unsafe"),
             ("cnp.invalid", "CNP:n %value%", "unsafe"),
             ("cnp.invalid", "Cnp:n", "preserve"),
             ("cnp_invalid", "CNP :attribute-nak", "parameters"),

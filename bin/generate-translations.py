@@ -36,7 +36,7 @@ TOKEN = re.compile(
     r"\{\{ [a-z_]+ \}\}|(?<![^\W_]):[a-zA-Z0-9_-]+|"
     r":(?i:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])[a-zA-Z0-9_-]*"
 )
-FORBIDDEN = re.compile(r"[<>{}%]|\b(?:invalid|input|unsupported|wrong|defunct)_[a-z_]+\b|\d{5,}")
+FORBIDDEN = re.compile(r"[<>{}%]|(?a:\b(?:invalid|input|unsupported|wrong|defunct)_[a-z_]+\b)|\d{5,}")
 FILLERS = "\u115f\u1160\u2800\u3164\uffa0"  # Hangul fillers and Braille blank
 
 
@@ -103,8 +103,11 @@ def read(locale):
         if any(FORBIDDEN.search(TOKEN.sub("", form)) for form in (text, bases)):
             raise ValueError(f"{where}: unsafe text or interpolation")
         for token in PROTECTED.get(key, ()):
-            literal = re.compile(r"(?<![\w./])" + re.escape(token) + r"(?![\w/]|\.\w)", re.ASCII)
-            if any(len(literal.findall(form)) != 1 for form in (text, bases)):
+            # A hyphen can inflect CNP, but extends package and configuration names.
+            hyphen = "" if token == "CNP" else "-"
+            literal = re.compile(rf"(?<![\w./{hyphen}]){re.escape(token)}(?![\w/{hyphen}]|\.\w)", re.ASCII)
+            # Stripping marks must not make a second occurrence stand in for the first.
+            if bases.count(token) != 1 or not literal.search(text) or not literal.search(bases):
                 raise ValueError(f"{where}: preserve {token}")
     return messages
 
