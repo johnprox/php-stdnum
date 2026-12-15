@@ -305,6 +305,26 @@ it('keeps :requirement literal in CNP attribute data while expanding the policy 
         ->toBe("App rows.0 / $requirement / ?");
 });
 
+it('requests a Resource label only for messages that use it', function (): void {
+    $translator = genericLaravel('xx')->getTranslator();
+    $translator->addLines([
+        'validation.types.ro.cnp.invalid_context' => 'Check the configuration.',
+        'validation.types.ro.cnp.invalid_type' => 'Check :attribute.',
+    ], 'xx', 'stdnum');
+    $missing = [];
+    $translator->handleMissingKeysUsing(static function (string $key) use (&$missing): string {
+        $missing[] = $key;
+
+        return $key;
+    });
+
+    expect((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())
+        ->toBe('Check the configuration.')
+        ->and($missing)->toBe([])
+        ->and((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())->toBe('Check identifier.')
+        ->and($missing)->toBe(['stdnum::validation.resource_label']);
+});
+
 it('substitutes Resource attribute cases once using the translated label', function (): void {
     $translator = genericLaravel('ro')->getTranslator();
     $translator->addLines([
