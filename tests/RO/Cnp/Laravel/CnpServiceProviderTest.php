@@ -83,9 +83,21 @@ it('names what a tagged form requires in its message', function (string $rule, C
 })->with([
     'adult, failed by a 5-year-old' => ['cnp:adult', fn () => Cnp::fake(minAge: 5, maxAge: 5, seed: 3)->value, 'The cnp must be a valid CNP for someone aged at least 18.'],
     'minor, failed by a 40-year-old' => ['cnp:minor', fn () => Cnp::fake(minAge: 40, maxAge: 40, seed: 3)->value, 'The cnp must be a valid CNP for someone aged at most 17.'],
-    'female, failed by a male' => ['cnp:female', fn () => Cnp::fake(gender: Gender::Male, minAge: 30, maxAge: 30, seed: 3)->value, 'The cnp must be a valid CNP for a female person.'],
-    'adult and male, failed by an invalid value' => ['cnp:adult,male', fn () => '1850314011233', 'The cnp must be a valid CNP for a male person aged at least 18.'],
+    'female, failed by a male' => ['cnp:female', fn () => Cnp::fake(gender: Gender::Male, minAge: 30, maxAge: 30, seed: 3)->value, 'The cnp must be a valid CNP indicating female sex.'],
+    'adult and male, failed by an invalid value' => ['cnp:adult,male', fn () => '1850314011233', 'The cnp must be a valid CNP indicating male sex and an age of at least 18.'],
     'a compatibility spelling' => ['cnp:no-nif', fn () => '1850314011233', 'The cnp must be a valid CNP.'],
+]);
+
+it('renders sex and both inclusive bounds in complete English CNP requirements', function (string $sex, string $ageTags, string $age): void {
+    $requirement = "a valid CNP indicating $sex sex".$age;
+    $rule = 'cnp:'.$sex.$ageTags;
+    expect(cnpMessage(laravelValidation(), '?', $rule))->toBe("The cnp must be $requirement.")
+        ->and(cnpMessage(laravelValidation(), '?', $rule, ['cnp.cnp' => 'Needs :requirement.']))->toBe("Needs $requirement.");
+})->with(['male', 'female'])->with([
+    ['', ''],
+    [',adult', ' and an age of at least 18'],
+    [',minor', ' and an age of at most 17'],
+    [',adult,minor', ' and an age of at least 18 and at most 17'],
 ]);
 
 it('leaves a message the application defines as the application wrote it', function (): void {
@@ -96,7 +108,7 @@ it('leaves a message the application defines as the application wrote it', funct
 
 it('fills :requirement in a message the application defines', function (): void {
     expect(cnpMessage(laravelValidation(['validation.cnp' => 'Needs :requirement.']), '1850314011233', 'cnp:female'))
-        ->toBe('Needs a valid CNP for a female person.');
+        ->toBe('Needs a valid CNP indicating female sex.');
 });
 
 it('passes a valid CNP, plain and tagged', function (): void {

@@ -33,8 +33,8 @@
         <target>This identifier is not supported here.</target>
       </trans-unit>
       <trans-unit id="input_too_large" resname="stdnum.input_too_large">
-        <source>The input is too large to check.</source>
-        <target>The input is too large to check.</target>
+        <source>The input is too long to check.</source>
+        <target>The input is too long to check.</target>
       </trans-unit>
       <trans-unit id="invalid_gender" resname="stdnum.invalid_gender">
         <source>The identifier has an invalid component.</source>
@@ -90,7 +90,7 @@
       </trans-unit>
       <trans-unit id="standalone_7">
         <source>The identifier input exceeds the inspection limit.</source>
-        <target>The input is too large to check.</target>
+        <target>The input is too long to check.</target>
       </trans-unit>
       <trans-unit id="standalone_8">
         <source>The value must be a string or a matching identifier object.</source>
@@ -126,7 +126,7 @@
       </trans-unit>
       <trans-unit id="cnp_gender_mismatch">
         <source>The CNP must encode a {{ expected_gender }} person.</source>
-        <target>The CNP does not meet the gender requirement.</target>
+        <target>The CNP does not indicate the required sex.</target>
       </trans-unit>
       <trans-unit id="cnp_min_age">
         <source>The CNP must encode an age of at least {{ min_age }}.</source>

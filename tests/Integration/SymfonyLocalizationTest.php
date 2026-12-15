@@ -61,7 +61,7 @@ it('translates dedicated policies without exposing a value or a reason in the de
     ['en', [
         'input_too_large' => 'The CNP could not be validated.',
         'invalid_checksum' => 'The CNP could not be validated.',
-        'invalid_gender_match' => 'The CNP does not meet the gender requirement.',
+        'invalid_gender_match' => 'The CNP does not indicate the required sex.',
         'min_age' => 'The age calculated from the CNP must be at least 42.',
         'max_age' => 'The age calculated from the CNP must be at most 40.',
     ]],

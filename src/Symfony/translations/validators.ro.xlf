@@ -33,7 +33,7 @@
         <target>Acest identificator nu este acceptat aici.</target>
       </trans-unit>
       <trans-unit id="input_too_large" resname="stdnum.input_too_large">
-        <source>The input is too large to check.</source>
+        <source>The input is too long to check.</source>
         <target>Valoarea introdusă este prea mare pentru a fi verificată.</target>
       </trans-unit>
       <trans-unit id="invalid_gender" resname="stdnum.invalid_gender">

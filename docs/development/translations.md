@@ -24,7 +24,7 @@ Give every message visible content. Separators, combining marks, join controls, 
 | `invalid_format`, `invalid_length` | Malformed shape or alphabet versus incorrect length after applicable normalization. Some schemes use format for both. | None |
 | `invalid_checksum` | Failed control, possibly letters or several characters. Romanian uses “sumă de control”. | None |
 | `invalid_date`, `invalid_component` | Date outside the accepted calendar or policy versus a field, range or combination. Keep component details private. | None |
-| `unsupported_identifier_class`, `input_too_large` | Unsupported here versus input too large to inspect. Neither determines validity. | None |
+| `unsupported_identifier_class`, `input_too_large` | Unsupported here versus input too long to inspect. Neither determines validity. | None |
 | `invalid_type`, `wrong_identifier_type` | Wrong kind of input versus an identifier object for a different type. Symfony's generic validator accepts a string or matching object. | None |
 | `field.` plus each of the ten preceding IDs | Laravel field variants. Keep input-type wording applicable to both the generic rule and string-only Resource factory. | `:attribute` |
 | `field.identifier_object_required`, `resource_label` | Laravel object-only Resource constructor and a standalone display name for Resource errors and unsafe wildcard labels. | `:attribute` for the first, none for the label |
@@ -34,7 +34,7 @@ Give every message visible content. Separators, combining marks, join controls, 
 | `cnp_min_age`, `cnp_max_age` | Laravel object rule. Inclusive policy thresholds on age calculated from the CNP. | `:attribute` and respectively `:min_age` or `:max_age` |
 | `cnp_summary` | Laravel string rule wrapper. Oversized values use the size refusal. | `:attribute`, `:requirement` |
 | `cnp_requirement_{any,male,female}_{none,min,max,both}` | Twelve whole noun phrases for the wrapper and custom messages. Include even the conflicting adult and minor combination. Tags set 18 and 17 respectively. | Corresponding `:min_age`, `:max_age`, both or neither |
-| `cnp.invalid`, `cnp.gender_mismatch` | Neutral CNP failure including refusal, or failure of a configured gender policy. | None in defaults. Symfony custom translations also receive `{{ reason }}` or `{{ expected_gender }}` respectively. |
+| `cnp.invalid`, `cnp.gender_mismatch` | Neutral CNP failure including refusal, or failure to meet the configured requirement for the sex encoded in the CNP. | None in defaults. Symfony custom translations also receive `{{ reason }}` or `{{ expected_gender }}` respectively. |
 | `cnp.min_age`, `cnp.max_age` | Inclusive policy limits for Symfony and plain PHP. Allow any integer without relying on fixed plural forms. | `{{ min_age }}` or `{{ max_age }}` respectively |
 
 ## Runtime and overrides

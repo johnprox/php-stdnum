@@ -20,7 +20,7 @@ if (! interface_exists(ValidationRule::class) || class_exists(Container::class))
 $generic = IdentifierRule::for('ro.cnp');
 $dedicated = new CnpRule();
 $oversized = str_repeat('x', 129);
-$sizeMessage = 'The :attribute is too large to check.';
+$sizeMessage = 'The value in :attribute is too long to check.';
 
 foreach ([
     [$generic, 'x', 'The :attribute has an invalid format.'],

@@ -88,9 +88,9 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
         'invalid_component' => ['The identifier has an invalid component.', 'Identificatorul conține o componentă invalidă.'],
         'invalid_date' => ['The identifier has an invalid date.', 'Identificatorul conține o dată invalidă.'],
         'unsupported_identifier_class' => ['This identifier is not supported here.', 'Acest identificator nu este acceptat aici.'],
-        'input_too_large' => ['The input is too large to check.', 'Valoarea introdusă este prea mare pentru a fi verificată.'],
+        'input_too_large' => ['The input is too long to check.', 'Valoarea introdusă este prea mare pentru a fi verificată.'],
         'cnp.invalid' => ['The CNP could not be validated.', 'CNP-ul nu a putut fi validat.'],
-        'cnp.gender_mismatch' => ['The CNP does not meet the gender requirement.', 'CNP-ul nu îndeplinește cerința privind sexul.'],
+        'cnp.gender_mismatch' => ['The CNP does not indicate the required sex.', 'CNP-ul nu îndeplinește cerința privind sexul.'],
     ] as $id => [$en, $ro]) {
         expect($english->message($id))->toBe($en)
             ->and($romanian->message($id))->toBe($ro)

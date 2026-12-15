@@ -64,7 +64,7 @@ it('describes a refusal without a validity verdict', function (): void {
     $load = static fn (string $locale): array => (new XliffFileLoader())
         ->load(dirname(__DIR__, 2)."/src/Symfony/translations/validators.$locale.xlf", $locale)->all('messages');
     expect($load('en')['The value is not a valid identifier.'])->toBe('The identifier could not be validated.')
-        ->and($load('en')['stdnum.input_too_large'])->toBe('The input is too large to check.');
+        ->and($load('en')['stdnum.input_too_large'])->toBe('The input is too long to check.');
 });
 
 it('allows Romanian checksum wording for alphanumeric controls', function (): void {
