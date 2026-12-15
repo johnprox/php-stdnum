@@ -6,7 +6,7 @@ LOCALES = (
     "en", "ro", "fr", "de", "es", "it", "nl", "pl", "ja", "zh_CN",
     "zh_TW", "ko", "pt", "pt_BR", "tr", "ru", "uk", "id", "hi", "cs",
     "el", "vi", "ar", "he", "bg", "hr", "ca", "da", "sv", "nb",
-    "nn", "sk", "sl", "sr", "sr_Latn", "bs", "mk",
+    "nn", "sk", "sl", "sr", "sr_Latn", "bs", "mk", "bn",
 )
 
 # Plain PHP script policy for application overrides and planned catalogues.
