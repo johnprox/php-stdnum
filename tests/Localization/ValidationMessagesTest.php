@@ -253,6 +253,11 @@ it('rejects placeholders disguised as suffixes or added to a bound', function ()
     }
 });
 
+it('keeps token boundaries after age parameters and join controls', function (string $text): void {
+    expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.min_age' => $text]]))
+        ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+})->with(['{{ min_age }}:unknown', "CNP\u{200d}:unknown {{ min_age }}"]);
+
 it('rejects overrides made entirely of fillers, blanks or unattached marks', function (string $blank): void {
     expect(fn () => new ValidationMessages('en', ['en' => ['invalid_date' => $blank]]))
         ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');

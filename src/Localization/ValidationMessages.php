@@ -103,21 +103,25 @@ final readonly class ValidationMessages
     {
         $bound = self::BOUNDS[$id] ?? null;
         if ($bound !== null) {
-            $text = str_replace('{{ '.$bound.' }}', '0', $text, $count);
+            // Keep the closing brace's word boundary when checking adjacent text.
+            $text = str_replace('{{ '.$bound.' }}', '.', $text, $count);
             if ($count !== 1) {
                 return false;
             }
         }
 
         // Ignore join controls during inspection only. Keep them in the displayed text.
-        $text = str_replace(["\u{200c}", "\u{200d}"], '', $text);
+        $unjoined = str_replace(["\u{200c}", "\u{200d}"], '', $text);
 
         // Require a visible base, discounting Hangul fillers and Braille blank.
         // As in the generator, allow word suffixes but keep reserved names
         // and compound placeholders recognizable even without a word boundary.
-        return preg_match('/(?![\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}])[\p{L}\p{N}\p{P}\p{S}]/u', $text) === 1
-            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $text) === 0
-            && preg_match('/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/iu', $text) === 0;
+        $colonToken = '/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/iu';
+
+        return preg_match('/(?![\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}])[\p{L}\p{N}\p{P}\p{S}]/u', $unjoined) === 1
+            && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $unjoined) === 0
+            && preg_match($colonToken, $unjoined) === 0
+            && ($unjoined === $text || preg_match($colonToken, $text) === 0);
     }
 
     private static function id(#[SensitiveParameter] InvalidReason|string $reason): string

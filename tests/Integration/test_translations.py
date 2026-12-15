@@ -99,6 +99,8 @@ class TranslationTests(unittest.TestCase):
             ("cnp_invalid", "CNP:n :attr\u200dibute", "parameters"),
             ("cnp_invalid", "CNP:n :attribute :attribute", "parameters"),
             ("cnp_invalid", "CNP:n", "parameters"),
+            ("cnp.min_age", "{{ min_age }}:unknown", "parameters"),
+            ("cnp.min_age", "CNP\u200d:unknown {{ min_age }}", "parameters"),
             ("cnp.min_age", "CNP:n {{min_age}}", "parameters"),
             ("cnp.min_age", "CNP:n {{ min_age }} {{ min_age }}", "parameters"),
         ]:
