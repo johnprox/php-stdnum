@@ -9,9 +9,11 @@ declare(strict_types=1);
 use Illuminate\Container\Container;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Facade;
+use Illuminate\Support\Str;
 use Illuminate\Translation\FileLoader;
 use Illuminate\Translation\Translator;
 use Illuminate\Validation\Factory;
+use Illuminate\Validation\Validator;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Laravel\Resources\IdentifierResourceConfigurationException;
 use Stdnum\Laravel\Resources\IdentifierResourceException;
@@ -196,8 +198,8 @@ it('formats translated reason text with Laravel wildcard positions and attribute
         ->toBe('Custom 2');
 });
 
-it('prevents wildcard keys injecting :input into package messages and preserves trusted labels', function (string $key, string $rule): void {
-    $factory = genericLaravel();
+it('prevents wildcard keys injecting :input into package messages and preserves trusted labels', function (string $key, string $rule, string $locale): void {
+    $factory = genericLaravel($locale);
     (new CnpServiceProvider(Container::getInstance()))->boot();
     $data = ['rows' => [$key => 'synthetic-canary']];
     $rules = ['rows.*' => [match ($rule) {
@@ -208,15 +210,113 @@ it('prevents wildcard keys injecting :input into package messages and preserves 
     $errors = $factory->make($data, $rules)->errors();
     expect($errors->keys())->toBe(['rows.'.$key])
         ->and($errors->first())->not->toContain('synthetic-canary')
-        ->and($errors->first())->toContain('identifier');
+        ->and($errors->first())->toContain($locale === 'ro' ? 'identificator' : 'identifier');
     $trusted = $factory->make($data, $rules, [], ['rows.'.$key => 'account']);
     expect($trusted->errors()->first())->toContain('account');
-})->with([':input', ':Input', ':INPUT', 'a:input', 'a.:input*b'])->with([
+})->with([':input', ':Input', ':INPUT', 'a:input', 'a.:input*b', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'])->with([
     IdentifierRule::class,
     'generic string' => 'stdnum:ro.cnp',
     CnpRule::class,
     'dedicated string' => 'cnp',
-]);
+])->with(['en', 'ro']);
+
+it('protects defaults under successive Laravel attribute and input passes', function (string $key, string $locale): void {
+    $factory = genericLaravel($locale);
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    // Model only the historical passes involved. Use real wildcard expansion,
+    // display names, value lookup, validation, message selection and replacers.
+    $factory->resolver(static fn (...$args) => new class (...$args) extends Validator {
+        public function makeReplacements($message, $attribute, $rule, $parameters): string
+        {
+            $label = $this->getDisplayableAttribute($attribute);
+            $message = str_replace(':attribute', $label, $message);
+            $message = str_replace(':ATTRIBUTE', Str::upper($label), $message);
+            $message = str_replace(':Attribute', Str::ucfirst($label), $message);
+            $message = $this->replaceInputPlaceholder($message, $attribute);
+            $name = Str::snake($rule);
+
+            return isset($this->replacers[$name])
+                ? $this->callReplacer($message, $attribute, $name, $parameters, $this)
+                : $message;
+        }
+    });
+
+    $data = ['rows' => [$key => 'synthetic-canary']];
+    $results = [];
+    foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+        $rules = ['rows.*' => [$rule]];
+        $validator = $factory->make($data, $rules);
+        // Positive control: an unprotected template discloses the synthetic value.
+        expect($validator->makeReplacements(':attribute', 'rows.'.$key, '', []))->toContain('synthetic-canary');
+        $results[] = $validator->errors()->first();
+        $trusted = $factory->make($data, $rules, [], ['rows.*' => 'account:code']);
+        expect($trusted->errors()->first())->toContain('account:code');
+    }
+    expect($results)->each->not->toContain('synthetic-canary');
+})->with([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'])->with(['en', 'ro']);
+
+it('uses one translation context for object templates and their protected labels', function (): void {
+    $factory = genericLaravel('ro');
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    $data = ['rows' => [':input' => '?']];
+    $message = static fn ($rule, array $labels = []) => $factory->make($data, ['rows.*' => [$rule]], [], $labels)->errors()->first();
+    Container::setInstance(null);
+    $generic = IdentifierRule::for('ro.cnp');
+    $dedicated = new CnpRule();
+    expect($message($generic))->toBe('The identifier has an invalid format.')
+        ->and($message($dedicated))->toBe('The identifier is not a valid CNP.')
+        ->and($message($generic, ['rows.*' => 'account']))->toBe('The account has an invalid format.')
+        ->and($message($dedicated, ['rows.*' => 'account']))->toBe('The account is not a valid CNP.');
+
+    $containerTranslator = genericLaravel()->getTranslator();
+    $containerTranslator->addLines(['validation.resource_label' => 'account number'], 'en', 'stdnum');
+    expect($message($generic))->toBe('The account number has an invalid format.')
+        ->and($message($dedicated))->toBe('The account number is not a valid CNP.')
+        ->and($message('stdnum:ro.cnp'))->toBe('Câmpul identificator are un format incorect.')
+        ->and($message('cnp'))->toBe('Câmpul identificator trebuie să conțină un CNP valid.');
+
+    $containerTranslator->setLocale('ro');
+    $factory->getTranslator()->setLocale('en');
+    // Load the package group first. addLines alone would mark the whole group loaded.
+    $containerTranslator->load('stdnum', 'validation', 'ro');
+    $containerTranslator->addLines(['validation.cnp_invalid' => 'Verificați :attribute.'], 'ro', 'stdnum');
+    expect($message($generic))->toBe('Câmpul identificator are un format incorect.')
+        ->and($message($dedicated))->toBe('Verificați identificator.')
+        ->and($factory->getTranslator()->getLocale())->toBe('en')
+        ->and($containerTranslator->getLocale())->toBe('ro');
+});
+
+it('keeps :requirement literal in CNP attribute data while expanding the policy in the template', function (): void {
+    $factory = genericLaravel();
+    (new CnpServiceProvider(Container::getInstance()))->boot();
+    $rules = ['rows.*' => 'cnp:adult'];
+    $data = ['rows' => ['rows:requirement' => '?']];
+    $requirement = 'a valid CNP for someone aged at least 18';
+    expect($factory->make($data, $rules)->errors()->first())->toBe("The rows.rows:requirement must be $requirement.")
+        ->and($factory->make($data, $rules, [], ['rows.*' => 'label:requirement'])->errors()->first())
+        ->toBe("The label:requirement must be $requirement.")
+        ->and($factory->make(['rows' => ['rows:requirement' => 42]], $rules)->errors()->first())
+        ->toBe('The rows.rows:requirement must be a string.');
+
+    $factory->getTranslator()->addLines(['validation.cnp_summary' => ':requirement / :Attribute / :position'], 'en', 'stdnum');
+    $indexed = ['rows' => ['?']];
+    expect($factory->make($indexed, $rules)->errors()->first())->toBe("$requirement / Rows.0 / 1")
+        ->and($factory->make($indexed, $rules, ['rows.*.cnp' => 'App :attribute / :requirement / :input'])->errors()->first())
+        ->toBe("App rows.0 / $requirement / ?");
+});
+
+it('substitutes Resource attribute cases once using the translated label', function (): void {
+    $translator = genericLaravel('ro')->getTranslator();
+    $translator->addLines([
+        'validation.invalid_type' => ':Attribute / :attribute / :ATTRIBUTE',
+        'validation.invalid_context' => ':ATTRIBUTE',
+        'validation.resource_label' => 'înregistrare :attribute',
+    ], 'ro', 'stdnum');
+    expect((new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage())
+        ->toBe('Înregistrare :attribute / înregistrare :attribute / ÎNREGISTRARE :ATTRIBUTE')
+        ->and((new IdentifierResourceConfigurationException('invalid_context', 'ro.cnp'))->getMessage())
+        ->toBe('ÎNREGISTRARE :ATTRIBUTE');
+});
 
 it('uses the localized wildcard label in every attribute case and leaves ordinary field labels alone', function (): void {
     $factory = genericLaravel('ro');

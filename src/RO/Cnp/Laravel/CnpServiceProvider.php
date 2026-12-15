@@ -68,20 +68,26 @@ final class CnpServiceProvider extends ServiceProvider
             $failure = $outcomes[$validator] ?? null;
             unset($outcomes[$validator]);
             $translator = $validator->getTranslator();
-            if ($message === self::DEFAULT_MESSAGE) {
-                $text = match ($failure) {
+            $packageMessage = $message === self::DEFAULT_MESSAGE;
+            if ($packageMessage) {
+                $message = match ($failure) {
                     InputRejection::TooLarge->value => Messages::text('ro.cnp', $failure, $translator),
                     'string' => Messages::cnp('string', $translator),
                     default => Messages::cnp('summary', $translator),
                 };
-                $text = Messages::protectAttribute($text, $attribute, $validator);
-                $message = $validator->makeReplacements($text, $attribute, '', []);
             }
-            if (!str_contains($message, ':requirement')) {
+            // Expand the policy in the package template before inserting any
+            // labels or request keys. Laravel already formatted custom messages.
+            if (str_contains($message, ':requirement')) {
+                $message = str_replace(':requirement', self::ruleFromTags($parameters)->localizedRequirement($translator), $message);
+            }
+            if (!$packageMessage) {
                 return $message;
             }
 
-            return str_replace(':requirement', self::ruleFromTags($parameters)->localizedRequirement($translator), $message);
+            $text = Messages::protectAttribute($message, $attribute, $validator, $translator);
+
+            return $validator->makeReplacements($text, $attribute, '', []);
         });
     }
 

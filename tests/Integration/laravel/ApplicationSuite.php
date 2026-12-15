@@ -708,17 +708,25 @@ final class ApplicationSuite extends TestCase
         $app = identifierTestApp();
         try {
             $factory = $app->make('validator');
-            $app->setLocale('ro');
-            foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
-                $data = ['rows' => [':input' => 'synthetic-canary']];
-                $rules = ['rows.*' => [$rule]];
-                $errors = $factory->make($data, $rules)->errors();
-                self::assertSame(['rows.:input'], $errors->keys());
-                self::assertStringContainsString('identificator', $errors->first());
-                self::assertStringNotContainsString('synthetic-canary', $errors->first());
-                $labels = ['rows.*' => 'cod'];
-                self::assertStringContainsString('cod', $factory->make($data, $rules, [], $labels)->errors()->first());
+            foreach (['en' => 'identifier', 'ro' => 'identificator'] as $locale => $label) {
+                $app->setLocale($locale);
+                foreach ([IdentifierRule::for('ro.cnp'), 'stdnum:ro.cnp', new CnpRule(), 'cnp'] as $rule) {
+                    $rules = ['rows.*' => [$rule]];
+                    foreach ([':input', ':ATTRIBUTEinput:', ':Attributeinput:', ':Attributenput:i'] as $key) {
+                        $data = ['rows' => [$key => 'synthetic-canary']];
+                        $errors = $factory->make($data, $rules)->errors();
+                        self::assertSame(['rows.'.$key], $errors->keys());
+                        self::assertStringContainsString($label, $errors->first());
+                        self::assertStringNotContainsString('synthetic-canary', $errors->first());
+                        $labels = ['rows.*' => 'cod'];
+                        self::assertStringContainsString('cod', $factory->make($data, $rules, [], $labels)->errors()->first());
+                    }
+                }
             }
+            $data = ['rows' => [':requirement' => '?']];
+            self::assertSame('Câmpul rows.:requirement trebuie să conțină un CNP valid.', $factory->make($data, ['rows.*' => 'cnp'])->errors()->first());
+            $app['translator']->addLines(['validation.invalid_type' => ':Attribute (:ATTRIBUTE)'], 'ro', 'stdnum');
+            self::assertSame('Identificator (IDENTIFICATOR)', (new IdentifierResourceException('invalid_type', 'ro.cnp'))->getMessage());
         } finally {
             removeIdentifierTestApp($app, $this);
         }

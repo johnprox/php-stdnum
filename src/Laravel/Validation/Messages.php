@@ -34,27 +34,42 @@ final class Messages
     /** @internal Resources have no validator to provide a display name. */
     public static function resource(string $id, string $reason): string
     {
-        $text = self::text($id, $reason);
-
-        return str_contains($text, ':attribute')
-            ? str_replace(':attribute', self::lookup(['resource_label'], 'resource_label'), $text)
-            : $text;
+        return self::withLabel(self::text($id, $reason));
     }
 
     /**
-     * @internal Laravel replaces :attribute before :input. A request key
-     * containing the second placeholder can therefore disclose the field value.
-     * Keep safe application labels, explicit :input and native replacements.
+     * @internal Older Laravel releases replace :attribute, :ATTRIBUTE and
+     * :Attribute in successive passes. A later pass can construct :input
+     * even if the display name had no such token. Use the same translator
+     * as the template (container for objects, validator for string rules).
      */
-    public static function protectAttribute(#[\SensitiveParameter] string $text, #[\SensitiveParameter] string $attribute, #[\SensitiveParameter] ?Validator $validator): string
+    public static function protectAttribute(#[\SensitiveParameter] string $text, #[\SensitiveParameter] string $attribute, #[\SensitiveParameter] ?Validator $validator, #[\SensitiveParameter] ?Translator $translator = null): string
     {
-        // The display name, unlike the raw key, may already have lost
-        // whitespace during Laravel's normalization of decoded dotted keys.
-        if ($validator === null || !str_contains($attribute, ':') || stripos($validator->getDisplayableAttribute($attribute), ':input') === false) {
+        if ($validator === null || !str_contains($attribute, ':')) {
             return $text;
         }
 
-        $label = self::lookup(['resource_label'], 'resource_label', $validator->getTranslator());
+        // The display name, unlike the raw key, may already have lost
+        // whitespace during Laravel's normalization of decoded dotted keys.
+        $display = $validator->getDisplayableAttribute($attribute);
+        if (stripos($display, ':input') === false && !str_contains($display, ':ATTRIBUTE') && !str_contains($display, ':Attribute')) {
+            return $text;
+        }
+
+        return self::withLabel($text, $translator);
+    }
+
+    private static function withLabel(#[\SensitiveParameter] string $text, #[\SensitiveParameter] ?Translator $translator = null): string
+    {
+        $caseVariants = str_contains($text, ':ATTRIBUTE') || str_contains($text, ':Attribute');
+        if (!$caseVariants && !str_contains($text, ':attribute')) {
+            return $text;
+        }
+
+        $label = self::lookup(['resource_label'], 'resource_label', $translator);
+        if (!$caseVariants) {
+            return str_replace(':attribute', $label, $text);
+        }
 
         return strtr($text, [':attribute' => $label, ':ATTRIBUTE' => Str::upper($label), ':Attribute' => Str::ucfirst($label)]);
     }

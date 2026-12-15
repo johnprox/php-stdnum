@@ -38,7 +38,7 @@ Laravel's `required`, `nullable` and `sometimes` rules determine presence. The p
 
 ## Messages and reasons
 
-`IdentifierRule::for('ro.cnp')->failureCode($value)` yields null, the native reason token, `invalid_type` or `wrong_identifier_type`. Codes, including `input_too_large` and `unsupported_identifier_class`, are independent of locale. Default messages omit submitted values and decoded data. Laravel then applies its standard placeholders, including in the attribute name, so a request key containing `:input` is replaced by the submitted value, as in Laravel's own messages.
+`IdentifierRule::for('ro.cnp')->failureCode($value)` yields null, the native reason token, `invalid_type` or `wrong_identifier_type`. Codes, including `input_too_large` and `unsupported_identifier_class`, are independent of locale. Package defaults omit submitted values and decoded data. Older Laravel versions can expand a wildcard key into an input placeholder over several replacement passes. When a colon-bearing field's display name contains `:input` in any case, `:ATTRIBUTE` or `:Attribute`, the package uses its translated neutral label. Other colons are allowed. Use trusted wildcard labels and keep the framework patched.
 
 The English and Romanian catalogues use the `stdnum` namespace. For a type-specific override, put `stdnum::validation.types.ro.cnp.invalid_checksum` in the application's vendor catalogue. Reason fallback uses `stdnum::validation.invalid_checksum`, then `stdnum::validation.invalid_identifier`. Overrides belong in `lang/vendor/stdnum/<locale>/validation.php`. The loader accepts a fully nested array or a single fully dotted key. With a nested array, give `ro` and `cnp` separate keys.
 
@@ -50,7 +50,7 @@ return [
 
 The equivalent flat entry is `'types.ro.cnp.invalid_checksum' => 'Check the control digit.'`.
 
-Laravel's inline, attribute and rule message overrides keep their usual precedence. Use the `IdentifierRule` class key for the object-rule message. The object rule also works without the provider using safe English fallback text. Package messages omit the submitted value. Laravel retains the request data and can expand an application-defined `:input` placeholder. Choose custom messages and request logging accordingly.
+Laravel's inline, attribute and rule message overrides keep their usual precedence. Use the `IdentifierRule` class key for the object-rule message. Object rules and Resources use the container translator when available. String rules use the validator's translator. Each uses the same translation context for package text and the neutral label, with bundled English as a last resort. Laravel can expand application-defined `:input` placeholders and retains request data. Review custom text and logging separately. Avoid serializing validators or whole error bags.
 
 ## Manual registration and existing CNP applications
 
@@ -82,7 +82,7 @@ use Stdnum\RO\Cnp\Laravel\CnpRule;
 $rules = ['number' => ['required', new CnpRule(minAge: 21, now: $referenceTime)]];
 ```
 
-The dedicated object rule supplies English messages for ordinary failures. Oversized input uses the package translation for the active locale, with an English fallback when the translator is unavailable. Override the field's rule-class message in Laravel, for example `'number.'.CnpRule::class => '…'`. The string rule supports an inline `number.cnp` message, `validation.custom.number.cnp` or `validation.cnp`. Its optional `:requirement` placeholder expands to English text describing the current tags. Supply a complete translated message when localizing this rule.
+Both CNP rules have English and Romanian defaults. Override the object rule with a class key such as `'number.'.CnpRule::class => '…'`. The string rule supports an inline `number.cnp` message, `validation.custom.number.cnp` or `validation.cnp`. Its optional `:requirement` expands to a localized description of the current tags. The package expands this token in its own summary template before Laravel inserts the field name. Laravel supplies application messages to the replacer after native interpolation, so use a trusted label there too.
 
 ## Eloquent identifier attributes
 

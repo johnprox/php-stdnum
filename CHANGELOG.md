@@ -12,7 +12,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ### Fixed
 
 - Clarify validation refusals, Resource input errors and Romanian checksum wording. Applications can continue to override the original Symfony phrases. Without a catalogue, literal Form and CNP paths retain the original English text.
-- Protect package validation messages from Laravel expanding an input placeholder introduced by a wildcard field name. Use trusted field labels and review application-defined messages separately.
+- Use a neutral field label in Laravel validation defaults when a wildcard key could introduce `:input`, including through successive attribute substitutions. Application messages and framework error bags can still disclose submitted data.
 
 ## [0.2.1] - 2026-12-08
 
