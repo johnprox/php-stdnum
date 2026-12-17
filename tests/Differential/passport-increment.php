@@ -13,11 +13,13 @@ use Stdnum\Tests\Differential\CommonSet\Projection;
 use Stdnum\Tests\Differential\IncrementFakers;
 use Stdnum\Tests\Differential\IncrementPartition;
 use Stdnum\Tests\Differential\Runner;
+use Stdnum\Tests\Differential\SemanticIncrement;
 
 require_once __DIR__.'/Arm.php';
 require_once __DIR__.'/Runner.php';
 require_once __DIR__.'/IncrementPartition.php';
 require_once __DIR__.'/IncrementFakers.php';
+require_once __DIR__.'/SemanticIncrement.php';
 require_once __DIR__.'/CommonSet/Projection.php';
 set_error_handler(static function (int $level, string $message, string $file, int $line): never {
     throw new ErrorException($message, 0, $level, $file, $line);
@@ -158,7 +160,7 @@ if (isset($incrementStage)) {
 }
 
 if (! in_array($argc, [4, 5, 6], true) || getenv('STDNUM_VERIFY_WORKSPACE') === false) {
-    throw new RuntimeException('Usage under managed storage: passport-increment.php BASE_TREE HEAD_TREE NEW_SUMMARY_JSON [--unchanged-registry [--new-fakers=ID,...] | EXPECTED_NEW_IDS [EXPECTED_APPENDED_KINDS]]');
+    throw new RuntimeException('Usage under managed storage: passport-increment.php BASE_TREE HEAD_TREE NEW_SUMMARY_JSON [--unchanged-registry [--new-fakers=ID,... | --additive-semantics] | EXPECTED_NEW_IDS [EXPECTED_APPENDED_KINDS]]');
 }
 $base = new Arm($argv[1], 'base');
 $head = new Arm($argv[2], 'head');
@@ -190,7 +192,8 @@ if ($unchanged && str_starts_with($argv[5] ?? '', '--new-fakers=')) {
     }
 }
 $appendedKinds = ! $unchanged && $argc === 6 ? explode(',', $argv[5]) : [];
-if ($unchanged && $argc === 6 && $newFakerIds === []) {
+$semantic = $unchanged && ($argv[5] ?? null) === '--additive-semantics';
+if ($unchanged && $argc === 6 && $newFakerIds === [] && !$semantic) {
     throw new RuntimeException('Unexpected interface addition for the unchanged Registry.');
 }
 if ($old === [] || ($added === []) !== $unchanged || [...$before['kinds'], ...$appendedKinds] !== $after['kinds']) {
@@ -198,7 +201,12 @@ if ($old === [] || ($added === []) !== $unchanged || [...$before['kinds'], ...$a
 }
 foreach ($old as $class) {
     $headMethods = $after['methods'][$class] ?? null;
-    $preserved = IncrementFakers::contractsMatch(
+    $preserved = $semantic ? SemanticIncrement::preserved(
+        $before['methods'][$class],
+        $before['interfaces'][$class],
+        $headMethods,
+        $after['interfaces'][$class] ?? null
+    ) : IncrementFakers::contractsMatch(
         $before['methods'][$class],
         $before['interfaces'][$class],
         $headMethods,
@@ -242,7 +250,11 @@ if ($unchanged) {
         flags: JSON_THROW_ON_ERROR
     )['rows'];
     $headMetadata = incrementCapture($head, 'faker_metadata');
-    $metadataMatches = static fn (): array => [IncrementFakers::metadataMatch(
+    $metadataMatches = static fn (): array => [$semantic ? SemanticIncrement::metadata(
+        incrementCapture($base, 'faker_metadata'),
+        $headMetadata,
+        $after
+    ) : IncrementFakers::metadataMatch(
         incrementCapture($base, 'faker_metadata'),
         $headMetadata,
         $before['entries'],
@@ -439,7 +451,7 @@ try {
         $controls['provenance'] = incrementControl($base, ['src/Registry/Provenance.php', "'id' => 'ir-passport-lexical-envelope',", "'id' => 'ir-passport-control',"], static fn (): array => incrementCapture($base, 'provenance'));
         $controls['provenance']['rows'] = count($provenance);
     }
-    $summary = ['passed' => true, 'php' => PHP_VERSION, 'php_binary' => PHP_BINARY, 'roots' => [$base->root, $head->root], 'registry_paths' => $paths,
+    $summary = ['passed' => true, 'additive_semantics' => $semantic, 'php' => PHP_VERSION, 'php_binary' => PHP_BINARY, 'roots' => [$base->root, $head->root], 'registry_paths' => $paths,
         'td3_root' => $base->root, 'baseline_native_fakers' => count($originalFakers), 'added_native_fakers' => $newFakerIds, 'added_faker_observations' => count($newFakerObservations),
         'baseline_types' => count($old), 'head_types' => count($after['entries']), 'added_classes' => $added,
         'public_methods' => array_sum(array_map('count', $before['methods'])), 'inputs' => count($corpus), 'surfaces' => $surfaces,

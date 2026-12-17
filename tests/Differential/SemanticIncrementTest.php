@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\SemanticExtractor;
+use Stdnum\Tests\Differential\SemanticIncrement;
+
+it('admits only additive field methods, interfaces and trailing optional generator arguments', function (): void {
+    $old = ['fake' => [17, 'static', false, [['seed', '?int', null, true, false, false, []]]], 'parse' => [17, 'self', false, []]];
+    $new = $old + ['getBirthDate' => [1, 'DateTimeImmutable', false, []]];
+    $new['fake'][3][] = ['minAge', '?int', null, true, false, false, []];
+    $check = static fn (array $candidate): bool => SemanticIncrement::preserved($old, [SemanticExtractor::class], $candidate, [SemanticExtractor::class, EncodesBirthDate::class]);
+    expect($check($new))->toBeTrue()
+        ->and(SemanticIncrement::preserved($old, [SemanticExtractor::class], $new, []))->toBeFalse()
+        ->and(SemanticIncrement::preserved($old, [], $new, ['Foreign']))->toBeFalse()
+        ->and($check($new + ['replace' => [1, 'void', false, []]]))->toBeFalse();
+    foreach ([[0, 0, 'renamed'], [1, 3, false], [1, 2, 1], [1, 5, true], [1, 4, true]] as [$index, $key, $value]) {
+        $changed = $new;
+        $changed['fake'][3][$index][$key] = $value;
+        expect($check($changed))->toBeFalse();
+    }
+    $new['parse'][3] = $new['fake'][3];
+    expect($check($new))->toBeFalse();
+});

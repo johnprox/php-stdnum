@@ -73,3 +73,5 @@ each intended registry addition.
 ```sh
 python3 tests/Differential/CommonSet/compare-scopes.py --base="$STDNUM_VERIFY_WORKSPACE/base" --head="$STDNUM_VERIFY_WORKSPACE/candidate" --inputs=tests/Differential/CommonSet/base-inputs.json --out="$STDNUM_VERIFY_WORKSPACE/scopes"
 ```
+
+For semantic additions to an unchanged registry, append `--unchanged-registry --additive-semantics` to the increment command. This explicit mode preserves every existing interface and method signature, permitting new field accessors, semantic interfaces and trailing nullable native generation options. Only extended generators may update their draw descriptions or move from a mandatory day draw to an optional explicit date. Review the exact additions and run the independent Faker sweep. The default comparison still requires identical contracts.
