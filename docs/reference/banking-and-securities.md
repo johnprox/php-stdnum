@@ -496,6 +496,15 @@ lookup or registration request occurs.
 
 `global.lei` · `Stdnum\Global\Lei`
 
+**Encoded fields.** `getPrefix(): string` reads the four leading characters.
+The [Regulatory Oversight Committee](https://www.leiroc.org/lei.htm) describes
+“The LEI Code” and “A four character prefix allocated uniquely to each Local
+Operating Unit (LOU) issuing LEIs.” The prefix may lack this meaning before
+30 November 2012. A later transfer can change the managing LOU.
+`hasModernLayout(): bool` checks the reserved 00 field and control range
+02–98 against the modern structure below. A match cannot establish an issue
+date or issuer. A mismatch leaves the existing compatibility checks intact.
+
 - **Global identifier, entity eligibility and Company purpose facet.** [ISO catalogue](https://www.iso.org/standard/78829.html),2020 edition 1/current confirmation 2026; title “Legal entity identifier (LEI)”; public scope covers financial-transaction legal entities and eligible business individuals. SOURCED purpose; never holder classification.
 
 - **Twenty uppercase ASCII characters, first 18 alphanumeric/final 2 decimal, no separators.** [ISO 2020 public preview](https://cdn.standards.iteh.ai/samples/78829/91dbf00ce17b4b4293a06e5e1312c6a8/ISO-17442-1-2020.pdf),§4, actual ISO17442-1:2020(E), first edition 2020-08; representation `18!c2!n`. SOURCED; lowercase/outer whitespace tolerance is library input policy.
