@@ -620,7 +620,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.isan` | `Stdnum\Global\Isan` | International Standard Audiovisual Number · ISAN | audiovisual_work | Faker, Semantics |
 | `global.isbn10` | `Stdnum\Global\Isbn10` | International Standard Book Number (ISBN-10) · ISBN-10 | product | Faker |
 | `global.isbn13` | `Stdnum\Global\Isbn13` | International Standard Book Number (ISBN-13) · ISBN-13 | product | Faker |
-| `global.isil` | `Stdnum\Global\Isil` | International Standard Identifier for Libraries and Related Organizations · ISIL | public_identity | Faker |
+| `global.isil` | `Stdnum\Global\Isil` | International Standard Identifier for Libraries and Related Organizations · ISIL | public_identity | Faker, Semantics |
 | `global.isin` | `Stdnum\Global\Isin` | International Securities Identification Number · ISIN | security | Faker, Semantics |
 | `global.ismn` | `Stdnum\Global\Ismn` | International Standard Music Number · ISMN | product | Faker |
 | `global.isni` | `Stdnum\Global\Isni` | International Standard Name Identifier · ISNI | public_identity | Faker |

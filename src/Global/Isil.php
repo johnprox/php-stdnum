@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -25,7 +26,7 @@ use Stringable;
 
 /** Library or related organization identifier (docs/reference/publications-and-products.md#global-isil-provenance). */
 #[GlobalNumberType(kind: Kind::PublicIdentity, name: 'International Standard Identifier for Libraries and Related Organizations', abbreviation: 'ISIL', id: 'global.isil')]
-final readonly class Isil implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Isil implements Detectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -103,6 +104,53 @@ final readonly class Isil implements Detectable, Fakeable, Formattable, JsonSeri
     public function compact(): string
     {
         return $this->value;
+    }
+
+    /** Canonical allocation prefix, including non-country prefixes. */
+    public function getPrefix(): string
+    {
+        return explode('-', $this->value, 2)[0];
+    }
+
+    /** Local case, punctuation and leading zeros are significant. */
+    public function getUnitIdentifier(): string
+    {
+        return explode('-', $this->value, 2)[1];
+    }
+
+    public function getKoreanOrganizationTypeCode(): ?string
+    {
+        $unit = $this->koreanUnit();
+
+        return $unit === null ? null : $unit[strlen($unit) === 6 ? 0 : 1];
+    }
+
+    public function getKoreanAreaCode(): ?string
+    {
+        $unit = $this->koreanUnit();
+        if ($unit === null) {
+            return null;
+        }
+
+        return strlen($unit) === 6 ? substr($unit, 1, 2) : substr($unit, 2, 3);
+    }
+
+    public function getKoreanSerialNumber(): ?string
+    {
+        $unit = $this->koreanUnit();
+
+        return $unit === null ? null : substr($unit, -3);
+    }
+
+    /** National Library of Korea short and extended unit layouts only. */
+    private function koreanUnit(): ?string
+    {
+        if (! str_starts_with($this->value, 'KR-')) {
+            return null;
+        }
+        $unit = $this->getUnitIdentifier();
+
+        return in_array(strlen($unit), [6, 14], true) && ctype_digit($unit) ? $unit : null;
     }
 
     public function format(#[\SensitiveParameter] IsilFormat $format = IsilFormat::Raw): string

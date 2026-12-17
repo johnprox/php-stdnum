@@ -106,6 +106,19 @@ The 128-byte bound applies to original input before decoding. Some names can enc
 
 Parse bare text or the uppercase display marker `ISIL `. The prefix is uppercased and every unit character, including letter case, is preserved. The ordinary envelope admits eleven unit positions and sixteen characters overall. The Korean national profile also admits fourteen decimal unit positions. The generator draws a serial from 001–999 for its extended Korean public-library area-011 profile. [ISIL scope, registration authority and Korean profile](publications-and-products.md#global-isil-provenance)
 
+```php
+use Stdnum\Global\Isil;
+
+$unit = Isil::parse('ISIL kr-011001');
+$unit->getPrefix();                    // KR
+$unit->getUnitIdentifier();            // 011001
+$unit->getKoreanOrganizationTypeCode(); // 0
+$unit->getKoreanAreaCode();            // 11
+$unit->getKoreanSerialNumber();        // 001
+```
+
+The three Korean fields return `null` outside the six- and fourteen-digit Korean layouts. Keep these codes as strings.
+
 ## Open Researcher and Contributor ID
 
 `global.orcid` identifies a researcher record. Parse the official grouped or URI representation and explicitly select `OrcidFormat::Uri` when you need the full URI.

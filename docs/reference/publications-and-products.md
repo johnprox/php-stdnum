@@ -584,6 +584,16 @@ standard; it does not supersede it. <a id="global-isil-provenance"></a>
 
 `global.isil` · `Stdnum\Global\Isil`
 
+**Encoded fields.** [ISO 15511:2019 §4.1][source-4] states “An ISIL shall consist of three components” and names “a prefix” and “a unit identifier”. `getPrefix(): string` returns the uppercase allocation prefix. `getUnitIdentifier(): string` preserves everything after the first hyphen, including local case, zeros and further hyphens. The prefix alone cannot establish that an agency assigned the unit.
+
+The [National Library of Korea](https://www.nl.go.kr/LI/contents/L10405020000.do) identifies its “8 characters ISIL code” and “16 characters ISIL code” and labels “Organization type”, “Area code” and “Serial number” in both. The following positions count only digits after `KR-`. All three methods return `null` for other prefixes and other unit shapes. These are raw codes. No local allocation, type or current address is verified.
+
+| Method | Six-digit unit | Fourteen-digit unit |
+| --- | --- | --- |
+| `getKoreanOrganizationTypeCode(): ?string` | 1 | 2 |
+| `getKoreanAreaCode(): ?string` | 2–3 | 3–5 |
+| `getKoreanSerialNumber(): ?string` | 4–6 | 12–14 |
+
 **PARTIAL.** ISO 15511 identifies a library, museum, archive, related organization or one of its units. The Danish registration authority appoints allocation agencies for country and non-country prefixes. A local code can distinguish two units within the same organization. ISNI identifies a public identity, and ISAN identifies an audiovisual work. This contract uses the PublicIdentity facet for the public organizational identifier. Local validation does not establish registration or continued operation. ISO confirmed the corrected 2019 fourth edition in 2024. [ISO 15511:2019](https://www.iso.org/standard/77849.html), [ISIL registration authority](https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies).
 
 - **Syntax and display.** **SOURCED.** ISO 15511:2019 §4.1 and HAEU specify the prefix, mandatory ASCII hyphen and nonempty unit. The allocation agency says “The hyphen-minus is a mandatory character in the ISIL string.” Two ASCII letters represent the country-prefix form. Registered non-country prefixes have one, three or four ASCII letters or digits. Standard units use ASCII letters, digits, slash, hyphen and colon. Accept the code alone or preceded by uppercase ISIL and one ASCII space as prescribed for display. Raw format omits the display label. Ordinary typography outside this repertoire fails. [ISO public preview §4.1][source-4], [HAEU non-country ISIL allocation agency](https://www.eui.eu/en/academic-units/historical-archives-of-the-european-union/services-for-users/haeu-non-national-isil-allocation-agency), [ISO 15511:2011 §§4.2–4.3][source-5].
