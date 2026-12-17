@@ -64,6 +64,8 @@ The native Faker uses the unextended electricity form. The BOE operating procedu
 
 `es.dni` · `Stdnum\ES\Dni`
 
+**Encoded fields.** [Spain’s tax identification guide, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf) distinguishes the two layouts. `getNiePrefix(): ?string` returns X, Y or Z on the NIE and `null` on the DNI. `getRegistrationDigits(): string` preserves the seven NIE digits or eight DNI digits including leading zeros. `getControlLetter(): string` reads the verified final letter. The numerical substitution used for NIE verification is not part of the registration digits. These fields do not establish nationality or residence.
+
 **Deterministic generation.**
 
 The formation sources were re-read for generation, independently of the existing
@@ -296,6 +298,8 @@ Further source material: [Interior control publication](https://www.interior.gob
 ## Spanish cadastral property reference
 
 `es.referencia_catastral` · `Stdnum\ES\ReferenciaCatastral`
+
+**Encoded fields.** For the DGC exchange type `rc`, `getParcelReference(): string` returns the complete fourteen-character parcel reference, `getPropertyCode(): string` the four digits identifying the property within it (`car`) and `getControlCharacters(): string` the last two characters as supplied in canonical case. Positional hyphens and Ñ survive. This split does not establish urban or rural class, reconstruct a location or verify the controls.
 
 Twenty-character DGC property reference with the four-digit cargo and both control positions.
 
@@ -531,6 +535,8 @@ no behavioral-parity claim or national checksum borrowed from an MRZ.
 ## Spanish Social Security number (NSS/NAF)
 
 `es.nss` · `Stdnum\ES\Nss`
+
+**Encoded fields.** [BOE Appendix 1](https://www.boe.es/boe/dias/2021/09/02/pdfs/BOE-A-2021-14423.pdf) defines the NSS/NAF groups. `getProvinceCode(): string`, `getAssignedNumber(): string` and `getCheckDigits(): string` read two, eight and two digits respectively, including leading zeros. Special codes such as 99 prevent a universal geographic reading. The methods do not date the affiliation or verify the final pair.
 
 Twelve ASCII digits, optionally slash-grouped as 2/8/2. All zeros are significant.
 

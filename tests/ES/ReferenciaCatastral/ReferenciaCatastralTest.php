@@ -34,3 +34,16 @@ it('preserves canonical ES ReferenciaCatastral text and masks every implicit dis
     $properties = array_values((array) ReferenciaCatastral::parse('0000000AB0000Z0000WX'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads DGC parcel, property and both control characters regardless of presentation', function (string $input, string $parcel, string $property, string $controls): void {
+    // DGC LDC type rc permits positional hyphens and multibyte control characters.
+    $ref = ReferenciaCatastral::parse($input);
+    expect($ref->getParcelReference())->toBe($parcel)
+        ->and($ref->getPropertyCode())->toBe($property)
+        ->and($ref->getControlCharacters())->toBe($controls)
+        ->and($ref->jsonSerialize())->toBe($parcel.$property.$controls);
+})->with([
+    ['12a4567 b-9cd0e 0003 ñ-', '12A4567B-9CD0E', '0003', 'Ñ-'],
+    ['01 023 z 045 00678 0912 Ññ', '01023Z04500678', '0912', 'ÑÑ'],
+    ['01A4567890BCDE1234--', '01A4567890BCDE', '1234', '--'],
+]);

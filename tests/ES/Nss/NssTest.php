@@ -31,3 +31,16 @@ it('preserves all twelve NSS digits and protects every disclosure surface', func
     $properties = array_values((array) Nss::parse('01/00000000/99'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads the BOE NSS fields without assigning region names or periods', function (string $input, string $province, string $assigned, string $control): void {
+    // BOE-A-2021-14423 Appendix 1, plus RED and special-series boundaries.
+    $nss = Nss::parse($input);
+    expect($nss->getProvinceCode())->toBe($province)
+        ->and($nss->getAssignedNumber())->toBe($assigned)
+        ->and($nss->getCheckDigits())->toBe($control)
+        ->and($nss->jsonSerialize())->toBe($province.$assigned.$control);
+})->with([
+    ['01/00001234/05', '01', '00001234', '05'],
+    ['991234567800', '99', '12345678', '00'],
+    ['58/90909090/43', '58', '90909090', '43'],
+]);

@@ -100,3 +100,18 @@ it('is registered as a dual-facet Person + Tax number (the DNI/NIE is the NIF)',
 it('classifies an out-of-alphabet DNI character before checking width', function (): void {
     expect(Dni::check('?'))->toBe(GenericInvalidReason::InvalidFormat);
 });
+
+it('keeps the NIE letter separate from its seven digits and the DNI eight', function (string $input, ?string $prefix, string $digits, string $control): void {
+    // Spain §II. The X series and leading DNI zero share the same control calculation.
+    $number = Dni::parse($input);
+    expect($number->getNiePrefix())->toBe($prefix)
+        ->and($number->getRegistrationDigits())->toBe($digits)
+        ->and($number->getControlLetter())->toBe($control)
+        ->and($number->jsonSerialize())->toBe($prefix.$digits.$control);
+})->with([
+    ['00000001-R', null, '00000001', 'R'],
+    ['70000001F', null, '70000001', 'F'],
+    ['x 0000001-r', 'X', '0000001', 'R'],
+    ['Y0000000Z', 'Y', '0000000', 'Z'],
+    ['z0000000-m', 'Z', '0000000', 'M'],
+]);

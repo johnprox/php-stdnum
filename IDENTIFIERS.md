@@ -204,11 +204,11 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker, Semantics |
 | `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker, Semantics |
 | `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker, Semantics |
-| `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker |
-| `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker |
+| `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker, Semantics |
+| `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker, Semantics |
 | `es.passport` | `Stdnum\ES\Passport` | Spanish passport number (qualified representation) · Passport | document, person | Faker |
 | `es.postal_code` | `Stdnum\ES\PostalCode` | Spanish postal code · Código postal · CP | postal_routing | Faker |
-| `es.referencia_catastral` | `Stdnum\ES\ReferenciaCatastral` | Spanish cadastral property reference · Referencia catastral · RC | object | Faker |
+| `es.referencia_catastral` | `Stdnum\ES\ReferenciaCatastral` | Spanish cadastral property reference · Referencia catastral · RC | object | Faker, Semantics |
 | `es.vat` | `Stdnum\ES\Vat` | Spanish VAT · Número de Identificación Fiscal · NIF | vat, company, person, tax | Faker |
 | `et.fin` | `Stdnum\ET\Fin` | Ethiopian Fayda Identification Number · FIN | person | — |
 | `et.postcode` | `Stdnum\ET\Postcode` | Ethiopian postcode | postal_routing | Faker |

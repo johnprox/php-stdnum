@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Spanish Social Security / affiliation number. See es.nss for historical scope and control limits. */
 #[NumberType(iso: Iso::ES, kind: Kind::Person, name: 'Spanish Social Security number', localName: 'Número de la Seguridad Social', abbreviation: 'NSS/NAF', id: 'es.nss')]
-final readonly class Nss implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nss implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,21 @@ final readonly class Nss implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('011%07d%02d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 99)));
+    }
+
+    public function getProvinceCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getAssignedNumber(): string
+    {
+        return substr($this->value(), 2, 8);
+    }
+
+    public function getCheckDigits(): string
+    {
+        return substr($this->value(), 10);
     }
 
     public function value(): string

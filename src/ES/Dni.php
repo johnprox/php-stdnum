@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\ES\Internal\DniControl;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -69,7 +70,7 @@ use Stringable;
     abbreviation: 'DNI',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Dni implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -197,6 +198,21 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, JsonSeria
     public static function corroboration(): array
     {
         return [Corroboration::Checksum];
+    }
+
+    public function getNiePrefix(): ?string
+    {
+        return ctype_digit($this->value[0]) ? null : $this->value[0];
+    }
+
+    public function getRegistrationDigits(): string
+    {
+        return substr($this->value, $this->getNiePrefix() === null ? 0 : 1, -1);
+    }
+
+    public function getControlLetter(): string
+    {
+        return $this->value[8];
     }
 
     public function value(): string
