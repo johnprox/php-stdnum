@@ -244,7 +244,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `gb.passport` | `Stdnum\GB\Passport` | British passport number (documented nine-digit generations) · Passport | document, person | Faker |
 | `gb.postcode` | `Stdnum\GB\Postcode` | United Kingdom postcode · Postcode | postal_routing | Faker |
 | `gb.sort_code` | `Stdnum\GB\SortCode` | UK domestic sort code | bank | Faker |
-| `gb.upn` | `Stdnum\GB\Upn` | Unique pupil number · UPN | person | Faker |
+| `gb.upn` | `Stdnum\GB\Upn` | Unique pupil number · UPN | person | Faker, Semantics |
 | `gb.utr` | `Stdnum\GB\Utr` | Unique Taxpayer Reference (structure only) · UTR | tax | Faker |
 | `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker, Semantics |
 | `gd.passport` | `Stdnum\GD\Passport` | Grenadian ordinary passport number · Passport | document, person | Faker |

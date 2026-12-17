@@ -487,6 +487,22 @@ The contract covers the six-position field evidenced in HMRC's historical RTI gu
 
 `gb.upn` · `Stdnum\GB\Upn`
 
+**Allocation fields.** The [DfE guide, Annex A and §6.1][source-1] says
+“The UPN is comprised of 13 characters” and distinguishes a temporary serial
+as “a two-digit serial number plus a letter”. `isTemporary(): bool` describes
+that spelling, without checking whether a replacement exists.
+
+| Method | Encoded field |
+| --- | --- |
+| `getCheckLetter(): string` | Initial control letter |
+| `getLocalAuthorityCode(): string` | Three authority digits |
+| `getEstablishmentNumber(): string` | Four digits within that authority |
+| `getAllocationYearSuffix(): string` | Last two digits of the calendar year in which the academic year of allocation began |
+| `getSerialNumber(): string` | Three characters, including the letter on a temporary UPN |
+
+For example, `Upn::parse('G00100090000H')->getSerialNumber()` returns
+`'00H'`. No century, birth year, pupil identity or current school follows.
+
 **PARTIAL.** In England, schools and local authorities assign the UPN on entry to state-funded schooling. DfE calls it a “13-character code that identifies each pupil”. Welsh school UPNs transfer into the English system. The guide gives separate procedures for Scottish and Northern Irish pupils. The UK country scope covers the documented English and Welsh UPN. It does not establish a common UK pupil register. The ULN is a separate learner number. [DfE UPN publication](https://www.gov.uk/government/publications/unique-pupil-numbers), [UPN guide §§1, 6.7 and Annex A][source-1], [DfE data-item definitions](https://www.gov.uk/guidance/alternative-provision-ap-census/data-items).
 
 - **Permanent and temporary spellings.** **SOURCED.** The first position is an uppercase check letter. The remaining groups are the three-digit local authority, four-digit departmental establishment, two-digit academic year and three-position school serial. Retain zeros. Permanent serials are decimal. Temporary serials end in a letter from the same 23-letter alphabet. The compact ASCII spelling is the DfE exchange form. Lowercase or punctuated transcriptions fail. The four digits for the establishment alone cannot identify a pupil. [DfE guide §6.1 and Annex A][source-1].
