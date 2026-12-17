@@ -485,9 +485,9 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sd.postcode` | `Stdnum\SD\Postcode` | Sudanese postcode · Postcode | postal_routing | Faker |
 | `se.orgnr` | `Stdnum\SE\Orgnr` | Swedish organisation number · organisationsnummer · org.nr. | company | Faker, Semantics |
 | `se.passport` | `Stdnum\SE\Passport` | Swedish passport number (qualified representation) · Passport | document, person | Faker |
-| `se.personnummer` | `Stdnum\SE\Personnummer` | Personnummer · personnummer · PIN | person, tax | Faker |
+| `se.personnummer` | `Stdnum\SE\Personnummer` | Personnummer · personnummer · PIN | person, tax | Faker, Semantics |
 | `se.postnummer` | `Stdnum\SE\Postnummer` | Swedish postal code · Postnummer · Postnr | postal_routing | Faker |
-| `se.samordningsnummer` | `Stdnum\SE\Samordningsnummer` | Samordningsnummer · samordningsnummer · coordination number | person, tax | Faker |
+| `se.samordningsnummer` | `Stdnum\SE\Samordningsnummer` | Samordningsnummer · samordningsnummer · coordination number | person, tax | Faker, Semantics |
 | `se.vat` | `Stdnum\SE\Vat` | Swedish VAT · momsregistreringsnummer · Momsnr | vat | Faker |
 | `sg.fin` | `Stdnum\SG\Fin` | Singapore Foreign Identification Number · FIN | person, tax | — |
 | `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | — |

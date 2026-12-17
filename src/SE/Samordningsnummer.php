@@ -15,6 +15,7 @@ use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -22,6 +23,7 @@ use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\SE\Internal\SamordningsnummerFaker;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -113,7 +115,7 @@ use Stringable;
     abbreviation: 'coordination number',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Samordningsnummer implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -312,6 +314,32 @@ final readonly class Samordningsnummer implements BranchCorroborated, TemporalDe
     public static function corroboration(): array
     {
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    }
+
+    /** YYYYMMDD with the day offset removed. Zero fields and impossible days survive. */
+    public function getDateCode(): string
+    {
+        return substr($this->value, 0, 6).sprintf('%02d', (int) substr($this->value, 6, 2) - 60);
+    }
+
+    /** A calendar reading only. Never normalize an administrative day into another month. */
+    public function getResolvedDate(): ?DateTimeImmutable
+    {
+        $code = $this->getDateCode();
+        if (! self::isCalendarDate((int) substr($code, 0, 4), (int) substr($code, 4, 2), (int) substr($code, 6, 2))) {
+            return null;
+        }
+
+        return new DateTimeImmutable($code.' UTC');
+    }
+
+    public function getSex(): ?EncodedSex
+    {
+        if (substr($this->value, 8, 3) === '000') {
+            return null;
+        }
+
+        return (int) $this->value[10] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function value(): string
