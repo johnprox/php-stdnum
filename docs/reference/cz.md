@@ -15,6 +15,13 @@
 
 `cz.rc` · `Stdnum\CZ\Rc`
 
+**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
+at midnight UTC within the supported width-based interpretation, 1854–1953
+for nine digits and 1954–2053 for ten. The year stays fixed across reference
+changes. `getSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+These readings include RČ+ offsets 20 and 70 and the admitted historical
+control exception. The separate EČP identifier remains outside scope.
+
 ### Validation rules
 
 - Whitespace and the slash separator (written `YYMMDD/SSS(S)`) are stripped; no other separator is accepted. **No separate grade**.

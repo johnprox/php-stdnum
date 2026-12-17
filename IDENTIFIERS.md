@@ -162,7 +162,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cz.ico` | `Stdnum\CZ\Ico` | Czech identification number · identifikační číslo osoby · IČO | company | Faker, Semantics |
 | `cz.passport` | `Stdnum\CZ\Passport` | Czech passport number (qualified central/regional representation) · Passport | document, person | Faker |
 | `cz.psc` | `Stdnum\CZ\Psc` | Czech postal routing code · Poštovní směrovací číslo · PSČ | postal_routing | Faker |
-| `cz.rc` | `Stdnum\CZ\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker |
+| `cz.rc` | `Stdnum\CZ\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics |
 | `cz.vat` | `Stdnum\CZ\Vat` | Czech VAT · Daňové identifikační číslo · DIČ | vat, company, person, tax | Faker |
 | `de.id_nr` | `Stdnum\DE\IdNr` | Steuer-Identifikationsnummer · Steuerliche Identifikationsnummer · IdNr | person, tax | Faker |
 | `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker |
@@ -502,7 +502,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sk.ico` | `Stdnum\SK\Ico` | Slovak organization identification number · Identifikačné číslo organizácie · IČO | company, person | Faker |
 | `sk.passport` | `Stdnum\SK\Passport` | Slovak passport number (qualified historical B representation) · Passport | document, person | Faker |
 | `sk.psc` | `Stdnum\SK\Psc` | Slovak postal routing code · Poštové smerovacie číslo · PSČ | postal_routing | Faker |
-| `sk.rc` | `Stdnum\SK\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker |
+| `sk.rc` | `Stdnum\SK\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics |
 | `sk.vat` | `Stdnum\SK\Vat` | Slovak VAT · Identifikačné číslo pre daň z pridanej hodnoty · IČ DPH | vat, company, person | Faker |
 | `sm.coe` | `Stdnum\SM\Coe` | San Marino economic operator code · Codice operatore economico · COE | tax, company, person | Faker |
 | `sm.passport` | `Stdnum\SM\Passport` | San Marino passport number (qualified 2014 ordinary lexical representation) · Passport | document, person | Faker |

@@ -15,6 +15,13 @@
 
 `sk.rc` · `Stdnum\SK\Rc`
 
+**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
+at midnight UTC within the supported width-based interpretation, 1854–1953
+for nine digits and 1954–2053 for ten. The year stays fixed across reference
+changes. `getSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+Only the +50 female offset applies. A ten-digit number beginning in 54
+continues to read as 1954 even under a 2054 reference.
+
 9/10 digits,historical width/century,female month+50,nonfuture calendar;ten-digit strict divisibility 11 only.
 
 **Generation.** Complete dates 1854..2053;female month+50;nine digits through 1953,ten from 1954 with divisibility 11.
