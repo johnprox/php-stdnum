@@ -93,7 +93,8 @@ validator:
 - **[Standardní kontrola Rodného čísla a Evidenčního čísla pojištěnce][source-1], ČSSZ, retrieved 2026-11-06.** SOURCED (published administration check; no new grade for existing residuals). The named RČ/EČP check describes the width/YY53–54 century interpretation, the nine-digit 000 refusal, and EČP's day+40. Used for exact parser representation and distinguishing the neighbouring identifier.
 
 The public signature is `fake(?DateTimeImmutable $birthDate = null,
-?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static`.
+?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null,
+?int $minAge = null, ?int $maxAge = null): static`.
 `sex` is exactly `male` or `female`, or randomly drawn if null. An explicit civil
 date preserves its written calendar date; unsupported or future dates, invalid
 sex and out-of-range clocks fail with `InvalidArgumentException` before RNG

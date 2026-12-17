@@ -77,9 +77,10 @@ continues to read as 1954 even under a 2054 reference.
 ?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` generates the exact
 birth-date domain `1854-01-01..2053-12-31`, clipped at `now`. An explicit date
 keeps its civil day, discarding its time and zone. `sex` accepts exactly `male`
-or `female`; null draws either. No age, allocation, serial, Czech overflow or
-exceptional-control option exists. A default date is drawn directly from the
-finite representable domain, with no retry loop.
+or `female`. With null the generator draws either. Supplied age bounds narrow
+the date draw. An explicit birth date takes precedence after the bounds are
+validated. The generator offers no allocation, serial, Czech overflow or
+exceptional-control option. It draws directly from the supported dates without retries.
 
 The [official Act 301/1995 text, version effective from 2024-07-15][source-2],
 retrieved again 2026-11-06, names the identifier in §2: «Rodné číslo sa tvorí z

@@ -2651,7 +2651,7 @@
             ],
             "control_applicability": "CONDITIONAL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set. Age bounds restrict the date draw to completed years. When either bound is supplied, the missing minimum defaults to 0 or the missing maximum to 100. An explicit date takes precedence after range validation.",
             "limitations": [
                 "No overflow, exceptional remainder10, IČO or leading6 VČP generation. Date range is a library subset."
             ],
@@ -10755,7 +10755,7 @@
             ],
             "control_applicability": "CONDITIONAL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit;one sex draw unless explicit;finite suffix candidate selection and one draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set. Age bounds restrict the date draw to completed years. When either bound is supplied, the missing minimum defaults to 0 or the missing maximum to 100. An explicit date takes precedence after range validation.",
             "limitations": [
                 "No Czech overflow/exceptional-control branch. Date interval is library subset."
             ],
