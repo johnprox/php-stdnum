@@ -17,6 +17,21 @@
 
 `be.bis` · `Stdnum\BE\Bis`
 
+**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` returns the complete
+20xx birth reading only for the +20 and +40 bands. It withholds ambiguous
+pre-2000 years, unknown month or day, exhaustion tails and creation dates.
+`getBirthYearSuffix(): ?string` returns YY except on the creation branch or
+where a zero year and unknown month may signal an unknown year.
+`getSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
+`getCreationDate(): ?DateTimeImmutable` reads only the +60 branch under
+either control convention. Both dates use midnight UTC.
+
+The [Royal Decree of 8 February 1991, arts. 1–5/1](https://www.ejustice.just.fgov.be/eli/arrete/1991/02/08/1991022467/justel)
+distinguishes “geboortedatum” from “aanmaakdatum”. Article 5's incomplete
+month markers are 20 or 40 even when the last date digit advances. Readings
+describe the original encoding. A subsequent correction to the register can
+leave that encoding unchanged (art. 9).
+
 11 digits in the BIS month+20/+40 scope, two-digit 97 complement, date/partial-date and century policies.
 
 **Generation.** Complete dates 1900..2099; known-sex month+40; male odd 001..999/female even 000..998 counter; century-specific97 complement.
@@ -143,6 +158,21 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 ## Rijksregisternummer (RRN)
 
 `be.rrn` · `Stdnum\BE\Rrn`
+
+**Encoded fields.** `getBirthDateCandidates(): array` lists complete
+`DateTimeImmutable` readings newest first at midnight UTC. The prefixed
+control yields one 20xx date. The earlier series yields both 19xx and
+18xx. Incomplete dates yield an empty list. `getBirthDate(): ?DateTimeImmutable`
+returns only a unique reading. Even a synthetic 19xx input loses its century.
+`getBirthYearSuffix(): ?string` returns YY, withholding a zero year with
+zero month because the year can be unknown. Never read an overflow digit
+as a day. `getSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
+
+[TI000, pp. 1, 3–4](https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf)
+identifies the Rijksregisternummer and states “Voor de dossiers 18xx en 19xx
+wordt het controlegetal uit dezelfde reeks getrokken.” See also the
+[Royal Decree of 3 April 1984, arts. 1–5](https://www.ejustice.just.fgov.be/eli/arrete/1984/04/03/1984021129/justel)
+for parity, incomplete dates and counter exhaustion.
 
 11 digits in ordinary RRN month 00..12 scope,97 complement, partial-date and century policies.
 

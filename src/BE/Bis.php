@@ -15,12 +15,15 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\BE\Internal\BisFaker;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BelgianNationalNumber;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
@@ -128,7 +131,7 @@ use Stringable;
     localName: 'BIS-nummer / Numéro BIS',
     abbreviation: 'BIS',
 )]
-final readonly class Bis implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -332,6 +335,47 @@ final readonly class Bis implements BranchCorroborated, TemporalDetectable, Form
     public function corroborations(): array
     {
         return $this->branchCorroborations;
+    }
+
+    /** The counter carries sex only in the +40 month band. */
+    public function getSex(): ?EncodedSex
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field < 40 || $field > 52) {
+            return null;
+        }
+
+        return (int) $this->value[8] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    public function getBirthYearSuffix(): ?string
+    {
+        $field = (int) substr($this->value, 2, 2);
+        $year = substr($this->value, 0, 2);
+
+        return $field >= 61 || ($year === '00' && $field % 20 === 0) ? null : $year;
+    }
+
+    /** Only the complete 20xx birth-date branch. */
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field >= 61 || $field % 20 === 0 || BelgianNationalNumber::resolveCentury($this->value) !== 2000) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate(2000 + (int) substr($this->value, 0, 2), $field % 20, (int) substr($this->value, 4, 2));
+    }
+
+    /** Article 5/1 permits either control convention for this separate date. */
+    public function getCreationDate(): ?DateTimeImmutable
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field < 61) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate(2000 + (int) substr($this->value, 0, 2), $field - 60, (int) substr($this->value, 4, 2));
     }
 
     public function value(): string
