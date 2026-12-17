@@ -17,6 +17,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -31,7 +32,7 @@ use Stringable;
  * @link https://einvoice.nrs.gov.ng/understanding-taxid
  */
 #[NumberType(iso: Iso::NG, kind: Kind::Tax, name: 'Nigerian harmonised Tax ID', abbreviation: 'Tax ID', additionalKinds: [Kind::Person, Kind::Company], id: 'ng.tax_id')]
-final readonly class TaxId implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class TaxId implements SemanticExtractor, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,31 @@ final readonly class TaxId implements Detectable, SensitiveIdentifier, Formattab
         }
 
         return $value;
+    }
+
+    public function getIssueYearSuffix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getSourceCode(): string
+    {
+        return $this->value()[2];
+    }
+
+    public function getStateCode(): string
+    {
+        return substr($this->value(), 3, 2);
+    }
+
+    public function getHashFragment(): string
+    {
+        return substr($this->value(), 5, 7);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[12];
     }
 
     public function compact(): string

@@ -404,7 +404,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ng.passport` | `Stdnum\NG\Passport` | Nigeria passport number (domestic receiving representation) · Passport | document, person | Faker |
 | `ng.postcode` | `Stdnum\NG\Postcode` | Nigerian conventional postcode · Postcode | postal_routing | Faker |
 | `ng.rc` | `Stdnum\NG\Rc` | Corporate Affairs Commission company registration number · RC | company | Faker |
-| `ng.tax_id` | `Stdnum\NG\TaxId` | Nigerian harmonised Tax ID · Tax ID | tax, person, company | — |
+| `ng.tax_id` | `Stdnum\NG\TaxId` | Nigerian harmonised Tax ID · Tax ID | tax, person, company | Semantics |
 | `ni.codigo_postal` | `Stdnum\NI\CodigoPostal` | Nicaraguan postal code · Código postal | postal_routing | Faker |
 | `nl.brin` | `Stdnum\NL\Brin` | Dutch educational institution code · Instellingscode · BRIN | public_identity | Faker |
 | `nl.bsn` | `Stdnum\NL\Bsn` | BSN · Burgerservicenummer | person, tax | Faker |
