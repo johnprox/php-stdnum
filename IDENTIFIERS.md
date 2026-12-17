@@ -158,7 +158,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cy.passport` | `Stdnum\CY\Passport` | Cypriot passport number (qualified representation) · Passport | document, person | Faker |
 | `cy.postal_code` | `Stdnum\CY\PostalCode` | Cyprus Post postcode · Ταχυδρομικός κώδικας | postal_routing | Faker |
 | `cy.vat` | `Stdnum\CY\Vat` | Cypriot VAT · Αριθμός Εγγραφής Φ.Π.Α. · ΦΠΑ | vat, person | Faker |
-| `cz.bank_account` | `Stdnum\CZ\BankAccount` | Czech domestic bank account number · Číslo účtu | bank | Faker |
+| `cz.bank_account` | `Stdnum\CZ\BankAccount` | Czech domestic bank account number · Číslo účtu | bank | Faker, Semantics |
 | `cz.ico` | `Stdnum\CZ\Ico` | Czech identification number · identifikační číslo osoby · IČO | company | Faker, Semantics |
 | `cz.passport` | `Stdnum\CZ\Passport` | Czech passport number (qualified central/regional representation) · Passport | document, person | Faker |
 | `cz.psc` | `Stdnum\CZ\Psc` | Czech postal routing code · Poštovní směrovací číslo · PSČ | postal_routing | Faker |
@@ -202,7 +202,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `eg.postcode` | `Stdnum\EG\Postcode` | Egyptian geographic postcode · الرقم البريدي | postal_routing | Faker |
 | `eg.tn` | `Stdnum\EG\Tn` | Egyptian tax registration number · رقم التسجيل الضريبي · TRN | tax, company, person, vat | Faker |
 | `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker |
-| `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker |
+| `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker, Semantics |
 | `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker |
 | `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker |
 | `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker |
@@ -416,7 +416,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `nl.vat` | `Stdnum\NL\Vat` | Dutch VAT · btw-identificatienummer · btw-id | vat | Faker |
 | `no.d_nummer` | `Stdnum\NO\DNummer` | Norwegian D-number (structure only) · D-nummer | person, tax | Faker, Semantics |
 | `no.fodselsnummer` | `Stdnum\NO\Fodselsnummer` | Norwegian national identity number (structure only) · fødselsnummer | person, tax | Faker, Semantics |
-| `no.kontonummer` | `Stdnum\NO\Kontonummer` | Norwegian domestic bank account number · Kontonummer | bank | Faker |
+| `no.kontonummer` | `Stdnum\NO\Kontonummer` | Norwegian domestic bank account number · Kontonummer | bank | Faker, Semantics |
 | `no.organisasjonsnummer` | `Stdnum\NO\Organisasjonsnummer` | Norwegian organisation number · organisasjonsnummer · org.nr. | company | Faker |
 | `no.passport` | `Stdnum\NO\Passport` | Norwegian passport number (qualified 2020 ordinary envelope) · Passport | document, person | Faker |
 | `no.postnummer` | `Stdnum\NO\Postnummer` | Norwegian postcode · Postnummer | postal_routing | Faker |
@@ -425,7 +425,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `np.postal_code` | `Stdnum\NP\PostalCode` | Nepalese postal code · पोष्टल कोड | postal_routing | Faker |
 | `nr.postcode` | `Stdnum\NR\Postcode` | Nauruan ordinary-mail postcode · Postcode | postal_routing | Faker |
 | `nu.postcode` | `Stdnum\NU\Postcode` | Niuean postcode · Postcode | postal_routing | Faker |
-| `nz.bank_account` | `Stdnum\NZ\BankAccount` | New Zealand domestic bank account number | bank | Faker |
+| `nz.bank_account` | `Stdnum\NZ\BankAccount` | New Zealand domestic bank account number | bank | Faker, Semantics |
 | `nz.ird` | `Stdnum\NZ\Ird` | New Zealand Inland Revenue number · IRD | tax, person, company | Faker |
 | `nz.passport` | `Stdnum\NZ\Passport` | New Zealand passport number (two-letter ordinary family) · Passport | document, person | Faker |
 | `nz.postcode` | `Stdnum\NZ\Postcode` | New Zealand postcode · Postcode | postal_routing | Faker |

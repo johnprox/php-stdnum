@@ -94,6 +94,20 @@ keep those concepts distinct.
 
 `no.kontonummer` · `Stdnum\NO\Kontonummer`
 
+**Domestic fields.** `getBankRegisterNumber(): string` returns the four bank digits,
+`getAccountSeries(): string` the two series digits and `getIndividualNumber(): string`
+the next four digits. Each retains leading zeros. `getCheckDigit(): ?string`
+returns the ordinary final digit, including `'0'`, or null for series `00`.
+[SEB Telepay §8.1][source-2] states “The verification described below does not
+apply to account groups 00”.
+
+`getSeriesType(): Stdnum\NO\AccountSeries` applies the [Bits v1.0][source-1]
+BBAN restrictions of 11 October 2024. The cases are `Settlement` for `00`,
+`Ordinary` for `01`–`89` and `Internal` for `90`–`99`.
+For example, `Kontonummer::parse('0193.90.06253')->getSeriesType()` returns
+`AccountSeries::Internal`. This describes the reserved series only.
+Neither the series nor the bank digits establish an account's actual use.
+
 **PARTIAL.** Bits AS's *Standard for Account Number in the Norwegian Banking Community*, v1.0, 11 October 2024, defines the domestic BBAN. The Bank facet covers domestic account numbers, including special series. The Norwegian IBAN contains the BBAN after its country and international control positions. [Bits AS, Standard for Account Number][source-1]
 
 - **Eleven decimal positions.** **SOURCED.** SEB's Telepay technical description §8.1.1 states “All account numbers are 11 digits long, including the control digit.” Bits v1.0 identifies a four-digit bank register number, two-digit series, four-digit individual field and one control. The dotted 4.2.5 and compact forms preserve all digits. Other punctuation and an IBAN prefix fail. The present profile leaves earlier non-BBAN payment references outside scope. [SEB Telepay, §8.1.1][source-2], [Bits v1.0][source-1].

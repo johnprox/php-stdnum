@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -37,7 +38,7 @@ use Stringable;
  * @see docs/reference/nz.md#nz-bank-account-provenance
  */
 #[NumberType(iso: Iso::NZ, kind: Kind::Bank, name: 'New Zealand domestic bank account number', id: 'nz.bank_account')]
-final readonly class BankAccount implements BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class BankAccount implements SemanticExtractor, BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -140,6 +141,26 @@ final readonly class BankAccount implements BranchCorroborated, Detectable, Fake
         }
 
         return $value;
+    }
+
+    public function getBankCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getBranchCode(): string
+    {
+        return substr($this->value(), 2, 4);
+    }
+
+    public function getAccountBase(): string
+    {
+        return substr($this->value(), 6, 8);
+    }
+
+    public function getAccountSuffix(): string
+    {
+        return substr($this->value(), 14, 4);
     }
 
     public function compact(): string

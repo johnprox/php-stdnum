@@ -307,6 +307,13 @@ The DGC describes the reference as “el identificador oficial y obligatorio de 
 
 `es.ccc` · `Stdnum\ES\Ccc`
 
+**Domestic fields.** `getInstitutionCode(): string`, `getOfficeCode(): string`,
+`getCheckDigits(): string` and `getAccountNumber(): string` preserve the 4/4/2/10
+digits in the order of Cuaderno 34-11, Annex 1 §1.1 below. The final field
+is the bank's “Número de Cuenta: (10 dígitos)”. In the worked example on
+p. 8, `Ccc::parse('0012 0345 03 0000067890')->getCheckDigits()` returns
+`'03'`. These national controls are distinct from the international IBAN pair.
+
 **PASS** for the standard twenty-digit CCC. Banks assign their own customer and office numbers. Banco de España assigns the credit institution code. The banking associations' Cuaderno 34-11 identifies the complete field as “El Código Cuenta Cliente (CCC) está formado por un conjunto de 20 dígitos numéricos”. Annex 1.2 specifies its two local controls. [Cuaderno 34-11, February 2008, Annex 1, pp. 7–8](https://www.caixabank.es/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/Reg34-11Febrero2008.pdf)
 
 - **Representation.** **SOURCED.** Four institution digits, four office digits, two control digits and ten account digits. ECBS illustrates 20 contiguous electronic digits and written groups of 4/4/2/10 with spaces. Its summary table also prints those groups with full stops. Each field retains all leading zeros. Mixed separators and other layouts fall outside these supported presentations. [ECBS TR201 v3.23, summary table and Spain pp. 137–138](https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/iban/download/TR201.pdf).

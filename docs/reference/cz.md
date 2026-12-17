@@ -253,6 +253,15 @@ Czech Registr osob open data for 1 October 2026 contains legacy IČOs that fail 
 
 `cz.bank_account` · `Stdnum\CZ\BankAccount`
 
+**Domestic fields.** `getAccountPrefix(): string` returns the six-digit padded prefix and
+`getMainAccountNumber(): string` the ten-digit padded main field.
+`getPaymentSystemCode(): string` returns the four-digit provider code.
+For example, `BankAccount::parse('27/0071')->getAccountPrefix()` returns `'000000'`.
+The same value results from an explicit zero prefix. The original printed width
+and presence of that prefix cannot be recovered. The fields follow ČNB Decree
+169/2011 arts. 3, 5 and 6 below, which define the national format and specify
+“The payment system code shall contain 4 digits”. No provider lookup is performed.
+
 **PARTIAL.** The Czech National Bank (ČNB) regulates the national client account number and assigns payment system codes to providers. Article 3 defines the national number as “a client account identifier (Article 5) and a payment system code (Article 6)”. Article 4 places the bank code before the client identifier in the separate 24-character IBAN. The domestic contract covers the account maintained by the provider, including its four-digit routing code. [ČNB Decree 169/2011, arts. 2–6 and Annex](https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf)
 
 - **Decimal fields and display.** **SOURCED.** Article 5 allows an optional prefix of up to six digits and a main field of two to ten digits containing at least two nonzero digits. Leading zeros on either client field have no numerical significance. Article 6 requires four payment-code digits. ECBS illustrates both `prefix-main/bank` and `main/bank`. Its electronic field order is prefix, main, bank. The library pads these three fields to 6+10+4 and joins them for canonical disclosure. It also accepts that fixed-width encoding. Padding preserves the bank code in full and gives one spelling to absent and all-zero prefixes. [ECBS TR201 v3.23, Czech Republic pp. 39–40](https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/iban/download/TR201.pdf).

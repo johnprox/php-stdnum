@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -36,7 +37,7 @@ use Stringable;
  * @see docs/reference/no.md#no-kontonummer-provenance
  */
 #[NumberType(iso: Iso::NO, kind: Kind::Bank, name: 'Norwegian domestic bank account number', localName: 'Kontonummer', id: 'no.kontonummer')]
-final readonly class Kontonummer implements BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Kontonummer implements SemanticExtractor, BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -143,6 +144,41 @@ final readonly class Kontonummer implements BranchCorroborated, Detectable, Fake
         }
 
         return $value;
+    }
+
+    public function getBankRegisterNumber(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function getAccountSeries(): string
+    {
+        return substr($this->value(), 4, 2);
+    }
+
+    /** Series reservation in the published BBAN layout. */
+    public function getSeriesType(): AccountSeries
+    {
+        $series = $this->getAccountSeries();
+
+        return match (true) {
+            $series === '00' => AccountSeries::Settlement,
+            $series >= '90' => AccountSeries::Internal,
+            default => AccountSeries::Ordinary,
+        };
+    }
+
+    public function getIndividualNumber(): string
+    {
+        return substr($this->value(), 6, 4);
+    }
+
+    /** The ordinary check is inapplicable to the settlement series. */
+    public function getCheckDigit(): ?string
+    {
+        $value = $this->value();
+
+        return self::usesChecksum($value) ? $value[10] : null;
     }
 
     public function compact(): string
