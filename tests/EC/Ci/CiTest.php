@@ -33,3 +33,18 @@ it('preserves the Ci field under explicit disclosure and redacts diagnostic surf
     $properties = array_values((array) Ci::parse('300000000-1'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads Ecuadorian NUI series and verifier without extending them to historical lengths', function (): void {
+    // Resolution 140 and INEC printed p. 12. Synthetic entries, no arithmetic filter.
+    $current = Ci::parse('010000045-6');
+    $historical = Ci::parse('010000045');
+    expect($current->getIssuancePrefix())->toBe('01')
+        ->and($current->getCheckDigit())->toBe('6')
+        ->and(Ci::parse('3000000000')->getIssuancePrefix())->toBe('30')
+        ->and(Ci::parse('5000000000')->getIssuancePrefix())->toBe('50')
+        ->and(Ci::parse('9999999999')->getIssuancePrefix())->toBe('99')
+        ->and($historical->getIssuancePrefix())->toBeNull()
+        ->and($historical->getCheckDigit())->toBeNull()
+        ->and(Ci::fake(seed: 42)->getIssuancePrefix())->toBe('30')
+        ->and(Ci::check('01000004-5'))->toBe(GenericInvalidReason::InvalidFormat);
+});

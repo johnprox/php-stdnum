@@ -188,10 +188,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `dz.code_postal` | `Stdnum\DZ\CodePostal` | Algerian postal code · Code postal | postal_routing | Faker |
 | `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker, Semantics |
 | `dz.passport` | `Stdnum\DZ\Passport` | Algerian ordinary passport number · Passport | document, person | Faker |
-| `ec.ci` | `Stdnum\EC\Ci` | Ecuadorian personal identity number · Número único de identificación · NUI | person | Faker |
+| `ec.ci` | `Stdnum\EC\Ci` | Ecuadorian personal identity number · Número único de identificación · NUI | person | Faker, Semantics |
 | `ec.codigo_postal` | `Stdnum\EC\CodigoPostal` | Ecuadorian postal code · Código postal | postal_routing | Faker |
 | `ec.passport` | `Stdnum\EC\Passport` | Ecuadorian ordinary passport number · Passport | document, person | Faker |
-| `ec.ruc` | `Stdnum\EC\Ruc` | Ecuadorian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker |
+| `ec.ruc` | `Stdnum\EC\Ruc` | Ecuadorian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker, Semantics |
 | `ee.isikukood` | `Stdnum\EE\Isikukood` | Isikukood · isikukood · IK | person, tax | Faker, Semantics |
 | `ee.passport` | `Stdnum\EE\Passport` | Estonian passport number (qualified representation) · Passport | document, person | Faker |
 | `ee.registrikood` | `Stdnum\EE\Registrikood` | Estonian organisation registration code · registrikood | company | Faker |

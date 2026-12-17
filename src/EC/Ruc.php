@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/ec.md#ec-ruc-provenance
  */
 #[NumberType(iso: Iso::EC, kind: Kind::Tax, name: 'Ecuadorian taxpayer registration number', localName: 'Registro Único de Contribuyentes', abbreviation: 'RUC', additionalKinds: [Kind::Person, Kind::Company], id: 'ec.ruc')]
-final readonly class Ruc implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ruc implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,11 @@ final readonly class Ruc implements Detectable, Fakeable, SensitiveIdentifier, F
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('179%d001', Fake::rng($seed)->nextInt(1_000_000, 9_999_999)));
+    }
+
+    public function getRegistrationPrefix(): string
+    {
+        return substr($this->value(), 0, 2);
     }
 
     public function value(): string
