@@ -240,7 +240,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `fr.vat` | `Stdnum\FR\Vat` | French VAT · numéro de TVA intracommunautaire · n° TVA | vat, company | Faker |
 | `gb.company_number` | `Stdnum\GB\CompanyNumber` | Companies House registration number (structure only) · CRN | company | Faker |
 | `gb.nhs` | `Stdnum\GB\Nhs` | NHS Number · NHS | person | Faker |
-| `gb.nino` | `Stdnum\GB\Nino` | National Insurance number · NINO | person, tax | Faker |
+| `gb.nino` | `Stdnum\GB\Nino` | National Insurance number · NINO | person, tax | Faker, Semantics |
 | `gb.passport` | `Stdnum\GB\Passport` | British passport number (documented nine-digit generations) · Passport | document, person | Faker |
 | `gb.postcode` | `Stdnum\GB\Postcode` | United Kingdom postcode · Postcode | postal_routing | Faker |
 | `gb.sort_code` | `Stdnum\GB\SortCode` | UK domestic sort code | bank | Faker |

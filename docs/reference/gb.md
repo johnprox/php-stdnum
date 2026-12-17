@@ -523,6 +523,8 @@ DfE requires a blind pupil number with limited educational disclosure and contro
 
 `gb.nino` · `Stdnum\GB\Nino`
 
+**Encoded fields.** `getPrefix(): string`, `getSerialNumber(): string` and `getSuffix(): string` return the two letters, six digits including leading zeros and final A–D in canonical case. [HMRC NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110) describes the suffix’s historical use for contribution cards. It does not establish contribution status. Prefixes such as PY and PZ alone cannot establish the reference’s administrative origin.
+
 2 permitted prefix letters, 6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.
 
 **Generation.** FixedAB prefix, inclusive 000000..999999, suffix A/B/C/D.
