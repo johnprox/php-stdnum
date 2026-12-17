@@ -12,6 +12,8 @@
 
 `ad.nrt` · `Stdnum\AD\Nrt`
 
+`getClassCode(): string` and `getControlLetter(): string` return the two uppercase letters described in §II of the jurisdiction submission. The class can be unlisted or ambiguous. In particular, E applies to both nonresident individuals and entities. Reading the control letter does not verify its calculation.
+
 A class letter, six decimal digits and a terminal letter. Accept the compact field and documented hyphenated card layouts.
 
 **PARTIAL.** Andorra's jurisdiction submission names the “Número de Registre Tributari (NRT, Tax Register Number)”. The tax administration assigns it to taxable natural and legal persons and other entities. Resident individuals' NRT incorporates their NIA after F; for nonresidents the law specifies E. Tax, Company, Person and VAT are the maximal facets. Article 76(1)(b) of the IGI Law requires a taxpayer to request and use the NRT for this value-added tax. The identifier alone cannot establish the holder class, current registration or a liability for IGI. The official invoice FAQ lists the invoice number and series separately from the parties' NRTs. [Jurisdiction submission, §§I–III][source-1], [resident income-tax regulation, art. 3](https://portaljuridicandorra.ad/DR20231229D), [nonresident income-tax regulation, art. 3](https://www.portaljuridicandorra.ad/DR20231229B), [IGI Law 11/2012, preamble and art. 76](https://portaljuridicandorra.ad/L2012011), [IGI invoice fields](https://www.govern.ad/ca/l/4191576).

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see https://www.revenuquebec.ca/en/online-services/tools/application-programming-interface-api-used-to-validate-a-qst-registration-number/
  */
 #[NumberType(iso: Iso::CA, kind: Kind::Vat, name: 'Québec sales tax registration number', localName: 'Numéro d’inscription au fichier de la TVQ', abbreviation: 'QST', additionalKinds: [Kind::Tax], id: 'ca.qst')]
-final readonly class Qst implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Qst implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -109,6 +110,20 @@ final readonly class Qst implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%05d%05dTQ0001', $rng->nextInt(0, 99_999), $rng->nextInt(0, 99_999)));
+    }
+
+    public function getVariant(): QstVariant
+    {
+        return match (strlen($this->value())) {
+            9 => QstVariant::NineDigit,
+            10 => QstVariant::Specified,
+            default => QstVariant::General,
+        };
+    }
+
+    public function getAccountSuffix(): ?string
+    {
+        return $this->getVariant() === QstVariant::General ? substr($this->value(), -4) : null;
     }
 
     public function value(): string

@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/russia-tin.pdf
  */
 #[NumberType(iso: Iso::RU, kind: Kind::Tax, name: 'Russian taxpayer identification number', localName: 'Идентификационный номер налогоплательщика', abbreviation: 'INN', additionalKinds: [Kind::Company, Kind::Person], id: 'ru.inn')]
-final readonly class Inn implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Inn implements Detectable, Fakeable, BranchFaceted, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -119,6 +120,18 @@ final readonly class Inn implements Detectable, Fakeable, BranchFaceted, Sensiti
     private static function organisationControl(#[\SensitiveParameter] string $digits): int
     {
         return Weighted::sum($digits, [2, 4, 10, 3, 5, 9, 4, 6, 8]) % 11 % 10;
+    }
+
+    public function getAdministrativeCode(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function getTaxpayerCode(): string
+    {
+        $value = $this->value();
+
+        return substr($value, 4, strlen($value) === 10 ? 5 : 6);
     }
 
     public function value(): string

@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/de.md#de-leitweg-id-provenance
  */
 #[NumberType(iso: Iso::DE, kind: Kind::Object, name: 'German public-sector invoice routing identifier (version 2)', localName: 'Leitweg-ID', abbreviation: 'Leitweg-ID', id: 'de.leitweg_id')]
-final readonly class LeitwegId implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class LeitwegId implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -107,6 +108,23 @@ final readonly class LeitwegId implements Detectable, SensitiveIdentifier, Fakea
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(self::EXAMPLES[Fake::rng($seed)->nextInt(0, count(self::EXAMPLES) - 1)]);
+    }
+
+    public function getJurisdictionCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getCoarseAddress(): string
+    {
+        return explode('-', $this->value())[0];
+    }
+
+    public function getFineAddress(): ?string
+    {
+        $parts = explode('-', $this->value());
+
+        return count($parts) === 3 ? $parts[1] : null;
     }
 
     public function value(): string

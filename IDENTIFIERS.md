@@ -32,7 +32,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | Stable ID | Registered class | Names | Purpose | Capabilities |
 |---|---|---|---|---|
 | `ad.codi_postal` | `Stdnum\AD\CodiPostal` | Andorran postal code · Codi postal | postal_routing | Faker |
-| `ad.nrt` | `Stdnum\AD\Nrt` | Andorran tax register number · Número de registre tributari · NRT | tax, company, person, vat | Faker |
+| `ad.nrt` | `Stdnum\AD\Nrt` | Andorran tax register number · Número de registre tributari · NRT | tax, company, person, vat | Faker, Semantics |
 | `ad.passport` | `Stdnum\AD\Passport` | Andorran passport number (qualified historical and current ordinary lexical representations) · Passport | document, person | Faker |
 | `ae.emirates_id` | `Stdnum\AE\EmiratesId` | Emirates ID number · EID | person | Faker, Semantics |
 | `ae.trn` | `Stdnum\AE\Trn` | UAE Tax Registration Number (complete FTA field) · TRN | tax | Faker |
@@ -121,7 +121,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ca.itn` | `Stdnum\CA\Itn` | CRA Individual Tax Number (format only) · ITN | person, tax | Faker |
 | `ca.passport` | `Stdnum\CA\Passport` | Canadian passport number (qualified formats) · Passport | document, person | Faker |
 | `ca.postal_code` | `Stdnum\CA\PostalCode` | Canadian postal code · Postal code / Code postal | postal_routing | Faker |
-| `ca.qst` | `Stdnum\CA\Qst` | Québec sales tax registration number · Numéro d’inscription au fichier de la TVQ · QST | vat, tax | Faker |
+| `ca.qst` | `Stdnum\CA\Qst` | Québec sales tax registration number · Numéro d’inscription au fichier de la TVQ · QST | vat, tax | Faker, Semantics |
 | `ca.sin` | `Stdnum\CA\Sin` | Canadian Social Insurance Number (structure only) · SIN | person, tax | Faker |
 | `ca.trust_account_number` | `Stdnum\CA\TrustAccountNumber` | CRA trust account number (format only) · TN | tax | Faker |
 | `ca.ttn` | `Stdnum\CA\Ttn` | CRA Temporary Tax Number (format only) · TTN | person, tax | Faker |
@@ -165,7 +165,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cz.rc` | `Stdnum\CZ\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics |
 | `cz.vat` | `Stdnum\CZ\Vat` | Czech VAT · Daňové identifikační číslo · DIČ | vat, company, person, tax | Faker |
 | `de.id_nr` | `Stdnum\DE\IdNr` | Steuer-Identifikationsnummer · Steuerliche Identifikationsnummer · IdNr | person, tax | Faker |
-| `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker |
+| `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker, Semantics |
 | `de.passport` | `Stdnum\DE\Passport` | German passport serial number (qualified formats) · Passport | document, person | Faker |
 | `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker |
 | `de.postleitzahl` | `Stdnum\DE\Postleitzahl` | German postal code · Postleitzahl | postal_routing | Faker |
@@ -474,7 +474,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `rs.pak` | `Stdnum\RS\Pak` | Serbian postal address code · Poštanski adresni kod · PAK | postal_routing | Faker |
 | `rs.passport` | `Stdnum\RS\Passport` | Serbian passport number (qualified ordinary representation) · Passport | document, person | Faker |
 | `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
-| `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker |
+| `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker, Semantics |
 | `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker, Semantics |
 | `ru.passport` | `Stdnum\RU\Passport` | Russian international passport number (qualified international numeric representation) · Passport | document, person | Faker |
 | `ru.postcode` | `Stdnum\RU\Postcode` | Russian postcode · Почтовый индекс | postal_routing | Faker |

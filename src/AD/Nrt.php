@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/andorra-tin.pdf
  */
 #[NumberType(iso: Iso::AD, kind: Kind::Tax, name: 'Andorran tax register number', localName: 'Número de registre tributari', abbreviation: 'NRT', additionalKinds: [Kind::Company, Kind::Person, Kind::Vat], id: 'ad.nrt')]
-final readonly class Nrt implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nrt implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -96,6 +97,16 @@ final readonly class Nrt implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static('A'.$rng->nextInt(700_000, 799_999).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    public function getClassCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getControlLetter(): string
+    {
+        return $this->value()[7];
     }
 
     public function value(): string
