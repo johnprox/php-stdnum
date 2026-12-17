@@ -290,3 +290,15 @@ it('keeps a fixed reference across metadata restoration and accepts a fresh poli
         ->and($validator->validate($raw, $on))->toHaveCount(0)
         ->and($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch');
 });
+
+it('restores cached validation metadata that predates personal requirements', function (): void {
+    // The old constraint has no requirements property in the serialized map.
+    $legacy = new Identifier('ro.vat', groups: ['review']);
+    unset($legacy->requirements);
+    $cached = unserialize(serialize($legacy));
+    $validator = Validation::createValidator();
+
+    expect($cached->requirements)->toBeNull()
+        ->and($validator->validate('11111111', $cached))->toHaveCount(0)
+        ->and($validator->validate('11111111', $cached, ['review'])[0]->getCode())->toBe('invalid_checksum');
+});

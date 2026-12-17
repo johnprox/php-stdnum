@@ -21,6 +21,9 @@ final class Identifier extends Constraint
 {
     public string $type;
 
+    /** Older serialized constraint metadata omits this field entirely. */
+    public ?PersonalRequirements $requirements = null;
+
     /**
      * Configuration is checked eagerly, including for optional/null fields.
      * Native parser options remain named and identifier-specific.
@@ -36,9 +39,10 @@ final class Identifier extends Constraint
         public ?string $message = null,
         ?array $groups = null,
         #[\SensitiveParameter] mixed $payload = null,
-        #[\SensitiveParameter] public ?PersonalRequirements $requirements = null,
+        #[\SensitiveParameter] ?PersonalRequirements $requirements = null,
     ) {
         $this->type = (new IdentifierCodec($type, $options, $now, $requirements))->id;
+        $this->requirements = $requirements;
         parent::__construct(null, $groups, $payload);
     }
 }
