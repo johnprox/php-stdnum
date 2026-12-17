@@ -108,6 +108,8 @@ The standalone [pension insurance number](de.md#de-svnr-provenance) has its own 
 
 `de.personalausweis` · `Stdnum\DE\Personalausweis`
 
+**Encoded fields.** `getIssuingAuthorityCode(): ?string` reads the four-character Behördenkennzahl on both historical numeric and modern alphanumeric ordinary serials. [PAuswG §2(8)](https://www.gesetze-im-internet.de/pauswg/__2.html) distinguishes the shorter temporary and replacement serials, for which this returns `null`. No office, address or issue date is established.
+
 Nine digits on the older ordinary card, nine restricted alphanumerics on modern ordinary cards, or one uppercase letter and seven digits on temporary and replacement cards.
 
 **PARTIAL.** PAuswG §2(8) says “Jeder Ausweis erhält eine neue Seriennummer.” It identifies the ordinary Personalausweis serial as a four-position issuing-authority identifier followed by five randomly assigned positions. The temporary and replacement documents have their own eight-position serial formation. The Document facet covers the bare identity-card serial. The issue authority, holder, citizenship, validity and authenticity cannot be established from its syntax. [PAuswG §2](https://www.gesetze-im-internet.de/pauswg/__2.html)

@@ -167,7 +167,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `de.id_nr` | `Stdnum\DE\IdNr` | Steuer-Identifikationsnummer · Steuerliche Identifikationsnummer · IdNr | person, tax | Faker |
 | `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker, Semantics |
 | `de.passport` | `Stdnum\DE\Passport` | German passport serial number (qualified formats) · Passport | document, person | Faker |
-| `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker |
+| `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker, Semantics |
 | `de.postleitzahl` | `Stdnum\DE\Postleitzahl` | German postal code · Postleitzahl | postal_routing | Faker |
 | `de.steuernummer` | `Stdnum\DE\Steuernummer` | German tax number (ELSTER representation) · Steuernummer | tax | Faker, Semantics |
 | `de.svnr` | `Stdnum\DE\Svnr` | German pension insurance number · Versicherungsnummer · SVNR | person | Faker, Semantics |
