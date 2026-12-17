@@ -281,7 +281,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `hu.vat` | `Stdnum\HU\Vat` | Hungarian VAT · Közösségi adószám · ANUM | vat, company, tax | Faker |
 | `id.kode_pos` | `Stdnum\ID\KodePos` | Indonesian numeric postcode · Kode pos | postal_routing | Faker |
 | `id.nik` | `Stdnum\ID\Nik` | Indonesian population identification number · Nomor Induk Kependudukan · NIK | person, tax | Faker, Semantics |
-| `id.npwp` | `Stdnum\ID\Npwp` | Indonesian taxpayer identification number · Nomor Pokok Wajib Pajak · NPWP | tax | Faker |
+| `id.npwp` | `Stdnum\ID\Npwp` | Indonesian taxpayer identification number · Nomor Pokok Wajib Pajak · NPWP | tax | Faker, Semantics |
 | `ie.cro_company_number` | `Stdnum\IE\CroCompanyNumber` | Companies Registration Office company number · CRO | company | Faker |
 | `ie.eircode` | `Stdnum\IE\Eircode` | Irish Eircode · Eircode | postal_routing | Faker |
 | `ie.passport` | `Stdnum\IE\Passport` | Irish passport number (qualified representation) · Passport | document, person | Faker |

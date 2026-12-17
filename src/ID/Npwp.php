@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Indonesian taxpayer identification number, historical and current lexical scope (docs/reference/id.md#id-npwp-provenance). */
 #[NumberType(iso: Iso::ID, kind: Kind::Tax, name: 'Indonesian taxpayer identification number', localName: 'Nomor Pokok Wajib Pajak', abbreviation: 'NPWP', id: 'id.npwp')]
-final readonly class Npwp implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -92,6 +93,20 @@ final readonly class Npwp implements Detectable, Fakeable, SensitiveIdentifier, 
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('12%07d072000', Fake::rng($seed)->nextInt(0, 9_999_999)));
+    }
+
+    public function getTaxpayerCode(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 15 ? substr($value, 0, 9) : null;
+    }
+
+    public function getTaxAdministrationCode(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 15 ? substr($value, 9) : null;
     }
 
     public function value(): string

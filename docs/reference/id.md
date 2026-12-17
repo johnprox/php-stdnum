@@ -205,6 +205,8 @@ Domestic 327605 region from the Semarang registrar’s hypothetical examples, a 
 
 `id.npwp` · `Stdnum\ID\Npwp`
 
+**Encoded fields.** On the historical fifteen-digit layout, `getTaxpayerCode(): ?string` returns the first nine digits and `getTaxAdministrationCode(): ?string` the final six under PER-44/PJ/2008 article 1(9). Keep all zeros. Both return `null` on sixteen digits, even when the first digit is zero. No conversion, civil-number extraction or current office lookup is implied.
+
 Historical 15 and current 16 digits. Exact historical card punctuation is accepted.
 
 **Generation.** Historical 15-digit non-NIK headquarters profile, 12 + seven decimal positions + 072000.
