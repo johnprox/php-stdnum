@@ -24,6 +24,8 @@ A locality without an office may use the routing office’s code. For private bo
 
 `tn.mf` · `Stdnum\TN\Mf`
 
+**Encoded fields.** `getRegistrationNumber(): string` returns all seven canonical digits and `getFiscalKey(): string` the following uppercase letter. On the full supplier form, `getVatCode(): ?string`, `getCategoryCode(): ?string` and `getEstablishmentNumber(): ?string` read the [Finance Ministry supplier diagram, p. 8][source-1] fields “Code TVA”, “Code Catégorie” and “N° établissement secondaire”. The last field keeps all three digits, even `000`. The three optional methods return `null` on a registration core. These codes do not prove VAT enrollment or establishment status.
+
 A fiscal registration core or full supplier field. Uppercase the letters, left-pad the registration body to seven and retain the complete suffix when present.
 
 **PARTIAL.** Tunisia's Ministry of Finance names the tax registration in its fiscal-card and supplier filing instructions. Individuals and entities use it. A supplier's complete fiscal identity includes its establishment. Reporting also uses a shorter registration core which can be represented without inventing the omitted fields. Each form preserves its own canonical length. The taxpayer's CIN, residence card, business licence, and the establishment's three-digit component alone identify different things. [Finance Ministry supplier specification, pp. 7–8][source-1], [client filing specification, pp. 7–8](https://www.finances.gov.tn/sites/default/files/2019-08/cah_charg_dep_fact.pdf)

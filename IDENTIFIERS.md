@@ -522,7 +522,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `tl.codigo_postal` | `Stdnum\TL\CodigoPostal` | Timor-Leste postal code · Código postal | postal_routing | Faker |
 | `tm.postcode` | `Stdnum\TM\Postcode` | Turkmen postcode · Poçta indeksi | postal_routing | Faker |
 | `tn.code_postal` | `Stdnum\TN\CodePostal` | Tunisian postal code · Code postal | postal_routing | Faker |
-| `tn.mf` | `Stdnum\TN\Mf` | Tunisian fiscal registration number · Matricule fiscal · MF | tax, company, person | Faker |
+| `tn.mf` | `Stdnum\TN\Mf` | Tunisian fiscal registration number · Matricule fiscal · MF | tax, company, person | Faker, Semantics |
 | `tn.passport` | `Stdnum\TN\Passport` | Tunisian ordinary passport number · Passport | document, person | Faker |
 | `tr.mersis` | `Stdnum\TR\Mersis` | Turkish Central Registry Record System number · MERSİS numarası · MERSİS | company | Faker |
 | `tr.passport` | `Stdnum\TR\Passport` | Turkish passport number (qualified historical 2010 ordinary lexical envelope) · Passport | document, person | Faker |
