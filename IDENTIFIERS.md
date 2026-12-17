@@ -213,7 +213,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `et.fin` | `Stdnum\ET\Fin` | Ethiopian Fayda Identification Number · FIN | person | — |
 | `et.postcode` | `Stdnum\ET\Postcode` | Ethiopian postcode | postal_routing | Faker |
 | `eu.banknote` | `Stdnum\EU\Banknote` | Euro banknote serial number | object | Faker, Semantics |
-| `eu.ecnumber` | `Stdnum\EU\EcNumber` | European Community substance inventory number · EC Number | object | Faker |
+| `eu.ecnumber` | `Stdnum\EU\EcNumber` | European Community substance inventory number · EC Number | object | Faker, Semantics |
 | `eu.eori` | `Stdnum\EU\Eori` | Economic Operators Registration and Identification number · EORI | customs | Faker, Semantics |
 | `eu.excise` | `Stdnum\EU\Excise` | EU excise operator number · SEED | tax | Faker, Semantics |
 | `eu.nace_rev2` | `Stdnum\EU\NaceRev2` | Statistical classification of economic activities (NACE Rev. 2) · NACE Rev. 2 | economic_activity | Faker, Semantics |

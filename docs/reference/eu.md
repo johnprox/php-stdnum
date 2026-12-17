@@ -308,6 +308,14 @@ First-series euro banknote serial commissioned under S, restricted to initial de
 
 `eu.ecnumber` · `Stdnum\EU\EcNumber`
 
+**Inventory series.** `getSeries(): Stdnum\EU\EcNumberSeries` reads the
+[ECHA inventory series][source-4] in either supported spelling.
+The enum cases are `Einecs` (initial 2 or 3), `Elincs` (4) and `Nlp` (5).
+`getCheckDigit(): string` returns the supplied terminal digit, including
+`'1'` for `EcNumber::parse('418-070-1')` under the historical ELINCS exception
+below. No inventory or substance lookup is performed. ECHA List numbers
+remain outside this parser.
+
 **PARTIAL.** ECHA identifies three official EC inventory series. In Annex VI §1.1.1.2 of Regulation 1272/2008, “The EC number is a seven-digit system of the type XXX-XXX-X”. EINECS identifies existing commercial substances, ELINCS identifies notified substances, and NLP identifies no-longer polymers. A CAS Registry Number belongs to a separate register. ECHA also assigns technical List numbers, including newly introduced alphanumeric ones. A shared check equation does not give them EC inventory status. The EU/Object contract discloses the public grouped reference in normal output. [ECHA, About EC and list numbers][source-4], [CLP Annex VI §1.1.1.2][source-5], [Hungarian national chemical safety authority, 2025 update](https://nngyk.gov.hu/en/kemiai-biztonsagi-hirlevel/korabbi-hirlevelek/kemiai-biztonsagi-hirlevel-2025-2-szam.html)
 
 - **Series and representation.** **SOURCED.** Preserve the three-three-one decimal grouping and internal zeros. The unambiguous seven ASCII digits without hyphens also parse as a library convenience. EINECS uses first digit 2 or 3, ELINCS uses 4 and NLP uses 5. The regulation gives the first allocations as 200-001-8, 400-010-9 and 500-001-0, respectively. Smaller stems in each series and other series fail. The last allocations and gaps are unchecked. ECHA classifies leading 1, 6, 7, 8, 9 or a letter as List numbers. [ECHA series table][source-4], [CLP §1.1.1.2][source-5].
