@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see https://www.dnit.gov.py/en/web/portal-institucional/w/rg-133/23
  */
 #[NumberType(iso: Iso::PY, kind: Kind::Tax, name: 'Paraguayan taxpayer registration number', localName: 'Registro Único de Contribuyentes', abbreviation: 'RUC', additionalKinds: [Kind::Company, Kind::Person], id: 'py.ruc')]
-final readonly class Ruc implements Detectable, Fakeable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ruc implements SemanticExtractor, Detectable, Fakeable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -131,6 +132,26 @@ final readonly class Ruc implements Detectable, Fakeable, BranchCorroborated, Se
         }
 
         return $value;
+    }
+
+    public function getNumericPart(): string
+    {
+        $body = $this->value();
+
+        return ctype_digit($body[-1]) ? $body : substr($body, 0, -1);
+    }
+
+    public function getSuffixLetter(): ?string
+    {
+        $last = $this->value()[-1];
+
+        return ctype_digit($last) ? null : $last;
+    }
+
+    /** Only the separately supplied and validated DV. */
+    public function getCheckDigit(): ?string
+    {
+        return $this->verified ? self::verifier($this->value()) : null;
     }
 
     public function compact(): string

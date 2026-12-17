@@ -457,10 +457,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `pt.codigo_postal` | `Stdnum\PT\CodigoPostal` | Portuguese postal routing code · Código postal | postal_routing | Faker |
 | `pt.passport` | `Stdnum\PT\Passport` | Portuguese passport number (qualified representation) · Passport | document, person | Faker |
 | `pt.vat` | `Stdnum\PT\Vat` | Portuguese VAT · Número de Identificação Fiscal · NIF | vat, company, person, tax | Faker |
-| `py.cedula` | `Stdnum\PY\Cedula` | Paraguayan civil identity number · Cédula de Identidad Civil · CI | person | Faker |
+| `py.cedula` | `Stdnum\PY\Cedula` | Paraguayan civil identity number · Cédula de Identidad Civil · CI | person | Faker, Semantics |
 | `py.codigo_postal` | `Stdnum\PY\CodigoPostal` | Paraguayan postcode · Código postal | postal_routing | Faker |
 | `py.passport` | `Stdnum\PY\Passport` | Paraguayan ordinary passport number · Passport | document, person | Faker |
-| `py.ruc` | `Stdnum\PY\Ruc` | Paraguayan taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, company, person | Faker |
+| `py.ruc` | `Stdnum\PY\Ruc` | Paraguayan taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, company, person | Faker, Semantics |
 | `qa.passport` | `Stdnum\QA\Passport` | Qatari ordinary passport number (eight-digit family) · Passport | document, person | Faker |
 | `ro.caen_rev2` | `Stdnum\RO\CaenRev2` | Romanian classification of economic activities (CAEN Rev. 2) · Clasificarea activităților din economia națională · CAEN Rev. 2 | economic_activity | Faker, Semantics |
 | `ro.caen_rev3` | `Stdnum\RO\CaenRev3` | Romanian classification of economic activities (CAEN Rev. 3) · Clasificarea activităților din economia națională · CAEN Rev. 3 | economic_activity | Faker, Semantics |

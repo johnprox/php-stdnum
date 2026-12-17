@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Paraguayan civil identity number (docs/reference/py.md#py-cedula-provenance). */
 #[NumberType(iso: Iso::PY, kind: Kind::Person, name: 'Paraguayan civil identity number', localName: 'Cédula de Identidad Civil', abbreviation: 'CI', id: 'py.cedula')]
-final readonly class Cedula implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cedula implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -101,6 +102,20 @@ final readonly class Cedula implements Detectable, Fakeable, SensitiveIdentifier
         }
 
         return $value;
+    }
+
+    public function getSerialNumber(): string
+    {
+        $number = $this->value();
+
+        return ctype_digit($number[-1]) ? $number : substr($number, 0, -1);
+    }
+
+    public function getDuplicateLetter(): ?string
+    {
+        $last = $this->value()[-1];
+
+        return ctype_digit($last) ? null : $last;
     }
 
     public function compact(): string
