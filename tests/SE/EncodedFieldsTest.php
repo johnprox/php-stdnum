@@ -11,7 +11,7 @@ use Stdnum\SE\Personnummer;
 use Stdnum\SE\Samordningsnummer;
 use Stdnum\Semantic\EncodedSex;
 
-// Independent synthetic Luhn vectors from each type's TestVectors.
+// Synthetic Luhn vectors. The 004 and 002 cases use weighted sums 23 and 28.
 // SFS 1991:481 §18 and SFS 2022:1697 ch. 2 §8 each allow substitute dates.
 it('retains the resolved Swedish year but does not assert a birthday', function (string $class, string $input, string $fields, ?string $calendar, ?EncodedSex $sex): void {
     $id = $class::parse($input, new DateTimeImmutable('2026-06-15'));
@@ -26,6 +26,8 @@ it('retains the resolved Swedish year but does not assert a birthday', function 
     [Personnummer::class, '880320-8472', '19880320', '1988-03-20', EncodedSex::Male],
     [Personnummer::class, '880320+8472', '18880320', '1888-03-20', EncodedSex::Male],
     [Personnummer::class, '200002290013', '20000229', '2000-02-29', EncodedSex::Male],
+    [Personnummer::class, '200002290047', '20000229', '2000-02-29', EncodedSex::Female],
+    [Samordningsnummer::class, '202202890022', '20220229', null, EncodedSex::Female],
     [Samordningsnummer::class, '7001912349', '19700131', '1970-01-31', EncodedSex::Female],
     [Samordningsnummer::class, '0002890184', '20000229', '2000-02-29', EncodedSex::Female],
     [Samordningsnummer::class, '8803600017', '19880300', null, EncodedSex::Male],
@@ -36,9 +38,15 @@ it('retains the resolved Swedish year but does not assert a birthday', function 
 
 it('recovers the explicit date and serial parity in both Swedish generation subsets', function (string $class): void {
     $date = new DateTimeImmutable('1912-02-29');
-    foreach ([EncodedSex::Male, EncodedSex::Female] as $sex) {
-        $id = $class::fake(birthDate: $date, sex: strtolower($sex->name), seed: 7);
-        expect($id->getSex())->toBe($sex)
-            ->and($id->getResolvedDate()->format('Y-m-d H:i:s e'))->toBe('1912-02-29 00:00:00 UTC');
+    $zone = date_default_timezone_get();
+    try {
+        date_default_timezone_set('Europe/Stockholm');
+        foreach ([EncodedSex::Male, EncodedSex::Female] as $sex) {
+            $id = $class::fake(birthDate: $date, sex: strtolower($sex->name), seed: 7);
+            expect($id->getSex())->toBe($sex)
+                ->and($id->getResolvedDate()->format('Y-m-d H:i:s e'))->toBe('1912-02-29 00:00:00 UTC');
+        }
+    } finally {
+        date_default_timezone_set($zone);
     }
 })->with([Personnummer::class, Samordningsnummer::class]);

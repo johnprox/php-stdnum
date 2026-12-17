@@ -21,6 +21,7 @@ it('retains the RRN century ambiguity and incomplete dates', function (string $c
             ->and($copy->getSex())->toBe($sex);
     }
 })->with([
+    ['00100911307', ['2000-10-09'], '00', EncodedSex::Male],
     ['00022911726', ['2000-02-29'], '00', EncodedSex::Male],
     ['84022911814', ['1984-02-29', '1884-02-29'], '84', EncodedSex::Female],
     ['94022811761', ['1994-02-28', '1894-02-28'], '94', EncodedSex::Male],
@@ -39,6 +40,7 @@ it('separates birth, incomplete, sex-unknown and creation-date BIS readings', fu
             ->and(json_encode($copy))->toBe('"'.$code.'"');
     }
 })->with([
+    ['00410111376', '2000-01-01', '00', EncodedSex::Male, null],
     ['01410111793', '2001-01-01', '01', EncodedSex::Male, null],
     ['01523111845', '2001-12-31', '01', EncodedSex::Female, null],
     ['01210111750', '2001-01-01', '01', null, null],
@@ -48,9 +50,24 @@ it('separates birth, incomplete, sex-unknown and creation-date BIS readings', fu
     ['01400111885', null, '01', EncodedSex::Female, null],
     ['02400011740', null, '02', EncodedSex::Male, null],
     ['01200011872', null, '01', null, null],
+    ['11610111359', null, null, null, '2011-01-01'],
     ['10671411745', null, null, null, '2010-07-14'],
     ['10671411873', null, null, null, '2010-07-14'],
 ]);
+
+it('returns every RRN calendar candidate at UTC midnight in a non-UTC process', function (): void {
+    $zone = date_default_timezone_get();
+    try {
+        date_default_timezone_set('Pacific/Kiritimati');
+        foreach (['00100911307', '84022911814'] as $code) {
+            foreach (Rrn::parse($code)->getBirthDateCandidates() as $date) {
+                expect($date->format('H:i:s e'))->toBe('00:00:00 UTC');
+            }
+        }
+    } finally {
+        date_default_timezone_set($zone);
+    }
+});
 
 it('reads back the complete modern dates supported by both Belgian generators', function (string $class): void {
     $id = $class::fake(birthDate: new DateTimeImmutable('2000-02-29'), sex: 'female', seed: 1);

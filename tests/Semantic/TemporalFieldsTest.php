@@ -88,3 +88,18 @@ it('preserves all three CURP sex markers, place and period without inventing a c
         ->and(Curp::fake(seed: 1)->getSex())->toBe(EncodedSex::Female)
         ->and(Curp::check('VERL000229XZZLCNZ0'))->toBe(GenericInvalidReason::InvalidComponent);
 });
+
+it('keeps complete leap days at UTC midnight when read in another process timezone', function (): void {
+    // GB 11643 full spelling, Gangwon marker 3 and the full tax code layout.
+    $at = new DateTimeImmutable('2000-02-29 00:01 +14:00');
+    $values = [Ric::parse('440524200002290424', $at), Rrn::parse('0002293000000', $at), TaxCode::parse('20000229zz', $at)];
+    $zone = date_default_timezone_get();
+    try {
+        date_default_timezone_set('America/Los_Angeles');
+        foreach ($values as $value) {
+            expect($value->getBirthDate()->format('c'))->toBe('2000-02-29T00:00:00+00:00');
+        }
+    } finally {
+        date_default_timezone_set($zone);
+    }
+});

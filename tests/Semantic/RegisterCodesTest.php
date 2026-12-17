@@ -53,6 +53,7 @@ it('reports only the Salvadoran NIT filing components on the separately assigned
     $nit = Nit::parse('0614-000000-004-7');
     expect($nit->getPlaceCode())->toBe('0614')
         ->and($nit->getDateCode())->toBe('000000')
+        ->and(Nit::parse('0614-290204-137-0')->getDateCode())->toBe('290204')
         ->and($nit->getSequenceCode())->toBe('004')
         ->and($nit)->not->toBeInstanceOf(EncodesBirthDate::class)
         ->and(Nit::check('000000000'))->toBe(GenericInvalidReason::InvalidLength);

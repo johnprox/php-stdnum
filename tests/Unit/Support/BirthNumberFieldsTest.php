@@ -33,12 +33,14 @@ it('reads both birth-number widths across the 53/54 seam', function (string $cod
     ['531231/4326', '2053-12-31', EncodedSex::Male],
 ]);
 
-it('removes Czech overflow only on the admitted ten-digit bands', function (string $code, EncodedSex $sex): void {
+it('removes Czech overflow only on the admitted ten-digit bands', function (string $code, string $expected, EncodedSex $sex): void {
     $number = Czech::parse($code);
-    expect($number->getBirthDate()->format('Y-m-d'))->toBe('2000-02-29')
+    expect($number->getBirthDate()->format('Y-m-d'))->toBe($expected)
         ->and($number->getSex())->toBe($sex)
         ->and(Slovak::check($code))->toBe(GenericInvalidReason::InvalidDate);
 })->with([
-    ['007229/4321', EncodedSex::Female],
-    ['002229/4327', EncodedSex::Male],
+    ['007101/4328', '2000-01-01', EncodedSex::Female],
+    ['002101/4323', '2000-01-01', EncodedSex::Male],
+    ['007229/4321', '2000-02-29', EncodedSex::Female],
+    ['002229/4327', '2000-02-29', EncodedSex::Male],
 ]);

@@ -164,6 +164,7 @@ it('reads EGN sex independently of the pre-1900 date limitation', function (stri
     ['0001011118', '1900-01-01', false],
     ['991231-0001', '1999-12-31', true],
     ['0042290016', '2000-02-29', false],
+    ['0042290021', '2000-02-29', true],
     ['9941010001', '2099-01-01', true],
 ]);
 
