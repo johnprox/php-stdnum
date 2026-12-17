@@ -334,6 +334,29 @@ The 2027 DSME is corroborative only. The cited 2026 DSME was read through its in
 
 `de.steuernummer` · `Stdnum\DE\Steuernummer`
 
+**Federal fields.** `getTaxOfficeNumber(): string` returns the four-digit
+Bundesfinanzamtsnummer. `getCheckDigit(): string` returns the last digit as
+supplied, even under the default structural policy. Reading it does not
+perform the optional checksum test.
+
+`getDistrictNumber(): ?string` and `getDistinguishingNumber(): ?string` read
+the seven digits after the fixed zero. [ELSTER §3, 2 September 2026][source-2]
+distinguishes “FFFF0BBBUUUUP” from “FFFF0BBBBUUUP”. Applying the
+[official federal layouts](https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer)
+gives the following split under either validation policy.
+
+| Federal prefix | District digits | Distinguishing digits |
+| --- | --- | --- |
+| 5 | 4 | 3 |
+| 1, 21–24, 26–28, 3, 4, 9 | 3 | 4 |
+| Other | null | null |
+
+For example, the table 4-1 training number
+`Steuernummer::parse('2497012301233')->getDistinguishingNumber()` yields
+`'0123'`. Prefixes can share a layout across Länder. An office can have
+a known field layout even when no checksum procedure is available.
+These readings identify no current office or taxpayer.
+
 **PARTIAL.** A local Finanzamt assigns a Steuernummer to a tax case. A taxpayer may have several, or receive a new number after moving. `de.steuernummer` (`Stdnum\DE\Steuernummer`, Tax) models its nationwide ELSTER representation. The eleven-digit personal IdNr, USt-IdNr and property-tax Aktenzeichen have independent identities. ELSTER distinguishes the tax number on an assessment from its federal representation. [ELSTER identity and state schemas](https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer), [ELSTER technical specification, 2 September 2026, §§2–4][source-2]
 
 - **Canonical federal text.** **SOURCED.** The specification identifies the field in §3, “Steuernummer im ELSTER-Steuernummerformat”, and states in §5 “Die 5. Stelle der Steuernummer im ELSTER-Steuernummerformat muss per Definition immer 0 sein.” Accept thirteen ASCII digits. The first four denote the federal office, followed by zero, district, distinguishing number and one check digit. NRW splits the two middle fields 4+3, the other Länder 3+4. Every zero is retained.
@@ -453,6 +476,14 @@ not the source of the formation rules.
 ## German Wirtschafts-Identifikationsnummer
 
 `de.w_idnr` · `Stdnum\DE\WIdNr`
+
+**Economic actor and activity fields.** `getBaseNumber(): string` returns
+`DE` and all nine base digits. `getActivityDiscriminator(): ?string` returns
+the five supplied digits for an activity, business or permanent establishment,
+or null on the base alone. For example, `WIdNr::parse('DE000000097-00000')`
+returns `'00000'` from the second method. Neither that value nor any other
+five digits establish an allocation. Compact and printed forms have the same
+readings under WIdV §1 and AO §139c(5a) below. No VAT number is derived.
 
 Uppercase DE and nine digits, alone or with a five-digit discriminator in compact or hyphenated form.
 

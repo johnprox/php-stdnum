@@ -169,10 +169,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `de.passport` | `Stdnum\DE\Passport` | German passport serial number (qualified formats) · Passport | document, person | Faker |
 | `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker |
 | `de.postleitzahl` | `Stdnum\DE\Postleitzahl` | German postal code · Postleitzahl | postal_routing | Faker |
-| `de.steuernummer` | `Stdnum\DE\Steuernummer` | German tax number (ELSTER representation) · Steuernummer | tax | Faker |
+| `de.steuernummer` | `Stdnum\DE\Steuernummer` | German tax number (ELSTER representation) · Steuernummer | tax | Faker, Semantics |
 | `de.svnr` | `Stdnum\DE\Svnr` | German pension insurance number · Versicherungsnummer · SVNR | person | Faker, Semantics |
 | `de.vat` | `Stdnum\DE\Vat` | German VAT · Umsatzsteuer-Identifikationsnummer · USt-IdNr. | vat, company | Faker |
-| `de.w_idnr` | `Stdnum\DE\WIdNr` | German business identification number · Wirtschafts-Identifikationsnummer · W-IdNr. | tax | Faker |
+| `de.w_idnr` | `Stdnum\DE\WIdNr` | German business identification number · Wirtschafts-Identifikationsnummer · W-IdNr. | tax | Faker, Semantics |
 | `de.wkn` | `Stdnum\DE\Wkn` | Wertpapierkennnummer · WKN | security | Faker |
 | `dj.code_postal` | `Stdnum\DJ\CodePostal` | Djibouti postcode · Code postal | postal_routing | Faker |
 | `dk.cpr` | `Stdnum\DK\Cpr` | CPR-nummer · personnummer · CPR | person, tax | Faker, Semantics |
