@@ -193,18 +193,23 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     /** The +20 month offset establishes only an upper year bound. */
     public function isPre1900(): bool
     {
-        return BulgarianEgn::dateParts($this->value)[0] < 1900;
+        return BulgarianEgn::century((int) substr($this->value, 2, 2)) < 1900;
     }
 
     /** Midnight UTC for 1900–2099. Withhold the validator's historical projection. */
     public function getBirthDate(): ?DateTimeImmutable
     {
-        [$year, $month, $day] = BulgarianEgn::dateParts($this->value);
-        if ($year < 1900) {
+        $month = (int) substr($this->value, 2, 2);
+        $century = BulgarianEgn::century($month);
+        if ($century < 1900) {
             return null;
         }
 
-        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))->setDate($year, $month, $day);
+        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))->setDate(
+            $century + (int) substr($this->value, 0, 2),
+            $month % 20,
+            (int) substr($this->value, 4, 2),
+        );
     }
 
     public function getSex(): EncodedSex

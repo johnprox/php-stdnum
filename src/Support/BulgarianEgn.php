@@ -64,29 +64,20 @@ final class BulgarianEgn
     {
         $checksumValid = (Weighted::sum($digits, self::WEIGHTS) % 11 % 10) === (int) $digits[9];
 
-        [$year, $month, $day] = self::dateParts($digits);
+        $month = (int) substr($digits, 2, 2);
+        $year = self::century($month) + (int) substr($digits, 0, 2);
+        $day = (int) substr($digits, 4, 2);
+
+        // Only 01–12, 21–32 and 41–52 denote months. Larger bands must
+        // remain invalid, even when their remainder looks like a month.
+        $month -= $month > 40 ? 40 : ($month > 20 ? 20 : 0);
 
         return new self($checksumValid, BirthDate::check($year, $month, $day, $now));
     }
 
-    /**
-     * The validator projects the entire pre-1900 band onto 1800–1899.
-     *
-     * @return array{int, int, int} Projected year, month and day.
-     */
-    public static function dateParts(#[\SensitiveParameter] string $digits): array
+    /** The validator projects the entire pre-1900 band onto 1800–1899. */
+    public static function century(#[\SensitiveParameter] int $month): int
     {
-        $year = 1900 + (int) substr($digits, 0, 2);
-        $month = (int) substr($digits, 2, 2);
-        $day = (int) substr($digits, 4, 2);
-        if ($month > 40) {
-            $year += 100;
-            $month -= 40;
-        } elseif ($month > 20) {
-            $year -= 100;
-            $month -= 20;
-        }
-
-        return [$year, $month, $day];
+        return $month > 40 ? 2000 : ($month > 20 ? 1800 : 1900);
     }
 }

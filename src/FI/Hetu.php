@@ -119,7 +119,9 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
                 throw InvalidHetuException::invalidFormat($normalized);
             }
 
-            [$year, $month, $day] = self::dateParts($normalized);
+            $year = self::year($normalized);
+            $month = (int) substr($normalized, 2, 2);
+            $day = (int) substr($normalized, 0, 2);
 
             if (BirthDate::check($year, $month, $day, $now)->violation !== null) {
                 throw InvalidHetuException::invalidDate($normalized);
@@ -218,7 +220,7 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
         }
 
         return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))
-            ->setDate(...self::dateParts($this->value));
+            ->setDate(self::year($this->value), (int) substr($this->value, 2, 2), (int) substr($this->value, 0, 2));
     }
 
     public function getSex(): ?EncodedSex
@@ -230,19 +232,15 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
         return (int) $this->value[9] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
-    /** @return array{int, int, int} Year, month and day. */
-    private static function dateParts(#[\SensitiveParameter] string $code): array
+    private static function year(#[\SensitiveParameter] string $code): int
     {
         $century = match ($code[6]) {
             '+' => 1800,
             '-', 'Y', 'X', 'W', 'V', 'U' => 1900,
             default => 2000,   // A-F
         };
-        $year = $century + (int) substr($code, 4, 2);
-        $month = (int) substr($code, 2, 2);
-        $day = (int) substr($code, 0, 2);
 
-        return [$year, $month, $day];
+        return $century + (int) substr($code, 4, 2);
     }
 
     public function value(): string
