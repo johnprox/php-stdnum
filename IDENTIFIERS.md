@@ -201,9 +201,9 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `eg.passport` | `Stdnum\EG\Passport` | Egyptian ordinary passport number · Passport | document, person | Faker |
 | `eg.postcode` | `Stdnum\EG\Postcode` | Egyptian geographic postcode · الرقم البريدي | postal_routing | Faker |
 | `eg.tn` | `Stdnum\EG\Tn` | Egyptian tax registration number · رقم التسجيل الضريبي · TRN | tax, company, person, vat | Faker |
-| `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker |
+| `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker, Semantics |
 | `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker, Semantics |
-| `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker |
+| `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker, Semantics |
 | `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker |
 | `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker |
 | `es.passport` | `Stdnum\ES\Passport` | Spanish passport number (qualified representation) · Passport | document, person | Faker |

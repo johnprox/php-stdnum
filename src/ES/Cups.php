@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/es.md#es-cups-provenance
  */
 #[NumberType(iso: Iso::ES, kind: Kind::Object, name: 'Spanish universal supply point code', localName: 'Código Universal del Punto de Suministro', abbreviation: 'CUPS', id: 'es.cups')]
-final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -133,6 +134,29 @@ final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    public function getDistributorCode(): string
+    {
+        return substr($this->value(), 2, 4);
+    }
+
+    public function getSupplyPointNumber(): string
+    {
+        return substr($this->value(), 6, 12);
+    }
+
+    public function getControlLetters(): string
+    {
+        return substr($this->value(), 18, 2);
+    }
+
+    /** No sector or electricity-specific role is inferred from this pair. */
+    public function getExtension(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 22 ? substr($value, 20) : null;
     }
 
     public function compact(): string

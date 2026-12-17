@@ -18,6 +18,20 @@
 
 `es.cups` · `Stdnum\ES\Cups`
 
+**Supply-point fields.** `getDistributorCode(): string` reads the four digits
+at assignment. `getSupplyPointNumber(): string` returns the twelve point digits
+within that namespace. `getControlLetters(): string` gives the next two letters
+as supplied, folded to uppercase. `getExtension(): ?string` returns both final
+characters in canonical case or null for a 20-character code. The grouping
+in [P.O. 10.8 §4.2][source-1] is “LL DDDD CCCC CCCC CCCC EE NT”.
+The [CNMC guide, p. 2](https://www.cnmc.es/sites/default/files/editor_contenidos/Energia/Consumidores/3.1.%20El%20CUPS.pdf)
+covers both electricity and gas.
+
+For example, `Cups::parse('es 0023 0001 2347 0010 mf 9 z')->getExtension()`
+returns `'9Z'`. Neither field access nor the presence of an extension
+determines the sector or the current distributor. Select the electricity
+profile at parse time to check its control letters and permitted extensions.
+
 The default profile accepts electricity and gas supply points. When the sector is known, the electricity profile checks the control letters.
 
 ```php
@@ -347,6 +361,22 @@ Python 2.2 also accepts inputs with embedded or surrounding whitespace and full-
 ## Spanish excise activity and establishment code
 
 `es.cae` · `Stdnum\ES\Cae`
+
+**Registration fields.** `hasModernLayout(): bool` identifies the 13-character
+spelling with `ES000`. Under [Royal Decree 87/2005, transitional provision 3](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-1572)
+existing registrations also took this prefix from 1 April 2005.
+It does not date the original registration.
+
+The [original regulation](https://www.boe.es/buscar/doc.php?id=BOE-A-1995-18266)
+and [consolidated art. 41(2)](https://www.boe.es/buscar/act.php?id=BOE-A-1995-18266#a41)
+give the same fields in the final eight positions. `getOfficeCode(): string`
+reads two digits for the registering office. `getActivityCode(): string` reads
+the next two characters. `getRegistrationSequence(): string` returns the three
+positions for the “número secuencial de inscripción” within that office and activity.
+These can include letters in the modern profile. For example,
+`Cae::parse('ES00090BC0Z2A')->getRegistrationSequence()` returns `'0Z2'`.
+`getControlLetter(): string` reads the supplied final letter without checking
+its arithmetic. No activity lookup is performed.
 
 A historical eight-character activity and establishment field, or the modern ES000 prefix and eight characters. Two office digits, two activity characters, three serial places and a final uppercase letter. Historical serials are decimal. The modern serial uses a bounded alphanumeric envelope.
 
