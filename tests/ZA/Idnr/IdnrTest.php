@@ -82,3 +82,11 @@ it('narrows only the second ZA draw to the selected SARS sex band', function ():
     expect(Idnr::fake(42, $at)->compact())->toBe('0001074482082')
         ->and(Idnr::fake(42, $at, sex: null)->compact())->toBe('0001074482082');
 });
+
+it('retains the full sequence range on the first eligible civil day without a sex constraint', function (): void {
+    // Same second words as the band tests, now selecting 0000 and 9999.
+    // The full-domain Luhn sums before the check digit are 11 and 47.
+    $at = new DateTimeImmutable('1800-01-01 00:01 +14:00');
+    expect(Outcome::of(fn () => Idnr::fake(seed: -3663131626, now: $at)->compact()))->toBe('0001010000089')
+        ->and(Outcome::of(fn () => Idnr::fake(seed: 27233, now: $at)->compact()))->toBe('0001019999083');
+});
