@@ -41,7 +41,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `af.tin` | `Stdnum\AF\Tin` | Afghan taxpayer identification number · نمبر تشخیصیه مالیه دهنده · TIN | tax, company, person | Faker |
 | `ag.passport` | `Stdnum\AG\Passport` | Antiguan and Barbudan ordinary passport number · Passport | document, person | Faker |
 | `ai.postcode` | `Stdnum\AI\Postcode` | Anguillan postcode · Postal code | postal_routing | Faker |
-| `ai.tin` | `Stdnum\AI\Tin` | Anguillan tax identification number · Tax Identification Number · TIN | tax, company, person | Faker |
+| `ai.tin` | `Stdnum\AI\Tin` | Anguillan tax identification number · Tax Identification Number · TIN | tax, company, person | Faker, Semantics |
 | `al.kodi_postar` | `Stdnum\AL\KodiPostar` | Albanian postal code · Kodi postar | postal_routing | Faker |
 | `al.nipt` | `Stdnum\AL\Nipt` | Albanian registered taxpayer identification number · Numri i identifikimit të personit të tatueshëm · NIPT | tax, company, person | Faker |
 | `al.passport` | `Stdnum\AL\Passport` | Albanian passport number (qualified receiving representation) · Passport | document, person | Faker |
@@ -74,7 +74,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `az.fin` | `Stdnum\AZ\Fin` | Azerbaijani personal identification number · Fərdi İdentifikasiya Nömrəsi · FİN | person | Faker |
 | `az.passport` | `Stdnum\AZ\Passport` | Azerbaijani passport number (qualified biometric ordinary representation) · Passport | document, person | Faker |
 | `az.postcode` | `Stdnum\AZ\Postcode` | Azerbaijani postal index · Poçt indeksi | postal_routing | Faker |
-| `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker |
+| `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker, Semantics |
 | `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker |
 | `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker, Semantics |
 | `ba.passport` | `Stdnum\BA\Passport` | Bosnia and Herzegovina passport number (qualified historical W representation) · Passport | document, person | Faker |
@@ -186,7 +186,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `do.passport` | `Stdnum\DO\Passport` | Dominican ordinary passport number · Passport | document, person | Faker |
 | `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker |
 | `dz.code_postal` | `Stdnum\DZ\CodePostal` | Algerian postal code · Code postal | postal_routing | Faker |
-| `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker |
+| `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker, Semantics |
 | `dz.passport` | `Stdnum\DZ\Passport` | Algerian ordinary passport number · Passport | document, person | Faker |
 | `ec.ci` | `Stdnum\EC\Ci` | Ecuadorian personal identity number · Número único de identificación · NUI | person | Faker |
 | `ec.codigo_postal` | `Stdnum\EC\CodigoPostal` | Ecuadorian postal code · Código postal | postal_routing | Faker |

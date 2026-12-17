@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Anguillan tax identification number (docs/reference/ai.md#ai-tin-provenance). */
 #[NumberType(iso: Iso::AI, kind: Kind::Tax, name: 'Anguillan tax identification number', localName: 'Tax Identification Number', abbreviation: 'TIN', additionalKinds: [Kind::Company, Kind::Person], id: 'ai.tin')]
-final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,11 @@ final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('2%09d', $rng->nextInt(0, 999_999_999)));
+    }
+
+    public function getHolderTypeCode(): string
+    {
+        return $this->value()[0];
     }
 
     public function value(): string
