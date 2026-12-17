@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -32,7 +33,7 @@ use Stringable;
  * @see https://dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscales/Paginas/tiposComprobantes.aspx
  */
 #[NumberType(iso: Iso::DO, kind: Kind::Document, name: 'Dominican fiscal receipt number', localName: 'Número de Comprobante Fiscal', abbreviation: 'NCF', id: 'do.ncf')]
-final readonly class Ncf implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ncf implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -108,6 +109,47 @@ final readonly class Ncf implements Detectable, Fakeable, SensitiveIdentifier, F
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('B01%08d', Fake::rng($seed)->nextInt(1, 99_999_999)));
+    }
+
+    public function getSeriesCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getReceiptTypeCode(): string
+    {
+        $value = $this->value();
+
+        return substr($value, strlen($value) === 19 ? 9 : 1, 2);
+    }
+
+    public function getSequenceNumber(): string
+    {
+        $value = $this->value();
+
+        return substr($value, strlen($value) === 13 ? -10 : -8);
+    }
+
+    public function getDivisionCode(): ?string
+    {
+        return $this->historicalField(1, 2);
+    }
+
+    public function getIssuePointCode(): ?string
+    {
+        return $this->historicalField(3, 3);
+    }
+
+    public function getPrintAreaCode(): ?string
+    {
+        return $this->historicalField(6, 3);
+    }
+
+    private function historicalField(#[\SensitiveParameter] int $offset, #[\SensitiveParameter] int $width): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 19 ? substr($value, $offset, $width) : null;
     }
 
     public function value(): string

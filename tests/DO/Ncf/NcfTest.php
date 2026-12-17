@@ -42,3 +42,38 @@ it('preserves NCF explicitly and protects its implicit disclosure', function ():
     $properties = array_values((array) Ncf::parse('00000000b0100000001'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads the DGII receipt series, type and sequence after fiscal-printer normalization', function (string $input, string $series, string $type, string $sequence): void {
+    // Guía 5 (B, E) and DGII invoice format for fiscal devices. Synthetic sequences.
+    $receipt = Ncf::parse($input);
+    expect($receipt->getSeriesCode())->toBe($series)
+        ->and($receipt->getReceiptTypeCode())->toBe($type)
+        ->and($receipt->getSequenceNumber())->toBe($sequence)
+        ->and($receipt->getDivisionCode())->toBeNull()
+        ->and($receipt->getIssuePointCode())->toBeNull()
+        ->and($receipt->getPrintAreaCode())->toBeNull()
+        ->and($receipt->compact())->toBe($series.$type.$sequence);
+})->with([
+    ['b1200000015', 'B', '12', '00000015'],
+    ['00000000B1700000021', 'B', '17', '00000021'],
+    ['B010000003200000000', 'B', '01', '00000032'],
+    ['e470001024569', 'E', '47', '0001024569'],
+]);
+
+it('uses all nineteen NCF positions even on historical B and E series', function (string $series): void {
+    // DGII Cuaderno Práctico, March 2013, p. 6. Distinct 1/2/3/3/2/8 fields.
+    $receipt = Ncf::parse($series.'070230451400001234');
+    expect($receipt->getSeriesCode())->toBe($series)
+        ->and($receipt->getDivisionCode())->toBe('07')
+        ->and($receipt->getIssuePointCode())->toBe('023')
+        ->and($receipt->getPrintAreaCode())->toBe('045')
+        ->and($receipt->getReceiptTypeCode())->toBe('14')
+        ->and($receipt->getSequenceNumber())->toBe('00001234');
+})->with(['A', 'B', 'E', 'P', 'U']);
+
+it('preserves the DGII B01 generator and rejects an unsupported E42 receipt', function (): void {
+    $receipt = Ncf::fake(seed: 42);
+    expect($receipt->getSeriesCode())->toBe('B')
+        ->and($receipt->getReceiptTypeCode())->toBe('01')
+        ->and(Ncf::check('E420000000001'))->toBe(GenericInvalidReason::InvalidComponent);
+});

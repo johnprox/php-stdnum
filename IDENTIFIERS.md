@@ -182,7 +182,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `dm.passport` | `Stdnum\DM\Passport` | Dominican (Commonwealth of Dominica) ordinary passport number · Passport | document, person | Faker |
 | `do.cedula` | `Stdnum\DO\Cedula` | Dominican personal identity number · Cédula de Identidad | person, tax | Faker |
 | `do.codigo_postal` | `Stdnum\DO\CodigoPostal` | Dominican postcode · Código postal | postal_routing | Faker |
-| `do.ncf` | `Stdnum\DO\Ncf` | Dominican fiscal receipt number · Número de Comprobante Fiscal · NCF | document | Faker |
+| `do.ncf` | `Stdnum\DO\Ncf` | Dominican fiscal receipt number · Número de Comprobante Fiscal · NCF | document | Faker, Semantics |
 | `do.passport` | `Stdnum\DO\Passport` | Dominican ordinary passport number · Passport | document, person | Faker |
 | `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker |
 | `dz.code_postal` | `Stdnum\DZ\CodePostal` | Algerian postal code · Code postal | postal_routing | Faker |
