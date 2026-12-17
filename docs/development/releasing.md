@@ -14,11 +14,41 @@ For a change in issuer rules, identify the exact register, field, issuance perio
 
 ## Check the archives
 
-Choose an existing output directory outside a clean checkout and build both distributions.
+Choose a new, empty output directory outside the clean checkout. Build the Composer ZIP from an export of the same tracked index, including its export rules. Never archive a developer directory directly. Even a clean linked worktree has a plain-text `.git` pointer and may contain ignored local files.
 
 ```sh
-git archive --format=zip -o "$release_dir/php-stdnum.zip" HEAD
-composer archive --format=zip --dir="$release_dir" --file=composer-dist
+set -eu
+test -z "$(git status --porcelain --untracked-files=all)"
+commit=$(git rev-parse --verify HEAD)
+test "$(git write-tree)" = "$(git rev-parse "$commit^{tree}")"
+release_dir=$(mktemp -d)
+mkdir "$release_dir/source"
+git checkout-index --all --prefix="$release_dir/source/"
+git archive --format=zip -o "$release_dir/php-stdnum.zip" "$commit"
+(cd "$release_dir/source" && composer --no-plugins archive --format=zip --dir="$release_dir" --file=composer-dist)
+python3 - "$release_dir" "$commit" <<'PY'
+import hashlib, pathlib, sys, zipfile
+
+def contents(archive):
+    files = {}
+    for entry in archive.infolist():
+        name = entry.filename
+        parts = name.split('/')
+        if parts[0] in {'docs', 'tests', 'vendor', 'build', 'bin', 'translations'} or any(
+                p in {'.git', '..'} or p.startswith('.env') for p in parts) or name.startswith('/'):
+            raise SystemExit(f'Unexpected path {name}')
+        if entry.is_dir():
+            continue
+        if name in files:
+            raise SystemExit(f'Duplicate member {name}')
+        files[name] = hashlib.sha256(archive.read(entry)).digest()
+    return files
+
+root = pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(root / 'php-stdnum.zip') as git, zipfile.ZipFile(root / 'composer-dist.zip') as composer:
+    if git.comment != sys.argv[2].encode() or contents(git) != contents(composer):
+        raise SystemExit('Wrong Git reference or different distribution contents')
+PY
 ```
 
 Compare member paths and bytes with Git and the [export rules](../../.gitattributes). Verify archive comments and top-level paths. Runtime resources, inventories, Composer metadata, notices and licences must ship. Check that the docs tree, development tools, tests, fixtures, installed dependencies and local configuration are excluded.
