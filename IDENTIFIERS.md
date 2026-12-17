@@ -629,7 +629,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.issn` | `Stdnum\Global\Issn` | International Standard Serial Number · ISSN | product | Faker |
 | `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker |
 | `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker, Semantics |
-| `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | — |
+| `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | Semantics |
 | `global.mic` | `Stdnum\Global\Mic` | Market Identifier Code · MIC | security | Faker |
 | `global.orcid` | `Stdnum\Global\Orcid` | Open Researcher and Contributor ID · ORCID | public_identity | Faker |
 | `global.payment_card_pan` | `Stdnum\Global\PaymentCardPan` | Payment card primary account number · PAN | bank | Faker |

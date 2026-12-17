@@ -434,6 +434,8 @@ Real subscriber data and assignment checks are outside the evidence. The registr
 
 Fourteen hexadecimal positions including the eight-position manufacturer field and six-position serial. Optional printed controls use hexadecimal or decimal Luhn according to the representation. The RFC URN omits the control.
 
+**Encoded fields.** `getManufacturerCode(): string` returns eight uppercase hexadecimal positions. `getSerialNumber(): string` returns the next six with leading zeros intact. Both read the canonical body after conversion from any supported spelling. [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html#section-4.1) describes the “MEID format” and specifies “Manufacturer-Code = 8HEX” and “Serial-Number = 6HEX”. These fields disclose device information. They do not establish assignment or manufacturer identity.
+
 **Validation only.** Even the TIA test/prototype blocks require assignment. No public synthetic serial domain was established.
 
 **PARTIAL, validator only.** TIA administers the manufacturer code for the Mobile Equipment Identifier (MEID) and manufacturers assign the serial. The identifier persists with the device. The compact value contains exactly 14 uppercase hex digits, eight for the manufacturer field and six for the serial. Retain the field widths on every input path. IMSI identifies a subscription, ICCID a card or profile, EID an eUICC, and IMEISV includes a software-version field. The MEID and IMEI allocation systems overlap for designated multimode devices only. [TIA numbering administration](https://tiaonline.org/our-work/industry-programs/numbering-administration/meid/), [3GPP2 GHA assignment guidelines v12 §§2 and 5][source-7], [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html).
