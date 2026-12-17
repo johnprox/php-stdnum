@@ -13,6 +13,7 @@ use Stdnum\Detection\CandidateList;
 use Stdnum\Detection\Scope;
 use Stdnum\EU\Eori;
 use Stdnum\EU\Vat as EuVat;
+use Stdnum\GenericInvalidReason;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
@@ -86,4 +87,17 @@ it('retains VAT and Romanian fiscal collisions without borrowing their evidence 
     $taxMatches = new CandidateList(array_slice($list->all(), 1));
     expect($taxMatches->isAmbiguous())->toBeTrue()->and($taxMatches->best())->toBeNull();
     expect(Stdnum::detect('RO9000123456789', Scope::kind(Kind::Customs))->best()?->id)->toBe(Eori::class);
+});
+
+it('separates the EU issuing prefix from both extremes of the national EORI field', function (): void {
+    // Annex 12-01 and R0928. Synthetic transport fields, without a national allocation claim.
+    foreach (['0', '0a234567890123Z'] as $body) {
+        $number = Eori::tryParse('ro'.$body);
+        expect($number?->getJurisdictionCode())->toBe('RO')
+            ->and($number?->getNationalIdentifier())->toBe($body)
+            ->and(Eori::check('CH'.$body))->toBe(GenericInvalidReason::InvalidComponent);
+    }
+
+    expect(Eori::check('RO'))->toBe(GenericInvalidReason::InvalidLength)
+        ->and(Eori::check('RO0a234567890123Z4'))->toBe(GenericInvalidReason::InvalidLength);
 });
