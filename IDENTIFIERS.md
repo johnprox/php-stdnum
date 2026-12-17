@@ -499,7 +499,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `si.passport` | `Stdnum\SI\Passport` | Slovenian passport number (qualified representation) · Passport | document, person | Faker |
 | `si.postna_stevilka` | `Stdnum\SI\PostnaStevilka` | Slovenian postcode · Poštna številka | postal_routing | Faker |
 | `si.vat` | `Stdnum\SI\Vat` | Slovenian VAT · Davčna številka · ID za DDV | vat, company, person, tax | Faker |
-| `sk.ico` | `Stdnum\SK\Ico` | Slovak organization identification number · Identifikačné číslo organizácie · IČO | company, person | Faker |
+| `sk.ico` | `Stdnum\SK\Ico` | Slovak organization identification number · Identifikačné číslo organizácie · IČO | company, person | Faker, Semantics |
 | `sk.passport` | `Stdnum\SK\Passport` | Slovak passport number (qualified historical B representation) · Passport | document, person | Faker |
 | `sk.psc` | `Stdnum\SK\Psc` | Slovak postal routing code · Poštové smerovacie číslo · PSČ | postal_routing | Faker |
 | `sk.rc` | `Stdnum\SK\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics |
