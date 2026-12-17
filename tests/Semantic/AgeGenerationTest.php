@@ -53,3 +53,24 @@ it('includes the first civil day in new age draws regardless of the process time
         date_default_timezone_set($zone);
     }
 })->with([Ric::class, Isikukood::class]);
+
+it('honours an explicit birthday even when the valid age bounds have no synthetic dates', function (string $class): void {
+    // At this reference age 300 would require a 1723 or 1724 birth, outside every profile here.
+    $at = new DateTimeImmutable('2024-02-29');
+    $birth = new DateTimeImmutable('2000-02-29');
+    expect(fn () => $class::fake(minAge: 300, maxAge: 300, seed: 7, now: $at))->toThrow(InvalidArgumentException::class);
+
+    $diagnostic = false;
+    set_error_handler(static function () use (&$diagnostic): bool {
+        $diagnostic = true;
+
+        return true;
+    });
+    try {
+        $draw = fn () => $class::fake(birthDate: $birth, minAge: 300, maxAge: 300, seed: 7, now: $at);
+        expect($draw)->not->toThrow(InvalidArgumentException::class);
+    } finally {
+        restore_error_handler();
+    }
+    expect($diagnostic)->toBeFalse();
+})->with($schemes);
