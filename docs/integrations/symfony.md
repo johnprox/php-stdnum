@@ -186,6 +186,20 @@ $masked = $serializer->serialize($vat, 'json', [
 
 The normalizer uses priority 1000 ahead of ObjectNormalizer and JsonSerializableNormalizer. Higher-priority application normalizers can take precedence. Standalone consumers can register `Stdnum\Symfony\Serializer\IdentifierNormalizer` before their general normalizers. Its constructor accepts an optional presenter, translator and `defaultRepresentation` of `masked` or `canonical`.
 
+If a general-purpose `ObjectNormalizer` handles an identifier first, it can discover public getters such as `getBirthDate()`, `getSex()` and `getAddressCode()`. It can expand those fields even when `json_encode()` produces a single string. A host that lacks a normalizer for a nested date or enum can also fail. Review custom priorities and any application-defined resources that enumerate getters.
+
+For standalone DTO serialization, put the identifier normalizer first. This example opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
+
+```php
+use Stdnum\Symfony\Serializer\IdentifierNormalizer;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
+
+$serializer = new Serializer([new IdentifierNormalizer(), new ObjectNormalizer()], [new JsonEncoder()]);
+$json = $serializer->serialize($identifier, 'json', [IdentifierNormalizer::REPRESENTATION => 'masked']);
+```
+
 Only exact registered classes use this scalar representation. Other objects proceed to the application's other normalizers. Denormalization requires an explicit registered FQCN and reparses strings or matching objects under native policy. Masked output cannot round-trip. Null is preserved in nullable DTO properties. Direct deserialization to a nonnullable identifier rejects null.
 
 `stdnum_representation` requests a supported representation. `stdnum_options` supplies native named options, including `now` when supported. `stdnum_type` can confirm the target. Unknown `stdnum_` context keys and unsupported targets or formats raise `SerializationConfigurationException`. Invalid data raises `IdentifierSerializationException`, a `NotNormalizableValueException` carrying the identifier selector and a safe reason. During deserialization the exception also exposes Symfony’s property path and expected input types, including for nested DTO fields. Use the presenter or an application DTO for explicit metadata. [Disclosure and presentation](../guide/serialization.md)
@@ -271,3 +285,10 @@ Both yield a violation with a suppressed invalid value. Null and the empty strin
 Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validators domain or supply `message:`.
 Standalone component translation uses the English phrase aliases. Avoid putting expected personal data into cached attribute metadata or messages.
 The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.
+
+An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
+
+```php
+$policy = new PersonalRequirements($clock->now(), minAge: 18);
+$violations = $validator->validate($submittedCode, new Identifier('pl.pesel', requirements: $policy));
+```

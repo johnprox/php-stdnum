@@ -250,3 +250,18 @@ final class SerializerCustomerIdentifiers
 
     public \Stdnum\RO\Cnp\Cnp $cnp;
 }
+
+it('keeps derived fields out of scalar output when the host also discovers public getters', function (): void {
+    // Synthetic leap-day vector from TemporalFieldsTest.
+    $value = Stdnum\CN\Ric::parse('440524200002290424', now: new DateTimeImmutable('2000-02-29'));
+    $host = [new Symfony\Component\Serializer\Normalizer\DateTimeNormalizer(), new Symfony\Component\Serializer\Normalizer\ObjectNormalizer()];
+    $expanded = (new Serializer($host))->normalize($value);
+    expect($expanded)->toHaveKeys(['birthDate', 'addressCode', 'sex']);
+
+    $scalar = new Serializer([new IdentifierNormalizer(), ...$host], [new JsonEncoder()]);
+    $restored = unserialize(serialize($value));
+    expect($scalar->serialize($restored, 'json'))->toBe(json_encode($value->value()))
+        ->and($scalar->normalize($restored, context: [IdentifierNormalizer::REPRESENTATION => 'masked']))
+        ->toBe($value->format(Stdnum\CN\RicFormat::Masked))
+        ->and($restored->getBirthDate()?->format('Y-m-d'))->toBe('2000-02-29');
+});

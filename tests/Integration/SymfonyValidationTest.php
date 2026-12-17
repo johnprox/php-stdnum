@@ -275,3 +275,18 @@ it('preserves Symfony groups, optional fields and safe reasons with personal req
     $custom = new Identifier('pl.pesel', message: 'Please review.', requirements: $requirements);
     expect($validator->validate($raw, $custom)[0]->getMessage())->toBe('Please review.');
 });
+
+it('keeps a fixed reference across metadata restoration and accepts a fresh policy on each call', function (): void {
+    $validator = Validation::createValidator();
+    $constraint = static fn (string $day): Identifier => new Identifier(
+        type: 'pl.pesel',
+        requirements: new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable($day), minAge: 23),
+    );
+    $before = unserialize(serialize($constraint('2023-02-28 23:59 -10:00')));
+    $on = $constraint('2023-03-01 00:01 +14:00');
+    $raw = Stdnum\Tests\PL\Pesel\TestVectors::LEAP_2000_FEB29;
+
+    expect($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch')
+        ->and($validator->validate($raw, $on))->toHaveCount(0)
+        ->and($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch');
+});

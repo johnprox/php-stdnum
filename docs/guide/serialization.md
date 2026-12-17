@@ -2,6 +2,8 @@
 
 Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before displaying a value to an audience that should see only part of it.
 
+General-purpose getter discovery can expose derived information, including birth dates. A scalar JSON contract only governs encoders that honor it. For Symfony DTOs, [select the identifier normalizer ahead of object traversal](../integrations/symfony.md#serializer). In custom resources, return only the fields your application intends to disclose.
+
 ```php
 use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\RO\Vat;
