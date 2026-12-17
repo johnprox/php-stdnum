@@ -24,7 +24,8 @@ it('uses the first draw for the positive sequence when a civil date is specified
             ->and($number->getSex())->toBe($sex)
             ->and($number->getBirthDate()->format('Y-m-d'))->toBe('2000-02-29');
     }
-    expect(Ric::fake(seed: 42, birthDate: $birth)->compact())->toBe('11010520000229601X');
+    expect(Ric::fake(seed: -1831565813, birthDate: $birth)->compact())->toBe('110105200002290013')
+        ->and(Ric::fake(seed: 42, birthDate: $birth)->compact())->toBe('11010520000229601X');
 });
 
 it('keeps the original date draw with an explicit parity and refuses impossible dates before seeding', function (): void {

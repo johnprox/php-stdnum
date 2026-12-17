@@ -40,3 +40,16 @@ it('only draws from unambiguous EGN years for age selection', function (): void 
         ->and(fn () => Egn::fake(minAge: 1, now: $at))->toThrow(InvalidArgumentException::class)
         ->and(Egn::fake(birthDate: $at->modify('-1 day'), seed: 42, now: $at)->getBirthDate())->toBeNull();
 });
+
+it('includes the first civil day in new age draws regardless of the process timezone', function (string $class): void {
+    // The first mulberry32 draw is zero when the seed cancels its increment.
+    $at = new DateTimeImmutable('2024-02-29 23:59 -12:00');
+    $zone = date_default_timezone_get();
+    try {
+        date_default_timezone_set('Pacific/Kiritimati');
+        $value = $class::fake(seed: -1831565813, now: $at, minAge: 23, maxAge: 23);
+        expect($value->getBirthDate()->format('c'))->toBe('2000-03-01T00:00:00+00:00');
+    } finally {
+        date_default_timezone_set($zone);
+    }
+})->with([Ric::class, Isikukood::class]);
