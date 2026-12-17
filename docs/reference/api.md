@@ -1,6 +1,6 @@
 # Identifier API and algorithms
 
-[Validation](#validation) · [Reading a value](#reading-a-value) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
+[Validation](#validation) · [Reading a value](#reading-a-value) · [Encoded components](#discover-encoded-components) · [Personal requirements](#comparing-personal-fields) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
 
 The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [Release policy](../development/releasing.md)
 
@@ -46,6 +46,7 @@ The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtrac
 | `getResolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
 | `getBirthDay()`, `getBirthMonth()`, `getEncodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
 | `getBirthYearSuffix()`, `getRegistrationYearDigits()`, `getAllocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
+| `getIssueYearSuffix()`, `getIssueYearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |
 | `getYearCode()` | A scheme-specific field without a guaranteed calendar interpretation. |
 | `getCountryCode()`, `getJurisdictionCode()` | The documented country or jurisdiction field, which may identify an authority instead of a place of residence. |
 
