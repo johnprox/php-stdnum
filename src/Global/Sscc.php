@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\Gs1KeyChecksum;
 use Stdnum\Global\Internal\Gs1KeyFaker;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @link https://ref.gs1.org/standards/genspecs/26.0.0/ GS1 General Specifications 26.0, sections 1.3.5 and 3.3.1 and 7.9.1
  */
 #[GlobalNumberType(kind: Kind::Object, name: 'Serial Shipping Container Code', abbreviation: 'SSCC', id: 'global.sscc')]
-final readonly class Sscc implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Sscc implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -110,6 +111,11 @@ final readonly class Sscc implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function getExtensionDigit(): string
+    {
+        return $this->value()[0];
     }
 
     public function compact(): string

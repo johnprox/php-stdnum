@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -25,7 +26,7 @@ use Stringable;
 
 /** IFPI Global Release Identifier, version 2.2 (docs/reference/publications-and-products.md#global-grid-provenance). */
 #[GlobalNumberType(kind: Kind::Object, name: 'Global Release Identifier', abbreviation: 'GRid', id: 'global.grid')]
-final readonly class Grid implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Grid implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -128,6 +129,16 @@ final readonly class Grid implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function getIssuerCode(): string
+    {
+        return substr($this->value(), 2, 5);
+    }
+
+    public function getReleaseNumber(): string
+    {
+        return substr($this->value(), 7, 10);
     }
 
     public function compact(): string

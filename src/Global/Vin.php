@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -28,7 +29,7 @@ use Stringable;
 
 /** Vehicle Identification Number (ISO 3779 documentary profile). See global.vin for its source and scope. */
 #[GlobalNumberType(kind: Kind::Object, name: 'Vehicle Identification Number (ISO 3779 documentary profile)', abbreviation: 'VIN', id: 'global.vin')]
-final readonly class Vin implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Vin implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -102,6 +103,24 @@ final readonly class Vin implements Detectable, SensitiveIdentifier, Fakeable, F
         }
 
         return $value;
+    }
+
+    /** World manufacturer identifier section. */
+    public function getWmi(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    /** Vehicle descriptor section. */
+    public function getVds(): string
+    {
+        return substr($this->value(), 3, 6);
+    }
+
+    /** Vehicle indicator section. */
+    public function getVis(): string
+    {
+        return substr($this->value(), 9, 8);
     }
 
     public function compact(): string

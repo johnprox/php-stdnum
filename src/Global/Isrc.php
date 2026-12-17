@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\IsrcFaker;
 use Stdnum\Global\Internal\IsrcPrefixes;
 use Stdnum\Global\Internal\IsrcStructure;
@@ -37,7 +38,7 @@ use Stringable;
  * @link https://isrc.ifpi.org/images/downloads/Valid-Characters-in-the-ISRC-Prefix.pdf October2026 agency codes and TC restriction
  */
 #[GlobalNumberType(kind: Kind::Recording, name: 'International Standard Recording Code', abbreviation: 'ISRC', id: 'global.isrc')]
-final readonly class Isrc implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Isrc implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -106,6 +107,22 @@ final readonly class Isrc implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function getPrefixCode(): string
+    {
+        return substr($this->value(), 0, 5);
+    }
+
+    /** Two-digit assignment year, independent of recording date. */
+    public function getReferenceYearCode(): string
+    {
+        return substr($this->value(), 5, 2);
+    }
+
+    public function getDesignationCode(): string
+    {
+        return substr($this->value(), 7, 5);
     }
 
     public function compact(): string

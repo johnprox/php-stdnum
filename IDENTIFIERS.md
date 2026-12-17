@@ -593,7 +593,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 
 | Stable ID | Registered class | Names | Purpose | Capabilities |
 |---|---|---|---|---|
-| `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker |
+| `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker, Semantics |
 | `global.bic` | `Stdnum\Global\Bic` | Business Identifier Code · BIC | bank | Faker |
 | `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | — |
 | `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | — |
@@ -601,12 +601,12 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.cusip` | `Stdnum\Global\Cusip` | CUSIP securities identifier · CUSIP | security | Faker, Semantics |
 | `global.doi` | `Stdnum\Global\Doi` | Digital Object Identifier · DOI | object | Faker |
 | `global.duns` | `Stdnum\Global\Duns` | Dun & Bradstreet D-U-N-S Number · D-U-N-S | company | Faker |
-| `global.eic` | `Stdnum\Global\Eic` | Energy Identification Code · EIC | object | — |
+| `global.eic` | `Stdnum\Global\Eic` | Energy Identification Code · EIC | object | Semantics |
 | `global.eid` | `Stdnum\Global\Eid` | eUICC Identifier · EID | object | Faker |
 | `global.eui48` | `Stdnum\Global\Eui48` | IEEE 48-bit Extended Unique Identifier · EUI-48 | object | Faker |
 | `global.figi` | `Stdnum\Global\Figi` | Financial Instrument Global Identifier · FIGI | security | Faker, Semantics |
 | `global.gln` | `Stdnum\Global\Gln` | Global Location Number · GLN | object | Faker |
-| `global.grid` | `Stdnum\Global\Grid` | Global Release Identifier · GRid | object | Faker |
+| `global.grid` | `Stdnum\Global\Grid` | Global Release Identifier · GRid | object | Faker, Semantics |
 | `global.gtin12` | `Stdnum\Global\Gtin12` | Global Trade Item Number (GTIN-12) · GTIN-12 | product | Faker |
 | `global.gtin13` | `Stdnum\Global\Gtin13` | Global Trade Item Number (GTIN-13) · GTIN-13 | product | Faker |
 | `global.gtin14` | `Stdnum\Global\Gtin14` | Global Trade Item Number (GTIN-14) · GTIN-14 | product | Faker |
@@ -616,7 +616,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.imei` | `Stdnum\Global\Imei` | International Mobile station Equipment Identity · IMEI | object | Faker, Semantics |
 | `global.imeisv` | `Stdnum\Global\Imeisv` | International Mobile station Equipment Identity and Software Version Number · IMEISV | object | Faker, Semantics |
 | `global.imo` | `Stdnum\Global\Imo` | IMO Ship Identification Number · IMO | object | Faker, Semantics |
-| `global.imsi` | `Stdnum\Global\Imsi` | International Mobile Subscription Identity · IMSI | object | Faker |
+| `global.imsi` | `Stdnum\Global\Imsi` | International Mobile Subscription Identity · IMSI | object | Faker, Semantics |
 | `global.isan` | `Stdnum\Global\Isan` | International Standard Audiovisual Number · ISAN | audiovisual_work | Faker, Semantics |
 | `global.isbn10` | `Stdnum\Global\Isbn10` | International Standard Book Number (ISBN-10) · ISBN-10 | product | Faker |
 | `global.isbn13` | `Stdnum\Global\Isbn13` | International Standard Book Number (ISBN-13) · ISBN-13 | product | Faker |
@@ -625,7 +625,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.ismn` | `Stdnum\Global\Ismn` | International Standard Music Number · ISMN | product | Faker |
 | `global.isni` | `Stdnum\Global\Isni` | International Standard Name Identifier · ISNI | public_identity | Faker |
 | `global.iso6346` | `Stdnum\Global\Iso6346` | ISO 6346 container identification number · ISO 6346 | object | Faker, Semantics |
-| `global.isrc` | `Stdnum\Global\Isrc` | International Standard Recording Code · ISRC | recording | Faker |
+| `global.isrc` | `Stdnum\Global\Isrc` | International Standard Recording Code · ISRC | recording | Faker, Semantics |
 | `global.issn` | `Stdnum\Global\Issn` | International Standard Serial Number · ISSN | product | Faker |
 | `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker |
 | `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker |
@@ -637,10 +637,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.ror` | `Stdnum\Global\Ror` | Research Organization Registry identifier · ROR | public_identity | Faker |
 | `global.sedol` | `Stdnum\Global\Sedol` | Stock Exchange Daily Official List number · SEDOL | security | Faker, Semantics |
 | `global.sepa_creditor_identifier` | `Stdnum\Global\SepaCreditorIdentifier` | SEPA Direct Debit Creditor Identifier · SEPA CI | bank | Faker, Semantics |
-| `global.sscc` | `Stdnum\Global\Sscc` | Serial Shipping Container Code · SSCC | object | Faker |
+| `global.sscc` | `Stdnum\Global\Sscc` | Serial Shipping Container Code · SSCC | object | Faker, Semantics |
 | `global.uetr` | `Stdnum\Global\Uetr` | Swift Unique End-to-end Transaction Reference · UETR | bank | Faker |
 | `global.upi` | `Stdnum\Global\Upi` | Unique Product Identifier · UPI | security | Faker |
-| `global.vin` | `Stdnum\Global\Vin` | Vehicle Identification Number (ISO 3779 documentary profile) · VIN | object | Faker |
+| `global.vin` | `Stdnum\Global\Vin` | Vehicle Identification Number (ISO 3779 documentary profile) · VIN | object | Faker, Semantics |
 | `global.visan` | `Stdnum\Global\Visan` | International Standard Audiovisual Number version identifier · V-ISAN | audiovisual_work | Faker, Semantics |
 
 ### VAT identification numbers

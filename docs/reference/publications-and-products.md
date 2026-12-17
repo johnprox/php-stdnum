@@ -169,6 +169,8 @@ GTIN-12 storage.
 
 `global.grid` · `Stdnum\Global\Grid`
 
+**Encoded fields.** `getIssuerCode(): string` preserves the five characters after A1. `getReleaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. Actual assignment or ownership needs separate evidence.
+
 **PARTIAL.** IFPI’s GRid identifies a release, an abstract bundle of digital resources compiled for distribution. The Object facet describes that bundle. Different encodings or commercial products can carry the same release. ISRC identifies a recording, ISWC a musical work, ISAN an audiovisual work and ISNI a public identity. IFPI’s site links the 2007 v2.1 standard and a second document whose cover names Standard v2.2, last reviewed May 2022. Both prescribe the same formation and control. [IFPI registration authority](https://www.ifpi.org/resource/grid/), [v2.1](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Standard_v2_1.pdf), [v2.2 §§4–7, Annexes C/D][source-3].
 
 - **Identity and fields.** **SOURCED.** Section 5 introduces the layout with “A GRid consists of 18 characters” and specifies “The GRid Identification Scheme shall be ‘A1’.” Five base-36 positions identify the issuer, ten the release, and one carries the control. The IFPI handbook §6 makes letter case insignificant. Preserve all zeros and canonicalize ASCII letters to uppercase. Annex D permits I and O even when individual issuers avoid them. Excluding either would lose permitted issuer, release and check characters. [IFPI handbook §6](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Handbook_V2_0_final.pdf).
@@ -473,6 +475,8 @@ attributed facts do not relicense GS1's protected standard or third-party data.
 
 `global.sscc` · `Stdnum\Global\Sscc`
 
+**Encoded fields.** `getExtensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” The varying company prefix and serial reference boundary requires additional information.
+
 Citation of record: GS1 AISBL,
 [General Specifications 26.0.0][source-1],
 release 26.0, Ratified January 2026;579 pages/12,175,796 bytes, SHA256
@@ -661,6 +665,8 @@ outside Git.
 ## International Standard Recording Code
 
 `global.isrc` · `Stdnum\Global\Isrc`
+
+**Encoded fields.** `getPrefixCode(): string`, `getReferenceYearCode(): string` and `getDesignationCode(): string` preserve the five-character prefix, two-digit assignment year and five-digit designation. [IFPI’s ISRC Handbook, fourth edition §§3.3.2–3.3.4](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf) names “Prefix Code” and “Year of Reference” and states “The Designation Code consists of five digits”. No recording date, country of origin or rights holder follows.
 
 Twelve ASCII characters: prefix 2 letters+3alphanumeric, reference-year 2 digits, designation 5 digits; October 2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.
 

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -28,7 +29,7 @@ use Stringable;
 
 /** IATA Resolution 600a airline air waybill number (docs/reference/international.md#global-air-waybill-provenance). */
 #[GlobalNumberType(kind: Kind::Document, name: 'IATA airline air waybill number', abbreviation: 'AWB', id: 'global.air_waybill')]
-final readonly class AirWaybill implements Detectable, Fakeable, Formattable, SensitiveIdentifier, JsonSerializable, Stringable
+final readonly class AirWaybill implements SemanticExtractor, Detectable, Fakeable, Formattable, SensitiveIdentifier, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -106,6 +107,17 @@ final readonly class AirWaybill implements Detectable, Fakeable, Formattable, Se
         }
 
         return $value;
+    }
+
+    public function getCarrierCode(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    /** Eight digits, including the final control. */
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 3, 8);
     }
 
     public function compact(): string
