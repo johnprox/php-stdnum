@@ -113,6 +113,16 @@ lookup was used.
 
 `al.nipt` · `Stdnum\AL\Nipt`
 
+**Issue codes.** `getIssueYearCode(): string` returns the first two characters.
+`getIssueYear(): ?int` decodes J0–J9 as 1990–99 and K0–K9 as 2000–09.
+Other letters yield `null` because [§II][source-1] illustrates only those
+two decade mappings. `getMonthCode(): string`, `getDayCode(): string` and
+`getOrderCode(): string` preserve the next two, two and three digits. The
+month and order depend on the district. Even the official illustration
+carries day code 45. No calendar date, district or actual registration
+follows. `getControlLetter(): string` reads the supplied final letter
+without verifying it.
+
 An uppercase Latin letter, eight decimal digits and a terminal uppercase Latin letter.
 
 **PARTIAL, format only.** QKB and the tax administration use NUIS and NIPT for the registered taxable subject. The jurisdiction's TIN profile says “The TIN for taxpayers is issued by the National Business Center (NBC)” and illustrates that field with “J12345678N”. It identifies separate regional tax registration routes for nonprofits, tax representatives and farmers. Albania's civil-register NID can serve as an individual's TIN and has its own formation rules. QKB's 2018 register of answers confirms both names for one field, including on a deregistered sole trader. Tests use the official structure illustration and synthetic cases. [Albania's TIN sheet, §§I–III][source-1], [QKB's 2018 published register of answers](https://qkb.gov.al/wp-content/uploads/2025/04/Regjistri-i-Kerkesave-dhe-pergjigjeve-2018.pdf)

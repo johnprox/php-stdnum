@@ -43,7 +43,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ai.postcode` | `Stdnum\AI\Postcode` | Anguillan postcode · Postal code | postal_routing | Faker |
 | `ai.tin` | `Stdnum\AI\Tin` | Anguillan tax identification number · Tax Identification Number · TIN | tax, company, person | Faker, Semantics |
 | `al.kodi_postar` | `Stdnum\AL\KodiPostar` | Albanian postal code · Kodi postar | postal_routing | Faker |
-| `al.nipt` | `Stdnum\AL\Nipt` | Albanian registered taxpayer identification number · Numri i identifikimit të personit të tatueshëm · NIPT | tax, company, person | Faker |
+| `al.nipt` | `Stdnum\AL\Nipt` | Albanian registered taxpayer identification number · Numri i identifikimit të personit të tatueshëm · NIPT | tax, company, person | Faker, Semantics |
 | `al.passport` | `Stdnum\AL\Passport` | Albanian passport number (qualified receiving representation) · Passport | document, person | Faker |
 | `am.passport` | `Stdnum\AM\Passport` | Armenian passport number (qualified historical A/B ordinary families) · Passport | document, person | Faker |
 | `am.postcode` | `Stdnum\AM\Postcode` | Armenian postcode · Փոստային դասիչ | postal_routing | Faker |
@@ -252,7 +252,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker |
 | `ge.passport` | `Stdnum\GE\Passport` | Georgian passport number (qualified historical and current lexical envelope) · Passport | document, person | Faker |
 | `ge.postcode` | `Stdnum\GE\Postcode` | Georgian postcode · საფოსტო ინდექსი | postal_routing | Faker |
-| `gh.organisational_tin` | `Stdnum\GH\OrganisationalTin` | Ghanaian organisational taxpayer identification number · TIN | tax, company | Faker |
+| `gh.organisational_tin` | `Stdnum\GH\OrganisationalTin` | Ghanaian organisational taxpayer identification number · TIN | tax, company | Faker, Semantics |
 | `gh.passport` | `Stdnum\GH\Passport` | Ghanaian ordinary passport number (historical eight-character family) · Passport | document, person | Faker |
 | `gh.postcode` | `Stdnum\GH\Postcode` | Ghanaian postcode · Postcode | postal_routing | Faker |
 | `gn.nifp` | `Stdnum\GN\Nifp` | Guinean permanent tax identification number · Numéro d’identification fiscale permanent · NIFp | tax, company, person | Faker |
@@ -507,7 +507,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sm.coe` | `Stdnum\SM\Coe` | San Marino economic operator code · Codice operatore economico · COE | tax, company, person | Faker |
 | `sm.passport` | `Stdnum\SM\Passport` | San Marino passport number (qualified 2014 ordinary lexical representation) · Passport | document, person | Faker |
 | `sn.code_postal` | `Stdnum\SN\CodePostal` | Senegalese postal code · Code postal | postal_routing | Faker |
-| `sn.ninea` | `Stdnum\SN\Ninea` | Senegalese enterprise and association identification number · Numéro d’identification national des entreprises et associations · NINEA | company, tax | Faker |
+| `sn.ninea` | `Stdnum\SN\Ninea` | Senegalese enterprise and association identification number · Numéro d’identification national des entreprises et associations · NINEA | company, tax | Faker, Semantics |
 | `sn.passport` | `Stdnum\SN\Passport` | Senegalese ordinary passport number · Passport | document, person | Faker |
 | `sv.codigo_postal` | `Stdnum\SV\CodigoPostal` | Salvadoran postal code · Código postal | postal_routing | Faker |
 | `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker, Semantics |
@@ -528,7 +528,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `tr.passport` | `Stdnum\TR\Passport` | Turkish passport number (qualified historical 2010 ordinary lexical envelope) · Passport | document, person | Faker |
 | `tr.posta_kodu` | `Stdnum\TR\PostaKodu` | Turkish postcode · Posta kodu | postal_routing | Faker |
 | `tr.tckimlik` | `Stdnum\TR\TcKimlik` | Turkish citizen identity number · Türkiye Cumhuriyeti kimlik numarası · TCKN | person, tax | Faker |
-| `tr.vkn` | `Stdnum\TR\Vkn` | Turkish tax identification number · Vergi Kimlik Numarası · VKN | tax, company, person | Faker |
+| `tr.vkn` | `Stdnum\TR\Vkn` | Turkish tax identification number · Vergi Kimlik Numarası · VKN | tax, company, person | Faker, Semantics |
 | `tt.bir` | `Stdnum\TT\Bir` | Trinidad and Tobago Board of Inland Revenue file number · Board of Inland Revenue file number · BIR | tax, company, person | Faker |
 | `tt.passport` | `Stdnum\TT\Passport` | Trinidad and Tobago ordinary passport number · Passport | document, person | Faker |
 | `tt.postal_code` | `Stdnum\TT\PostalCode` | Trinidad and Tobago postal code · Postal Code | postal_routing | Faker |

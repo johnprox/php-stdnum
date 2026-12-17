@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.archives.sn/docs/journal-officiel/JO-6686-du-15-septembre-2012
  */
 #[NumberType(iso: Iso::SN, kind: Kind::Company, name: 'Senegalese enterprise and association identification number', localName: 'Numéro d’identification national des entreprises et associations', abbreviation: 'NINEA', additionalKinds: [Kind::Tax], id: 'sn.ninea')]
-final readonly class Ninea implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ninea implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -105,6 +106,16 @@ final readonly class Ninea implements Detectable, Fakeable, SensitiveIdentifier,
         }
 
         return $value;
+    }
+
+    public function hasModernLayout(): bool
+    {
+        return strlen($this->value()) === 9;
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[-1];
     }
 
     public function compact(): string

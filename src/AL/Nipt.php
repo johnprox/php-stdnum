@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/albania-tin.pdf
  */
 #[NumberType(iso: Iso::AL, kind: Kind::Tax, name: 'Albanian registered taxpayer identification number', localName: 'Numri i identifikimit të personit të tatueshëm', abbreviation: 'NIPT', additionalKinds: [Kind::Company, Kind::Person], id: 'al.nipt')]
-final readonly class Nipt implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nipt implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -108,6 +109,43 @@ final readonly class Nipt implements Detectable, Fakeable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    public function getIssueYearCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    /** Only the explicitly documented decades have an absolute reading. */
+    public function getIssueYear(): ?int
+    {
+        $code = $this->getIssueYearCode();
+
+        return match ($code[0]) {
+            'J' => 1990 + (int) $code[1],
+            'K' => 2000 + (int) $code[1],
+            default => null,
+        };
+    }
+
+    public function getMonthCode(): string
+    {
+        return substr($this->value(), 2, 2);
+    }
+
+    public function getDayCode(): string
+    {
+        return substr($this->value(), 4, 2);
+    }
+
+    public function getOrderCode(): string
+    {
+        return substr($this->value(), 6, 3);
+    }
+
+    public function getControlLetter(): string
+    {
+        return $this->value()[9];
     }
 
     public function compact(): string

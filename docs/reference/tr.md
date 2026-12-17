@@ -169,6 +169,13 @@ status, expiry or travel eligibility.
 
 `tr.vkn` · `Stdnum\TR\Vkn`
 
+**Registration fields.** [The jurisdiction's ten-digit TIN diagram, §II][source-2]
+labels the first three digits “Alpha Group Code” and the next six
+“Sequence Number”. `getAlphaGroupCode(): string` and
+`getSequenceNumber(): string` preserve all zeros. The group relates to
+a name or title and cannot identify one. `getCheckDigit(): string`
+returns the supplied last digit without validating the control.
+
 Ten-digit Turkish VKN with a nonzero three-digit group and an opaque final check digit.
 
 **PARTIAL, 24 November 2026.** `tr.vkn` represents the ten-digit tax registration number issued by Türkiye's Revenue Administration (GİB). Türkiye's jurisdiction sheet states “National Identity Number consists of 11 digits different than the 10 digit TIN.” It covers legal entities, ordinary partnerships and foreign nationals in the stated tax-register context. It also records the 1 July 2006 transition to the national identity number for Turkish citizens and allows foreign identity numbers in some contexts. The Tax, Company and Person facets describe possible uses of the ten-digit VKN. Identity-card numbers, including an eleven-digit TCKN used for tax, remain outside this type. [Turkish Revenue Administration jurisdiction sheet §§I–II][source-2].
