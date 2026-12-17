@@ -214,6 +214,8 @@ use Stdnum\Global\IswcFormat;
 // Official structural illustration; no registered-work assertion.
 $code = Iswc::parse('ISWC T-034.524.680-1');
 $code->compact();                    // T0345246801
+$code->getWorkIdentifier();          // 034524680
+$code->getCheckDigit();              // 1
 $code->format(IswcFormat::Separated); // T-034.524.680-1
 $code->format(IswcFormat::Printed);   // ISWC T-034.524.680-1
 $code->format(IswcFormat::Masked);    // T*********1

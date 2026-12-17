@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\IswcChecksum;
 use Stdnum\Global\Internal\IswcFaker;
 use Stdnum\Global\Internal\IswcStructure;
@@ -39,7 +40,7 @@ use Stringable;
  * @link https://tarkistusmerkit.teppovuori.fi/tarkmerk.htm Technical control description; not Registration Authority evidence
  */
 #[GlobalNumberType(kind: Kind::MusicalWork, name: 'International Standard Musical Work Code', abbreviation: 'ISWC', id: 'global.iswc')]
-final readonly class Iswc implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Iswc implements Detectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -116,6 +117,17 @@ final readonly class Iswc implements Detectable, Fakeable, Formattable, JsonSeri
     public function compact(): string
     {
         return $this->value;
+    }
+
+    /** Nine work digits with leading zeros preserved. */
+    public function getWorkIdentifier(): string
+    {
+        return substr($this->value, 1, 9);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value[10];
     }
 
     public function format(#[\SensitiveParameter] IswcFormat $format = IswcFormat::Raw): string

@@ -843,6 +843,8 @@ The Agency's worked example is `978-92-95055-12-4`. Its manual specifies width, 
 
 `global.iswc` · `Stdnum\Global\Iswc`
 
+**Encoded fields.** The [ISWC Registration Authority](https://www.iswc.org/iswc) describes the “International Standard Musical Work Code (ISWC)” and specifies “nine digits (the "work identifier"), and a numeric check digit.” On the ordinary T profile, `getWorkIdentifier(): string` preserves all nine digits and `getCheckDigit(): string` returns the final digit. The fields cannot establish registration, rights or relationships to recordings. The existing arithmetic grade below is unchanged.
+
 Identifier-naming quotation from ISO section 1: “The International Standard Musical
 Work Code (ISWC) identifies musical works as intangible creations.”
 

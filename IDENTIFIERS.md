@@ -627,7 +627,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.iso6346` | `Stdnum\Global\Iso6346` | ISO 6346 container identification number · ISO 6346 | object | Faker, Semantics |
 | `global.isrc` | `Stdnum\Global\Isrc` | International Standard Recording Code · ISRC | recording | Faker, Semantics |
 | `global.issn` | `Stdnum\Global\Issn` | International Standard Serial Number · ISSN | product | Faker |
-| `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker |
+| `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker, Semantics |
 | `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker, Semantics |
 | `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | Semantics |
 | `global.mic` | `Stdnum\Global\Mic` | Market Identifier Code · MIC | security | Faker |
