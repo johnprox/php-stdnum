@@ -147,7 +147,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `co.passport` | `Stdnum\CO\Passport` | Colombian passport number (historical ordinary machine-readable representation) · Passport | document, person | Faker |
 | `cr.codigo_postal` | `Stdnum\CR\CodigoPostal` | Costa Rican postal code · Código postal | postal_routing | Faker |
 | `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker |
-| `cr.cpj` | `Stdnum\CR\Cpj` | Costa Rican legal-person identifier · Cédula de Persona Jurídica · CPJ | company | Faker |
+| `cr.cpj` | `Stdnum\CR\Cpj` | Costa Rican legal-person identifier · Cédula de Persona Jurídica · CPJ | company | Faker, Semantics |
 | `cr.dimex` | `Stdnum\CR\Dimex` | Costa Rican foreign-resident identification number · Documento de Identidad Migratorio para Extranjeros · DIMEX | person, tax | Faker |
 | `cr.passport` | `Stdnum\CR\Passport` | Costa Rican ordinary passport number · Passport | document, person | Faker |
 | `cu.codigo_postal` | `Stdnum\CU\CodigoPostal` | Cuban postcode · Código Postal Cubano | postal_routing | Faker |
