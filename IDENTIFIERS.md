@@ -453,7 +453,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `pl.regon` | `Stdnum\PL\Regon` | Polish statistical registration number · numer identyfikacyjny REGON · REGON | company | Faker, Semantics |
 | `pl.vat` | `Stdnum\PL\Vat` | Polish VAT · Numer Identyfikacji Podatkowej · NIP | vat, company, person, tax | Faker |
 | `ps.postcode` | `Stdnum\PS\Postcode` | Palestinian postcode · الرمز البريدي | postal_routing | Faker |
-| `pt.citizen_card` | `Stdnum\PT\CitizenCard` | Portuguese Citizen Card document number · Número de documento do Cartão de Cidadão · CC | document | Faker |
+| `pt.citizen_card` | `Stdnum\PT\CitizenCard` | Portuguese Citizen Card document number · Número de documento do Cartão de Cidadão · CC | document | Faker, Semantics |
 | `pt.codigo_postal` | `Stdnum\PT\CodigoPostal` | Portuguese postal routing code · Código postal | postal_routing | Faker |
 | `pt.passport` | `Stdnum\PT\Passport` | Portuguese passport number (qualified representation) · Passport | document, person | Faker |
 | `pt.vat` | `Stdnum\PT\Vat` | Portuguese VAT · Número de Identificação Fiscal · NIF | vat, company, person, tax | Faker |
