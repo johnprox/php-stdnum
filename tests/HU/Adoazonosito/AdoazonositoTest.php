@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
@@ -190,4 +191,25 @@ it('keeps InvalidLength for a nine- or eleven-digit value that fits neither clas
     'eleven digits, first digit 1, part II weights on a 1996 birth' => ['19607040451'],
     // Part I's check digit, but 31 April is no date.
     'eleven digits, part I, 1962-04-31' => ['16204311249'],
+]);
+
+// Synthetic Act XX of 1996, Annex 1, points 2(b) and 3. Count Gregorian
+// days from the epoch and weight positions 1..9, skipping remainder 10.
+it('reads the elapsed civil days of the Hungarian tax mark', function (string $input, string $date): void {
+    $reference = new DateTimeImmutable($date.' 00:01 +14:00');
+    $number = Adoazonosito::parse($input, $reference);
+    $generated = Adoazonosito::fake(birthDate: $reference, seed: 11, now: $reference);
+
+    expect($number->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+        ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
+        ->and($generated->getBirthDate())->toEqual($number->getBirthDate())
+        ->and(unserialize(serialize($number))->getBirthDate())->toEqual($number->getBirthDate())
+        ->and(Adoazonosito::check($input, $reference->modify('-1 day')))->toBe(GenericInvalidReason::InvalidDate);
+})->with([
+    ['8-00000-999-4', '1867-01-01'],
+    ['8000019981', '1867-01-02'],
+    ['8004249981', '1868-02-29'],
+    ['8121129990', '1900-03-01'],
+    ['8486369991', '2000-02-29'],
+    ['8999999998', '2140-10-15'],
 ]);

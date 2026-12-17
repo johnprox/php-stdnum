@@ -275,7 +275,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `hr.vat` | `Stdnum\HR\Vat` | Croatian VAT · Osobni identifikacijski broj · OIB | vat, company, person, tax | Faker |
 | `ht.code_postal` | `Stdnum\HT\CodePostal` | Haitian postal code · Code postal | postal_routing | Faker |
 | `ht.passport` | `Stdnum\HT\Passport` | Haitian ordinary passport number · Passport | document, person | Faker |
-| `hu.adoazonosito` | `Stdnum\HU\Adoazonosito` | Adóazonosító jel · adóazonosító jel · adóazonosító | person, tax | Faker |
+| `hu.adoazonosito` | `Stdnum\HU\Adoazonosito` | Adóazonosító jel · adóazonosító jel · adóazonosító | person, tax | Faker, Semantics |
 | `hu.iranyitoszam` | `Stdnum\HU\Iranyitoszam` | Hungarian postcode · Irányítószám | postal_routing | Faker |
 | `hu.passport` | `Stdnum\HU\Passport` | Hungarian passport number (qualified representation) · Passport | document, person | Faker |
 | `hu.vat` | `Stdnum\HU\Vat` | Hungarian VAT · Közösségi adószám · ANUM | vat, company, tax | Faker |

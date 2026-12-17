@@ -15,6 +15,7 @@ use JsonSerializable;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -79,7 +80,7 @@ use Stringable;
     abbreviation: 'adóazonosító',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -128,8 +129,7 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
 
             // The five date digits are a day-count since 1867-01-01, so they always
             // resolve to a real calendar date; the only date rule is future-date check.
-            $dob = (new DateTimeImmutable(self::EPOCH, new DateTimeZone('UTC')))
-                ->add(new DateInterval(sprintf('P%dD', (int) substr($normalized, 1, 5))));
+            $dob = self::decodeDate($normalized);
             if (BirthDate::check((int) $dob->format('Y'), (int) $dob->format('n'), (int) $dob->format('j'), $now)->violation !== null) {
                 throw InvalidAdoazonositoException::invalidDate($normalized);
             }
@@ -196,6 +196,18 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
         ?DateTimeImmutable $now = null,
     ): static {
         return AdoazonositoFaker::build($birthDate, $seed, $now);
+    }
+
+    /** Civil date encoded by digits 2–6, at midnight UTC. */
+    public function getBirthDate(): DateTimeImmutable
+    {
+        return self::decodeDate($this->value);
+    }
+
+    private static function decodeDate(#[\SensitiveParameter] string $digits): DateTimeImmutable
+    {
+        return (new DateTimeImmutable(self::EPOCH, new DateTimeZone('UTC')))
+            ->add(new DateInterval(sprintf('P%dD', (int) substr($digits, 1, 5))));
     }
 
     public function value(): string

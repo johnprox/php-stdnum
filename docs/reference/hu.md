@@ -17,6 +17,15 @@
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.
 
+**Encoded date.** `getBirthDate(): DateTimeImmutable` reads digits 2–6 as
+elapsed calendar days. It returns midnight UTC for day zero (1867-01-01)
+through day 99999 (2140-10-15), subject to the parser's reference day.
+[Act XX of 1996, Annex 1, points 1 and 2(b)–(c)][source-1] identifies the
+ten-digit field (“Az adóazonosító jel tízjegyű szám.”) and specifies
+“a 2–6. számjegyek a személy születési időpontja és az 1867. január 1. között eltelt napok száma”.
+The remaining serial distinguishes same-day births. It supplies no sex or
+regional information. No individual issuance check underpins this reading.
+
 ### Validation rules
 
 - Strip whitespace and '-' only (regex [\s\-]+); no upper-casing and no other separator. **No separate grade**.
