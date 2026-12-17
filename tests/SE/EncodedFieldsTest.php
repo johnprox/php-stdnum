@@ -50,3 +50,24 @@ it('recovers the explicit date and serial parity in both Swedish generation subs
         date_default_timezone_set($zone);
     }
 })->with([Personnummer::class, Samordningsnummer::class]);
+
+it('separates the first of December from the unknown-day branch at the local cutoff', function (): void {
+    // Navet DD=61 records day one. The four synthetic payload sums are 24, 25, 19 and 34.
+    $at = new DateTimeImmutable('2024-12-01 00:01 +14:00');
+    $calendar = '202412610046';
+    $unknown = '202400600041';
+    expect(Samordningsnummer::check($calendar, $at))->toBeNull()
+        ->and(Samordningsnummer::check('202412620045', $at))->toBe(Stdnum\GenericInvalidReason::InvalidDate)
+        ->and(Samordningsnummer::check($unknown, $at))->toBeNull()
+        ->and(Samordningsnummer::check('179912610046', $at))->toBe(Stdnum\GenericInvalidReason::InvalidDate)
+        ->and(Samordningsnummer::check('1X', $at))->toBe(Stdnum\GenericInvalidReason::InvalidFormat)
+        ->and(Samordningsnummer::check('12345+1234', $at))->toBe(Stdnum\GenericInvalidReason::InvalidLength);
+
+    $value = new Samordningsnummer($calendar, $at);
+    $partial = new Samordningsnummer($unknown, $at);
+    expect($value->getResolvedDate()?->format('Y-m-d H:i:s e'))->toBe('2024-12-01 00:00:00 UTC')
+        ->and($value->corroborations())->toContain(Stdnum\Contract\Corroboration::EmbeddedDate)
+        ->and($partial->getDateCode())->toBe('20240000')
+        ->and($partial->getResolvedDate())->toBeNull()
+        ->and($partial->corroborations())->not->toContain(Stdnum\Contract\Corroboration::EmbeddedDate);
+});
