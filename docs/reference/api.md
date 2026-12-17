@@ -65,6 +65,7 @@ Call `failure(Validator $identifier): ?RequirementFailure` after native parsing.
 A known difference gives `RequirementFailure::Mismatch`. Otherwise any missing, artificial, ambiguous or inapplicable field gives `RequirementFailure::Unavailable`.
 For example, the Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 These results leave structural validity unchanged. They establish neither issuance nor identity or legal eligibility.
+Laravel and Symfony use the requirement's reference day when parsing, including when revalidating an object. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
 Keep rules containing expected personal data private to the application.
 
 ## Registry and detection

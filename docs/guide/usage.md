@@ -15,6 +15,22 @@ echo $book->format(Isbn10Format::Masked), PHP_EOL; // 0********1
 
 Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
 
+## Read an encoded field
+
+The [inventory](../../IDENTIFIERS.md) marks types with semantic methods. Check the identifier guide for the applicable period, variants and any missing fields. A code can describe a registration office without identifying its current holder.
+
+```php
+use Stdnum\FI\Hetu;
+use Stdnum\Semantic\CivilAge;
+
+$at = new DateTimeImmutable('2026-06-15 Europe/Helsinki');
+$code = Hetu::fake(seed: 42, now: $at);
+$birthDate = $code->getBirthDate();
+$years = CivilAge::years($code, $at);
+```
+
+An artificial HETU requires explicit opt-in when parsing and gives null for both readings. [Compare dates, ages and encoded sex](../reference/api.md#comparing-personal-fields) · [Constrain generated dates](generation.md)
+
 ## Handle invalid input
 
 ```php

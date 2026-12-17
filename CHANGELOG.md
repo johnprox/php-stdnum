@@ -4,6 +4,12 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Added
+
+- Read encoded dates, sex, registration fields and routing codes on supported identifiers. Individual guides explain partial dates, historical ranges and artificial numbers. See the [inventory](IDENTIFIERS.md).
+- Compare birth dates, inclusive ages and encoded sex in [plain PHP](docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. Applications can distinguish a mismatch from an unavailable reading in all 76 locales. Fluent review of the two new messages remains open.
+- Constrain nine more [native generators](docs/guide/generation.md) by age. Chinese RIC and Estonian isikukood also accept an explicit birth date and encoded sex.
+
 ## [0.3.0] - 2026-12-16
 
 To upgrade from v0.2.1, allow `^0.3.0` in Composer. Review custom messages and text snapshots. Continue to use typed reasons and violation codes for application logic.
