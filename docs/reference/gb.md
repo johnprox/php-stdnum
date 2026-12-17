@@ -494,10 +494,10 @@ that spelling, without checking whether a replacement exists.
 
 | Method | Encoded field |
 | --- | --- |
-| `getCheckLetter(): string` | Initial control letter |
+| `getControlLetter(): string` | Initial control letter |
 | `getLocalAuthorityCode(): string` | Three authority digits |
 | `getEstablishmentNumber(): string` | Four digits within that authority |
-| `getAllocationYearSuffix(): string` | Last two digits of the calendar year in which the academic year of allocation began |
+| `getAllocationYearDigits(): string` | Last two digits of the calendar year in which the academic year of allocation began |
 | `getSerialNumber(): string` | Three characters, including the letter on a temporary UPN |
 
 For example, `Upn::parse('G00100090000H')->getSerialNumber()` returns

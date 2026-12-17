@@ -23,10 +23,10 @@ it('preserves the UPN allocation fields and distinguishes both serial layouts', 
         foreach ([$number, unserialize(serialize($number))] as $copy) {
             expect($copy->getLocalAuthorityCode())->toBe($authority)
                 ->and($copy->getEstablishmentNumber())->toBe($establishment)
-                ->and($copy->getAllocationYearSuffix())->toBe($year)
+                ->and($copy->getAllocationYearDigits())->toBe($year)
                 ->and($copy->getSerialNumber())->toBe($serial)
                 ->and($copy->isTemporary())->toBe($temporary)
-                ->and($copy->getCheckLetter())->toBe($input[0])
+                ->and($copy->getControlLetter())->toBe($input[0])
                 ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($copy->__debugInfo())->toBe([])
                 ->and(json_encode($copy))->toBe('"'.$input.'"');

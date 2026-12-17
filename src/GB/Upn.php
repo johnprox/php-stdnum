@@ -130,7 +130,7 @@ final readonly class Upn implements SemanticExtractor, Detectable, Fakeable, Sen
         return ! ctype_digit($this->value()[12]);
     }
 
-    public function getCheckLetter(): string
+    public function getControlLetter(): string
     {
         return $this->value()[0];
     }
@@ -145,7 +145,7 @@ final readonly class Upn implements SemanticExtractor, Detectable, Fakeable, Sen
         return substr($this->value(), 4, 4);
     }
 
-    public function getAllocationYearSuffix(): string
+    public function getAllocationYearDigits(): string
     {
         return substr($this->value(), 8, 2);
     }
