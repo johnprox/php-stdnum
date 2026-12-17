@@ -300,7 +300,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `in.pan` | `Stdnum\IN\Pan` | Indian Permanent Account Number (structure only) · PAN | tax, person, company | Faker, Semantics |
 | `in.passport` | `Stdnum\IN\Passport` | India passport number (qualified historical lexical representation) · Passport | document, person | Faker |
 | `in.pin` | `Stdnum\IN\Pin` | Indian Postal Index Number · Postal Index Number · PIN | postal_routing | Faker |
-| `in.tan` | `Stdnum\IN\Tan` | Indian Tax Deduction and Collection Account Number · TAN | tax | Faker |
+| `in.tan` | `Stdnum\IN\Tan` | Indian Tax Deduction and Collection Account Number · TAN | tax | Faker, Semantics |
 | `in.udyam` | `Stdnum\IN\Udyam` | Indian Udyam Registration Number (standard Udyam portal) · UDYAM | company | Faker |
 | `iq.postcode` | `Stdnum\IQ\Postcode` | Iraqi post office postcode · الترميز البريدي | postal_routing | Faker |
 | `ir.passport` | `Stdnum\IR\Passport` | Iranian passport number (2014 ordinary C/S-series Latin representation) · Passport | document, person | Faker |
@@ -329,7 +329,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ki.postcode` | `Stdnum\KI\Postcode` | Kiribati postcode · Postcode | postal_routing | Faker |
 | `km.code_postal` | `Stdnum\KM\CodePostal` | Comorian postal code · Code postal | postal_routing | Faker |
 | `kn.postal_code` | `Stdnum\KN\PostalCode` | Saint Kitts and Nevis postal code · Postal code | postal_routing | Faker |
-| `kr.brn` | `Stdnum\KR\Brn` | Korean business registration number · 사업자등록번호 · BRN | tax, company, person | Faker |
+| `kr.brn` | `Stdnum\KR\Brn` | Korean business registration number · 사업자등록번호 · BRN | tax, company, person | Faker, Semantics |
 | `kr.passport` | `Stdnum\KR\Passport` | Korean passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `kr.postal_code` | `Stdnum\KR\PostalCode` | South Korean postal code · 우편번호 | postal_routing | Faker |
 | `kr.rrn` | `Stdnum\KR\Rrn` | Korean resident registration number · 주민등록번호 · RRN | person, tax | Semantics |
@@ -365,7 +365,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ma.code_postal` | `Stdnum\MA\CodePostal` | Moroccan postal code · Code postal | postal_routing | Faker |
 | `ma.ice` | `Stdnum\MA\Ice` | Moroccan common enterprise identifier · Identifiant commun de l’entreprise · ICE | company, person | Faker |
 | `md.cod_postal` | `Stdnum\MD\CodPostal` | Moldovan postal code · Cod poștal | postal_routing | Faker |
-| `md.idno` | `Stdnum\MD\Idno` | Moldovan state identification number of a legal unit · Numărul de identificare de stat al unității de drept · IDNO | company, tax | Faker |
+| `md.idno` | `Stdnum\MD\Idno` | Moldovan state identification number of a legal unit · Numărul de identificare de stat al unității de drept · IDNO | company, tax | Faker, Semantics |
 | `md.passport` | `Stdnum\MD\Passport` | Moldovan passport number (qualified citizen representation) · Passport | document, person | Faker |
 | `me.jmbg` | `Stdnum\ME\Jmbg` | Montenegrin personal master number · Jedinstveni matični broj lica · JMBG | person, tax | Faker, Semantics |
 | `me.passport` | `Stdnum\ME\Passport` | Montenegrin passport number (qualified historical alphanumeric envelope) · Passport | document, person | Faker |

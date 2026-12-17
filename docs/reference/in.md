@@ -480,6 +480,8 @@ Three uppercase series letters, company class C, synthetic initial A, a four-pla
 
 `in.tan` · `Stdnum\IN\Tan`
 
+**Encoded fields.** For the current TAN, `getJurisdictionCode(): string` reads the three-letter code, `getNameInitial(): string` the following letter, `getSerialNumber(): string` the five digits including leading zeros, and `getControlLetter(): string` the final letter. The [Income Tax Department, Meaning of TAN](https://www.incometaxindia.gov.in/en/tax-deductor) describes the fourth letter as “the initial of the name of the TAN holder”. Letters use canonical uppercase. Reading these fields verifies neither a name nor the control calculation.
+
 Four ASCII letters, serial 00001–99999 and one letter. Case folds to uppercase.
 
 **PARTIAL.** The Income Tax Department assigns TANs to deductors and collectors of tax at source. Its e-Filing guidance says “TAN stands for Tax Deduction and Collection Account Number.” Individuals and organisations can hold one. Separate TANs may identify branches. A PAN, GSTIN, CIN, card payment account or TAN application acknowledgement serves a different purpose. [ITD, Know TAN Details](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/know-tan-details), [ITD, Tax Deductor](https://www.incometaxindia.gov.in/en/tax-deductor)

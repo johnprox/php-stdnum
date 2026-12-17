@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Indian Tax Deduction and Collection Account Number, current series (docs/reference/in.md#in-tan-provenance). */
 #[NumberType(iso: Iso::IN, kind: Kind::Tax, name: 'Indian Tax Deduction and Collection Account Number', abbreviation: 'TAN', id: 'in.tan')]
-final readonly class Tan implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tan implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,26 @@ final readonly class Tan implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('MUMN%05d', $rng->nextInt(1, 99_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    public function getJurisdictionCode(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    public function getNameInitial(): string
+    {
+        return $this->value()[3];
+    }
+
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 4, 5);
+    }
+
+    public function getControlLetter(): string
+    {
+        return $this->value()[9];
     }
 
     public function value(): string

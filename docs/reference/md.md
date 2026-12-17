@@ -116,6 +116,8 @@ Poșta Moldovei’s e-commerce API demonstrates both representations. The order�
 
 `md.idno` · `Stdnum\MD\Idno`
 
+**Encoded fields.** `getAllocationYearDigits(): string` preserves the three-digit suffix, `getRegistrationOfficeCode(): string` the following three digits and `getSequenceNumber(): string` the five-digit order within that office and year. The [State Tax Service, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/moldova-tin.pdf) describes the year as when “the identification number was granted”. No millennium, incorporation date or office name is supplied. The separate IDNP has its own structure.
+
 Thirteen contiguous digits beginning with the legal-unit register index 1.
 
 **PARTIAL.** Moldova's tax administration distinguishes the legal unit's IDNO assigned on its first entry in the State Register of Legal Units (RSUD) from the personal IDNP assigned in the population register. ASP lists Government Decision 955/2022 as the current register concept. A registered legal unit uses its IDNO as its fiscal code. Other fiscal codes, a VAT registration field and a registering document number have separate meanings. [ASP legislation directory](https://www.asp.gov.md/ro/agentia/legislatie/acte-normative), [Moldova jurisdiction TIN sheet, §§I–II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/moldova-tin.pdf).

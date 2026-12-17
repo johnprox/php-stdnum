@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -36,7 +37,7 @@ use Stringable;
  * @link https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2448&nttSn=1386
  */
 #[NumberType(iso: Iso::KR, kind: Kind::Tax, name: 'Korean business registration number', localName: '사업자등록번호', abbreviation: 'BRN', additionalKinds: [Kind::Company, Kind::Person], id: 'kr.brn')]
-final readonly class Brn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -118,6 +119,16 @@ final readonly class Brn implements Detectable, SensitiveIdentifier, Fakeable, F
         $sum = Weighted::sum($body, [1, 3, 7, 1, 3, 7, 1, 3, 5]) + intdiv((int) $body[8] * 5, 10);
 
         return (string) ((10 - $sum % 10) % 10);
+    }
+
+    public function getCategoryCode(): string
+    {
+        return substr($this->value(), 3, 2);
+    }
+
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 5, 4);
     }
 
     public function value(): string

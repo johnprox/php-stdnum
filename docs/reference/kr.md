@@ -13,6 +13,8 @@
 
 `kr.brn` · `Stdnum\KR\Brn`
 
+**Encoded fields.** `getCategoryCode(): string` and `getSerialNumber(): string` return the two category digits and the next four digits, with zeros intact. The [NTS assignment FAQ, items 2–3](https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2448&nttSn=1386) calls these fields “개인 법인 구분코드(2자리)” and “일련번호코드(4자리)”. Treat the results as raw codes under that arrangement. Historical prefix use varies and no office, legal status or allocation is inferred.
+
 **PARTIAL, 24 November 2026.** `kr.brn` recognizes the 사업자등록번호 issued by the competent district tax office for a business. The National Tax Service's jurisdiction sheet says “A Business Registration Number consists of 10 digits” and gives “XXX-XX-XXXXX”. The court's 13-digit Corporation Registration Number and the personal Resident Registration Number identify different registers even where they can serve as tax references. Tax, Company and Person facets cover business taxation of entities and individual operators. [NTS jurisdiction sheet §§I–III, May 2023](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/korea-tin.pdf), [NTS assignment rules](https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2448&nttSn=1386).
 
 - **Ten decimal digits, bare or 3-2-5 with exact ASCII hyphens.** **SOURCED**. NTS names the field and prints “10자리(×××-××-×××××)”. Removing only the two prescribed hyphens yields the compact text. All zeros are significant. The e-government framework documents separate grouped and compact inputs. No surrounding whitespace or arbitrary separator is accepted.
