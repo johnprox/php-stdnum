@@ -228,7 +228,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `fi.veronumero` | `Stdnum\FI\Veronumero` | Finnish individual tax number · Veronumero | person, tax | Faker |
 | `fi.ytunnus` | `Stdnum\FI\Ytunnus` | Finnish Business ID · Y-tunnus | company | Faker, Semantics |
 | `fj.passport` | `Stdnum\FJ\Passport` | Fijian ordinary passport number (six- and seven-digit families) · Passport | document, person | Faker |
-| `fj.tin` | `Stdnum\FJ\Tin` | Fijian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker |
+| `fj.tin` | `Stdnum\FJ\Tin` | Fijian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker, Semantics |
 | `fo.postnummar` | `Stdnum\FO\Postnummar` | Faroese postcode · Postnummar | postal_routing | Faker |
 | `fo.vn` | `Stdnum\FO\Vn` | Faroese business registration number · Vinnutal · V-tal | tax, company, person, vat | Faker |
 | `fr.code_postal` | `Stdnum\FR\CodePostal` | French postal code · Code postal | postal_routing | Faker |
@@ -321,7 +321,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `jp.invoice_registration_number` | `Stdnum\JP\InvoiceRegistrationNumber` | Japanese qualified invoice issuer registration number · 適格請求書発行事業者の登録番号 | vat, tax, person, company | Faker |
 | `jp.passport` | `Stdnum\JP\Passport` | Japanese passport number (qualified representation) · Passport | document, person | Faker |
 | `jp.postcode` | `Stdnum\JP\Postcode` | Japanese postcode · 郵便番号 | postal_routing | Faker |
-| `ke.pin` | `Stdnum\KE\Pin` | Kenyan personal identification number · KRA PIN | tax, person, company | Faker |
+| `ke.pin` | `Stdnum\KE\Pin` | Kenyan personal identification number · KRA PIN | tax, person, company | Faker, Semantics |
 | `ke.postcode` | `Stdnum\KE\Postcode` | Kenyan post office code · Postcode | postal_routing | Faker |
 | `kg.postcode` | `Stdnum\KG\Postcode` | Kyrgyz postcode · Почтовый индекс | postal_routing | Faker |
 | `kh.passport` | `Stdnum\KH\Passport` | Cambodian ordinary passport number · Passport | document, person | Faker |

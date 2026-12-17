@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Fijian taxpayer identification number (docs/reference/fj.md#fj-tin-provenance). */
 #[NumberType(iso: Iso::FJ, kind: Kind::Tax, name: 'Fijian taxpayer identification number', localName: 'Taxpayer Identification Number', abbreviation: 'TIN', additionalKinds: [Kind::Company, Kind::Person], id: 'fj.tin')]
-final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -97,6 +98,16 @@ final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, F
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('29%08d', Fake::rng($seed)->nextInt(0, 99_999_999)));
+    }
+
+    public function getRegistrationPrefix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function usesTposFormat(): bool
+    {
+        return strlen($this->value()) === 10;
     }
 
     public function value(): string
