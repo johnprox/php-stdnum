@@ -16,6 +16,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
  * @see docs/reference/sg.md#sg-fin-provenance
  */
 #[NumberType(iso: Iso::SG, kind: Kind::Person, name: 'Singapore Foreign Identification Number', abbreviation: 'FIN', additionalKinds: [Kind::Tax], id: 'sg.fin')]
-final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Fin implements SemanticExtractor, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -88,6 +89,16 @@ final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable
     public static function corroboration(): array
     {
         return [];
+    }
+
+    public function getSeriesCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 1, 7);
     }
 
     public function value(): string

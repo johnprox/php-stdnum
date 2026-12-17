@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Thai civil-registration personal identification number (docs/reference/th.md#th-pin-provenance). */
 #[NumberType(iso: Iso::TH, kind: Kind::Person, name: 'Thai personal identification number', localName: 'เลขประจำตัวประชาชน', abbreviation: 'PIN', additionalKinds: [Kind::Tax], id: 'th.pin')]
-final readonly class Pin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Pin implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,16 @@ final readonly class Pin implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('11001%05d%02d%d', $rng->nextInt(0, 99_999), $rng->nextInt(0, 99), $rng->nextInt(0, 9)));
+    }
+
+    public function getCategoryCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getRegistryOfficeCode(): string
+    {
+        return substr($this->value(), 1, 4);
     }
 
     public function value(): string

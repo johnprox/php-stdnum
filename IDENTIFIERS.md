@@ -489,8 +489,8 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `se.postnummer` | `Stdnum\SE\Postnummer` | Swedish postal code · Postnummer · Postnr | postal_routing | Faker |
 | `se.samordningsnummer` | `Stdnum\SE\Samordningsnummer` | Samordningsnummer · samordningsnummer · coordination number | person, tax | Faker, Semantics |
 | `se.vat` | `Stdnum\SE\Vat` | Swedish VAT · momsregistreringsnummer · Momsnr | vat | Faker |
-| `sg.fin` | `Stdnum\SG\Fin` | Singapore Foreign Identification Number · FIN | person, tax | — |
-| `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | — |
+| `sg.fin` | `Stdnum\SG\Fin` | Singapore Foreign Identification Number · FIN | person, tax | Semantics |
+| `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | Semantics |
 | `sg.passport` | `Stdnum\SG\Passport` | Singapore passport number (ordinary E and K BioPass series) · Passport | document, person | Faker |
 | `sg.postal_code` | `Stdnum\SG\PostalCode` | Singapore postal code | postal_routing | Faker |
 | `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker, Semantics |
@@ -515,7 +515,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sz.postcode` | `Stdnum\SZ\Postcode` | Eswatini postcode · Post Code | postal_routing | Faker |
 | `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker, Semantics |
 | `th.passport` | `Stdnum\TH\Passport` | Thai passport number (2012 ordinary model) · Passport | document, person | Faker |
-| `th.pin` | `Stdnum\TH\Pin` | Thai personal identification number · เลขประจำตัวประชาชน · PIN | person, tax | Faker |
+| `th.pin` | `Stdnum\TH\Pin` | Thai personal identification number · เลขประจำตัวประชาชน · PIN | person, tax | Faker, Semantics |
 | `th.postcode` | `Stdnum\TH\Postcode` | Thai postcode · รหัสไปรษณีย์ | postal_routing | Faker |
 | `tj.passport` | `Stdnum\TJ\Passport` | Tajik ordinary passport number · Passport | document, person | Faker |
 | `tj.postcode` | `Stdnum\TJ\Postcode` | Tajik postcode · Почтовый индекс | postal_routing | Faker |
