@@ -46,12 +46,15 @@ final class SemanticIncrement
     {
         foreach ($before['rows'] as $index => $row) {
             $next = $after['rows'][$index] ?? null;
-            if ($next === null || $row['options'] === $next['options']) {
-                continue;
-            }
             $params = $catalog['methods'][$row['class']]['fake'][3] ?? [];
             $expected = array_map(static fn (array $p): array => ['name' => $p[0], 'type' => $p[1], 'optional' => $p[3]], $params);
-            if (!$row['fakeable'] || $next['options'] !== $expected || count($expected) <= count($row['options'])
+            if ($next === null || $next['options'] !== $expected) {
+                return false;
+            }
+            if ($row['options'] === $expected) {
+                continue;
+            }
+            if (! $row['fakeable'] || count($expected) <= count($row['options'])
                 || array_slice($expected, 0, count($row['options'])) !== $row['options']) {
                 return false;
             }

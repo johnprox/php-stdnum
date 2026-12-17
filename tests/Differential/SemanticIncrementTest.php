@@ -27,3 +27,17 @@ it('admits only additive field methods, interfaces and trailing optional generat
     $new['parse'][3] = $new['fake'][3];
     expect($check($new))->toBeFalse();
 });
+
+it('rejects a stale generated options row even if it matches the baseline', function (): void {
+    $old = ['rows' => [[
+        'class' => 'Example', 'fakeable' => true, 'options' => [],
+        'rng' => ['local_draws' => []], 'clock' => ['policy' => 'CIVIL_DATE'],
+    ]]];
+    $new = $old;
+    $new['rows'][0]['options'][] = ['name' => 'minAge', 'type' => '?int', 'optional' => true];
+    $catalog = ['methods' => ['Example' => ['fake' => [17, 'static', false, [['minAge', '?int', null, true, false, false, []]]]]]];
+    expect(SemanticIncrement::metadata($old, $new, $catalog))->toBeTrue()
+        ->and(SemanticIncrement::metadata($old, $old, $catalog))->toBeFalse();
+    $new['rows'][0]['options'][0]['type'] = '?string';
+    expect(SemanticIncrement::metadata($old, $new, $catalog))->toBeFalse();
+});
