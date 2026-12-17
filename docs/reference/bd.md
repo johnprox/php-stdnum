@@ -63,6 +63,10 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `(?:[A-Z]{2}[0-9]{7
 
 `bd.nid` · `Stdnum\BD\Nid`
 
+**Encoded fields.** [Uddin, NDC Journal, pp. 44–45, figure 1](https://ndcjournal.ndc.gov.bd/ndcj/index.php/ndcj/article/download/226/203) describes the laminated layouts. The final thirteen positions contain four codes and six random digits. `getDistrictCode(): ?string`, `getRmoCode(): ?string` (rural, municipality or other), `getThanaOrUpazilaCode(): ?string` and `getWardOrUnionCode(): ?string` read the codes in order, preserving widths of two, one, two and two digits. They cannot establish an address or birthplace. On the ten-digit smart layout all four return `null` and only `getCheckDigit(): ?string` is available. It reads the supplied last digit without verifying it and returns `null` for laminated layouts.
+
+`getBirthYearDigits(): ?string` returns the four leading digits only on the seventeen-digit layout, otherwise `null`. The [Defence Finance registration instructions](https://www.ccdfpfm.gov.bd/) also specify “Before your 13 digits NID please use year of birth to convert it to 17 digits.” The year can be implausible, including `0000`. It supplies neither a complete date nor a reliable age.
+
 Ten, thirteen or seventeen compact decimal digits, retaining their original width.
 
 **PARTIAL, FORMAT_ONLY.** `bd.nid` covers the Election Commission's national identity number for citizens across three card generations. The Commission's 2014 registration rules prescribe Form 2, a “National ID Card” with its own “NID No.” field. Other forms separately request a birth registration number and voter number. The Commission's FAQ also lists a TIN separately. Classify NID as Person. [Bangladesh Gazette, 23 July 2014, Form 2, p. 16536](https://www.dpp.gov.bd/upload_file/gazettes/11294_53886.pdf), [Election Commission, NID FAQ](https://services.nidw.gov.bd/nid-pub/faq?locale=en)

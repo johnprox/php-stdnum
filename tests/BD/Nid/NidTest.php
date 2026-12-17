@@ -38,3 +38,22 @@ it('masks Nid and permits explicit canonical disclosure', function (): void {
     expect(array_values((array) $object))->toHaveCount(1)
         ->and(array_values((array) $object)[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('distinguishes paper and smart NID fields without inferring a missing year', function (string $input, ?string $year, ?string $district, ?string $rmo, ?string $thana, ?string $ward, ?string $control): void {
+    // Uddin, NDC Journal pp. 44–45, fig. 1. Synthetic codes isolate each field.
+    $nid = Nid::parse($input);
+    expect($nid->getBirthYearDigits())->toBe($year)
+        ->and($nid->getDistrictCode())->toBe($district)
+        ->and($nid->getRmoCode())->toBe($rmo)
+        ->and($nid->getThanaOrUpazilaCode())->toBe($thana)
+        ->and($nid->getWardOrUnionCode())->toBe($ward)
+        ->and($nid->getCheckDigit())->toBe($control)
+        ->and(unserialize(serialize($nid))->getBirthYearDigits())->toBe($year)
+        ->and($nid->jsonSerialize())->toBe($input);
+})->with([
+    ['2001'.'0140302'.'000067', '2001', '01', '4', '03', '02', null],
+    ['0140302'.'000067', null, '01', '4', '03', '02', null],
+    ['0000'.'9806745'.'012345', '0000', '98', '0', '67', '45', null],
+    ['0123456780', null, null, null, null, null, '0'],
+    ['2001014032', null, null, null, null, null, '2'],
+]);

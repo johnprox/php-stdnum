@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Bangladeshi National Identity Card number (docs/reference/bd.md#bd-nid-provenance). */
 #[NumberType(iso: Iso::BD, kind: Kind::Person, name: 'Bangladeshi National Identity Card number', localName: 'জাতীয় পরিচয়পত্র নম্বর', abbreviation: 'NID', id: 'bd.nid')]
-final readonly class Nid implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nid implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -91,6 +92,47 @@ final readonly class Nid implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%09d%d', $rng->nextInt(0, 999_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function getBirthYearDigits(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 17 ? substr($value, 0, 4) : null;
+    }
+
+    public function getDistrictCode(): ?string
+    {
+        return $this->laminatedCode(-13, 2);
+    }
+
+    public function getRmoCode(): ?string
+    {
+        return $this->laminatedCode(-11, 1);
+    }
+
+    public function getThanaOrUpazilaCode(): ?string
+    {
+        return $this->laminatedCode(-10, 2);
+    }
+
+    public function getWardOrUnionCode(): ?string
+    {
+        return $this->laminatedCode(-8, 2);
+    }
+
+    public function getCheckDigit(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? $value[9] : null;
+    }
+
+    private function laminatedCode(#[\SensitiveParameter] int $offset, #[\SensitiveParameter] int $length): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? null : substr($value, $offset, $length);
     }
 
     public function value(): string

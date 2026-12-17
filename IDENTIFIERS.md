@@ -82,7 +82,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ba.vat` | `Stdnum\BA\Vat` | Bosnian and Herzegovinian indirect-tax registration number · PDV broj · PDV | vat, tax | Faker |
 | `bb.postal_code` | `Stdnum\BB\PostalCode` | Barbadian postal code · Postal Code | postal_routing | Faker |
 | `bb.tin` | `Stdnum\BB\Tin` | Barbadian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker |
-| `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker |
+| `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker, Semantics |
 | `bd.postcode` | `Stdnum\BD\Postcode` | Bangladeshi postcode · পোস্ট কোড | postal_routing | Faker |
 | `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker, Semantics |
 | `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker |
