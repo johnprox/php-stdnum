@@ -20,6 +20,23 @@ use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
 final class ApplicationSuite extends TestCase
 {
+    public function testPersonalRequirementsInApplicationValidation(): void
+    {
+        $app = identifierTestApp('pl.pesel');
+        try {
+            $validator = $app->make('validator');
+            $policy = new \Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+            $rule = IdentifierRule::for('pl.pesel', requirements: $policy);
+            self::assertTrue($validator->make(['id' => '55030148659'], ['id' => $rule])->passes());
+            $app->make('translator')->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'en', 'stdnum');
+            self::assertSame('Review id.', $validator->make(['id' => '00222901536'], ['id' => $rule])->errors()->first('id'));
+            $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $policy);
+            self::assertSame('requirement_unavailable', $optional->failureCode('131052-900W'));
+        } finally {
+            removeIdentifierTestApp($app, $this);
+        }
+    }
+
     public function testDeclarativeOutcomesGrowInPlaceAndFollowTheValidatorLifetime(): void
     {
         $app = identifierTestApp('ro.vat');

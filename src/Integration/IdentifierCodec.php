@@ -18,7 +18,9 @@ use ReflectionType;
 use ReflectionUnionType;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\Validator;
+use Stdnum\InvalidNumberException;
 use Stdnum\Registry\Registry;
+use Stdnum\Semantic\PersonalRequirements;
 use UnitEnum;
 
 /**
@@ -47,8 +49,18 @@ final readonly class IdentifierCodec
      * A separate reference clock is ignored by a non-temporal type; a native
      * `now` option is valid only when the selected parser declares it.
      */
-    public function __construct(string $type, #[\SensitiveParameter] array $options = [], ?DateTimeImmutable $now = null)
-    {
+    public function __construct(
+        string $type,
+        #[\SensitiveParameter] array $options = [],
+        ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] private ?PersonalRequirements $requirements = null,
+    ) {
+        if ($requirements !== null) {
+            if ($now !== null) {
+                throw new InvalidArgumentException('Use the personal requirements reference as the only clock.');
+            }
+            $now = $requirements->reference();
+        }
         $entry = Registry::resolve($type);
         $class = $entry['class'];
         if (! is_a($class, Validator::class, true)) {
@@ -113,6 +125,20 @@ final readonly class IdentifierCodec
         }
 
         return $parsed;
+    }
+
+    /** Context only applies here. Parsing, persistence and the native check retain their original contracts. */
+    public function failureCode(#[\SensitiveParameter] mixed $value): ?string
+    {
+        try {
+            $identifier = $this->parse($value);
+        } catch (InvalidNumberException $exception) {
+            return ReasonCode::for($exception->reason);
+        } catch (InputTypeException $exception) {
+            return $exception->reason;
+        }
+
+        return $this->requirements?->failure($identifier)?->value;
     }
 
     /** The native reason probe, with the same validated options as parse(). */

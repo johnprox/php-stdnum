@@ -248,3 +248,30 @@ it('rejects the other ASIC register object even when the digits are identical', 
             ->and($validator->validate($other::parse('010000003'), $constraint))->toHaveCount(1);
     }
 });
+
+it('preserves Symfony groups, optional fields and safe reasons with personal requirements', function (): void {
+    $validator = Validation::createValidator();
+    $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
+    $requirements = new Stdnum\Semantic\PersonalRequirements($at, minAge: 23);
+    $rule = new Identifier('pl.pesel', groups: ['review'], requirements: $requirements);
+    $raw = '00222901536';
+    expect($validator->validate($raw, $rule))->toHaveCount(0)
+        ->and(fn () => new Identifier('pl.pesel', options: ['now' => $at], requirements: $requirements))->toThrow(InvalidArgumentException::class);
+    foreach ([null, '', '55030148659'] as $allowed) {
+        expect($validator->validate($allowed, $rule, ['review']))->toHaveCount(0);
+    }
+    foreach ([[$raw, 'requirement_mismatch'], ['00222901537', 'invalid_checksum'], ['10410212711', 'invalid_date'], [false, 'invalid_type']] as [$input, $code]) {
+        $violations = $validator->validate($input, $rule, ['review']);
+        expect($violations)->toHaveCount(1)
+            ->and($violations[0]->getCode())->toBe($code)
+            ->and($violations[0]->getInvalidValue())->toBeNull()
+            ->and($violations[0]->getCause())->toBeNull()
+            ->and($violations[0]->getMessage())->not->toContain($raw);
+    }
+    $artificial = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    $violation = $validator->validate('131052-900W', $artificial)[0];
+    expect($violation->getCode())->toBe('requirement_unavailable')
+        ->and($violation->getMessage())->toBe('The identifier does not provide enough information to check the requirement.');
+    $custom = new Identifier('pl.pesel', message: 'Please review.', requirements: $requirements);
+    expect($validator->validate($raw, $custom)[0]->getMessage())->toBe('Please review.');
+});

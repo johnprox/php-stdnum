@@ -477,3 +477,33 @@ it('protects a decoded wildcard label when Laravel removes whitespace from its t
             ->and($error)->toContain('identifier');
     }
 });
+
+it('separates native reasons from optional personal requirements on the Laravel field', function (): void {
+    $factory = genericLaravel('ro');
+    $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
+    $requirements = new Stdnum\Semantic\PersonalRequirements($at, minAge: 23);
+    $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
+    $raw = '00222901536';
+    $artificial = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    expect($rule->failureCode('00222901537'))->toBe('invalid_checksum')
+        ->and($rule->failureCode('10410212711'))->toBe('invalid_date')
+        ->and($rule->failureCode('55030148659'))->toBeNull()
+        ->and($rule->failureCode(new Stdnum\PL\Pesel\Pesel($raw)))->toBe('requirement_mismatch')
+        ->and($artificial->failureCode('131052-900W'))->toBe('requirement_unavailable')
+        ->and($factory->make(['id' => null], ['id' => ['nullable', $rule]])->passes())->toBeTrue()
+        ->and($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))
+        ->toBe('Identificatorul nu îndeplinește cerința.')
+        ->and(fn () => IdentifierRule::for('pl.pesel', now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
+    $factory->getTranslator()->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'ro', 'stdnum');
+    expect($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))->toBe('Review id.');
+});
+
+it('translates personal requirements through the Laravel catalogue', function (string $locale): void {
+    $factory = genericLaravel($locale);
+    $catalogue = require BundledLocales::FILES[$locale];
+    $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
+    $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    expect($factory->make(['id' => '00222901536'], ['id' => $rule])->errors()->first('id'))->toBe($catalogue['requirement_mismatch'])
+        ->and($factory->make(['id' => '131052-900W'], ['id' => $optional])->errors()->first('id'))->toBe($catalogue['requirement_unavailable']);
+})->with(fn (): array => array_keys(BundledLocales::FILES));

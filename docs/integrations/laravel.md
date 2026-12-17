@@ -191,3 +191,26 @@ fake()->addProvider(new IdentifierProvider());
 fake('ro_RO')->addProvider(new IdentifierProvider());
 $ship = fake('ro_RO')->stdnumIdentifier('global.imo');
 ```
+
+## Personal requirements in a Form Request
+
+Pass an immutable [personal requirements object](../reference/api.md#comparing-personal-fields) to the generic rule. For example, a Form Request can return these rules from `rules()`.
+
+```php
+use Stdnum\Laravel\Rules\IdentifierRule;
+use Stdnum\Semantic\PersonalRequirements;
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+
+return [
+    'personal_code' => [
+        'required',
+        IdentifierRule::for('pl.pesel', requirements: new PersonalRequirements($day, minAge: 18, maxAge: 30)),
+    ],
+];
+```
+
+The policy supplies the parser clock. Omit both `now:` and the `now` parser option. Use `nullable` for an optional field.
+After parsing, `failureCode()` can return `requirement_mismatch` or `requirement_unavailable`. Both fail the field.
+Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
+The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.

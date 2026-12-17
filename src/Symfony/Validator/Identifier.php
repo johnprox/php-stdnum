@@ -11,10 +11,11 @@ namespace Stdnum\Symfony\Validator;
 use Attribute;
 use DateTimeImmutable;
 use Stdnum\Integration\IdentifierCodec;
+use Stdnum\Semantic\PersonalRequirements;
 use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
 
-/** Offline structural validation for one explicitly registered identifier type. */
+/** Offline validation for one explicitly registered identifier type. */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_METHOD | Attribute::TARGET_PARAMETER | Attribute::IS_REPEATABLE)]
 final class Identifier extends Constraint
 {
@@ -35,8 +36,9 @@ final class Identifier extends Constraint
         public ?string $message = null,
         ?array $groups = null,
         #[\SensitiveParameter] mixed $payload = null,
+        #[\SensitiveParameter] public ?PersonalRequirements $requirements = null,
     ) {
-        $this->type = (new IdentifierCodec($type, $options, $now))->id;
+        $this->type = (new IdentifierCodec($type, $options, $now, $requirements))->id;
         parent::__construct(null, $groups, $payload);
     }
 }

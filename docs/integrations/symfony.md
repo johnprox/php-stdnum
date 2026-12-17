@@ -37,7 +37,7 @@ final class Customer
 }
 ```
 
-`Identifier` accepts `type`, named native `options`, optional `now`, `message`, `groups` and `payload`. The generic constraint validates its configuration eagerly. It supplies no parameters for custom messages, so `{{ reason }}` and `{{ type }}` remain literal. Null and the empty string are skipped. Add `NotNull` or `NotBlank` for presence. Strings and exact matching registered objects are reparsed under the configured policy. Other PHP types fail without coercion.
+`Identifier` accepts `type`, named native `options`, optional `now`, `message`, `groups`, `payload` and `requirements`. The generic constraint validates its configuration eagerly. It supplies no parameters for custom messages, so `{{ reason }}` and `{{ type }}` remain literal. Null and the empty string are skipped. Add `NotNull` or `NotBlank` for presence. Strings and exact matching registered objects are reparsed under the configured policy. Other PHP types fail without coercion.
 
 Standard YAML and XML Validator mappings support both `Identifier` and `Stdnum\RO\Cnp\Symfony\CnpConstraint`. For example, in `config/validator/validation.yaml`:
 
@@ -244,3 +244,30 @@ Violation codes preserve native reasons, including `input_too_large` and `unsupp
 The bundled CNP translations omit the reason token and the expected gender from display, including in English. Application translations can still use `{{ reason }}` for `message` on parse failure and `{{ expected_gender }}` for `genderMessage` on mismatch. The latter is the lowercase configured value (`male` or `female`). The age messages receive `{{ min_age }}` or `{{ max_age }}` for inclusive bounds. Translate the original keys or set the corresponding public message properties on a constraint instance.
 
 Both constraints set the violation's invalid value to null and omit submitted identifiers from their parameters. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
+
+## Compare encoded fields
+
+The generic constraint accepts [personal requirements](../reference/api.md#comparing-personal-fields) in a standalone validator, a form's `constraints` option or an application using the bundle.
+
+```php
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Symfony\Validator\Identifier;
+use Symfony\Component\Validator\Validation;
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+$rule = new Identifier(
+    type: 'fi.hetu',
+    options: ['allowArtificial' => true],
+    groups: ['review'],
+    requirements: new PersonalRequirements($day, minAge: 18, sex: EncodedSex::Female),
+);
+$violations = Validation::createValidator()->validate($submittedCode, $rule, ['review']);
+```
+
+The requirements supply the only parser reference. Leave `now` out of the constraint and parser options.
+A native failure keeps its existing code. A known mismatch uses `requirement_mismatch`. Insufficient information, including an artificial HETU in this example, gives `requirement_unavailable`.
+Both yield a violation with a suppressed invalid value. Null and the empty string still skip validation. Use `NotBlank` for presence.
+Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validators domain or supply `message:`.
+Standalone component translation uses the English phrase aliases. Avoid putting expected personal data into cached attribute metadata or messages.
+The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.

@@ -8,9 +8,8 @@ declare(strict_types=1);
 
 namespace Stdnum\Symfony\Validator;
 
-use Stdnum\Integration\InputTypeException;
 use Stdnum\Integration\ReasonCode;
-use Stdnum\InvalidNumberException;
+use Stdnum\Localization\ValidationMessages;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
@@ -53,19 +52,14 @@ final class IdentifierValidator extends ConstraintValidator
             throw new UnexpectedTypeException($constraint, Identifier::class);
         }
 
-        $codec = $this->codecs->create($constraint->type, $constraint->options, $constraint->now);
+        $codec = $this->codecs->create($constraint->type, $constraint->options, $constraint->now, $constraint->requirements);
         if ($value === null || $value === '') {
             return;
         }
 
-        try {
-            $codec->parse($value);
-
+        $code = $codec->failureCode($value);
+        if ($code === null) {
             return;
-        } catch (InvalidNumberException $exception) {
-            $code = ReasonCode::for($exception->reason);
-        } catch (InputTypeException $exception) {
-            $code = $exception->reason;
         }
 
         // No raw value, exception text, derived fields or input-bearing cause is
@@ -96,6 +90,6 @@ final class IdentifierValidator extends ConstraintValidator
             }
         }
 
-        return self::MESSAGES[$token];
+        return self::MESSAGES[$token] ?? (new ValidationMessages('en'))->message($token);
     }
 }

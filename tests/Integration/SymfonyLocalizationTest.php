@@ -195,3 +195,14 @@ it('retains the legacy refusal wording on literal paths with no usable catalogue
     $form->submit($input);
     expect($form->getErrors()[0]->getMessage())->toBe('The value is not a valid identifier.');
 });
+
+it('translates personal requirements through the standalone Symfony catalogue', function (string $locale): void {
+    $translator = standaloneValidationTranslator($locale);
+    $validator = Validation::createValidatorBuilder()->setTranslator($translator)->setTranslationDomain('validators')->getValidator();
+    $catalogue = require BundledLocales::FILES[$locale];
+    $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $rule = new Identifier('pl.pesel', requirements: $requirements);
+    $optional = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    expect($validator->validate('00222901536', $rule)[0]->getMessage())->toBe($catalogue['requirement_mismatch'])
+        ->and($validator->validate('131052-900W', $optional)[0]->getMessage())->toBe($catalogue['requirement_unavailable']);
+})->with(fn (): array => array_keys(BundledLocales::FILES));
