@@ -758,6 +758,8 @@ allocation, account formation or domestic checksum layer.
 
 `global.isin` · `Stdnum\Global\Isin`
 
+**Encoded fields.** `getAssignmentPrefix(): string` returns the two letters, including non-national namespaces such as XS. `getNsin(): string` returns the nine local positions including padding. [ANNA, The structure of an ISIN](https://anna-web.org/identifiers/) specifies “The next nine characters are taken up by the local numbering code”. Neither field establishes issuer domicile or assignment.
+
 Two ASCII assignment-prefix letters, nine alphanumeric NSIN characters, one decimal international control; qualified finite prefix policy.
 
 **Generation.** DE000 + one inclusive 0..999999 draw padded to six numeric WKN-shaped characters + international MOD10 control.
@@ -1029,6 +1031,8 @@ conversion or equivalence inferred.
 ## SEPA Direct Debit Creditor Identifier
 
 `global.sepa_creditor_identifier` · `Stdnum\Global\SepaCreditorIdentifier`
+
+**Encoded fields.** `getCountryCode(): string`, `getBusinessCode(): string` and `getNationalIdentifier(): string` return the two issuing-country letters, three business characters and complete national component. [EPC262-08 v12.0 §3][source-1] identifies the CI fields, including “Position 5-7 filled with the Creditor Business Code”. National punctuation survives even if excluded from the control calculation. No mandate or creditor is verified.
 
 **PARTIAL.** The European Payments Council (EPC) names the scheme attribute “The Identifier of the Creditor” (AT-E005). It identifies a creditor independently of its PSP account. The unique mandate reference is a different field. The combination identifies a mandate. A single CI can cover multiple business units. The German issuer accepts natural persons as well as legal entities. The international scheme includes Switzerland and other countries outside the EU, so the registry uses the existing global scheme and banking purpose. [EPC262-08 v12.0 §§2–4, 8][source-1], [Bundesbank][source-2]
 

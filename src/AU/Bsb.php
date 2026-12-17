@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/au.md#au-bsb-provenance
  */
 #[NumberType(iso: Iso::AU, kind: Kind::Bank, name: 'Australian Bank State Branch number', abbreviation: 'BSB', id: 'au.bsb')]
-final readonly class Bsb implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Bsb implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -107,6 +108,12 @@ final readonly class Bsb implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Branch within the BSB routing field. The institution code has variable length. */
+    public function getBranchCode(): string
+    {
+        return substr($this->value(), 3, 3);
     }
 
     public function compact(): string

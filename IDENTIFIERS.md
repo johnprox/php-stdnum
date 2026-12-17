@@ -66,7 +66,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `au.abn` | `Stdnum\AU\Abn` | Australian Business Number · ABN | tax, company, person | Faker |
 | `au.acn` | `Stdnum\AU\Acn` | Australian Company Number · ACN | company | Faker |
 | `au.arbn` | `Stdnum\AU\Arbn` | Australian Registered Body Number · ARBN | company | Faker |
-| `au.bsb` | `Stdnum\AU\Bsb` | Australian Bank State Branch number · BSB | bank | Faker |
+| `au.bsb` | `Stdnum\AU\Bsb` | Australian Bank State Branch number · BSB | bank | Faker, Semantics |
 | `au.passport` | `Stdnum\AU\Passport` | Australian passport number (qualified envelope) · Passport | document, person | Faker |
 | `au.postcode` | `Stdnum\AU\Postcode` | Australian postcode | postal_routing | Faker |
 | `au.tfn` | `Stdnum\AU\Tfn` | Australian Tax File Number (structure only) · TFN | tax, company, person | Faker |
@@ -295,7 +295,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `in.din` | `Stdnum\IN\Din` | Indian Director Identification Number · DIN | person | Faker |
 | `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker |
 | `in.gstin` | `Stdnum\IN\Gstin` | Indian GST identification number (envelope only) · GSTIN | vat, tax, person, company | Faker, Semantics |
-| `in.ifsc` | `Stdnum\IN\Ifsc` | Indian Financial System Code · IFSC | bank | Faker |
+| `in.ifsc` | `Stdnum\IN\Ifsc` | Indian Financial System Code · IFSC | bank | Faker, Semantics |
 | `in.llpin` | `Stdnum\IN\Llpin` | Indian Limited Liability Partnership Identification Number · LLPIN | company | Faker |
 | `in.pan` | `Stdnum\IN\Pan` | Indian Permanent Account Number (structure only) · PAN | tax, person, company | Faker, Semantics |
 | `in.passport` | `Stdnum\IN\Passport` | India passport number (qualified historical lexical representation) · Passport | document, person | Faker |
@@ -621,7 +621,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.isbn10` | `Stdnum\Global\Isbn10` | International Standard Book Number (ISBN-10) · ISBN-10 | product | Faker |
 | `global.isbn13` | `Stdnum\Global\Isbn13` | International Standard Book Number (ISBN-13) · ISBN-13 | product | Faker |
 | `global.isil` | `Stdnum\Global\Isil` | International Standard Identifier for Libraries and Related Organizations · ISIL | public_identity | Faker |
-| `global.isin` | `Stdnum\Global\Isin` | International Securities Identification Number · ISIN | security | Faker |
+| `global.isin` | `Stdnum\Global\Isin` | International Securities Identification Number · ISIN | security | Faker, Semantics |
 | `global.ismn` | `Stdnum\Global\Ismn` | International Standard Music Number · ISMN | product | Faker |
 | `global.isni` | `Stdnum\Global\Isni` | International Standard Name Identifier · ISNI | public_identity | Faker |
 | `global.iso6346` | `Stdnum\Global\Iso6346` | ISO 6346 container identification number · ISO 6346 | object | Faker, Semantics |
@@ -636,7 +636,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.rf_creditor_reference` | `Stdnum\Global\RfCreditorReference` | RF Creditor Reference · RF | bank | Faker, Semantics |
 | `global.ror` | `Stdnum\Global\Ror` | Research Organization Registry identifier · ROR | public_identity | Faker |
 | `global.sedol` | `Stdnum\Global\Sedol` | Stock Exchange Daily Official List number · SEDOL | security | Faker, Semantics |
-| `global.sepa_creditor_identifier` | `Stdnum\Global\SepaCreditorIdentifier` | SEPA Direct Debit Creditor Identifier · SEPA CI | bank | Faker |
+| `global.sepa_creditor_identifier` | `Stdnum\Global\SepaCreditorIdentifier` | SEPA Direct Debit Creditor Identifier · SEPA CI | bank | Faker, Semantics |
 | `global.sscc` | `Stdnum\Global\Sscc` | Serial Shipping Container Code · SSCC | object | Faker |
 | `global.uetr` | `Stdnum\Global\Uetr` | Swift Unique End-to-end Transaction Reference · UETR | bank | Faker |
 | `global.upi` | `Stdnum\Global\Upi` | Unique Product Identifier · UPI | security | Faker |

@@ -296,6 +296,8 @@ Standard EPIC with illustrative FUSN prefix ABC, six decimal serial positions an
 
 `in.ifsc` · `Stdnum\IN\Ifsc`
 
+**Encoded fields.** `getBankCode(): string` returns the four uppercase letters. `getBranchCode(): string` preserves all six branch characters after the fixed zero. [RBI NEFT FAQ 4](https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=274) defines “Indian Financial System Code (IFSC)” with “first 4 alpha characters representing the bank” and “last 6 characters representing the branch”. These codes do not establish participation or reachability.
+
 Four ASCII letters, 0, and six ASCII alphanumerics. Canonical spelling is uppercase.
 
 **Generation.** All structural combinations with a fixed fifth-position zero.

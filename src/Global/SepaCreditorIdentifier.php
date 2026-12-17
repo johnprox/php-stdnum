@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** EPC SDD creditor scheme identification (AT-E005). See global.sepa_creditor_identifier. */
 #[GlobalNumberType(kind: Kind::Bank, name: 'SEPA Direct Debit Creditor Identifier', abbreviation: 'SEPA CI', id: 'global.sepa_creditor_identifier')]
-final readonly class SepaCreditorIdentifier implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -160,6 +161,22 @@ final readonly class SepaCreditorIdentifier implements Detectable, SensitiveIden
         }
 
         return $value;
+    }
+
+    public function getCountryCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getBusinessCode(): string
+    {
+        return substr($this->value(), 4, 3);
+    }
+
+    /** National component in canonical spelling, including any punctuation. */
+    public function getNationalIdentifier(): string
+    {
+        return substr($this->value(), 7);
     }
 
     public function compact(): string
