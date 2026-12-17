@@ -175,7 +175,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `de.w_idnr` | `Stdnum\DE\WIdNr` | German business identification number · Wirtschafts-Identifikationsnummer · W-IdNr. | tax | Faker |
 | `de.wkn` | `Stdnum\DE\Wkn` | Wertpapierkennnummer · WKN | security | Faker |
 | `dj.code_postal` | `Stdnum\DJ\CodePostal` | Djibouti postcode · Code postal | postal_routing | Faker |
-| `dk.cpr` | `Stdnum\DK\Cpr` | CPR-nummer · personnummer · CPR | person, tax | Faker |
+| `dk.cpr` | `Stdnum\DK\Cpr` | CPR-nummer · personnummer · CPR | person, tax | Faker, Semantics |
 | `dk.passport` | `Stdnum\DK\Passport` | Danish passport number (qualified representation) · Passport | document, person | Faker |
 | `dk.postnummer` | `Stdnum\DK\Postnummer` | Danish postcode · Postnummer | postal_routing | Faker |
 | `dk.vat` | `Stdnum\DK\Vat` | Danish VAT · Momsregistreringsnummer · CVR | vat, tax | Faker |
