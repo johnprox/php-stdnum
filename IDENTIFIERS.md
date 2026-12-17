@@ -75,7 +75,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `az.passport` | `Stdnum\AZ\Passport` | Azerbaijani passport number (qualified biometric ordinary representation) · Passport | document, person | Faker |
 | `az.postcode` | `Stdnum\AZ\Postcode` | Azerbaijani postal index · Poçt indeksi | postal_routing | Faker |
 | `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker, Semantics |
-| `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker |
+| `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker, Semantics |
 | `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker, Semantics |
 | `ba.passport` | `Stdnum\BA\Passport` | Bosnia and Herzegovina passport number (qualified historical W representation) · Passport | document, person | Faker |
 | `ba.postanski_broj` | `Stdnum\BA\PostanskiBroj` | Bosnian and Herzegovinian postcode · Poštanski broj | postal_routing | Faker |
