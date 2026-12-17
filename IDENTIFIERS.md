@@ -60,7 +60,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker |
 | `at.passport` | `Stdnum\AT\Passport` | Austrian passport number (qualified representation) · Passport | document, person | Faker |
 | `at.postleitzahl` | `Stdnum\AT\Postleitzahl` | Austrian postal code · Postleitzahl · PLZ | postal_routing | Faker |
-| `at.tin` | `Stdnum\AT\Tin` | Austrian tax account number · Steuernummer · StNr | tax, company, person | Faker |
+| `at.tin` | `Stdnum\AT\Tin` | Austrian tax account number · Steuernummer · StNr | tax, company, person | Faker, Semantics |
 | `at.vat` | `Stdnum\AT\Vat` | Austrian VAT · Umsatzsteuer-Identifikationsnummer · UID | vat, company | Faker |
 | `at.vnr` | `Stdnum\AT\Vnr` | Versicherungsnummer · SVNR | person | Faker, Semantics |
 | `au.abn` | `Stdnum\AU\Abn` | Australian Business Number · ABN | tax, company, person | Faker |

@@ -270,6 +270,8 @@ The pinned Python 2.2 directory omits the UPU box example 1011 and the operator 
 
 `at.tin` · `Stdnum\AT\Tin`
 
+**Encoded fields.** [PSA EBICS §3.1](https://zv.psa.at/download/send/3-ebics/160-ebics-fa-zahlung-v1001) defines the first two positions as “Nummer des FA, das die Steuernummer ausgestellt hat”. `getTaxOfficeCode(): string` reads that issuing-office code, `getSerialNumber(): string` the next six digits and `getCheckDigit(): string` the verified final digit. All spellings preserve leading zeros. The office code alone cannot establish the current office or a payment destination.
+
 **PARTIAL.** Austria issues this tax-office number to persons and entities with tax accounts. BMF connects its “neunstelligen Steuernummer” directly to assignment of the account (“Vergabe eines Abgabenkontos”). UID, the social insurance VNR, the company register, the tax office's IBAN and the remittance instruction identify other things. [BMF payment and assignment guidance][source-5], [Austria's TIN sheet][source-3]
 
 - **Width and presentation.** **SOURCED.** The complete accounting identifier has nine decimal digits. The TIN sheet gives “99-999/9999” and permits omission of punctuation for processing. BMF also prints a space in place of the hyphen. Accept compact and both complete 2–3–4 layouts, retaining every zero. The seven local characters alone lack the issuing-office digits. The PSA specification puts the full identifier into its own transaction field, separate from the amount, period and tax code. [Austria's TIN sheet, section II][source-3], [BMF payment table][source-5], [PSA SEPA specification, p. 1](https://zv.psa.at/download/send/21-kunde-bank/9-finanzamtstruktur-20210501-psa).
