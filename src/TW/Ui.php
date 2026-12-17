@@ -16,12 +16,14 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -30,7 +32,7 @@ use Stringable;
 
 /** Taiwan UI number for foreign nationals (docs/reference/tw.md#tw-ui-provenance). */
 #[NumberType(iso: Iso::TW, kind: Kind::Person, name: 'Taiwan UI number for foreign nationals', localName: '外來人口統一證號', abbreviation: 'UI No.', additionalKinds: [Kind::Tax], id: 'tw.ui')]
-final readonly class Ui implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Ui implements EncodesSex, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -97,6 +99,30 @@ final readonly class Ui implements Detectable, SensitiveIdentifier, Fakeable, Fo
         $sum = 73 + Weighted::sum($serial, [6, 5, 4, 3, 2, 1]);
 
         return new static('A90'.$serial.((10 - $sum % 10) % 10));
+    }
+
+    public function getRegionCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getSex(): EncodedSex
+    {
+        return match ($this->value()[1]) {
+            'A', 'C', '8' => EncodedSex::Male,
+            'B', 'D', '9' => EncodedSex::Female,
+            default => throw new LogicException('Unexpected UI sex code after validation.'),
+        };
+    }
+
+    public function getCategoryCode(): ?string
+    {
+        return ctype_digit($this->value()[1]) ? $this->value()[2] : null;
+    }
+
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), $this->getCategoryCode() === null ? 2 : 3, -1);
     }
 
     public function value(): string

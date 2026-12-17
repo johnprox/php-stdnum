@@ -533,11 +533,11 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `tt.passport` | `Stdnum\TT\Passport` | Trinidad and Tobago ordinary passport number · Passport | document, person | Faker |
 | `tt.postal_code` | `Stdnum\TT\PostalCode` | Trinidad and Tobago postal code · Postal Code | postal_routing | Faker |
 | `tv.postcode` | `Stdnum\TV\Postcode` | Tuvaluan postcode · Postcode | postal_routing | Faker |
-| `tw.natid` | `Stdnum\TW\Natid` | Taiwan national identification number · 國民身分證統一編號 · National ID | person, tax | Faker |
+| `tw.natid` | `Stdnum\TW\Natid` | Taiwan national identification number · 國民身分證統一編號 · National ID | person, tax | Faker, Semantics |
 | `tw.passport` | `Stdnum\TW\Passport` | Taiwan ordinary passport number (3-series) · Passport | document, person | Faker |
 | `tw.tax_code` | `Stdnum\TW\TaxCode` | Taiwanese individual Tax Code · 稅籍編號 | tax, person | Faker, Semantics |
 | `tw.ubn` | `Stdnum\TW\Ubn` | Taiwan unified business number · 營利事業統一編號 · UBN | company, tax | Faker |
-| `tw.ui` | `Stdnum\TW\Ui` | Taiwan UI number for foreign nationals · 外來人口統一證號 · UI No. | person, tax | Faker |
+| `tw.ui` | `Stdnum\TW\Ui` | Taiwan UI number for foreign nationals · 外來人口統一證號 · UI No. | person, tax | Faker, Semantics |
 | `tw.zip_code` | `Stdnum\TW\ZipCode` | Taiwan postal code · 郵遞區號 | postal_routing | Faker |
 | `tz.nin` | `Stdnum\TZ\Nin` | Tanzanian national identification number · Namba ya Utambulisho wa Taifa · NIN | person | Faker |
 | `tz.passport` | `Stdnum\TZ\Passport` | Tanzanian ordinary passport number (documented historical and electronic families) · Passport | document, person | Faker |
