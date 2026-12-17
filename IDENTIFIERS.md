@@ -101,7 +101,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `bh.vat` | `Stdnum\BH\Vat` | Bahraini VAT account number · رقم حساب القيمة المضافة · VAT | vat, tax | Faker |
 | `bm.postal_code` | `Stdnum\BM\PostalCode` | Bermuda postal code · Postal code | postal_routing | Faker |
 | `bn.poskod` | `Stdnum\BN\Poskod` | Brunei postcode · Poskod | postal_routing | Faker |
-| `bo.ci` | `Stdnum\BO\Ci` | Bolivian civil identity number · Cédula de Identidad · CI | person | Faker |
+| `bo.ci` | `Stdnum\BO\Ci` | Bolivian civil identity number · Cédula de Identidad · CI | person | Faker, Semantics |
 | `br.cep` | `Stdnum\BR\Cep` | Brazilian postal routing code · Código de Endereçamento Postal · CEP | postal_routing | Faker |
 | `br.cnpj` | `Stdnum\BR\Cnpj` | Brazilian legal entity register number · Cadastro Nacional da Pessoa Jurídica · CNPJ | company, tax, person | Faker, Semantics |
 | `br.cpf` | `Stdnum\BR\Cpf` | Brazilian individual taxpayer register number · Cadastro de Pessoas Físicas · CPF | person, tax | Faker |
@@ -146,7 +146,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker |
 | `co.passport` | `Stdnum\CO\Passport` | Colombian passport number (historical ordinary machine-readable representation) · Passport | document, person | Faker |
 | `cr.codigo_postal` | `Stdnum\CR\CodigoPostal` | Costa Rican postal code · Código postal | postal_routing | Faker |
-| `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker |
+| `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker, Semantics |
 | `cr.cpj` | `Stdnum\CR\Cpj` | Costa Rican legal-person identifier · Cédula de Persona Jurídica · CPJ | company | Faker, Semantics |
 | `cr.dimex` | `Stdnum\CR\Dimex` | Costa Rican foreign-resident identification number · Documento de Identidad Migratorio para Extranjeros · DIMEX | person, tax | Faker |
 | `cr.passport` | `Stdnum\CR\Passport` | Costa Rican ordinary passport number · Passport | document, person | Faker |
@@ -261,7 +261,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `gr.tk` | `Stdnum\GR\Tk` | Greek postal code · Ταχυδρομικός Κώδικας · ΤΚ | postal_routing | Faker |
 | `gr.vat` | `Stdnum\GR\Vat` | Greek VAT · Αριθμός Φορολογικού Μητρώου · ΑΦΜ | vat, company, person, tax | Faker |
 | `gt.codigo_postal` | `Stdnum\GT\CodigoPostal` | Guatemalan postcode · Código postal | postal_routing | Faker |
-| `gt.cui` | `Stdnum\GT\Cui` | Guatemalan unique personal identification code · Código Único de Identificación · CUI | person, tax | Faker |
+| `gt.cui` | `Stdnum\GT\Cui` | Guatemalan unique personal identification code · Código Único de Identificación · CUI | person, tax | Faker, Semantics |
 | `gt.nit` | `Stdnum\GT\Nit` | Guatemalan conventional taxpayer identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker |
 | `gt.passport` | `Stdnum\GT\Passport` | Guatemalan ordinary passport number · Passport | document, person | Faker |
 | `gw.postcode` | `Stdnum\GW\Postcode` | Guinea-Bissau postcode · Código postal | postal_routing | Faker |

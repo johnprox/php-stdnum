@@ -33,3 +33,17 @@ it('preserves the Cui field under explicit disclosure and redacts diagnostic sur
     $properties = array_values((array) Cui::parse('0000042000099'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('separates four RENAP components of a CUI independently of the printed grouping', function (): void {
+    // Decree 39-2010 amendment of RENAP art. 4. Synthetic 8 + 1 + 2 + 2.
+    $number = Cui::parse('0001 23456 0712');
+    expect($number->getAssignedDigits())->toBe('00012345')
+        ->and($number->getCheckDigit())->toBe('6')
+        ->and($number->getDepartmentCode())->toBe('07')
+        ->and($number->getMunicipalityCode())->toBe('12')
+        ->and(Cui::parse('0000000009900')->getMunicipalityCode())->toBe('00')
+        ->and(Cui::check('000123456071'))->toBe(GenericInvalidReason::InvalidLength);
+    $generated = Cui::fake(seed: 42);
+    expect($generated->getDepartmentCode())->toBe('01')
+        ->and($generated->getMunicipalityCode())->toBe('01');
+});

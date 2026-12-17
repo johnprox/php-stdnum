@@ -33,3 +33,21 @@ it('preserves the Ci field under explicit disclosure and redacts diagnostic surf
     $properties = array_values((array) Ci::parse('0000042-1B'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('separates the Bolivian CI root and optional two-character complement', function (string $input, string $root, ?string $complement): void {
+    // DS 4861 arts. 2–3, SIGEP and ASFI bulletin 29. No departmental extension.
+    $number = Ci::parse($input);
+    expect($number->getRoot())->toBe($root)
+        ->and($number->getComplement())->toBe($complement)
+        ->and($number->compact())->toBe($input);
+})->with([
+    ['00001', '00001', null],
+    ['00001-0Z', '00001', '0Z'],
+    ['1-AA', '1', 'AA'],
+    ['12345678-00', '12345678', '00'],
+]);
+
+it('keeps the Bolivian CI generator root-only and refuses a misplaced extension', function (): void {
+    expect(Ci::fake(seed: 42)->getComplement())->toBeNull()
+        ->and(Ci::check('00001-0Z-LP'))->toBe(GenericInvalidReason::InvalidFormat);
+});
