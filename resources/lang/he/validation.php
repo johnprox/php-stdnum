@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'קוד ה־CNP אינו מציין את המין הנדרש.',
     'plain_cnp_min_age' => 'הגיל המחושב לפי קוד ה־CNP חייב להיות {{ min_age }} לפחות.',
     'plain_cnp_max_age' => 'הגיל המחושב לפי קוד ה־CNP חייב להיות {{ max_age }} לכל היותר.',
+    'plain_requirement_mismatch' => 'המזהה אינו עומד בדרישה.',
+    'plain_requirement_unavailable' => 'המזהה אינו מכיל מספיק מידע כדי לבדוק אם הדרישה מתקיימת.',
+    'requirement_mismatch' => 'המזהה אינו עומד בדרישה.',
+    'requirement_unavailable' => 'המזהה אינו מכיל מספיק מידע כדי לבדוק אם הדרישה מתקיימת.',
 ];

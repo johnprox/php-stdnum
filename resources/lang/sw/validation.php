@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP haionyeshi jinsia inayotakiwa.',
     'plain_cnp_min_age' => 'Umri (kwa miaka) unaokokotolewa kutokana na CNP usipungue {{ min_age }}.',
     'plain_cnp_max_age' => 'Umri (kwa miaka) unaokokotolewa kutokana na CNP usizidi {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Kitambulishi hakikidhi sharti.',
+    'plain_requirement_unavailable' => 'Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa.',
+    'requirement_mismatch' => 'Kitambulishi hakikidhi sharti.',
+    'requirement_unavailable' => 'Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa.',
 ];

@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'เพศที่ระบุใน CNP ไม่ตรงตามข้อกำหนด',
     'plain_cnp_min_age' => 'อายุที่คำนวณจาก CNP ต้องไม่น้อยกว่า {{ min_age }} ปี',
     'plain_cnp_max_age' => 'อายุที่คำนวณจาก CNP ต้องไม่เกิน {{ max_age }} ปี',
+    'plain_requirement_mismatch' => 'ตัวระบุไม่ตรงตามข้อกำหนด',
+    'plain_requirement_unavailable' => 'ข้อมูลในตัวระบุไม่เพียงพอที่จะตรวจสอบว่าเป็นไปตามข้อกำหนดหรือไม่',
+    'requirement_mismatch' => 'ตัวระบุไม่ตรงตามข้อกำหนด',
+    'requirement_unavailable' => 'ข้อมูลในตัวระบุไม่เพียงพอที่จะตรวจสอบว่าเป็นไปตามข้อกำหนดหรือไม่',
 ];

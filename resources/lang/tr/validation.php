@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP gerekli cinsiyeti belirtmiyor.',
     'plain_cnp_min_age' => 'CNP üzerinden hesaplanan yaş en az {{ min_age }} olmalıdır.',
     'plain_cnp_max_age' => 'CNP üzerinden hesaplanan yaş en fazla {{ max_age }} olmalıdır.',
+    'plain_requirement_mismatch' => 'Tanımlayıcı koşulu karşılamıyor.',
+    'plain_requirement_unavailable' => 'Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor.',
+    'requirement_mismatch' => 'Tanımlayıcı koşulu karşılamıyor.',
+    'requirement_unavailable' => 'Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor.',
 ];

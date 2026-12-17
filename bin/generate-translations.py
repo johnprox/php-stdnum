@@ -36,7 +36,7 @@ TOKEN = re.compile(
     r"\{\{ [a-z_]+ \}\}|(?<![^\W_]):[a-zA-Z0-9_-]+|"
     r":(?i:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])[a-zA-Z0-9_-]*"
 )
-FORBIDDEN = re.compile(r"[<>{}%]|(?a:\b(?:invalid|input|unsupported|wrong|defunct)_[a-z_]+\b)|\d{5,}")
+FORBIDDEN = re.compile(r"[<>{}%]|(?a:\b(?:invalid|input|unsupported|wrong|defunct|requirement)_[a-z_]+\b)|\d{5,}")
 FILLERS = "\u115f\u1160\u2800\u3164\uffa0"  # Hangul fillers and Braille blank
 
 
@@ -154,7 +154,7 @@ def xliff(locale, messages, english):
     data = "\n".join(lines).encode()
     parsed = ET.fromstring(data).findall(".//{*}trans-unit")
     keys = {row.get("resname", row.findtext("{*}source")) for row in parsed}
-    if len(keys) != 33 or [row.findtext("{*}target") for row in parsed] != [messages[s] for _, s, _ in UNITS]:
+    if len(keys) != len(UNITS) or [row.findtext("{*}target") for row in parsed] != [messages[s] for _, s, _ in UNITS]:
         raise ValueError("duplicate XLIFF lookup or failed round trip")
     return data
 
@@ -178,14 +178,14 @@ def generate():
     if len(set(LOCALES)) != len(LOCALES) or not {"en", "ro"} <= set(LOCALES):
         raise ValueError("duplicate locale or absent reference locale")
     reserved = {k for k in PHP if k.startswith("plain_")}
-    if (len(SLOTS), len(PHP), len(UNITS), len(reserved)) != (50, 52, 33, 12) or (
-            len({u for u, _, _ in UNITS}) != 33 or {PHP[key] for key in reserved} != set(NEUTRAL)
+    if (len(SLOTS), len(PHP), len(UNITS), len(reserved)) != (52, 56, 37, 14) or (
+            len({u for u, _, _ in UNITS}) != len(UNITS) or {PHP[key] for key in reserved} != set(NEUTRAL)
             or set(PHP.values()) | {s for _, s, _ in UNITS} != set(SLOTS)):
         raise ValueError("invalid projection or reserved key collision")
     # Freeze slot/parameter and ordered lookup contracts independently of
     # editable targets and locale additions. Changing a literal is an API change.
     contract = json.dumps([list(SLOTS.items()), list(PHP.items()), UNITS], separators=(",", ":")).encode()
-    if hashlib.sha256(contract).hexdigest() != "a65ffe344bed4ad51b9fee8d2393bfb510f4bc357b3c12bd8345d86c2b909716":
+    if hashlib.sha256(contract).hexdigest() != "ddbd6ee8ab6af035c7ec10d1f80a8a4fe4a7a06b1c11541443329407801d5d78":
         raise ValueError("translation compatibility contract changed")
     sources = {locale: read(locale) for locale in LOCALES}
     if {p.stem for p in (ROOT / "translations").glob("*.json")} != set(LOCALES):
@@ -242,7 +242,7 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print(f"{', '.join(LOCALES)}: 50 slots, 52 PHP entries and 33 XLIFF units per locale")
+    print(f"{', '.join(LOCALES)}: {len(SLOTS)} slots, {len(PHP)} PHP entries and {len(UNITS)} XLIFF units per locale")
 
 
 if __name__ == "__main__":

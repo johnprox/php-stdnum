@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP kode nurodyta lytis neatitinka reikalavimo.',
     'plain_cnp_min_age' => 'Pagal CNP kodą apskaičiuotas amžius metais turi būti ne mažesnis kaip {{ min_age }}.',
     'plain_cnp_max_age' => 'Pagal CNP kodą apskaičiuotas amžius metais turi būti ne didesnis kaip {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Identifikatorius neatitinka reikalavimo.',
+    'plain_requirement_unavailable' => 'Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas.',
+    'requirement_mismatch' => 'Identifikatorius neatitinka reikalavimo.',
+    'requirement_unavailable' => 'Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas.',
 ];

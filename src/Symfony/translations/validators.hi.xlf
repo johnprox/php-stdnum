@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>CNP के आधार पर निकाली गई आयु अधिक से अधिक {{ max_age }} वर्ष होनी चाहिए।</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>पहचानकर्ता निर्धारित शर्त पूरी नहीं करता है।</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to check the requirement.</source>
+        <target>पहचानकर्ता में यह जाँचने के लिए पर्याप्त जानकारी नहीं है कि निर्धारित शर्त पूरी होती है या नहीं।</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>पहचानकर्ता निर्धारित शर्त पूरी नहीं करता है।</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to check the requirement.</source>
+        <target>पहचानकर्ता में यह जाँचने के लिए पर्याप्त जानकारी नहीं है कि निर्धारित शर्त पूरी होती है या नहीं।</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

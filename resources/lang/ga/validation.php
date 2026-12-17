@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Ní léiríonn an CNP an gnéas a éilítear.',
     'plain_cnp_min_age' => 'Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ min_age }} nó níos mó.',
     'plain_cnp_max_age' => 'Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ max_age }} nó níos lú.',
+    'plain_requirement_mismatch' => 'Ní chomhlíonann an t-aitheantóir an riachtanas.',
+    'plain_requirement_unavailable' => 'Níl dóthain eolais san aitheantóir lena sheiceáil an bhfuil an riachtanas á chomhlíonadh.',
+    'requirement_mismatch' => 'Ní chomhlíonann an t-aitheantóir an riachtanas.',
+    'requirement_unavailable' => 'Níl dóthain eolais san aitheantóir lena sheiceáil an bhfuil an riachtanas á chomhlíonadh.',
 ];

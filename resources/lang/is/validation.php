@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Kynið sem CNP-númerið gefur til kynna er ekki það sem krafist er.',
     'plain_cnp_min_age' => 'Aldur í árum, reiknaður út frá CNP-númerinu, verður að vera að minnsta kosti {{ min_age }}.',
     'plain_cnp_max_age' => 'Aldur í árum, reiknaður út frá CNP-númerinu, má ekki vera hærri en {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Auðkennið uppfyllir ekki kröfuna.',
+    'plain_requirement_unavailable' => 'Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt.',
+    'requirement_mismatch' => 'Auðkennið uppfyllir ekki kröfuna.',
+    'requirement_unavailable' => 'Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt.',
 ];

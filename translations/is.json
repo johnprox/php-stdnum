@@ -50,6 +50,8 @@
         "cnp.invalid": "Ekki var hægt að sannreyna CNP-númerið.",
         "cnp.gender_mismatch": "Kynið sem CNP-númerið gefur til kynna er ekki það sem krafist er.",
         "cnp.min_age": "Aldur í árum, reiknaður út frá CNP-númerinu, verður að vera að minnsta kosti {{ min_age }}.",
-        "cnp.max_age": "Aldur í árum, reiknaður út frá CNP-númerinu, má ekki vera hærri en {{ max_age }}."
+        "cnp.max_age": "Aldur í árum, reiknaður út frá CNP-númerinu, má ekki vera hærri en {{ max_age }}.",
+        "requirement_mismatch": "Auðkennið uppfyllir ekki kröfuna.",
+        "requirement_unavailable": "Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt."
     }
 }

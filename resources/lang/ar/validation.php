@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'لا يشير رمز CNP إلى الجنس المطلوب.',
     'plain_cnp_min_age' => 'يجب ألّا يقلّ العمر المحسوب من رمز CNP (بالسنوات) عن {{ min_age }}.',
     'plain_cnp_max_age' => 'يجب ألّا يزيد العمر المحسوب من رمز CNP (بالسنوات) على {{ max_age }}.',
+    'plain_requirement_mismatch' => 'لا يستوفي المعرّف الشرط المطلوب.',
+    'plain_requirement_unavailable' => 'لا يتضمن المعرّف معلومات كافية للتحقق من استيفاء الشرط المطلوب.',
+    'requirement_mismatch' => 'لا يستوفي المعرّف الشرط المطلوب.',
+    'requirement_unavailable' => 'لا يتضمن المعرّف معلومات كافية للتحقق من استيفاء الشرط المطلوب.',
 ];

@@ -50,6 +50,8 @@
         "cnp.invalid": "De CNP kon niet worden gevalideerd.",
         "cnp.gender_mismatch": "Het geslacht dat de CNP aangeeft, komt niet overeen met het vereiste geslacht.",
         "cnp.min_age": "De leeftijd die uit de CNP is berekend, moet minstens {{ min_age }} jaar zijn.",
-        "cnp.max_age": "De leeftijd die uit de CNP is berekend, mag hoogstens {{ max_age }} jaar zijn."
+        "cnp.max_age": "De leeftijd die uit de CNP is berekend, mag hoogstens {{ max_age }} jaar zijn.",
+        "requirement_mismatch": "De identificatiecode voldoet niet aan de eis.",
+        "requirement_unavailable": "De identificatiecode bevat te weinig informatie om te controleren of aan de eis is voldaan."
     }
 }

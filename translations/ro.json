@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP-ul nu a putut fi validat.",
         "cnp.gender_mismatch": "CNP-ul nu îndeplinește cerința privind sexul.",
         "cnp.min_age": "Vârsta minimă admisă (în ani) este {{ min_age }}.",
-        "cnp.max_age": "Vârsta maximă admisă (în ani) este {{ max_age }}."
+        "cnp.max_age": "Vârsta maximă admisă (în ani) este {{ max_age }}.",
+        "requirement_mismatch": "Identificatorul nu îndeplinește cerința.",
+        "requirement_unavailable": "Identificatorul nu oferă suficiente informații pentru a verifica cerința."
     }
 }

@@ -104,6 +104,19 @@ class TranslationTests(unittest.TestCase):
         self.assertNotEqual(schema.read_bytes(), original)
         self.compile(error="de: untranslated English copy")
 
+    def test_requirement_slots_exclude_values_and_machine_reasons(self):
+        original = self.source.read_bytes()
+        for key in ("requirement_mismatch", "requirement_unavailable"):
+            for text, error in [("Date :input", "parameters"), ("Age {{ min_age }}", "parameters"),
+                                ("Error " + key, "unsafe")]:
+                with self.subTest(key=key, text=text):
+                    data = json.loads(original)
+                    self.assertIn(key, data["messages"])
+                    data["messages"][key] = text
+                    self.source.write_text(json.dumps(data), encoding="utf-8")
+                    self.assertEqual(json.loads(self.source.read_bytes())["messages"][key], text)
+                    self.compile("--check", error=error)
+
     def test_bad_source(self):
         original = self.source.read_bytes()
         for old, new, error in [
@@ -296,7 +309,9 @@ class TranslationTests(unittest.TestCase):
         for old, new in [
             (b"The value is not a valid identifier.", b"The identifier could not be validated."),
             (b"{{ reason }}.", b"{{ error }}."),
-            (b"standalone_{n}", b"standalone_{n + 1}"),
+            # Shift all ten original keys past the two contextual aliases.
+            (b"standalone_{n}", b"standalone_{n + 12}"),
+            (b'"requirement_mismatch"', b'"requirement_failed"'),
             (b'"plain_" + key.replace', b'"plain_other_" + key.replace'),
         ]:
             with self.subTest(old=old):
@@ -304,6 +319,14 @@ class TranslationTests(unittest.TestCase):
                 self.assertNotEqual(damaged, original)
                 schema.write_bytes(damaged)
                 self.compile(error="compatibility")
+
+    def test_contextual_aliases_cannot_collide_with_original_lookups(self):
+        schema = self.root / "translations/schema.py"
+        original = schema.read_bytes()
+        damaged = original.replace(b"standalone_{n}", b"standalone_{n + 1}", 1)
+        self.assertNotEqual(damaged, original)
+        schema.write_bytes(damaged)
+        self.compile(error="invalid projection")
 
     def test_script_metadata_is_required_and_unambiguous(self):
         schema = self.root / "translations/schema.py"
@@ -346,6 +369,8 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(before, files())
         for name, old in [("resources/lang/en/validation.php", b"plain_invalid_date"),
                           ("src/Symfony/translations/validators.ro.xlf", b"standalone_0"),
+                          ("src/Symfony/translations/validators.sr_Latn.xlf", b"stdnum.requirement_unavailable"),
+                          ("resources/lang/zh_TW/validation.php", b"plain_requirement_mismatch"),
                           ("src/Symfony/translations/validators.en.xlf", b"stdnum.invalid_type"),
                           ("src/Symfony/translations/validators.en.xlf", b"{{ reason }}"),
                           ("src/Localization/BundledLocales.php", b"validation.php")]:

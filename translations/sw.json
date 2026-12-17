@@ -50,6 +50,8 @@
         "cnp.invalid": "Haikuwezekana kuhakiki CNP.",
         "cnp.gender_mismatch": "CNP haionyeshi jinsia inayotakiwa.",
         "cnp.min_age": "Umri (kwa miaka) unaokokotolewa kutokana na CNP usipungue {{ min_age }}.",
-        "cnp.max_age": "Umri (kwa miaka) unaokokotolewa kutokana na CNP usizidi {{ max_age }}."
+        "cnp.max_age": "Umri (kwa miaka) unaokokotolewa kutokana na CNP usizidi {{ max_age }}.",
+        "requirement_mismatch": "Kitambulishi hakikidhi sharti.",
+        "requirement_unavailable": "Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa."
     }
 }

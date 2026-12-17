@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>CNP ལས་རྩིས་བཏོན་མི་སྐྱེས་ལོ་འདི་ {{ max_age }} ལས་བརྒལ་ནི་མི་འོང་།</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>ངོས་འཛིན་པ་འདི་གིས་ དགོས་མཁོ་འདི་མི་བསྒྲུབ་པས།</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to check the requirement.</source>
+        <target>དགོས་མཁོ་འདི་བསྒྲུབས་ཡོད་མེད་ཞིབ་དཔྱད་འབད་ནི་ལུ་ ངོས་འཛིན་པ་འདི་ནང་བརྡ་དོན་ལངམ་མེད།</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>ངོས་འཛིན་པ་འདི་གིས་ དགོས་མཁོ་འདི་མི་བསྒྲུབ་པས།</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to check the requirement.</source>
+        <target>དགོས་མཁོ་འདི་བསྒྲུབས་ཡོད་མེད་ཞིབ་དཔྱད་འབད་ནི་ལུ་ ངོས་འཛིན་པ་འདི་ནང་བརྡ་དོན་ལངམ་མེད།</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

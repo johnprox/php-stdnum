@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP-tunnuksen ilmaisema sukupuoli ei vastaa vaatimusta.',
     'plain_cnp_min_age' => 'CNP-tunnuksesta lasketun iän on oltava vuosina vähintään {{ min_age }}.',
     'plain_cnp_max_age' => 'CNP-tunnuksesta lasketun iän on oltava vuosina enintään {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Tunniste ei täytä vaatimusta.',
+    'plain_requirement_unavailable' => 'Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen.',
+    'requirement_mismatch' => 'Tunniste ei täytä vaatimusta.',
+    'requirement_unavailable' => 'Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen.',
 ];

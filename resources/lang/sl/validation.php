@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Koda CNP ne označuje zahtevanega spola.',
     'plain_cnp_min_age' => 'Starost v letih, izračunana iz kode CNP, mora biti vsaj {{ min_age }}.',
     'plain_cnp_max_age' => 'Starost v letih, izračunana iz kode CNP, je lahko največ {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Identifikator ne izpolnjuje pogoja.',
+    'plain_requirement_unavailable' => 'Identifikator ne vsebuje dovolj podatkov za preverjanje, ali je pogoj izpolnjen.',
+    'requirement_mismatch' => 'Identifikator ne izpolnjuje pogoja.',
+    'requirement_unavailable' => 'Identifikator ne vsebuje dovolj podatkov za preverjanje, ali je pogoj izpolnjen.',
 ];

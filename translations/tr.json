@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP doğrulanamadı.",
         "cnp.gender_mismatch": "CNP gerekli cinsiyeti belirtmiyor.",
         "cnp.min_age": "CNP üzerinden hesaplanan yaş en az {{ min_age }} olmalıdır.",
-        "cnp.max_age": "CNP üzerinden hesaplanan yaş en fazla {{ max_age }} olmalıdır."
+        "cnp.max_age": "CNP üzerinden hesaplanan yaş en fazla {{ max_age }} olmalıdır.",
+        "requirement_mismatch": "Tanımlayıcı koşulu karşılamıyor.",
+        "requirement_unavailable": "Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor."
     }
 }

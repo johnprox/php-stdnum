@@ -50,6 +50,8 @@
         "cnp.invalid": "Kesahan CNP tidak dapat disemak.",
         "cnp.gender_mismatch": "CNP tidak menunjukkan jantina yang diperlukan.",
         "cnp.min_age": "Umur yang dikira berdasarkan CNP mestilah sekurang-kurangnya {{ min_age }} tahun.",
-        "cnp.max_age": "Umur yang dikira berdasarkan CNP tidak boleh melebihi {{ max_age }} tahun."
+        "cnp.max_age": "Umur yang dikira berdasarkan CNP tidak boleh melebihi {{ max_age }} tahun.",
+        "requirement_mismatch": "Pengecam tidak memenuhi syarat.",
+        "requirement_unavailable": "Pengecam tidak mengandungi maklumat yang mencukupi untuk menyemak sama ada syarat dipenuhi."
     }
 }

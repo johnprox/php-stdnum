@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'O CNP não indica o sexo exigido.',
     'plain_cnp_min_age' => 'A idade em anos calculada a partir do CNP deve ser igual ou superior a {{ min_age }}.',
     'plain_cnp_max_age' => 'A idade em anos calculada a partir do CNP deve ser igual ou inferior a {{ max_age }}.',
+    'plain_requirement_mismatch' => 'O identificador não cumpre o requisito.',
+    'plain_requirement_unavailable' => 'O identificador não contém informação suficiente para verificar se o requisito é cumprido.',
+    'requirement_mismatch' => 'O identificador não cumpre o requisito.',
+    'requirement_unavailable' => 'O identificador não contém informação suficiente para verificar se o requisito é cumprido.',
 ];

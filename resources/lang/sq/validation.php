@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Kodi CNP nuk tregon seksin e kërkuar.',
     'plain_cnp_min_age' => 'Mosha në vite e llogaritur nga kodi CNP duhet të jetë të paktën {{ min_age }}.',
     'plain_cnp_max_age' => 'Mosha në vite e llogaritur nga kodi CNP duhet të jetë jo më shumë se {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Identifikuesi nuk e plotëson kushtin.',
+    'plain_requirement_unavailable' => 'Identifikuesi nuk përmban informacion të mjaftueshëm për të kontrolluar nëse kushti është plotësuar.',
+    'requirement_mismatch' => 'Identifikuesi nuk e plotëson kushtin.',
+    'requirement_unavailable' => 'Identifikuesi nuk përmban informacion të mjaftueshëm për të kontrolluar nëse kushti është plotësuar.',
 ];

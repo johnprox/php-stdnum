@@ -71,6 +71,11 @@ ALIASES = {
 COMPONENTS = ("invalid_gender", "invalid_county", "defunct_county", "invalid_sequence")
 PRESENTATION = ("unsupported_representation", "invalid_target", "invalid_context",
                 "presentation_failed", "serializer_unavailable")
+# Keep contextual lookups after the original structural and CNP aliases.
+REQUIREMENTS = {
+    "requirement_mismatch": "The identifier does not meet the requirement.",
+    "requirement_unavailable": "The identifier does not provide enough information to check the requirement.",
+}
 # Legacy custom translations can still use reason and expected_gender. Default targets omit both.
 CNP_ALIASES = {
     "cnp.invalid": "The value is not a valid CNP: {{ reason }}.",
@@ -104,6 +109,7 @@ SLOTS.update({
     "cnp.min_age": ("{{ min_age }}",),
     "cnp.max_age": ("{{ max_age }}",),
 })
+SLOTS.update({key: () for key in REQUIREMENTS})
 
 for key in SLOTS:
     if key.startswith("cnp_requirement_") or key in {
@@ -115,7 +121,7 @@ FIELDS = ("invalid_identifier", "invalid_format", "invalid_length", "invalid_che
           "invalid_component", "invalid_date", *COMPONENTS, "invalid_type", "identifier_object_required",
           "wrong_identifier_type", "unsupported_identifier_class", "input_too_large")
 NAMED = (*tuple(ALIASES)[:8], *COMPONENTS, "invalid_type", "wrong_identifier_type")
-NEUTRAL = (*tuple(ALIASES)[:8], *CNP_ALIASES)
+NEUTRAL = (*tuple(ALIASES)[:8], *CNP_ALIASES, *REQUIREMENTS)
 
 
 def shared(key):
@@ -127,6 +133,7 @@ PHP = {key: "field." + shared(key) for key in FIELDS}
 PHP.update({key: key for key in PRESENTATION})
 PHP.update({key: key for key in SLOTS if key == "resource_label" or key.startswith("cnp_")})
 PHP.update({"plain_" + key.replace(".", "_"): key for key in NEUTRAL})
+PHP.update({key: key for key in REQUIREMENTS})
 
 # XLIFF unit ID, slot, literal lookup key (None means named lookup).
 UNITS = (
@@ -134,4 +141,6 @@ UNITS = (
     *((f"standalone_{n}", key, phrase) for n, (key, phrase) in enumerate(ALIASES.items())),
     *((key, key, None) for key in PRESENTATION),
     *((key.replace(".", "_"), key, phrase) for key, phrase in CNP_ALIASES.items()),
+    *((key, key, None) for key in REQUIREMENTS),
+    *((f"standalone_{n}", key, phrase) for n, (key, phrase) in enumerate(REQUIREMENTS.items(), start=len(ALIASES))),
 )

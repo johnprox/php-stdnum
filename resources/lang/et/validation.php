@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP-koodis märgitud sugu ei vasta nõudele.',
     'plain_cnp_min_age' => 'CNP-koodi põhjal arvutatud vanus aastates peab olema vähemalt {{ min_age }}.',
     'plain_cnp_max_age' => 'CNP-koodi põhjal arvutatud vanus aastates võib olla kõige rohkem {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Tunnus ei vasta nõudele.',
+    'plain_requirement_unavailable' => 'Tunnuses ei ole piisavalt andmeid, et kontrollida nõude täitmist.',
+    'requirement_mismatch' => 'Tunnus ei vasta nõudele.',
+    'requirement_unavailable' => 'Tunnuses ei ole piisavalt andmeid, et kontrollida nõude täitmist.',
 ];

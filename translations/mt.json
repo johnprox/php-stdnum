@@ -50,6 +50,8 @@
         "cnp.invalid": "Ma kienx possibbli li jiġi vvalidat il-kodiċi CNP.",
         "cnp.gender_mismatch": "Il-kodiċi CNP ma jindikax is-sess meħtieġ.",
         "cnp.min_age": "L-età fi snin ikkalkulata mill-kodiċi CNP trid tkun mill-inqas {{ min_age }}.",
-        "cnp.max_age": "L-età fi snin ikkalkulata mill-kodiċi CNP ma tistax taqbeż {{ max_age }}."
+        "cnp.max_age": "L-età fi snin ikkalkulata mill-kodiċi CNP ma tistax taqbeż {{ max_age }}.",
+        "requirement_mismatch": "L-identifikatur ma jissodisfax ir-rekwiżit.",
+        "requirement_unavailable": "L-identifikatur ma fihx biżżejjed informazzjoni biex jiġi vverifikat jekk ir-rekwiżit huwiex sodisfatt."
     }
 }

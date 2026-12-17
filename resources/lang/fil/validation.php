@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Hindi nakasaad sa CNP ang kinakailangang kasarian.',
     'plain_cnp_min_age' => 'Dapat na hindi bababa sa {{ min_age }} taon ang edad na kinuwenta batay sa CNP.',
     'plain_cnp_max_age' => 'Dapat na hindi lalampas sa {{ max_age }} taon ang edad na kinuwenta batay sa CNP.',
+    'plain_requirement_mismatch' => 'Hindi natutugunan ng identifier ang kinakailangan.',
+    'plain_requirement_unavailable' => 'Kulang ang impormasyon sa identifier para masuri kung natutugunan ang kinakailangan.',
+    'requirement_mismatch' => 'Hindi natutugunan ng identifier ang kinakailangan.',
+    'requirement_unavailable' => 'Kulang ang impormasyon sa identifier para masuri kung natutugunan ang kinakailangan.',
 ];

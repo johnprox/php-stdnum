@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP kodā norādītais dzimums neatbilst prasībai.',
     'plain_cnp_min_age' => 'Vecumam gados, kas aprēķināts pēc CNP koda, jābūt vismaz {{ min_age }}.',
     'plain_cnp_max_age' => 'Vecums gados, kas aprēķināts pēc CNP koda, nedrīkst pārsniegt {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Identifikators neatbilst prasībai.',
+    'plain_requirement_unavailable' => 'Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta.',
+    'requirement_mismatch' => 'Identifikators neatbilst prasībai.',
+    'requirement_unavailable' => 'Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta.',
 ];

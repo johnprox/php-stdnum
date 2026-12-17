@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Kynið, sum CNP-nummarið vísir, samsvarar ikki við kravið.',
     'plain_cnp_min_age' => 'Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í minsta lagi {{ min_age }} ár.',
     'plain_cnp_max_age' => 'Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í mesta lagi {{ max_age }} ár.',
+    'plain_requirement_mismatch' => 'Eyðmerkingarnummarið lýkur ikki kravið.',
+    'plain_requirement_unavailable' => 'Eyðmerkingarnummarið gevur ikki nóg mikið av upplýsingum til at kanna, um kravið er lokið.',
+    'requirement_mismatch' => 'Eyðmerkingarnummarið lýkur ikki kravið.',
+    'requirement_unavailable' => 'Eyðmerkingarnummarið gevur ikki nóg mikið av upplýsingum til at kanna, um kravið er lokið.',
 ];
