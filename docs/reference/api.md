@@ -36,6 +36,19 @@ The optional [plain PHP presenter](../guide/localization.md) `Stdnum\Localizatio
 
 For code that crosses an application boundary, select the presentation explicitly. The shared presenter and storage contracts are documented in the [serialization guide](../guide/serialization.md). For seeds, clock-sensitive types and generation guarantees, see [native generation](../guide/generation.md).
 
+## Discover encoded components
+
+The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtractor` implementations. This marker signals type-specific access. It promises no common getter names. Use the individual reference for a concrete class or check `instanceof EncodesBirthDate` and `instanceof EncodesSex` for the typed capabilities below. A class can narrow the nullable return type when every supported layout has a reading.
+
+| Reading | Interpretation |
+| --- | --- |
+| `getDateCode()` | A scheme-specific string. It may include offsets, a substitute day or an incomplete year. |
+| `getResolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
+| `getBirthDay()`, `getBirthMonth()`, `getEncodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
+| `getBirthYearSuffix()`, `getRegistrationYearDigits()`, `getAllocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
+| `getYearCode()` | A scheme-specific field without a guaranteed calendar interpretation. |
+| `getCountryCode()`, `getJurisdictionCode()` | The documented country or jurisdiction field, which may identify an authority instead of a place of residence. |
+
 ## Comparing personal fields
 
 `Stdnum\Contract\EncodesBirthDate::getBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
@@ -44,7 +57,8 @@ Check the individual scheme for branch limits. Existing Polish, Italian and Roma
 
 `Stdnum\Semantic\CivilAge::years(EncodesBirthDate|Cnp $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
 It returns null before birth, on an inferred CNP century or when the date is unavailable.
-A leap-day birthday advances on 1 March in a common year.
+The library counts a leap-day anniversary on 1 March in a common year. Local legal rules can differ.
+Romanian CNP retains `getGender()` and its own age API. Its compatibility getter can return an inferred date. The shared policy excludes that reading from date and age comparisons. PESEL and codice fiscale keep their existing sex enums. `PersonalRequirements` adapts these legacy types directly, including CNP, so application code can use the same policy with them.
 
 ```php
 use Stdnum\PL\Pesel\Pesel;

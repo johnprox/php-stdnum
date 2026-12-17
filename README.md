@@ -38,6 +38,8 @@ var_dump($reason === GenericInvalidReason::InvalidChecksum); // bool(true)
 
 Use the PHP class for the field you expect. The inventory pairs each class with its local name, purpose and selector, such as `global.isbn10` for integrations. [Shared API](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [ISBN conversions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/publication-examples.md#international-standard-book-numbers)
 
+For fields such as bank codes, registration years and encoded birth dates, start with the [field examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#read-an-encoded-field). [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) let applications compare a civil date, age or sex after parsing and handle an unavailable reading separately.
+
 | When you need | Call | Result |
 | --- | --- | --- |
 | A yes/no answer | `Isbn10::isValid($input)` | Boolean |
