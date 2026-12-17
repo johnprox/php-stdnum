@@ -34,3 +34,18 @@ it('preserves the Jmbg field under explicit disclosure and redacts diagnostic su
     $properties = array_values((array) Jmbg::parse('2902000014998'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('includes the first civil day of the synthetic JMB month and caps the encoded day there', function (): void {
+    // At this local midnight the UTC date is still January 31.
+    $start = new DateTimeImmutable('2016-02-01 00:00:00 +14:00');
+    expect(fn () => Jmbg::fake(seed: 42, now: $start->modify('-1 second')))
+        ->toThrow(InvalidArgumentException::class);
+
+    $fields = Outcome::of(function () use ($start): array {
+        $number = Jmbg::fake(seed: 42, now: $start);
+
+        return [$number->getBirthDay(), $number->getBirthMonth(), $number->getBirthYearSuffix(), $number->getRegisterCode()];
+    });
+
+    expect($fields)->toBe([1, 2, '016', '11']);
+});
