@@ -59,7 +59,9 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
         if ($date !== null && ($date < $first || $date > $last)) {
             throw new InvalidArgumentException('Birth date outside the synthetic RIC range.');
         }
-        [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $date ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         $sequence = match ($sex) {

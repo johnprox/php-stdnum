@@ -47,7 +47,9 @@ final class RcFaker
         }
 
         // Fixed draw order: sex (unless supplied), date (unless supplied), suffix.
-        [$from, $until] = Fake::constrainDates($from, $until, $now, $birthDate, $minAge, $maxAge);
+        if ($minAge !== null || $maxAge !== null) {
+            [$from, $until] = Fake::constrainDates($from, $until, $now, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
         $birthDate ??= $from->modify('+'.$rng->nextInt(0, (int) $from->diff($until)->days).' days');

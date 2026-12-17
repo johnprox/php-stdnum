@@ -45,8 +45,8 @@ final class EgnFaker
         // The pre-1900 band carries no definitive century for age selection.
         if ($minAge !== null || $maxAge !== null) {
             $first = new DateTimeImmutable('1900-01-01 UTC');
+            [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
         }
-        [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
         $rng = Fake::rng($seed);
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';

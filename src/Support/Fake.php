@@ -144,9 +144,6 @@ final class Fake
         ?int $minAge,
         ?int $maxAge,
     ): array {
-        if ($minAge === null && $maxAge === null) {
-            return [$first, $last];
-        }
         [$minAge, $maxAge] = self::resolveAgeRange($minAge, $maxAge);
         if ($birthDate !== null) {
             return [$first, $last];

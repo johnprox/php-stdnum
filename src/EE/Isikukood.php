@@ -93,8 +93,8 @@ final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
         #[\SensitiveParameter] ?DateTimeImmutable $birthDate = null,
         #[\SensitiveParameter] ?EncodedSex $sex = null,
-        ?int $minAge = null,
-        ?int $maxAge = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
     ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
@@ -106,7 +106,9 @@ final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable
         if ($date !== null && ($date < $first || $date > $last)) {
             throw new InvalidArgumentException('Birth date outside the synthetic isikukood range.');
         }
-        [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $date ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         $sexOffset = match ($sex) {

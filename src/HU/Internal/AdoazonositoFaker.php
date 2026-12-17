@@ -39,7 +39,9 @@ final class AdoazonositoFaker
         }
 
         $epoch = $first;
-        [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         // Day zero is the epoch itself: no inclusive-day adjustment.
