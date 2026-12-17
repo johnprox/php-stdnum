@@ -308,6 +308,8 @@ The Royal Decree of 24 June 2003 identifies the enterprise number and its compon
 
 ## Belgian citizen electronic identity card number
 
+**Production and control fields.** [IT195 type 0000][source-4] names “Identiteitsbewijs van Belg” and “nummer van 12 cijfers beginnend met 59x”. `getSeriesCode(): string` returns this three-digit group as printed. A 595 prefix alone cannot distinguish every card edition. For the citizen eID, INAMI record 52 field 16 identifies the “check digit (les deux derniers chiffres)”. `getCheckDigits(): string` preserves that supplied pair without asserting arithmetic or authenticity.
+
 `be.eid` · `Stdnum\BE\Eid`
 
 Twelve decimal digits in the 59 series of Belgian citizen electronic cards, compact or in printed 3-7-2 groups.

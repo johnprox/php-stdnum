@@ -128,6 +128,8 @@ Further source material: [Dachverband formation publication](https://www.sozialv
 
 ## Austrian Firmenbuchnummer
 
+**Register fields.** The federal ZG transfer specification below distinguishes “FIRMENBUCHNUMMER” and “PRÜFBUCHSTABE”. `getSerialNumber(): string` reads the unpadded canonical serial. `getControlLetter(): string` returns the verified lowercase letter. An optional FN label, input padding and original case cannot be recovered. Neither field identifies the register court.
+
 `at.businessid` · `Stdnum\AT\Firmenbuchnummer`
 
 **PARTIAL.** The courts keep Austria’s central business register. Section 30 FBG requires a consecutive number for each legal subject in the database. Section 2 includes registered sole proprietors as well as companies and other organisations. The number therefore has Company and Person facets. It identifies the register entry. Tax accounts, VAT registration, social-insurance VNR, ZVR association numbers, supplementary registers and the court’s application-specific Fr reference have separate issuing contexts. [Firmenbuchgesetz, §§2, 28–31](https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002997), [Ministry of Justice, Firmenbuch](https://www.justiz.gv.at/service/datenbanken/firmenbuch.36f.de.html)

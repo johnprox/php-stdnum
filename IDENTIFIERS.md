@@ -47,7 +47,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `al.passport` | `Stdnum\AL\Passport` | Albanian passport number (qualified receiving representation) · Passport | document, person | Faker |
 | `am.passport` | `Stdnum\AM\Passport` | Armenian passport number (qualified historical A/B ordinary families) · Passport | document, person | Faker |
 | `am.postcode` | `Stdnum\AM\Postcode` | Armenian postcode · Փոստային դասիչ | postal_routing | Faker |
-| `am.tin` | `Stdnum\AM\Tin` | Armenian taxpayer identification number · Հարկ վճարողի հաշվառման համար · ՀՎՀՀ | tax, company, person | Faker |
+| `am.tin` | `Stdnum\AM\Tin` | Armenian taxpayer identification number · Հարկ վճարողի հաշվառման համար · ՀՎՀՀ | tax, company, person | Faker, Semantics |
 | `ao.bi` | `Stdnum\AO\Bi` | Angolan citizen identity card number · Bilhete de Identidade de Cidadão Nacional · BI | person, document, tax | Faker, Semantics |
 | `ao.nif` | `Stdnum\AO\Nif` | Angolan tax identification number (ten-digit registration) · Número de Identificação Fiscal · NIF | tax, company, person | Faker |
 | `ao.passport` | `Stdnum\AO\Passport` | Angolan ordinary passport number · Passport | document, person | Faker |
@@ -57,7 +57,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ar.cvu` | `Stdnum\AR\Cvu` | Argentine CVU · Clave Virtual Uniforme · CVU | bank | Faker, Semantics |
 | `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker, Semantics |
 | `ar.passport` | `Stdnum\AR\Passport` | Argentine passport number (ordinary electronic lexical representation) · Passport | document, person | Faker |
-| `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker |
+| `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker, Semantics |
 | `at.passport` | `Stdnum\AT\Passport` | Austrian passport number (qualified representation) · Passport | document, person | Faker |
 | `at.postleitzahl` | `Stdnum\AT\Postleitzahl` | Austrian postal code · Postleitzahl · PLZ | postal_routing | Faker |
 | `at.tin` | `Stdnum\AT\Tin` | Austrian tax account number · Steuernummer · StNr | tax, company, person | Faker, Semantics |
@@ -85,7 +85,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker, Semantics |
 | `bd.postcode` | `Stdnum\BD\Postcode` | Bangladeshi postcode · পোস্ট কোড | postal_routing | Faker |
 | `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker, Semantics |
-| `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker |
+| `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker, Semantics |
 | `be.ogm_vcs` | `Stdnum\BE\OgmVcs` | OGM/VCS · Gestructureerde mededeling / Communication structuree | bank | Faker, Semantics |
 | `be.passport` | `Stdnum\BE\Passport` | Belgian passport number (qualified representation) · Passport | document, person | Faker |
 | `be.postcode` | `Stdnum\BE\Postcode` | Belgian postcode · Postcode / code postal | postal_routing | Faker |

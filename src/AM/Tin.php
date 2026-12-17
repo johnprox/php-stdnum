@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Armenian taxpayer identification number (docs/reference/am.md#am-tin-provenance). */
 #[NumberType(iso: Iso::AM, kind: Kind::Tax, name: 'Armenian taxpayer identification number', localName: 'Հարկ վճարողի հաշվառման համար', abbreviation: 'ՀՎՀՀ', additionalKinds: [Kind::Company, Kind::Person], id: 'am.tin')]
-final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tin implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -91,6 +92,16 @@ final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 0, 7);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[7];
     }
 
     public function value(): string
