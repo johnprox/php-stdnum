@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see https://www.sii.org.il/media/oslafu12/si-4186.pdf
  */
 #[NumberType(iso: Iso::IL, kind: Kind::Company, name: 'Israeli company registration number', localName: 'מספר חברה', abbreviation: 'ח״פ', additionalKinds: [Kind::Tax], id: 'il.hp')]
-final readonly class Hp implements Detectable, Fakeable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Hp implements SemanticExtractor, Detectable, Fakeable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -123,6 +124,23 @@ final readonly class Hp implements Detectable, Fakeable, BranchCorroborated, Sen
         }
 
         return $value;
+    }
+
+    /** Longest documented company prefix, including the 560 subclass of 56. */
+    public function getSeriesCode(): string
+    {
+        $prefix = substr($this->value(), 0, 3);
+
+        return match ($prefix) {
+            '560', '591' => $prefix,
+            default => substr($prefix, 0, 2),
+        };
+    }
+
+    /** As supplied, even where checksum corroboration is absent. */
+    public function getCheckDigit(): string
+    {
+        return $this->value()[8];
     }
 
     public function compact(): string

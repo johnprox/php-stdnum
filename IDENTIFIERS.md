@@ -287,7 +287,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ie.passport` | `Stdnum\IE\Passport` | Irish passport number (qualified representation) · Passport | document, person | Faker |
 | `ie.pps` | `Stdnum\IE\Pps` | PPS number · Personal Public Service Number · PPSN | person, tax | Faker |
 | `ie.vat` | `Stdnum\IE\Vat` | Irish VAT · Value Added Tax number · VAT | vat, tax, person | Faker |
-| `il.hp` | `Stdnum\IL\Hp` | Israeli company registration number · מספר חברה · ח״פ | company, tax | Faker |
+| `il.hp` | `Stdnum\IL\Hp` | Israeli company registration number · מספר חברה · ח״פ | company, tax | Faker, Semantics |
 | `il.idnr` | `Stdnum\IL\Idnr` | Israeli national identity number · מספר זהות · ID | person, tax | Faker |
 | `il.mikud` | `Stdnum\IL\Mikud` | Israeli postal code · מיקוד | postal_routing | Faker |
 | `in.aadhaar` | `Stdnum\IN\Aadhaar` | Indian Aadhaar number · Aadhaar · UID | person | Faker |
