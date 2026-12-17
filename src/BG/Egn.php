@@ -9,16 +9,20 @@ declare(strict_types=1);
 namespace Stdnum\BG;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\BG\Internal\EgnFaker;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BulgarianEgn;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -36,8 +40,9 @@ use Stringable;
  *
  * Ten digits `YYMMDDSSSC`: a birth date, a 3-digit serial (its last digit's
  * parity gives the sex — even = male, odd = female) and a weighted mod-11 check
- * digit. The **month encodes the century** — `+40` → 21st, `+20` → 19th,
- * otherwise 20th — so the birth date resolves and the future-date check applies (the documented birth-date policy):
+ * digit. The month encodes the period (+40 for 2000–2099, +20 for pre-1900
+ * and plain for 1900–1999). Validation projects pre-1900 onto 1800–1899 and
+ * applies the future-date check. As with other date-bearing identifiers,
  * a date after `now` is rejected, a deliberate divergence from python-stdnum,
  * which carries an explicit unfixed TODO for exactly this future check.
  *
@@ -83,7 +88,7 @@ use Stringable;
     abbreviation: 'ЕГН',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -158,7 +163,7 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, J
 
     /**
      * Corroboration surface: the weighted mod-11 check digit and the embedded,
-     * century-resolved, non-future birth date — a middle-depth match in
+     * non-future birth date with historical projection — a middle-depth match in
      * `detect()` (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>
@@ -181,6 +186,28 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, J
         ?DateTimeImmutable $now = null,
     ): static {
         return EgnFaker::build($birthDate, $sex, $seed, $now);
+    }
+
+    /** The +20 month offset establishes only an upper year bound. */
+    public function isPre1900(): bool
+    {
+        return BulgarianEgn::dateParts($this->value)[0] < 1900;
+    }
+
+    /** Midnight UTC for 1900–2099. Withhold the validator's historical projection. */
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        [$year, $month, $day] = BulgarianEgn::dateParts($this->value);
+        if ($year < 1900) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))->setDate($year, $month, $day);
+    }
+
+    public function getSex(): EncodedSex
+    {
+        return (int) $this->value[8] % 2 === 0 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function value(): string

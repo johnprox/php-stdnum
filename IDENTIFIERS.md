@@ -92,7 +92,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `be.rrn` | `Stdnum\BE\Rrn` | Rijksregisternummer · Rijksregisternummer / Numéro de registre national · RRN | person, tax | Faker |
 | `be.vat` | `Stdnum\BE\Vat` | Belgian VAT · ondernemingsnummer · BTW | vat, company | Faker |
 | `bf.code_postal` | `Stdnum\BF\CodePostal` | Burkinabè postal code · Code postal | postal_routing | Faker |
-| `bg.egn` | `Stdnum\BG\Egn` | ЕГН · единен граждански номер | person, tax | Faker |
+| `bg.egn` | `Stdnum\BG\Egn` | ЕГН · единен граждански номер | person, tax | Faker, Semantics |
 | `bg.passport` | `Stdnum\BG\Passport` | Bulgarian passport number (qualified historical representation) · Passport | document, person | Faker |
 | `bg.pnf` | `Stdnum\BG\Pnf` | Bulgarian personal number of a foreigner · Личен номер на чужденец · ЛНЧ | person, tax | Faker |
 | `bg.postcode` | `Stdnum\BG\Postcode` | Bulgarian national postcode · Пощенски код | postal_routing | Faker |

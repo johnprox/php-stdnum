@@ -16,8 +16,8 @@ use Stdnum\Algorithm\Weighted;
  * identity/birth number) decode + checksum.
  *
  * Ten digits: `YYMMDD` + a 3-digit serial + a check digit. The month encodes the
- * century — `+40` → 21st, `+20` → 19th, otherwise 20th — so the birth date
- * resolves and the future-date check test applies. The check digit is a weighted mod-11
+ * period. Validation uses +40 for 2000–2099, +20 for pre-1900 (projected
+ * onto 1800–1899), otherwise 1900–1999. The check digit is a weighted mod-11
  * (`Σ wᵢ·dᵢ mod 11 mod 10`, weights `2,4,8,5,10,9,7,3,6`).
  *
  * This is the single source of that logic, shared by the standalone EGN
@@ -64,6 +64,18 @@ final class BulgarianEgn
     {
         $checksumValid = (Weighted::sum($digits, self::WEIGHTS) % 11 % 10) === (int) $digits[9];
 
+        [$year, $month, $day] = self::dateParts($digits);
+
+        return new self($checksumValid, BirthDate::check($year, $month, $day, $now));
+    }
+
+    /**
+     * The validator projects the entire pre-1900 band onto 1800–1899.
+     *
+     * @return array{int, int, int} Projected year, month and day.
+     */
+    public static function dateParts(#[\SensitiveParameter] string $digits): array
+    {
         $year = 1900 + (int) substr($digits, 0, 2);
         $month = (int) substr($digits, 2, 2);
         $day = (int) substr($digits, 4, 2);
@@ -75,6 +87,6 @@ final class BulgarianEgn
             $month -= 20;
         }
 
-        return new self($checksumValid, BirthDate::check($year, $month, $day, $now));
+        return [$year, $month, $day];
     }
 }
