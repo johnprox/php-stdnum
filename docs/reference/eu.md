@@ -35,6 +35,8 @@ A birth number's date, control or presentation rules depend on its own issuing r
 
 `eu.eori` · `Stdnum\EU\Eori`
 
+**Encoded fields.** `getJurisdictionCode(): string` returns the uppercase issuing prefix, including GB or XI where applicable. `getNationalIdentifier(): string` preserves the remaining characters including case and punctuation. [European Commission, EORI format](https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operations/economic-operators-registration-and-identification-number-eori_en) describes “An EORI number” with “A country code of the issuing EU country (2 letters)”. This code says nothing about the holder's nationality. See the separate UK and representation rules below.
+
 Current EUR-Lex HTML links returned
 size-refusal pages; the actual official consolidated PDFs were acquired and read.
 The source list below names the exact EORI identifier rather than importing a
@@ -114,6 +116,8 @@ eligibility guarantee follows. Complete EU national generators are unqualified.
 
 `eu.excise` · `Stdnum\EU\Excise`
 
+**Encoded fields.** `getJurisdictionCode(): string` returns the two-letter scheme prefix, including EL. `getNationalIdentifier(): string` preserves the eleven national positions including case. [Regulation 612/2013, Annex II](https://www.legislation.gov.uk/eur/2013/612/data.html) specifies the “EXCISE NUMBER” and “Nationally assigned, unique code”. Neither field establishes an active operator registration or authorisation.
+
 **PARTIAL, with a Danish test-data Faker.** Each issuing administration records its economic operators in SEED. The Commission's EMCS conveys movement data. The SEED register regulation names the “EXCISE NUMBER” and its national field “Nationally assigned, unique code”. The contract targets the excise operator's harmonised identifier in that field. A VAT number, a movement's 21-character ARC and the 22-character Global Excise Trader Identifier identify different things. [Regulation 612/2013, Annex II, code list 1](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02013R0612-20260212), [2026/51 amendment](https://carina.gov.hr/UserDocsImages/dokumenti/Trosarine/Propisi/Direktive%20-%20Uredbe/Commission%20Implementing%20Regulation%20%28EU%29%202026-51%20of%2011%20December%202025.pdf), [Commission EMCS description](https://taxation-customs.ec.europa.eu/taxation/excise-duties/emcs_en), [HMRC EMCS rule R030](https://developer.service.hmrc.gov.uk/guides/excise-movement-control-system-api-tis-4-2/documentation/rules.html)
 
 - **Common field.** **SOURCED.** The regulation's Annex II specifies two country-code letters and eleven national alphanumeric characters. A Polish example is provided. French customs explicitly describes thirteen alphanumerics for operator numbers and publishes French and Belgian examples. Denmark's EMCS data type specifies `[A-Z]{2}[a-zA-Z0-9]{11}`. The compact string preserves zeros and case, including lowercase national letters. National registers can restrict the alphabet further. [612/2013, Annex II](https://www.legislation.gov.uk/eur/2013/612/data.html), [French customs GAMM@ FAQ, question 5](https://www.douane.gouv.fr/sites/default/files/uploads/files/2019-10/gamma_faq_vfV5.pdf), [Danish Tax Agency schema, ExciseNumberType](https://github.com/skat/emcs-b2b-ws-test-data/blob/a090cf6d01c65dfa221cc0b46087f6ff469b5ecd/schema/types.xsd).
@@ -131,6 +135,8 @@ eligibility guarantee follows. Complete EU national generators are unqualified.
 ## EU special-scheme identification numbers
 
 `eu.oss` · `Stdnum\EU\Oss`
+
+**Encoded fields.** `getSchemeCode(): string` distinguishes EU, IM and IN. `getJurisdictionCode(): string` preserves the three decimal positions, including historical or special codes. [Regulation 2020/194 Annex I][source-1] names “EUxxxyyyyyz” and “the 3-digit ISO numeric code of the Member State of identification”. See the 826 and 900 qualifications below. A scheme prefix does not confirm registration or an intermediary relationship.
 
 EU, IM or IN followed by a three-digit jurisdiction code, five (EU) or six (IM and IN) serial digits and one check digit.
 
@@ -275,6 +281,8 @@ Further source material: [*UID construction rules*, November 2020, p. 3](https:/
 ## Euro banknote serial number
 
 `eu.banknote` · `Stdnum\EU\Banknote`
+
+**Encoded fields.** `getCommissioningBankCode(): ?string` returns the first-series letter. `getPrintingWorksCode(): ?string` returns the Europa series’ first letter. Each returns null on the other series. The [ECB design guide](https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html) distinguishes “The central bank that commissioned the printing” and “Serial numbers on the Europa series of banknotes”, where “The first letter identifies the printing works”. Neither authenticates the note.
 
 First series uses one uppercase national code and eleven digits. Europa uses an uppercase printing-works code, a second letter and ten digits.
 

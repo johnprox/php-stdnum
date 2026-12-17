@@ -212,13 +212,13 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `es.vat` | `Stdnum\ES\Vat` | Spanish VAT · Número de Identificación Fiscal · NIF | vat, company, person, tax | Faker |
 | `et.fin` | `Stdnum\ET\Fin` | Ethiopian Fayda Identification Number · FIN | person | — |
 | `et.postcode` | `Stdnum\ET\Postcode` | Ethiopian postcode | postal_routing | Faker |
-| `eu.banknote` | `Stdnum\EU\Banknote` | Euro banknote serial number | object | Faker |
+| `eu.banknote` | `Stdnum\EU\Banknote` | Euro banknote serial number | object | Faker, Semantics |
 | `eu.ecnumber` | `Stdnum\EU\EcNumber` | European Community substance inventory number · EC Number | object | Faker |
-| `eu.eori` | `Stdnum\EU\Eori` | Economic Operators Registration and Identification number · EORI | customs | Faker |
-| `eu.excise` | `Stdnum\EU\Excise` | EU excise operator number · SEED | tax | Faker |
+| `eu.eori` | `Stdnum\EU\Eori` | Economic Operators Registration and Identification number · EORI | customs | Faker, Semantics |
+| `eu.excise` | `Stdnum\EU\Excise` | EU excise operator number · SEED | tax | Faker, Semantics |
 | `eu.nace_rev2` | `Stdnum\EU\NaceRev2` | Statistical classification of economic activities (NACE Rev. 2) · NACE Rev. 2 | economic_activity | Faker, Semantics |
 | `eu.nace_rev2_1` | `Stdnum\EU\NaceRev21` | Statistical classification of economic activities (NACE Rev. 2.1) · NACE Rev. 2.1 | economic_activity | Faker, Semantics |
-| `eu.oss` | `Stdnum\EU\Oss` | EU special-scheme identification number · OSS/IOSS | tax, vat | Faker |
+| `eu.oss` | `Stdnum\EU\Oss` | EU special-scheme identification number · OSS/IOSS | tax, vat | Faker, Semantics |
 | `eu.vat` | `Stdnum\EU\Vat` | EU VAT · VAT identification number · VAT | vat | Faker |
 | `fi.associationid` | `Stdnum\FI\AssociationId` | Historical Finnish Register of Associations registration number | company | Faker |
 | `fi.hetu` | `Stdnum\FI\Hetu` | Henkilötunnus · henkilötunnus · HETU | person, tax | Faker, Semantics |

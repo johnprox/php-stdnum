@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -26,7 +27,7 @@ use Stringable;
 
 /** Euro banknote serial from the first or Europa series (docs/reference/eu.md#eu-banknote-provenance). */
 #[NumberType(iso: Iso::EU, kind: Kind::Object, name: 'Euro banknote serial number', id: 'eu.banknote')]
-final readonly class Banknote implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Banknote implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -103,6 +104,18 @@ final readonly class Banknote implements Detectable, Fakeable, Formattable, Json
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** First series only. */
+    public function getCommissioningBankCode(): ?string
+    {
+        return ctype_digit($this->value[1]) ? $this->value[0] : null;
+    }
+
+    /** Europa series only. */
+    public function getPrintingWorksCode(): ?string
+    {
+        return ctype_digit($this->value[1]) ? null : $this->value[0];
     }
 
     public function compact(): string

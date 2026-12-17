@@ -38,7 +38,7 @@ it('registers EORI as customs identification without asserting a holder or tax c
         ->and(array_column(Scope::of(Kind::Customs, Region::EU)->resolve(), 'id'))->toBe(['eu.eori'])
         ->and(is_a(Eori::class, Fakeable::class, true))->toBeTrue()
         ->and(is_a(Eori::class, NationalVatNumber::class, true))->toBeFalse()
-        ->and(is_a(Eori::class, SemanticExtractor::class, true))->toBeFalse()
+        ->and(is_a(Eori::class, SemanticExtractor::class, true))->toBeTrue()
         ->and(is_a(Eori::class, ExistenceVerifiable::class, true))->toBeFalse()
         ->and(Eori::corroboration())->toBe([]);
     foreach (Kind::cases() as $kind) {
