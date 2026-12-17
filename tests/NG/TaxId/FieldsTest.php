@@ -16,6 +16,7 @@ it('reads the five NRS Tax ID fields without reconstructing a source identity', 
     // no assumption about the existence of the year, source or state.
     foreach ([
         ['2511444152270', '25', '1', '14', '4415227', '0'],
+        ['3456789012342', '34', '5', '67', '8901234', '2'],
         ['0000000000018', '00', '0', '00', '0000001', '8'],
         ['9999999999992', '99', '9', '99', '9999999', '2'],
     ] as [$text, $year, $source, $state, $hash, $check]) {
