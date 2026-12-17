@@ -513,7 +513,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker, Semantics |
 | `sv.passport` | `Stdnum\SV\Passport` | Salvadoran ordinary passport number · Passport | document, person | Faker |
 | `sz.postcode` | `Stdnum\SZ\Postcode` | Eswatini postcode · Post Code | postal_routing | Faker |
-| `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker |
+| `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker, Semantics |
 | `th.passport` | `Stdnum\TH\Passport` | Thai passport number (2012 ordinary model) · Passport | document, person | Faker |
 | `th.pin` | `Stdnum\TH\Pin` | Thai personal identification number · เลขประจำตัวประชาชน · PIN | person, tax | Faker |
 | `th.postcode` | `Stdnum\TH\Postcode` | Thai postcode · รหัสไปรษณีย์ | postal_routing | Faker |

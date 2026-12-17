@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,9 +36,11 @@ use Stringable;
  * @see https://www.dbd.go.th/data-storage/attachment/ed617ab52a4eb7e721c78a06.pdf
  */
 #[NumberType(iso: Iso::TH, kind: Kind::Company, name: 'Thai memorandum of association registration number', localName: 'เลขทะเบียนหนังสือบริคณห์สนธิ', abbreviation: 'MOA', id: 'th.moa')]
-final readonly class Moa implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
+
+    private const string MEMORANDUM_CLASSES = '46';
 
     private SensitiveParameterValue $number;
 
@@ -64,7 +67,7 @@ final readonly class Moa implements Fakeable, Detectable, SensitiveIdentifier, F
         } else {
             throw InvalidMoaException::invalidFormat($value);
         }
-        if ($value[0] !== '0' || strpbrk($classes, '46') === false) {
+        if ($value[0] !== '0' || strpbrk($classes, self::MEMORANDUM_CLASSES) === false) {
             throw InvalidMoaException::invalidComponent($value);
         }
         $this->number = new SensitiveParameterValue(str_replace(' ', '', $value));
@@ -104,6 +107,57 @@ final readonly class Moa implements Fakeable, Detectable, SensitiveIdentifier, F
     public static function corroboration(): array
     {
         return [];
+    }
+
+    /** Canonical text loses any grouping used to select the parser branch. */
+    public function getVariant(): ?MoaVariant
+    {
+        $value = $this->value();
+        if (! str_contains(self::MEMORANDUM_CLASSES, $value[3])) {
+            return MoaVariant::Historical;
+        }
+
+        return str_contains(self::MEMORANDUM_CLASSES, $value[5]) ? null : MoaVariant::Modern;
+    }
+
+    public function getProvinceCode(): string
+    {
+        return substr($this->value(), 1, 2);
+    }
+
+    public function getRegistrationOfficeCode(): ?string
+    {
+        return $this->getVariant() === MoaVariant::Historical ? substr($this->value(), 3, 2) : null;
+    }
+
+    public function getClassCode(): ?string
+    {
+        $value = $this->value();
+
+        return match ($this->getVariant()) {
+            MoaVariant::Historical => $value[5],
+            MoaVariant::Modern => $value[3],
+            null => $value[3] === $value[5] ? $value[3] : null,
+        };
+    }
+
+    /** Final digits of the Buddhist registration year, with their original precision. */
+    public function getRegistrationYearDigits(): ?string
+    {
+        return match ($this->getVariant()) {
+            MoaVariant::Historical => substr($this->value(), 6, 2),
+            MoaVariant::Modern => substr($this->value(), 4, 3),
+            null => null,
+        };
+    }
+
+    public function getSequenceNumber(): ?string
+    {
+        return match ($this->getVariant()) {
+            MoaVariant::Historical => substr($this->value(), 8, 4),
+            MoaVariant::Modern => substr($this->value(), 7, 5),
+            null => null,
+        };
     }
 
     public function value(): string
