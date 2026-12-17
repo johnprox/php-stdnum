@@ -249,7 +249,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker, Semantics |
 | `gd.passport` | `Stdnum\GD\Passport` | Grenadian ordinary passport number · Passport | document, person | Faker |
 | `gd.tin` | `Stdnum\GD\Tin` | Grenadian tax identification number (six-digit profile) · Tax Identification Number · TIN | tax, company, person | Faker |
-| `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker |
+| `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker, Semantics |
 | `ge.passport` | `Stdnum\GE\Passport` | Georgian passport number (qualified historical and current lexical envelope) · Passport | document, person | Faker |
 | `ge.postcode` | `Stdnum\GE\Postcode` | Georgian postcode · საფოსტო ინდექსი | postal_routing | Faker |
 | `gh.organisational_tin` | `Stdnum\GH\OrganisationalTin` | Ghanaian organisational taxpayer identification number · TIN | tax, company | Faker, Semantics |

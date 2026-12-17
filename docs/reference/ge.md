@@ -135,6 +135,8 @@ The chosen Faker domain has a nonreserved ordinary series and avoids the
 
 ## Georgian personal number
 
+**Common register fields.** The [PSDA procedure, article 14(5) and (7)](https://sda.gov.ge/wp-content/uploads/2024/11/N98.pdf) names “პირადი ნომერი” and calls the remaining six digits “ჩანაწერის რიგითი ნომერია” in the consular branch. `getSequenceNumber(): string` preserves the six-digit record sequence across these and the historical layouts below. `getAssignmentPrefix(): string` returns the first two positions, an administrative or ministry code depending on the route. The middle three cannot be split reliably without the issuance context. A historical office digit can occupy the later control position. No office, nationality or date is inferred.
+
 `ge.nid` · `Stdnum\GE\Nid`
 
 **PARTIAL.** Georgia's Public Service Development Agency records the personal number (პირადი ნომერი). The Ministry of Justice civil-registration order identifies it at birth: “The territorial office shall assign a personal identity number to a person during the birth registration.” The number persists across document renewals. Identity or residence cards carry a separate card number. [Civil registration procedure, art. 23][source-1] · [PSDA registration and identity document procedure, art. 14](https://sda.gov.ge/wp-content/uploads/2024/11/N98.pdf)

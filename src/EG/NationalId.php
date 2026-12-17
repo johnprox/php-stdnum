@@ -131,6 +131,16 @@ final readonly class NationalId implements SemanticExtractor, Detectable, Fakeab
         return substr($this->value(), 7, 2);
     }
 
+    public function getSerialNumber(): string
+    {
+        return substr($this->value(), 9, 4);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[13];
+    }
+
     public function compact(): string
     {
         return $this->value();
