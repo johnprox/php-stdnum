@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/uy.md#uy-rut-provenance
  */
 #[NumberType(iso: Iso::UY, kind: Kind::Tax, name: 'Uruguayan taxpayer registration number', localName: 'Registro Único Tributario', abbreviation: 'RUT', additionalKinds: [Kind::Person, Kind::Company], id: 'uy.rut')]
-final readonly class Rut implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Rut implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -99,6 +100,21 @@ final readonly class Rut implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('22%06d001%d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function getRegistrationPrefix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function getSequenceNumber(): string
+    {
+        return substr($this->value(), 2, 6);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[11];
     }
 
     public function value(): string

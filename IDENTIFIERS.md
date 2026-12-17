@@ -53,7 +53,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ao.passport` | `Stdnum\AO\Passport` | Angolan ordinary passport number · Passport | document, person | Faker |
 | `ar.cbu` | `Stdnum\AR\Cbu` | Argentine CBU · Clave Bancaria Uniforme · CBU | bank | Faker, Semantics |
 | `ar.cpa` | `Stdnum\AR\Cpa` | Argentine postal code · Código Postal Argentino · CPA | postal_routing | Faker |
-| `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker |
+| `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker, Semantics |
 | `ar.cvu` | `Stdnum\AR\Cvu` | Argentine CVU · Clave Virtual Uniforme · CVU | bank | Faker, Semantics |
 | `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker |
 | `ar.passport` | `Stdnum\AR\Passport` | Argentine passport number (ordinary electronic lexical representation) · Passport | document, person | Faker |
@@ -184,7 +184,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `do.codigo_postal` | `Stdnum\DO\CodigoPostal` | Dominican postcode · Código postal | postal_routing | Faker |
 | `do.ncf` | `Stdnum\DO\Ncf` | Dominican fiscal receipt number · Número de Comprobante Fiscal · NCF | document | Faker, Semantics |
 | `do.passport` | `Stdnum\DO\Passport` | Dominican ordinary passport number · Passport | document, person | Faker |
-| `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker |
+| `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker, Semantics |
 | `dz.code_postal` | `Stdnum\DZ\CodePostal` | Algerian postal code · Code postal | postal_routing | Faker |
 | `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker, Semantics |
 | `dz.passport` | `Stdnum\DZ\Passport` | Algerian ordinary passport number · Passport | document, person | Faker |
@@ -565,7 +565,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `uy.codigo_postal` | `Stdnum\UY\CodigoPostal` | Uruguayan postal code · Código postal | postal_routing | Faker |
 | `uy.nie` | `Stdnum\UY\Nie` | Uruguayan foreign individual taxpayer identification number · Número de Identificación de Extranjero · NIE | tax, person | Faker |
 | `uy.passport` | `Stdnum\UY\Passport` | Uruguayan ordinary passport booklet number · Passport | document, person | Faker |
-| `uy.rut` | `Stdnum\UY\Rut` | Uruguayan taxpayer registration number · Registro Único Tributario · RUT | tax, person, company | Faker |
+| `uy.rut` | `Stdnum\UY\Rut` | Uruguayan taxpayer registration number · Registro Único Tributario · RUT | tax, person, company | Faker, Semantics |
 | `uz.passport` | `Stdnum\UZ\Passport` | Uzbekistan passport number (qualified historical 2011 international lexical representation) · Passport | document, person | Faker |
 | `uz.postcode` | `Stdnum\UZ\Postcode` | Uzbek postal index · Pochta indeksi | postal_routing | Faker |
 | `vc.postcode` | `Stdnum\VC\Postcode` | Saint Vincent and the Grenadines postcode · Postcode | postal_routing | Faker |

@@ -14,6 +14,8 @@
 
 `do.rnc` · `Stdnum\DO\Rnc`
 
+**Encoded fields.** `getHolderTypeCode(): string` returns the first digit. [DGII answer CA3762][source-1] says “El primer dígito identifica el tipo de contribuyente”. `getSequenceNumber(): string` returns the next seven digits including leading zeros and `getCheckDigit(): string` the final digit. All documented hyphenations yield the same fields. Unlisted class codes and unchecked verifiers remain available without asserting an assignment or class label.
+
 Nine decimal digits, bare or in the three documented hyphenated layouts.
 
 **PARTIAL.** The Dirección General de Impuestos Internos (DGII) assigns a nine-digit taxpayer identifier to legal persons and foreign natural persons without a cédula. Citizens use their eleven-digit Cédula de Identidad y Electoral for tax identification. The issuing register calls the number “Registro Nacional de Contribuyentes (RNC)” and describes the structure using the illustration “130-99999-1”. This contract covers the nine-digit field. An NCF/e-NCF identifies a fiscal receipt, and a filing or registration application can have its own reference. [DGII registration guide, pp. 2–3](https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/rnc/Documents/Revista%20del%20Registro%20Nacional%20de%20Contribuyentes.pdf), [DGII official answer CA3762][source-1].

@@ -255,6 +255,8 @@ regulatory PDF, customer data or external implementation is bundled.
 
 `ar.cuit` · `Stdnum\AR\Cuit`
 
+**Encoded fields.** `getTypeCode(): string`, `getIdentificationComponent(): string` and `getCheckDigit(): string` return the two, eight and one digit fields in the [Argentine CUIT description, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/tin_argentina.pdf). The middle field can represent a document number or a tax-authority assignment. Keep it as digits. These methods neither establish a DNI or holder class nor validate the verifier. In particular, the prefix cannot establish sex or gender.
+
 Eleven decimal digits, compact or exact 2-8-1 presentation.
 
 **PARTIAL.** `ar.cuit` is a Tax identifier for natural and legal persons. The Argentine tax authority, now ARCA and historically AFIP, assigns the CUIT on registration. Resolution 5007/2021 explicitly names “Clave Única de Identificación Tributaria (CUIT)”. The same resolution separately identifies the labour CUIL, identification CDI and foreign-investor CIE. The parser makes no claim about the register responsible for an arbitrary matching string. [Joint Resolution 5007/2021, art. 1](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-5007-2021-350854/texto), [jurisdiction sheet, sections I–II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/tin_argentina.pdf).
