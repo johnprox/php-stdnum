@@ -17,7 +17,12 @@ final class CivilAge
     /** Completed years on the reference's local day. A 29 February birthday passes on 1 March in common years. */
     public static function years(#[\SensitiveParameter] EncodesBirthDate|Cnp $identifier, DateTimeImmutable $at): ?int
     {
-        $birth = self::birthDate($identifier);
+        return self::fromDate(self::birthDate($identifier), $at);
+    }
+
+    /** @internal Reuse an already decoded complete date when comparing several requirements. */
+    public static function fromDate(#[\SensitiveParameter] ?DateTimeImmutable $birth, DateTimeImmutable $at): ?int
+    {
         if ($birth === null) {
             return null;
         }

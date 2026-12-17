@@ -36,6 +36,37 @@ The optional [plain PHP presenter](../guide/localization.md) `Stdnum\Localizatio
 
 For code that crosses an application boundary, select the presentation explicitly. The shared presenter and storage contracts are documented in the [serialization guide](../guide/serialization.md). For seeds, clock-sensitive types and generation guarantees, see [native generation](../guide/generation.md).
 
+## Comparing personal fields
+
+`Stdnum\Contract\EncodesBirthDate::getBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
+`Stdnum\Contract\EncodesSex::getSex(): ?Stdnum\Semantic\EncodedSex` reads a supported binary field (`Male` or `Female`).
+Check the individual scheme for branch limits. Existing Polish, Italian and Romanian methods retain their original enums.
+
+`Stdnum\Semantic\CivilAge::years(EncodesBirthDate|Cnp $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
+It returns null before birth, on an inferred CNP century or when the date is unavailable.
+A leap-day birthday advances on 1 March in a common year.
+
+```php
+use Stdnum\PL\Pesel\Pesel;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
+
+$at = new DateTimeImmutable('2026-03-01 UTC');
+$value = Pesel::fake(minAge: 20, maxAge: 20, seed: 7, now: $at);
+$policy = new PersonalRequirements(at: $at, minAge: 18, maxAge: 30, sex: EncodedSex::Female);
+$failure = $policy->failure($value);
+```
+
+The constructor takes a required `DateTimeImmutable $at` and optional `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate` and `?EncodedSex $sex`, in that order.
+Supply at least one comparison. Empty requirements, negative or inverted bounds throw `InvalidArgumentException`.
+Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
+
+Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
+A known difference gives `RequirementFailure::Mismatch`. Otherwise any missing, artificial, ambiguous or inapplicable field gives `RequirementFailure::Unavailable`.
+For example, the Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
+These results leave structural validity unchanged. They establish neither issuance nor identity or legal eligibility.
+Keep rules containing expected personal data private to the application.
+
 ## Registry and detection
 
 `Stdnum\Registry\Registry::resolve($selector)` accepts a stable selector such as `global.isbn13` or the registered class name. It returns the registry entry and throws `InvalidArgumentException` for an unknown or malformed selector. `Registry::idFor($class)` returns the stable selector for an exact registered class.
