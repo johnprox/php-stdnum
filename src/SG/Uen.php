@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @link https://onemotoring.lta.gov.sg/content/dam/onemotoring/pdf/Circulars%20to%20ESAs/2020/VRL_02_2020.pdf
  */
 #[NumberType(iso: Iso::SG, kind: Kind::Company, name: 'Singapore Unique Entity Number', localName: 'Unique Entity Number', abbreviation: 'UEN', additionalKinds: [Kind::Tax], id: 'sg.uen')]
-final readonly class Uen implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -101,6 +102,42 @@ final readonly class Uen implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%08d', $rng->nextInt(0, 99_999_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    public function getVariant(): UenVariant
+    {
+        $value = $this->value();
+        if (strlen($value) === 9) {
+            return UenVariant::Business;
+        }
+
+        return ctype_digit($value[0]) ? UenVariant::LocalCompany : UenVariant::OtherEntity;
+    }
+
+    /** Four issue-year digits, including the century expansion from VRL/02/2020 note 3. */
+    public function getIssueYearDigits(): ?string
+    {
+        $value = $this->value();
+
+        return match ($this->getVariant()) {
+            UenVariant::Business => null,
+            UenVariant::LocalCompany => substr($value, 0, 4),
+            UenVariant::OtherEntity => match ($value[0]) {
+                'R' => '18',
+                'S' => '19',
+                default => '20', // T is the only remaining prefix.
+            }.substr($value, 1, 2),
+        };
+    }
+
+    public function getEntityTypeCode(): ?string
+    {
+        return $this->getVariant() === UenVariant::OtherEntity ? substr($this->value(), 3, 2) : null;
+    }
+
+    public function getControlLetter(): string
+    {
+        return $this->value()[-1];
     }
 
     public function value(): string

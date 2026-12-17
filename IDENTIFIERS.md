@@ -493,7 +493,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | — |
 | `sg.passport` | `Stdnum\SG\Passport` | Singapore passport number (ordinary E and K BioPass series) · Passport | document, person | Faker |
 | `sg.postal_code` | `Stdnum\SG\PostalCode` | Singapore postal code | postal_routing | Faker |
-| `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker |
+| `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker, Semantics |
 | `si.emso` | `Stdnum\SI\Emso` | EMŠO · enotna matična številka občana | person | Faker, Semantics |
 | `si.maticna` | `Stdnum\SI\Maticna` | Slovenian business register number · matična številka · MŠ | company | Faker, Semantics |
 | `si.passport` | `Stdnum\SI\Passport` | Slovenian passport number (qualified representation) · Passport | document, person | Faker |
