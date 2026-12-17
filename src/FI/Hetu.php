@@ -9,9 +9,12 @@ declare(strict_types=1);
 namespace Stdnum\FI;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -20,6 +23,7 @@ use Stdnum\FI\Internal\HetuFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -71,7 +75,7 @@ use Stringable;
     abbreviation: 'HETU',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -115,14 +119,7 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
                 throw InvalidHetuException::invalidFormat($normalized);
             }
 
-            $century = match ($normalized[6]) {
-                '+' => 1800,
-                '-', 'Y', 'X', 'W', 'V', 'U' => 1900,
-                default => 2000,   // A-F
-            };
-            $year = $century + (int) substr($normalized, 4, 2);
-            $month = (int) substr($normalized, 2, 2);
-            $day = (int) substr($normalized, 0, 2);
+            [$year, $month, $day] = self::dateParts($normalized);
 
             if (BirthDate::check($year, $month, $day, $now)->violation !== null) {
                 throw InvalidHetuException::invalidDate($normalized);
@@ -199,6 +196,47 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
     public static function corroboration(): array
     {
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    }
+
+    /** Individual numbers 900–999 require explicit opt-in when parsing. */
+    public function isArtificial(): bool
+    {
+        return $this->value[7] === '9';
+    }
+
+    /** Ordinary HETU birth date at midnight UTC, unavailable for artificial codes. */
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        if ($this->isArtificial()) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))
+            ->setDate(...self::dateParts($this->value));
+    }
+
+    public function getSex(): ?EncodedSex
+    {
+        if ($this->isArtificial()) {
+            return null;
+        }
+
+        return (int) $this->value[9] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    /** @return array{int, int, int} Year, month and day. */
+    private static function dateParts(#[\SensitiveParameter] string $code): array
+    {
+        $century = match ($code[6]) {
+            '+' => 1800,
+            '-', 'Y', 'X', 'W', 'V', 'U' => 1900,
+            default => 2000,   // A-F
+        };
+        $year = $century + (int) substr($code, 4, 2);
+        $month = (int) substr($code, 2, 2);
+        $day = (int) substr($code, 0, 2);
+
+        return [$year, $month, $day];
     }
 
     public function value(): string

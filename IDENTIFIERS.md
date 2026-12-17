@@ -221,7 +221,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `eu.oss` | `Stdnum\EU\Oss` | EU special-scheme identification number · OSS/IOSS | tax, vat | Faker |
 | `eu.vat` | `Stdnum\EU\Vat` | EU VAT · VAT identification number · VAT | vat | Faker |
 | `fi.associationid` | `Stdnum\FI\AssociationId` | Historical Finnish Register of Associations registration number | company | Faker |
-| `fi.hetu` | `Stdnum\FI\Hetu` | Henkilötunnus · henkilötunnus · HETU | person, tax | Faker |
+| `fi.hetu` | `Stdnum\FI\Hetu` | Henkilötunnus · henkilötunnus · HETU | person, tax | Faker, Semantics |
 | `fi.passport` | `Stdnum\FI\Passport` | Finnish passport number (qualified representation) · Passport | document, person | Faker |
 | `fi.postinumero` | `Stdnum\FI\Postinumero` | Finnish postcode · Postinumero | postal_routing | Faker |
 | `fi.vat` | `Stdnum\FI\Vat` | Finnish VAT · Arvonlisäveronumero · ALV nro | vat, company | Faker |

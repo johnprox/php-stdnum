@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\Validator;
 use Stdnum\FI\Hetu;
@@ -16,6 +18,7 @@ use Stdnum\FI\InvalidHetuException;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Tests\FI\Hetu\TestVectors;
 
 $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
@@ -151,3 +154,38 @@ it('keeps InvalidLength for a nine-character value whose check character is wron
     'eight characters' => ['1234567N'],
     'ten characters' => ['123456780N'],
 ]);
+
+// Synthetic, Decree 128/2010 §2, amended by 690/2022. The remainder
+// excludes the century marker, so each row can span a whole marker group.
+it('reads HETU birth dates and parity across the complete marker set', function (string $digits, string $markers, string $tail, string $date, bool $male): void {
+    $reference = new DateTimeImmutable($date.' 00:01 +14:00');
+    $sex = $male ? EncodedSex::Male : EncodedSex::Female;
+    foreach (str_split($markers) as $marker) {
+        $number = Hetu::parse(strtolower($digits.$marker.$tail), $reference);
+        expect($number->getBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+            ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
+            ->and($number)->toBeInstanceOf(EncodesSex::class)
+            ->and($number->getSex())->toBe($sex)
+            ->and($number->isArtificial())->toBeFalse();
+    }
+
+    $generated = Hetu::fake(birthDate: $reference, sex: $male ? 'male' : 'female', seed: 11, now: $reference);
+    expect($generated->getBirthDate()?->format('Y-m-d'))->toBe($date)
+        ->and($generated->getSex())->toBe($sex);
+})->with([
+    ['130163', '+', '899E', '1863-01-13', true],
+    ['130163', '-YXWVU', '002H', '1963-01-13', false],
+    ['290200', 'ABCDEF', '733Y', '2000-02-29', true],
+    ['130163', 'F', '899E', '2063-01-13', true],
+]);
+
+it('withholds both HETU readings throughout artificial range after opt-in and restoration', function (string $input) use ($now): void {
+    expect(Hetu::check($input, $now))->toBe(GenericInvalidReason::InvalidComponent);
+    $number = Hetu::parse($input, $now, allowArtificial: true);
+    foreach ([$number, unserialize(serialize($number))] as $copy) {
+        expect($copy->isArtificial())->toBeTrue()
+            ->and($copy->getBirthDate())->toBeNull()
+            ->and($copy->getSex())->toBeNull()
+            ->and($copy->jsonSerialize())->toBe($input);
+    }
+})->with(['011299-900W', '011299-9993']);
