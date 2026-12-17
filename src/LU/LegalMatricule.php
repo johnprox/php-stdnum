@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\LU\Internal\LegalMatriculeFaker;
@@ -97,7 +98,7 @@ use Stringable;
     abbreviation: 'matricule',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class LegalMatricule implements BranchCorroborated, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class LegalMatricule implements SemanticExtractor, BranchCorroborated, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -263,6 +264,17 @@ final readonly class LegalMatricule implements BranchCorroborated, Detectable, F
     public static function corroboration(): array
     {
         return [Corroboration::Checksum];
+    }
+
+    /** Constitution or initial Luxembourg roster year. Zero denotes unknown. */
+    public function getEncodedYear(): ?int
+    {
+        return (int) substr($this->value, 0, 4) ?: null;
+    }
+
+    public function getLegalFormCode(): string
+    {
+        return substr($this->value, 4, 2);
     }
 
     public function value(): string

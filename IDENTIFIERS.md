@@ -354,8 +354,8 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lt.pasto_kodas` | `Stdnum\LT\PastoKodas` | Lithuanian postcode · Pašto kodas | postal_routing | Faker |
 | `lt.vat` | `Stdnum\LT\Vat` | Lithuanian VAT · PVM mokėtojo kodas · PVM | vat | Faker |
 | `lu.code_postal` | `Stdnum\LU\CodePostal` | Luxembourg postcode · Code postal | postal_routing | Faker |
-| `lu.legal_matricule` | `Stdnum\LU\LegalMatricule` | legal-person matricule · matricule d'une personne morale · matricule | company, tax | Faker |
-| `lu.matricule` | `Stdnum\LU\Matricule` | matricule · numéro d'identification national | person, tax | Faker |
+| `lu.legal_matricule` | `Stdnum\LU\LegalMatricule` | legal-person matricule · matricule d'une personne morale · matricule | company, tax | Faker, Semantics |
+| `lu.matricule` | `Stdnum\LU\Matricule` | matricule · numéro d'identification national | person, tax | Faker, Semantics |
 | `lu.passport` | `Stdnum\LU\Passport` | Luxembourgish passport number (qualified representation) · Passport | document, person | Faker |
 | `lu.vat` | `Stdnum\LU\Vat` | Luxembourg VAT · Numéro d'identification à la taxe sur la valeur ajoutée · TVA | vat | Faker |
 | `lv.passport` | `Stdnum\LV\Passport` | Latvian passport number (qualified historical citizen representation) · Passport | document, person | Faker |
