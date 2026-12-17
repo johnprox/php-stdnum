@@ -573,7 +573,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ve.rif` | `Stdnum\VE\Rif` | Venezuelan taxpayer registration number · Registro Único de Información Fiscal · RIF | tax, company, person | Faker |
 | `ve.zona_postal` | `Stdnum\VE\ZonaPostal` | Venezuelan postal zone · Zona postal | postal_routing | Faker |
 | `vg.postcode` | `Stdnum\VG\Postcode` | British Virgin Islands postcode · Postcode | postal_routing | Faker |
-| `vn.mst` | `Stdnum\VN\Mst` | Vietnamese tax identification number · Mã số thuế · MST | tax, person, company | Faker |
+| `vn.mst` | `Stdnum\VN\Mst` | Vietnamese tax identification number · Mã số thuế · MST | tax, person, company | Faker, Semantics |
 | `vn.passport` | `Stdnum\VN\Passport` | Vietnam passport number (ordinary non-chip P series) · Passport | document, person | Faker |
 | `vn.postal_code` | `Stdnum\VN\PostalCode` | Vietnamese national postal code · Mã bưu chính quốc gia | postal_routing | Faker |
 | `ws.passport` | `Stdnum\WS\Passport` | Samoan ordinary passport number · Passport | document, person | Faker |
