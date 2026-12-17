@@ -48,7 +48,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `am.passport` | `Stdnum\AM\Passport` | Armenian passport number (qualified historical A/B ordinary families) · Passport | document, person | Faker |
 | `am.postcode` | `Stdnum\AM\Postcode` | Armenian postcode · Փոստային դասիչ | postal_routing | Faker |
 | `am.tin` | `Stdnum\AM\Tin` | Armenian taxpayer identification number · Հարկ վճարողի հաշվառման համար · ՀՎՀՀ | tax, company, person | Faker |
-| `ao.bi` | `Stdnum\AO\Bi` | Angolan citizen identity card number · Bilhete de Identidade de Cidadão Nacional · BI | person, document, tax | Faker |
+| `ao.bi` | `Stdnum\AO\Bi` | Angolan citizen identity card number · Bilhete de Identidade de Cidadão Nacional · BI | person, document, tax | Faker, Semantics |
 | `ao.nif` | `Stdnum\AO\Nif` | Angolan tax identification number (ten-digit registration) · Número de Identificação Fiscal · NIF | tax, company, person | Faker |
 | `ao.passport` | `Stdnum\AO\Passport` | Angolan ordinary passport number · Passport | document, person | Faker |
 | `ar.cbu` | `Stdnum\AR\Cbu` | Argentine CBU · Clave Bancaria Uniforme · CBU | bank | Faker, Semantics |
@@ -394,9 +394,9 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `my.nric` | `Stdnum\MY\Nric` | Malaysian National Registration Identity Card number · Nombor Kad Pengenalan · NRIC | person, tax | Faker, Semantics |
 | `my.passport` | `Stdnum\MY\Passport` | Malaysian passport number (nine-character international family) · Passport | document, person | Faker |
 | `my.poskod` | `Stdnum\MY\Poskod` | Malaysian postcode · Poskod | postal_routing | Faker |
-| `mz.bi` | `Stdnum\MZ\Bi` | Mozambican civil identification number · Número do Bilhete de Identidade · BI | person | Faker |
+| `mz.bi` | `Stdnum\MZ\Bi` | Mozambican civil identification number · Número do Bilhete de Identidade · BI | person | Faker, Semantics |
 | `mz.cep` | `Stdnum\MZ\Cep` | Mozambican postal addressing code (2019 six-digit edition) · Código de Endereçamento Postal · CEP | postal_routing | Faker |
-| `mz.nuit` | `Stdnum\MZ\Nuit` | Mozambican unique tax identification number · Número Único de Identificação Tributária · NUIT | tax, company, person | Faker |
+| `mz.nuit` | `Stdnum\MZ\Nuit` | Mozambican unique tax identification number · Número Único de Identificação Tributária · NUIT | tax, company, person | Faker, Semantics |
 | `na.postcode` | `Stdnum\NA\Postcode` | Namibian postcode · Post Code | postal_routing | Faker |
 | `ne.code_postal` | `Stdnum\NE\CodePostal` | Nigerien postal code · Code postal | postal_routing | Faker |
 | `ng.jtb_tin` | `Stdnum\NG\JtbTin` | Nigerian historical Joint Tax Board TIN · Joint Tax Board Taxpayer Identification Number · JTB TIN | tax, company, person | Faker |

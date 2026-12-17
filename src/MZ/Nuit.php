@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.at.gov.mz/formularios-registo
  */
 #[NumberType(iso: Iso::MZ, kind: Kind::Tax, name: 'Mozambican unique tax identification number', localName: 'Número Único de Identificação Tributária', abbreviation: 'NUIT', additionalKinds: [Kind::Company, Kind::Person], id: 'mz.nuit')]
-final readonly class Nuit implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nuit implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -106,6 +107,21 @@ final readonly class Nuit implements Detectable, Fakeable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    public function getEntityTypeCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getSequenceNumber(): string
+    {
+        return substr($this->value(), 1, 7);
+    }
+
+    public function getCheckDigit(): string
+    {
+        return $this->value()[8];
     }
 
     public function compact(): string

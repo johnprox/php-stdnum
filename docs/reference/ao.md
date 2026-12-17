@@ -12,6 +12,13 @@
 
 `ao.bi` · `Stdnum\AO\Bi`
 
+**BI components.** In the fourteen-character layout of [article 9][source-1],
+`getSequenceNumber(): string` returns positions 1–9, preserving all zeros.
+`getVersionCode(): string` returns positions 12–13 as supplied, including
+accepted alphanumeric forms. `getCheckDigit(): string` returns the last
+digit without verifying it. The law leaves the middle pair at 10–11
+unexplained. No province, version allocation or date of issue follows.
+
 Fourteen compact characters with nine decimal sequence digits, four uppercase alphanumerics and a terminal decimal control.
 
 **PARTIAL.** The civil identification service issues the Bilhete de Identidade de Cidadão Nacional. Law 3/21, amending Law 4/09 art. 9(1–2), names the assigned document number and specifies its legal use as the Número Único do Cidadão (NUC). The integrated citizen service confirms the BI number is acquired at registration. Presidential Decree 245/21 art. 5(1) uses the citizen's BI for NIF. These roles justify Person, Document and Tax facets for one citizen number. Independently assigned decimal fiscal series remain covered by ao.nif. [Law 3/21, art. 9][source-1] · [SIAC civil identification](https://siac.gov.ao/servico/identificacao-civil/) · [Decree 245/21][source-2]

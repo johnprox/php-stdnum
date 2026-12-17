@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Mozambican civil identification number (docs/reference/mz.md#mz-bi-provenance). */
 #[NumberType(iso: Iso::MZ, kind: Kind::Person, name: 'Mozambican civil identification number', localName: 'Número do Bilhete de Identidade', abbreviation: 'BI', id: 'mz.bi')]
-final readonly class Bi implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -104,6 +105,33 @@ final readonly class Bi implements Detectable, Fakeable, SensitiveIdentifier, Fo
         }
 
         return $value;
+    }
+
+    public function hasModernLayout(): bool
+    {
+        return strlen($this->value()) === 13;
+    }
+
+    /** Field code only. Foreign and onboard births use a local fallback. */
+    public function getBirthProvinceCode(): ?string
+    {
+        return $this->hasModernLayout() ? substr($this->value(), 0, 2) : null;
+    }
+
+    /** Field code only. Foreign and onboard births use a local fallback. */
+    public function getBirthDistrictCode(): ?string
+    {
+        return $this->hasModernLayout() ? substr($this->value(), 2, 2) : null;
+    }
+
+    public function getSequenceNumber(): ?string
+    {
+        return $this->hasModernLayout() ? substr($this->value(), 4, 8) : null;
+    }
+
+    public function getControlCharacter(): ?string
+    {
+        return $this->hasModernLayout() ? $this->value()[12] : null;
     }
 
     public function compact(): string
