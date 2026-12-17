@@ -107,14 +107,14 @@ final readonly class EnterpriseRegistrationNumber implements SemanticExtractor, 
     }
 
     /** YYYY or historical YY, independent of any CK marker. */
-    public function getYearCode(): string
+    public function getRegistrationYearDigits(): string
     {
         $value = $this->value();
 
         return strlen($value) === 12 ? substr($value, 0, 4) : substr($value, -9, 2);
     }
 
-    public function getSequenceCode(): string
+    public function getSequenceNumber(): string
     {
         $value = $this->value();
 

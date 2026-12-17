@@ -127,7 +127,7 @@ final readonly class Nit implements SemanticExtractor, Detectable, Fakeable, Sen
         return substr($this->value(), 4, 6);
     }
 
-    public function getSequenceCode(): string
+    public function getSequenceNumber(): string
     {
         return substr($this->value(), 10, 3);
     }
