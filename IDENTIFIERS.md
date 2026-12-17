@@ -143,7 +143,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker, Semantics |
 | `co.codigo_postal` | `Stdnum\CO\CodigoPostal` | Colombian postal code · Código postal | postal_routing | Faker |
 | `co.nit` | `Stdnum\CO\Nit` | Colombian tax identification number · Número de Identificación Tributaria · NIT | tax, person, company | Faker |
-| `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker |
+| `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker, Semantics |
 | `co.passport` | `Stdnum\CO\Passport` | Colombian passport number (historical ordinary machine-readable representation) · Passport | document, person | Faker |
 | `cr.codigo_postal` | `Stdnum\CR\CodigoPostal` | Costa Rican postal code · Código postal | postal_routing | Faker |
 | `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker, Semantics |
