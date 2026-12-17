@@ -316,7 +316,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `jm.passport` | `Stdnum\JM\Passport` | Jamaican ordinary passport number (A series) · Passport | document, person | Faker |
 | `jm.trn` | `Stdnum\JM\Trn` | Jamaican taxpayer registration number · Taxpayer Registration Number · TRN | tax, company, person | Faker |
 | `jo.postcode` | `Stdnum\JO\Postcode` | Jordanian postcode · الرمز البريدي | postal_routing | Faker |
-| `jp.corporate_number` | `Stdnum\JP\CorporateNumber` | Japanese Corporate Number · 法人番号 · JCN | company, tax | Faker |
+| `jp.corporate_number` | `Stdnum\JP\CorporateNumber` | Japanese Corporate Number · 法人番号 · JCN | company, tax | Faker, Semantics |
 | `jp.individual_number` | `Stdnum\JP\IndividualNumber` | Japanese Individual Number · 個人番号 · My Number | person, tax | — |
 | `jp.invoice_registration_number` | `Stdnum\JP\InvoiceRegistrationNumber` | Japanese qualified invoice issuer registration number · 適格請求書発行事業者の登録番号 | vat, tax, person, company | Faker |
 | `jp.passport` | `Stdnum\JP\Passport` | Japanese passport number (qualified representation) · Passport | document, person | Faker |

@@ -36,6 +36,27 @@ No individual registration was queried. An invoice date, actual approval, curren
 
 `jp.corporate_number` · `Stdnum\JP\CorporateNumber`
 
+**Encoded fields.** `getBaseNumber(): string` returns the twelve digits
+following the control. `getCategory(): ?Stdnum\JP\CorporateNumberCategory`
+reads the [NTA composition chart](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf)
+(“法人番号の構成”, column “法人等の区分”) under [Ordinance 70,
+art. 3](https://www.houjin-bangou.nta.go.jp/documents/bangouhou_syorei.pdf).
+
+| Base prefix | Category in the published layout |
+| --- | --- |
+| 000011, 000012, 000013 | `LegislativeBody`, `AdministrativeBody`, `JudicialBody` respectively |
+| 000020, 000030 | `LocalPublicBody` |
+| 0100–5000 | `RegisteredCorporation` |
+| 7 | `OtherOrganization`, including associations without legal personality |
+| Other | null, including unused series |
+
+Only the registered corporation layout returns a four-digit registry office
+code from `getRegistryOfficeCode(): ?string` (“登記所コード”) and a two-digit
+organization classification from `getOrganizationCode(): ?string` (“組織区分”).
+Other layouts return null for both. The chart describes the number series.
+It cannot establish that an office or entity exists or that the registration
+is current. Avoid applying this interpretation to invoice registrations.
+
 **PASS for the published representation and check digit.** `jp.corporate_number` (`JP\CorporateNumber`) has Company and Tax facets. The Commissioner of Japan's National Tax Agency designates a Corporate Number to government bodies, local authorities, incorporated entities and other eligible organisations. The Agency introduced it in October 2015. The statute gives the underlying twelve-digit company/legal-entity number a role only for organisations registered under incorporation law. Other organisations receive a separately allocated base. [NTA overview][source-1], [NTA history](https://www.nta.go.jp/about/introduction/torikumi/70th_html/02_1.htm), [NTA composition chart](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf)
 
 - **Width and representation.** **SOURCED.** The NTA names it “The Corporate Number is a 13-digit number”. Accept thirteen compact ASCII digits and preserve zeros inside the twelve-digit base. The leading digit is the control. The twelve-digit commercial register number, individual My Number and prefixed invoicing or network identifiers are outside this spelling. [NTA overview][source-1], [NTA computation example](https://www.houjin-bangou.nta.go.jp/documents/checkdigit.pdf).

@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Japanese Corporate Number (docs/reference/jp.md#jp-corporate-number-provenance). */
 #[NumberType(iso: Iso::JP, kind: Kind::Company, name: 'Japanese Corporate Number', localName: '法人番号', abbreviation: 'JCN', additionalKinds: [Kind::Tax], id: 'jp.corporate_number')]
-final readonly class CorporateNumber implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class CorporateNumber implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -105,6 +106,45 @@ final readonly class CorporateNumber implements Detectable, SensitiveIdentifier,
         $sum = Weighted::sum($base, [2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1]);
 
         return (string) (9 - $sum % 9);
+    }
+
+    /** Twelve digits after the leading control. */
+    public function getBaseNumber(): string
+    {
+        return substr($this->value(), 1);
+    }
+
+    /** Category of the published series. Unmapped and unused prefixes give null. */
+    public function getCategory(): ?CorporateNumberCategory
+    {
+        $base = $this->getBaseNumber();
+        if ($base[0] === '7') {
+            return CorporateNumberCategory::OtherOrganization;
+        }
+        $office = (int) substr($base, 0, 4);
+        if ($office >= 100 && $office <= 5000) {
+            return CorporateNumberCategory::RegisteredCorporation;
+        }
+
+        return match (substr($base, 0, 6)) {
+            '000011' => CorporateNumberCategory::LegislativeBody,
+            '000012' => CorporateNumberCategory::AdministrativeBody,
+            '000013' => CorporateNumberCategory::JudicialBody,
+            '000020', '000030' => CorporateNumberCategory::LocalPublicBody,
+            default => null,
+        };
+    }
+
+    public function getRegistryOfficeCode(): ?string
+    {
+        return $this->getCategory() === CorporateNumberCategory::RegisteredCorporation
+            ? substr($this->value(), 1, 4) : null;
+    }
+
+    public function getOrganizationCode(): ?string
+    {
+        return $this->getCategory() === CorporateNumberCategory::RegisteredCorporation
+            ? substr($this->value(), 5, 2) : null;
     }
 
     public function value(): string
