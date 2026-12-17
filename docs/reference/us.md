@@ -20,6 +20,8 @@
 
 ## United States Adoption Taxpayer Identification Number
 
+**Encoded fields.** The ATIN row of [IRS Publication 4164, processing year 2026, Table 13-16](https://www.irs.gov/pub/irs-pdf/p4164.pdf#page=253) identifies “Area”, “Group” and “Serial”. `getAreaNumber(): string`, `getGroupNumber(): string` and `getSerialNumber(): string` preserve three, two and four digits respectively, including leading zeros. The group is always 93. A serial of 0000 is within the filing range. No adoption status or current validity follows.
+
 `us.atin` · `Stdnum\US\Atin`
 
 The following IRS documents were re-read on 2026-11-07. The MeF PDF table was
@@ -77,6 +79,8 @@ The LEXICAL_ONLY Faker draws a digit at either end and draws each of the three i
 
 ## United States Employer Identification Number
 
+**Encoded prefix.** `getPrefix(): string` returns the first two digits, preserving leading zeros. The IRS identifies “The first two digits (the EIN Prefix)” in [IRM 21.7.13.2.4](https://www.irs.gov/irm/part21/irm_21-007-013r). The same manual distinguishes online assignments and historical prefixes. The code cannot establish an office, current allocation, residence or entity type.
+
 `us.ein` · `Stdnum\US\Ein`
 
 Sources were re-read on 2026-11-07, including the original HTML where a search for
@@ -127,6 +131,8 @@ implementation or its fixtures; no oracle-based grade is claimed.
 <a id="us-itin-provenance"></a>
 
 ## United States Individual Taxpayer Identification Number
+
+**Encoded fields.** The ITIN row of [IRS Publication 4164, processing year 2026, Table 13-16](https://www.irs.gov/pub/irs-pdf/p4164.pdf#page=253) identifies “Area”, “Group” and “Serial”. `getAreaNumber(): string`, `getGroupNumber(): string` and `getSerialNumber(): string` preserve three, two and four digits respectively, including leading zeros. The accepted group bands differ from ATIN. The 0000 serial is in the filing range. No residence, tax or immigration status follows.
 
 `us.itin` · `Stdnum\US\Itin`
 
@@ -287,6 +293,8 @@ the ordinary unit suite does not require Node or the external archive.
 <a id="us-ssn-provenance"></a>
 
 ## United States Social Security Number
+
+**Encoded fields.** The SSN row of [IRS Publication 4164, processing year 2026, Table 13-16](https://www.irs.gov/pub/irs-pdf/p4164.pdf#page=253) identifies “Area”, “Group” and “Serial”. `getAreaNumber(): string`, `getGroupNumber(): string` and `getSerialNumber(): string` preserve three, two and four digits respectively, including leading zeros. SSA randomization removed geographic and highest-group significance in 2011. Neither current residence nor an issue date follows from these fields.
 
 `us.ssn` · `Stdnum\US\Ssn`
 

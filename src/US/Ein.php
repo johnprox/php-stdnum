@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -50,7 +51,7 @@ use Stringable;
     additionalKinds: [Kind::Company, Kind::Person],
     id: 'us.ein',
 )]
-final readonly class Ein implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Ein implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -127,6 +128,11 @@ final readonly class Ein implements Detectable, Formattable, Fakeable, JsonSeria
         $first = [1, 2, 3, 4, 5, 8, 9][$rng->nextInt(0, 6)];
 
         return new static('20'.$first.sprintf('%06d', $rng->nextInt(0, 999_999)));
+    }
+
+    public function getPrefix(): string
+    {
+        return substr($this->value, 0, 2);
     }
 
     public function value(): string

@@ -548,17 +548,17 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ua.rntrc` | `Stdnum\UA\Rntrc` | Ukrainian taxpayer account card registration number · Реєстраційний номер облікової картки платника податків · RNOKPP | tax, person | Faker, Semantics |
 | `ug.passport` | `Stdnum\UG\Passport` | Ugandan ordinary passport number · Passport | document, person | Faker |
 | `ug.postcode` | `Stdnum\UG\Postcode` | Ugandan postcode · Postcode | postal_routing | Faker |
-| `us.atin` | `Stdnum\US\Atin` | Adoption Taxpayer Identification Number · ATIN | person, tax | Faker |
+| `us.atin` | `Stdnum\US\Atin` | Adoption Taxpayer Identification Number · ATIN | person, tax | Faker, Semantics |
 | `us.cage` | `Stdnum\US\Cage` | US Commercial and Government Entity code · CAGE | company, person | Faker |
-| `us.ein` | `Stdnum\US\Ein` | Employer Identification Number · EIN | tax, company, person | Faker |
-| `us.itin` | `Stdnum\US\Itin` | Individual Taxpayer Identification Number · ITIN | person, tax | Faker |
+| `us.ein` | `Stdnum\US\Ein` | Employer Identification Number · EIN | tax, company, person | Faker, Semantics |
+| `us.itin` | `Stdnum\US\Itin` | Individual Taxpayer Identification Number · ITIN | person, tax | Faker, Semantics |
 | `us.mbi` | `Stdnum\US\Mbi` | Medicare Beneficiary Identifier · MBI | person | Faker |
 | `us.naics_2022` | `Stdnum\US\Naics2022` | North American Industry Classification System, United States 2022 · NAICS US 2022 | economic_activity | Faker, Semantics |
 | `us.npi` | `Stdnum\US\Npi` | National Provider Identifier · NPI | person, company | Faker |
 | `us.passport` | `Stdnum\US\Passport` | United States passport-book number (documented formats) · Passport | document, person | Faker |
 | `us.ptin` | `Stdnum\US\Ptin` | US Preparer Tax Identification Number · PTIN | tax, person | Faker |
 | `us.rtn` | `Stdnum\US\Rtn` | ABA Routing Transit Number · RTN | bank | Faker, Semantics |
-| `us.ssn` | `Stdnum\US\Ssn` | Social Security Number · SSN | person, tax | Faker |
+| `us.ssn` | `Stdnum\US\Ssn` | Social Security Number · SSN | person, tax | Faker, Semantics |
 | `us.uei` | `Stdnum\US\Uei` | US SAM.gov Unique Entity ID · UEI | company, person | Faker |
 | `us.zip_code` | `Stdnum\US\ZipCode` | United States ZIP Code · ZIP Code | postal_routing | Faker |
 | `uy.cedula` | `Stdnum\UY\Cedula` | Uruguayan civil identification number · Cédula de Identidad · CI | person, tax | Faker |
