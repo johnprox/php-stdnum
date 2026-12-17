@@ -72,6 +72,15 @@ Machine-readable Jamaican ordinary-book visual field A followed by seven decimal
 
 `jm.trn` · `Stdnum\JM\Trn`
 
+**Primary TRN series.** `getSeries(): ?TrnSeries` applies the convention
+described in the [2023 jurisdiction response, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf)
+and illustrated in the [2007 procedures, §3.0.2][source-1].
+Leading 1 returns `TrnSeries::Individual`, leading 0 returns
+`TrnSeries::Organisation` and all other digits return `null`.
+TAJ qualifies this distribution with “Currently”. A series match
+cannot establish the issue period, the holder's status or the existence
+of a branch. No all-period allocation rule is assumed.
+
 **PARTIAL.** Tax Administration Jamaica (TAJ) issues the Taxpayer Registration Number to individuals, business enterprises and other organisations. Jamaica's jurisdiction submission states, “Jamaica issues a Taxpayer Registration Number (TRN). This is a unique nine-digit identification number”. The 1996 taxpayer registration regulations underlie the historical primary number described by the Tax Administration Directorate. The Tax registry entry has Company and Person facets. [TAJ jurisdiction response, §§I–II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf) · [Tax Administration Directorate, Jamaica's Tax Requirements and Procedures, §§3.0.1–4][source-1]
 
 - **Primary field.** **SOURCED.** Nine contiguous ASCII digits or three groups of three separated by two ASCII hyphens. The Directorate illustrates the individual and organisation primary fields as “100-200-300” and “001-400-500”. JSWIFT requests nine digits for individual registration. Canonical disclosure removes the two hyphens and preserves every zero. Other spacing and punctuation remain outside the illustrated grammar. [Directorate, §3.0.2][source-1] · [JSWIFT registration FAQ](https://www.jswift.gov.jm/faq).

@@ -314,7 +314,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `it.partita_iva` | `Stdnum\IT\PartitaIva\PartitaIva` | Partita IVA · P.IVA | vat | Faker |
 | `it.passport` | `Stdnum\IT\Passport` | Italian passport number (qualified representation) · Passport | document, person | Faker |
 | `jm.passport` | `Stdnum\JM\Passport` | Jamaican ordinary passport number (A series) · Passport | document, person | Faker |
-| `jm.trn` | `Stdnum\JM\Trn` | Jamaican taxpayer registration number · Taxpayer Registration Number · TRN | tax, company, person | Faker |
+| `jm.trn` | `Stdnum\JM\Trn` | Jamaican taxpayer registration number · Taxpayer Registration Number · TRN | tax, company, person | Faker, Semantics |
 | `jo.postcode` | `Stdnum\JO\Postcode` | Jordanian postcode · الرمز البريدي | postal_routing | Faker |
 | `jp.corporate_number` | `Stdnum\JP\CorporateNumber` | Japanese Corporate Number · 法人番号 · JCN | company, tax | Faker, Semantics |
 | `jp.individual_number` | `Stdnum\JP\IndividualNumber` | Japanese Individual Number · 個人番号 · My Number | person, tax | — |

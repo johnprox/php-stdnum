@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Jamaican taxpayer registration number (docs/reference/jm.md#jm-trn-provenance). */
 #[NumberType(iso: Iso::JM, kind: Kind::Tax, name: 'Jamaican taxpayer registration number', localName: 'Taxpayer Registration Number', abbreviation: 'TRN', additionalKinds: [Kind::Company, Kind::Person], id: 'jm.trn')]
-final readonly class Trn implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Trn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -102,6 +103,16 @@ final readonly class Trn implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** TAJ's documented convention, with no assumption about other periods. */
+    public function getSeries(): ?TrnSeries
+    {
+        return match ($this->value()[0]) {
+            '1' => TrnSeries::Individual,
+            '0' => TrnSeries::Organisation,
+            default => null,
+        };
     }
 
     public function compact(): string
