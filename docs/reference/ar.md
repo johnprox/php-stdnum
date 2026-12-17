@@ -291,6 +291,8 @@ Argentine legal-person CUIT with prefix 30, eight entity positions and an opaque
 
 `ar.dni` · `Stdnum\AR\Dni`
 
+**Encoded fields.** `getRegistrationPrefix(): ?string` returns the supplied `F` or `M` in the historical matrícula spelling, or `null` when absent. [RENAPER Annex I, field 10](https://www.electoral.gob.ar/nuevo_legislacion/pdf/Disp%201255-2023.pdf) describes the prefix for “matrículas menores a 10.000.000”. `getRegistrationDigits(): string` returns the digits without punctuation, preserving zeros. The same digits can occur with either prefix. Keep the full identifier and do not infer a missing prefix or the holder’s sex.
+
 One to eight registration digits with optional historical F or M below ten million and optional thousands points.
 
 **Generation.** Use the modern RENAPER 70-million series. Fix 70 and append six padded digits for domestic field tests. The 60-million fiscal block, historical F/M and other registration routes are outside this subset.

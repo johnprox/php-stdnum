@@ -55,7 +55,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ar.cpa` | `Stdnum\AR\Cpa` | Argentine postal code · Código Postal Argentino · CPA | postal_routing | Faker |
 | `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker, Semantics |
 | `ar.cvu` | `Stdnum\AR\Cvu` | Argentine CVU · Clave Virtual Uniforme · CVU | bank | Faker, Semantics |
-| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker |
+| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker, Semantics |
 | `ar.passport` | `Stdnum\AR\Passport` | Argentine passport number (ordinary electronic lexical representation) · Passport | document, person | Faker |
 | `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker |
 | `at.passport` | `Stdnum\AT\Passport` | Austrian passport number (qualified representation) · Passport | document, person | Faker |

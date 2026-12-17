@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.argentina.gob.ar/interior/renaper
  */
 #[NumberType(iso: Iso::AR, kind: Kind::Person, name: 'Argentine national identity document number', localName: 'Documento Nacional de Identidad', abbreviation: 'DNI', id: 'ar.dni')]
-final readonly class Dni implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Dni implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -102,6 +103,18 @@ final readonly class Dni implements Detectable, Fakeable, SensitiveIdentifier, F
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('70%06d', Fake::rng($seed)->nextInt(0, 999_999)));
+    }
+
+    public function getRegistrationPrefix(): ?string
+    {
+        $first = $this->value()[0];
+
+        return $first === 'F' || $first === 'M' ? $first : null;
+    }
+
+    public function getRegistrationDigits(): string
+    {
+        return $this->getRegistrationPrefix() === null ? $this->value() : substr($this->value(), 1);
     }
 
     public function value(): string
