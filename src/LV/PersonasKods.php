@@ -13,6 +13,7 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -72,7 +73,7 @@ use Stringable;
     abbreviation: 'PK',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class PersonasKods implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -205,6 +206,24 @@ final readonly class PersonasKods implements BranchCorroborated, TemporalDetecta
         $rng = Fake::rng($seed);
 
         return new self('3'.$rng->nextInt(2, 9).sprintf('%09d', $rng->nextInt(0, 999_999_999)));
+    }
+
+    /** Legacy layout, independent of actual assignment. */
+    public function isLegacy(): bool
+    {
+        return ! LatvianPersonalCode::isDateless($this->value);
+    }
+
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        if (! $this->isLegacy()) {
+            return null;
+        }
+        $year = 1800 + (int) $this->value[6] * 100 + (int) substr($this->value, 4, 2);
+        $date = (new DateTimeImmutable('1970-01-01 UTC'))->setDate($year, (int) substr($this->value, 2, 2), (int) substr($this->value, 0, 2));
+
+        // The dated format applies only to numbers assigned through June 2017.
+        return $date->format('Ymd') <= '20170630' ? $date : null;
     }
 
     public function value(): string

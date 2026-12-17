@@ -14,12 +14,15 @@ use JsonSerializable;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\EstonianLithuanianCode;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -79,7 +82,7 @@ use Stringable;
     abbreviation: 'IK',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Isikukood implements Fakeable, TemporalDetectable, Formattable, JsonSerializable, Stringable
+final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -188,6 +191,16 @@ final readonly class Isikukood implements Fakeable, TemporalDetectable, Formatta
     public static function corroboration(): array
     {
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    }
+
+    public function getBirthDate(): DateTimeImmutable
+    {
+        return EstonianLithuanianCode::ordinaryBirthDate($this->value);
+    }
+
+    public function getSex(): EncodedSex
+    {
+        return EstonianLithuanianCode::ordinarySex($this->value);
     }
 
     public function value(): string

@@ -10,6 +10,7 @@ namespace Stdnum\Support;
 
 use DateTimeImmutable;
 use Stdnum\Algorithm\Weighted;
+use Stdnum\Semantic\EncodedSex;
 
 /**
  * The shared Estonian / Lithuanian personal-code decode + check digit.
@@ -101,6 +102,20 @@ final class EstonianLithuanianCode
             '7', '8' => $sevenEightAre2100s ? 2100 : null,
             default => null,
         };
+    }
+
+    /** Already validated ordinary code (leading digit 1–6). */
+    public static function ordinaryBirthDate(#[\SensitiveParameter] string $digits): DateTimeImmutable
+    {
+        $year = self::centuryFor($digits[0]) + (int) substr($digits, 1, 2);
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate($year, (int) substr($digits, 3, 2), (int) substr($digits, 5, 2));
+    }
+
+    /** Already validated ordinary code (leading digit 1–6). */
+    public static function ordinarySex(#[\SensitiveParameter] string $digits): EncodedSex
+    {
+        return (int) $digits[0] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     /**

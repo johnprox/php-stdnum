@@ -192,7 +192,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ec.codigo_postal` | `Stdnum\EC\CodigoPostal` | Ecuadorian postal code · Código postal | postal_routing | Faker |
 | `ec.passport` | `Stdnum\EC\Passport` | Ecuadorian ordinary passport number · Passport | document, person | Faker |
 | `ec.ruc` | `Stdnum\EC\Ruc` | Ecuadorian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker |
-| `ee.isikukood` | `Stdnum\EE\Isikukood` | Isikukood · isikukood · IK | person, tax | Faker |
+| `ee.isikukood` | `Stdnum\EE\Isikukood` | Isikukood · isikukood · IK | person, tax | Faker, Semantics |
 | `ee.passport` | `Stdnum\EE\Passport` | Estonian passport number (qualified representation) · Passport | document, person | Faker |
 | `ee.registrikood` | `Stdnum\EE\Registrikood` | Estonian organisation registration code · registrikood | company | Faker |
 | `ee.sihtnumber` | `Stdnum\EE\Sihtnumber` | Estonian postcode · Sihtnumber | postal_routing | Faker |
@@ -349,7 +349,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lk.postcode` | `Stdnum\LK\Postcode` | Sri Lankan postcode · Postcode | postal_routing | Faker |
 | `lr.postcode` | `Stdnum\LR\Postcode` | Liberian postcode · Postcode | postal_routing | Faker |
 | `ls.postcode` | `Stdnum\LS\Postcode` | Lesotho postcode · Postcode | postal_routing | Faker |
-| `lt.asmens_kodas` | `Stdnum\LT\AsmensKodas` | Asmens kodas · asmens kodas · AK | person, tax | Faker |
+| `lt.asmens_kodas` | `Stdnum\LT\AsmensKodas` | Asmens kodas · asmens kodas · AK | person, tax | Faker, Semantics |
 | `lt.passport` | `Stdnum\LT\Passport` | Lithuanian passport number (qualified representation) · Passport | document, person | Faker |
 | `lt.pasto_kodas` | `Stdnum\LT\PastoKodas` | Lithuanian postcode · Pašto kodas | postal_routing | Faker |
 | `lt.vat` | `Stdnum\LT\Vat` | Lithuanian VAT · PVM mokėtojo kodas · PVM | vat | Faker |
@@ -360,7 +360,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lu.vat` | `Stdnum\LU\Vat` | Luxembourg VAT · Numéro d'identification à la taxe sur la valeur ajoutée · TVA | vat | Faker |
 | `lv.passport` | `Stdnum\LV\Passport` | Latvian passport number (qualified historical citizen representation) · Passport | document, person | Faker |
 | `lv.pasta_indekss` | `Stdnum\LV\PastaIndekss` | Latvian postcode · Pasta indekss | postal_routing | Faker |
-| `lv.personas_kods` | `Stdnum\LV\PersonasKods` | personas kods · PK | person, tax | Faker |
+| `lv.personas_kods` | `Stdnum\LV\PersonasKods` | personas kods · PK | person, tax | Faker, Semantics |
 | `lv.vat` | `Stdnum\LV\Vat` | Latvian VAT · Pievienotās vērtības nodoklis · PVN | vat, person | Faker |
 | `ma.code_postal` | `Stdnum\MA\CodePostal` | Moroccan postal code · Code postal | postal_routing | Faker |
 | `ma.ice` | `Stdnum\MA\Ice` | Moroccan common enterprise identifier · Identifiant commun de l’entreprise · ICE | company, person | Faker |

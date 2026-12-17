@@ -12,6 +12,8 @@ use DateTimeImmutable;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -20,6 +22,7 @@ use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\LT\Internal\AsmensKodasFaker;
 use Stdnum\Registry\UnsupportedIdentifiers;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\EstonianLithuanianCode;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -88,7 +91,7 @@ use Stringable;
     abbreviation: 'AK',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class AsmensKodas implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -213,6 +216,17 @@ final readonly class AsmensKodas implements TemporalDetectable, Formattable, Fak
         ?DateTimeImmutable $now = null,
     ): static {
         return AsmensKodasFaker::build($birthDate, $sex, $seed, $now);
+    }
+
+    /** Withhold the unsupported 7/8 century extrapolation used in validation. */
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        return $this->value[0] > '6' ? null : EstonianLithuanianCode::ordinaryBirthDate($this->value);
+    }
+
+    public function getSex(): ?EncodedSex
+    {
+        return $this->value[0] > '6' ? null : EstonianLithuanianCode::ordinarySex($this->value);
     }
 
     public function value(): string

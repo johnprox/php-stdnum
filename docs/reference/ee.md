@@ -14,6 +14,11 @@
 
 `ee.isikukood` · `Stdnum\EE\Isikukood`
 
+**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day at
+midnight UTC. `getSex(): Stdnum\Semantic\EncodedSex` reads the first digit.
+Both use §4 below, independently of the serial range and control algorithm.
+They describe the code alone.
+
 11 digits with leading 1..6,calendar/nonfuture date,and existing two-pass modulo 11 control.
 
 **Generation.** DG TAXUD Estonian personal TIN profile with one nonfuture date, sex/century digit 1–6, a same-day serial 001–710 and the two-pass control.

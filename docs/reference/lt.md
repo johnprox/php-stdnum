@@ -133,6 +133,16 @@ sensitive-output, historical-allocation or complete behavior parity.
 
 `lt.asmens_kodas` · `Stdnum\LT\AsmensKodas`
 
+**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` gives the civil day at
+midnight UTC and `getSex(): ?Stdnum\Semantic\EncodedSex` reads the leading
+digit. Both return null on the 7/8 extrapolation, even when a future reference
+allows parsing. The 1–6 readings follow §§2–2.1 of RST 1185-91, effective
+1991-12-01, [reproduced by Registrų centras, p. 10, fig. 6](https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf#page=10).
+“Asmens kodas – vienuolika dešimtainių skaitmenų” identifies the field and
+“Lyties ir gimimo šimtmečio indeksas” labels its first digit. The six entries
+cover three century pairs. The parser retains its existing 1800–2099
+interpretation for these bands. The reproduced page provides no 7/8 reading.
+
 11 digits with ordinary 1..6 and existing 7/8-century extrapolation,date/future checks and two-pass control; ILTU separate.
 
 **Generation.** Complete dates 1800..2099; sex/century leading 1..6; serial 001..999; two-pass control.
