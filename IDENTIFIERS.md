@@ -293,7 +293,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `in.aadhaar` | `Stdnum\IN\Aadhaar` | Indian Aadhaar number · Aadhaar · UID | person | Faker |
 | `in.cin` | `Stdnum\IN\Cin` | Indian corporate identity number · CIN | company | Faker, Semantics |
 | `in.din` | `Stdnum\IN\Din` | Indian Director Identification Number · DIN | person | Faker |
-| `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker |
+| `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker, Semantics |
 | `in.gstin` | `Stdnum\IN\Gstin` | Indian GST identification number (envelope only) · GSTIN | vat, tax, person, company | Faker, Semantics |
 | `in.ifsc` | `Stdnum\IN\Ifsc` | Indian Financial System Code · IFSC | bank | Faker, Semantics |
 | `in.llpin` | `Stdnum\IN\Llpin` | Indian Limited Liability Partnership Identification Number · LLPIN | company | Faker |

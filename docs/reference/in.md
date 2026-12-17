@@ -276,6 +276,8 @@ The Comptroller and Auditor General’s 2021 MCA21 audit, Annex XVIII, shows twe
 
 `in.epic` · `Stdnum\IN\Epic`
 
+**Encoded fields.** In the [ECI Manual §14.4.1][source-3] standard layout, `getFusnCode(): string` reads the three-letter constituency code in uppercase, `getSerialNumber(): string` the six running digits and `getCheckDigit(): string` the final supplied digit. A retained number can outlive constituency changes. The code cannot establish current electoral registration, and the final digit is not arithmetically checked.
+
 Three Latin letters and seven ASCII digits in the standard FUSN series. Letter case normalizes to uppercase. Every serial zero is preserved.
 
 **PARTIAL.** An Electoral Registration Officer issues an Elector Photo Identity Card under issued-example 8 of the Registration of Electors Rules. The number on the card identifies the elector for electoral purposes. The roll part, serial within that part and form acknowledgement have separate fields. Aadhaar, PAN and passport numbers have separate issuers and purposes. [ECI, Manual on Electoral Rolls, March 2023, chapter 14][source-3], [ECI Form 6](https://ceomanipur.nic.in/Documents/Form/Form_6_eng.pdf)
