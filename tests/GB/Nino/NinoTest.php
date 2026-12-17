@@ -25,3 +25,9 @@ it('retains the native rejections for prohibited NINO prefixes and suffixes', fu
     expect(Nino::check('QQ000123D'))->toBe(GenericInvalidReason::InvalidComponent)
         ->and(Nino::check('AB000123E'))->toBe(GenericInvalidReason::InvalidComponent);
 });
+
+it('checks empty or malformed NINO input before checking its length', function (): void {
+    expect(Nino::check(' '))->toBe(GenericInvalidReason::InvalidFormat)
+        ->and(Nino::check('AB!'))->toBe(GenericInvalidReason::InvalidFormat)
+        ->and(Nino::check('AB'))->toBe(GenericInvalidReason::InvalidLength);
+});
