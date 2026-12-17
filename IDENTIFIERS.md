@@ -246,7 +246,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `gb.sort_code` | `Stdnum\GB\SortCode` | UK domestic sort code | bank | Faker |
 | `gb.upn` | `Stdnum\GB\Upn` | Unique pupil number · UPN | person | Faker |
 | `gb.utr` | `Stdnum\GB\Utr` | Unique Taxpayer Reference (structure only) · UTR | tax | Faker |
-| `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker |
+| `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker, Semantics |
 | `gd.passport` | `Stdnum\GD\Passport` | Grenadian ordinary passport number · Passport | document, person | Faker |
 | `gd.tin` | `Stdnum\GD\Tin` | Grenadian tax identification number (six-digit profile) · Tax Identification Number · TIN | tax, company, person | Faker |
 | `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker |

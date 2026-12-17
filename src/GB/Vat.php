@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\GB\Internal\VatChecksum;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -57,7 +58,7 @@ use Stringable;
     abbreviation: 'VAT',
     id: 'gb.vat',
 )]
-final readonly class Vat implements Detectable, BranchCorroborated, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Vat implements SemanticExtractor, Detectable, BranchCorroborated, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -167,6 +168,32 @@ final readonly class Vat implements Detectable, BranchCorroborated, Fakeable, Fo
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function getSeries(): VatSeries
+    {
+        return match ($this->value[2]) {
+            'G' => VatSeries::GovernmentDepartment,
+            'H' => VatSeries::HealthAuthority,
+            default => VatSeries::Numeric,
+        };
+    }
+
+    /** Nine digits without the country prefix or optional suffix. */
+    public function getNumericCore(): ?string
+    {
+        return $this->getSeries() === VatSeries::Numeric ? substr($this->value, 2, 9) : null;
+    }
+
+    public function getCheckDigits(): ?string
+    {
+        return $this->getSeries() === VatSeries::Numeric ? substr($this->value, 9, 2) : null;
+    }
+
+    /** The supplied branch or group suffix, including 000. */
+    public function getSuffix(): ?string
+    {
+        return strlen($this->value) === 14 ? substr($this->value, 11) : null;
     }
 
     public function compact(): string

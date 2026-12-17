@@ -341,6 +341,23 @@ invalid ten-digit UTR. No complete thirteen-digit conversion is claimed.
 
 `gb.vat` · `Stdnum\GB\Vat`
 
+**VAT number series.** `getSeries(): Stdnum\GB\VatSeries` distinguishes
+`Numeric`, `GovernmentDepartment` (GD) and `HealthAuthority` (HA).
+[HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)
+describes the manual records with “a prefix ‘GD’ (for government departments)
+or ‘HA’ (for health authorities)”. These are the number series supported
+by the November 2020 GB construction table below. They do not determine
+an actual holder's status.
+
+For numeric values, `getNumericCore(): ?string` reads nine digits without
+`GB` and `getCheckDigits(): ?string` returns the final two digits of that
+core. `getSuffix(): ?string` returns the three branch or group digits when
+present. [VAT Notice 700/2 §2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002)
+mentions the “Group VAT number with a 000 suffix”. Accordingly,
+`Vat::parse('GB 300 0000 18 000')->getSuffix()` returns `'000'` and the
+nine-digit form returns null. All three numeric getters return null for
+GD and HA, including GD000. No XI or EORI value is derived.
+
 | Rule / facet | Source and identifier / period | Grade and limit |
 | --- | --- | --- |
 | VAT identity, ordinary nine digits and first-seven/final-two structure | HMRC VATREG03700 and EM3058, current pages read 2026-11-08, naming VAT registration | SOURCED current format; formula details in EM3058 are withheld. |
