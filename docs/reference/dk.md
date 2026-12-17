@@ -132,6 +132,8 @@ network/existence capability.
 
 `dk.cpr` · `Stdnum\DK\Cpr`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 Structural checks use the documented CPR rules and exceptions. No personal-register check establishes coverage across all issued CPR numbers.
 
 10 digits,official seventh-digit/YY century interpretation,real nonfuture date, nonzero serial; no modulo 11 requirement.

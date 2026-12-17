@@ -16,6 +16,8 @@
 
 `fi.hetu` · `Stdnum\FI\Hetu`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 DDMMYY,recognized century marker, 3 individual digits,mod31 character; current date/artificial-series options retained.
 
 **Generation.** Complete dates 1800..2099; classic +,-,A century marker; ordinary 002..899 sex-parity individual number.
@@ -93,7 +95,7 @@ uses the strict default.
 **Generation**
 
 `Hetu::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` constructs only
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` constructs only
 ordinary personal identity codes. The issuer's current [DVV guidance](https://dvv.fi/en/personal-identity-code),
 retrieved 2026-11-06, names the exact identifier: «A personal identity code is
 issued to a person who is registered in Finland’s Population Information System.»
@@ -111,7 +113,7 @@ other official markers. The individual number is 003..899 odd for male or
 002..898 even for female. The control is the published table entry for the
 nine digits DDMMYYIII modulo 31; the marker is outside that arithmetic.
 
-With no explicit date, the method draws across the entire documented interval;
+With no explicit date or age bounds, the method draws across the entire documented interval;
 no lifespan or current-holder-age promise follows. The draw order is date, sex,
 individual number, skipping supplied options. Invalid sex, unsupported/future
 dates and unusable reference clocks fail before PRNG creation. Civil-date

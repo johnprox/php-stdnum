@@ -214,8 +214,10 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return AsmensKodasFaker::build($birthDate, $sex, $seed, $now);
+        return AsmensKodasFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     /** Withhold the unsupported 7/8 century extrapolation used in validation. */

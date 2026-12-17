@@ -18,8 +18,13 @@ use Stdnum\Support\Fake;
 /** @internal Act XX of 1996, Annex 1: elapsed days, random serial, mod 11. */
 final class AdoazonositoFaker
 {
-    public static function build(?DateTimeImmutable $birthDate, ?int $seed, ?DateTimeImmutable $now): Adoazonosito
-    {
+    public static function build(
+        ?DateTimeImmutable $birthDate,
+        ?int $seed,
+        ?DateTimeImmutable $now,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): Adoazonosito {
         $now = Fake::today($now);
         $first = new DateTimeImmutable('1867-01-01', new DateTimeZone('UTC'));
         $last = new DateTimeImmutable('2140-10-15', new DateTimeZone('UTC'));
@@ -33,10 +38,12 @@ final class AdoazonositoFaker
             throw new InvalidArgumentException('Hungarian tax-code Faker requires a nonfuture birth date from 1867-01-01 through 2140-10-15.');
         }
 
+        $epoch = $first;
+        [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
         $rng = Fake::rng($seed);
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         // Day zero is the epoch itself: no inclusive-day adjustment.
-        $prefix = '8'.sprintf('%05d%02d', (int) $first->diff($birthDate)->days, $rng->nextInt(0, 99));
+        $prefix = '8'.sprintf('%05d%02d', (int) $epoch->diff($birthDate)->days, $rng->nextInt(0, 99));
         $candidates = [];
         for ($lastSerial = 0; $lastSerial <= 9; $lastSerial++) {
             $body = $prefix.$lastSerial;

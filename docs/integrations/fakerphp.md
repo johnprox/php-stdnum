@@ -35,3 +35,20 @@ An explicit seed preserves PHP's global MT state. Omitting it, or passing null, 
 Register the provider on each generator that uses it. FakerPHP gives the most recently added provider precedence and clears its resolved-formatter cache when a provider is added. Re-adding this provider restores its formatter. Unrelated formatters and existing callbacks retain their behavior. Laravel factories and locale-specific generators can be separate instances. [Laravel factory registration](laravel.md#fakerphp-in-eloquent-factories)
 
 Generated objects use the same canonical string, JSON and native serialization as parsed objects. Select a mask explicitly for display. FakerPHP’s `unique()` tracks repeats within its generator. Generated values can coincide with issued identifiers. [Presentation and persistence](../guide/serialization.md)
+
+## Constrain a factory's personal identifier
+
+Call the native generator in the factory when the fixture needs [age bounds](../guide/generation.md#optional-age-bounds) or a specific date or sex. The provider continues to take selector, seed and clock. For example, an application factory can use its existing Faker instance for the display name and a native Estonian code for the test record.
+
+```php
+use Stdnum\EE\Isikukood;
+use Stdnum\Semantic\EncodedSex;
+
+$factory = static function (Faker\Generator $faker, DateTimeImmutable $day): array {
+    $id = Isikukood::fake(now: $day, sex: EncodedSex::Female, minAge: 21, maxAge: 30);
+
+    return ['name' => $faker->name(), 'personal_code' => $id->compact()];
+};
+```
+
+The native seed is independent of FakerPHP's state. Pass `seed:` explicitly to reproduce a code. The optional sex parameter on Estonian and Chinese generators uses `EncodedSex`. Existing string and per-scheme enum options on other types retain their types.

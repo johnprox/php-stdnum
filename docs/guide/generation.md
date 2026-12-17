@@ -38,6 +38,22 @@ Romanian CNP supports `gender`, `minAge`, `maxAge`, `birthDate`, `county` and `f
 
 For an explicit CNP county of `'47'` or `'48'`, choose a birth date or an age window that allows a birth through 3 August 1979. The requested date must also parse back exactly at the supplied reference. For county 47, the validator accepts later dates and a foreign-resident category can resolve to a more recent century. [CNP fixture compatibility](../reference/ro.md#migrating-county-code-handling-from-v010)
 
+### Optional age bounds
+
+`bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.
+Omit both to keep the original sampling range and draw order. Supplying either activates an inclusive completed-year window with a missing lower bound of 0 or upper bound of 100.
+The window intersects each scheme's supported dates. The EGN age draw excludes years before 1900 because that band leaves the century uncertain.
+An explicit date takes precedence after validation of the bounds. A 29 February anniversary falls on 1 March in a common year.
+
+```php
+use Stdnum\FI\Hetu;
+use Stdnum\Semantic\CivilAge;
+
+$at = new DateTimeImmutable('2026-03-01 UTC');
+$code = Hetu::fake(sex: 'female', seed: 42, now: $at, minAge: 24, maxAge: 24);
+assert(CivilAge::years($code, $at) === 24);
+```
+
 ## What a fixture guarantees
 
 The generation catalogue identifies which selectors implement `Stdnum\Contract\Fakeable` and the construction domain for each. Some generators construct only the field's spelling. Others enforce documented components or compute specific check digits. A published specimen pool has its own permitted use, such as the payment card generator's four Visa Acceptance sandbox numbers. Validator-only types offer no `fake()` method. [Generation by identifier](../reference/faker-quality.md#registered-generation-domains)

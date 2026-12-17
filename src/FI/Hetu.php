@@ -154,9 +154,15 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
      * individual number 002..899. Uses only the century markers +, - and A.
      * Structural only; see fi.hetu and docs/guide/generation.md for scope and limitations.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return HetuFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): static {
+        return HetuFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null, bool $allowArtificial = false): ?self

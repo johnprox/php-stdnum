@@ -23,6 +23,8 @@
 
 `cn.ric` · `Stdnum\CN\Ric`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 **Encoded fields.** `getAddressCode(): string` preserves the six registration digits. Their historical definition varies. They establish neither current residence nor an allocated district. `getDateCode(): string` returns YYMMDD for 15 digits and YYYYMMDD for 18 positions. Only the latter supplies `getBirthDate(): ?DateTimeImmutable` at UTC midnight and `getSex(): ?EncodedSex`. Both return null on the earlier spelling. [GB 11643-1999 §§5.1–5.1.3][source-1] names “公民身份号码”, defines “八位数字出生日期码” and specifies “顺序码的奇数分配给男性，偶数分配给女性” (odd sequence male, even female). This SOURCED assignment convention applies to the three-digit sequence, independent of the control.
 
 Both the current compact 18-position citizen number and its historical 15-digit representation preserve the original generation.
@@ -41,9 +43,9 @@ Both the current compact 18-position citizen number and its historical 15-digit 
 
 String conversion and JSON return canonical text. Select the masked format for display. Canonical text is available through the ordinary value accessors. The fifteen-digit profile supplies neither a checksum nor a fully resolved birth date, so detection advertises no common corroboration. The fixtures use synthetic bodies. An assigned-person reality check remains open. GB 11643's encoding examples do not define a test allocation domain across registration districts and issuance dates.
 
-**Native generation.**
+**Native generation.** Pass `birthDate: DateTimeImmutable` and `sex: Stdnum\Semantic\EncodedSex` independently or together. They follow `seed` and `now` in the signature. Dates outside the range fail before seeding. Both supplied fields read back exactly.
 
-Current 18-position GB 11643 spelling with Annex A.1 address 110105, full nonfuture birth date, positive three-digit sequence and a MOD 11-2 control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw a sequence from 1 through 999 and pad to three digits. MOD 11-2 control represented by 0–9 or X. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
+Current 18-position GB 11643 spelling with Annex A.1 address 110105, full nonfuture birth date, positive three-digit sequence and a MOD 11-2 control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. An explicit birthDate replaces that draw. Draw a three-digit sequence from 001 through 999, restricted to odd for EncodedSex::Male or even for EncodedSex::Female when requested. MOD 11-2 control represented by 0–9 or X. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
 
 <a id="cn-uscc-provenance"></a>
 

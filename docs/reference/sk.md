@@ -15,6 +15,8 @@
 
 `sk.rc` · `Stdnum\SK\Rc`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 **Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
 at midnight UTC within the supported width-based interpretation, 1854–1953
 for nine digits and 1954–2053 for ten. The year stays fixed across reference
@@ -72,7 +74,7 @@ continues to read as 1954 even under a 2054 reference.
 **Complete-date synthetic generation.**
 
 `Rc::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` generates the exact
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` generates the exact
 birth-date domain `1854-01-01..2053-12-31`, clipped at `now`. An explicit date
 keeps its civil day, discarding its time and zone. `sex` accepts exactly `male`
 or `female`; null draws either. No age, allocation, serial, Czech overflow or

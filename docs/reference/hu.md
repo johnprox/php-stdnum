@@ -13,6 +13,8 @@
 
 `hu.adoazonosito` · `Stdnum\HU\Adoazonosito`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 10 digits,initial 8,5-digit elapsed day count, 3 serial digits,weighted modulo 11 control and current future-date policy.
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.

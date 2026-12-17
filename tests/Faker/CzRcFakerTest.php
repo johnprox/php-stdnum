@@ -76,7 +76,7 @@ it('anchors CZ ordinary date width and checksum with independent synthetic vecto
 it('exposes CZ birthDate sex seed and now under Fakeable', function (): void {
     expect(is_subclass_of(Rc::class, Fakeable::class))->toBeTrue();
     $parameters = (new ReflectionMethod(Rc::class, 'fake'))->getParameters();
-    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
     foreach ($parameters as $parameter) {
         expect($parameter->isOptional())->toBeTrue()->and($parameter->getDefaultValue())->toBeNull();
     }
@@ -210,7 +210,7 @@ it('preserves CZ uint32 determinism positional options and seeded global RNG sta
 it('keeps CZ strict argument and unsupported option failures before draws', function (): void {
     foreach ([
         [static fn () => Rc::fake(serial: 0), Error::class],
-        [static fn () => Rc::fake(minAge: 18), Error::class],
+        [static fn () => Rc::fake(minAge: '18'), TypeError::class],
         [static fn () => Rc::fake(sex: 1), TypeError::class],
         [static fn () => Rc::fake(birthDate: '2000-01-01'), TypeError::class],
         [static fn () => Rc::fake(seed: '42'), TypeError::class],

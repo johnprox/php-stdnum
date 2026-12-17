@@ -19,8 +19,14 @@ final class HetuFaker
 {
     private const CONTROL_CHARS = '0123456789ABCDEFHJKLMNPRSTUVWXY';
 
-    public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): Hetu
-    {
+    public static function build(
+        ?DateTimeImmutable $birthDate,
+        ?string $sex,
+        ?int $seed,
+        ?DateTimeImmutable $now,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): Hetu {
         if ($sex !== null && $sex !== 'male' && $sex !== 'female') {
             throw new InvalidArgumentException('HETU Faker sex must be male or female.');
         }
@@ -37,6 +43,7 @@ final class HetuFaker
             throw new InvalidArgumentException('HETU Faker requires a nonfuture complete date in 1800-2099.');
         }
 
+        [$first, $last] = Fake::constrainDates($first, $last, $now, $birthDate, $minAge, $maxAge);
         $rng = Fake::rng($seed);
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';

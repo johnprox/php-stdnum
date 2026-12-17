@@ -91,6 +91,8 @@ Further source material: [Registry Agency BULSTAT formation page](https://web.ar
 
 `bg.egn` · `Stdnum\BG\Egn`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain. Age selection starts in 1900.
+
 The structural and checksum rules are source-qualified. No issued-person corpus or personal-register check establishes their coverage across issued ЕГН values.
 
 10 digits with century/month fields, calendar/nonfuture checks and EGN control.

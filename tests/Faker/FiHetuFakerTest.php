@@ -68,7 +68,7 @@ it('anchors ordinary HETU dates parity and remainder controls independently', fu
 it('exposes ordinary HETU generation through Fakeable', function (): void {
     expect(is_subclass_of(Hetu::class, Fakeable::class))->toBeTrue();
     $parameters = (new ReflectionMethod(Hetu::class, 'fake'))->getParameters();
-    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
     foreach ($parameters as $parameter) {
         expect($parameter->isOptional())->toBeTrue()->and($parameter->getDefaultValue())->toBeNull();
     }

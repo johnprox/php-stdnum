@@ -184,8 +184,10 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return EgnFaker::build($birthDate, $sex, $seed, $now);
+        return EgnFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     /** The +20 month offset establishes only an upper year bound. */

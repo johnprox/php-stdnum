@@ -17,8 +17,14 @@ use Stdnum\Support\Fake;
 /** @internal Slovak Act 301/1995 §2: exact date, +50 for women and strict divisibility. */
 final class RcFaker
 {
-    public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): Rc
-    {
+    public static function build(
+        ?DateTimeImmutable $birthDate,
+        ?string $sex,
+        ?int $seed,
+        ?DateTimeImmutable $now,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): Rc {
         if ($sex !== null && $sex !== 'male' && $sex !== 'female') {
             throw new InvalidArgumentException('Faker rodné číslo sex must be male or female.');
         }
@@ -41,6 +47,7 @@ final class RcFaker
         }
 
         // Fixed draw order: sex (unless supplied), date (unless supplied), suffix.
+        [$from, $until] = Fake::constrainDates($from, $until, $now, $birthDate, $minAge, $maxAge);
         $rng = Fake::rng($seed);
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
         $birthDate ??= $from->modify('+'.$rng->nextInt(0, (int) $from->diff($until)->days).' days');

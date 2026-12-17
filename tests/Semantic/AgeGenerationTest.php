@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\BG\Egn;
+use Stdnum\CN\Ric;
+use Stdnum\DK\Cpr;
+use Stdnum\EE\Isikukood;
+use Stdnum\FI\Hetu;
+use Stdnum\HU\Adoazonosito;
+use Stdnum\LT\AsmensKodas;
+use Stdnum\Semantic\CivilAge;
+
+$schemes = [Egn::class, Ric::class, Cpr::class, Isikukood::class, Hetu::class, Adoazonosito::class, AsmensKodas::class, Stdnum\CZ\Rc::class, Stdnum\SK\Rc::class];
+
+it('clips a single-year choice to independently known civil boundaries', function (string $class): void {
+    // At 29 Feb 2024 a person aged 23 was born 1 March 2000 through 28 February 2001.
+    $at = new DateTimeImmutable('2024-02-29 23:59 -12:00');
+    foreach ([0, 1, 42, -1, 1729] as $seed) {
+        $value = $class::fake(minAge: 23, maxAge: 23, seed: $seed, now: $at);
+        expect($value->getBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28')
+            ->and(CivilAge::years($value, $at))->toBe(23)
+            ->and($class::fake(minAge: 23, maxAge: 23, seed: $seed, now: $at)->compact())->toBe($value->compact());
+    }
+    $explicit = new DateTimeImmutable('2000-02-29 00:01 +14:00');
+    expect($class::fake(minAge: 0, maxAge: 0, birthDate: $explicit, seed: 7, now: $at)->compact())
+        ->toBe($class::fake(birthDate: $explicit, seed: 7, now: $at)->compact())
+        ->and(fn () => $class::fake(minAge: 1, maxAge: 0, birthDate: $explicit, now: $at))->toThrow(InvalidArgumentException::class)
+        ->and(CivilAge::years($class::fake(maxAge: 0, now: $at), $at))->toBe(0)
+        ->and(CivilAge::years($class::fake(minAge: 100, now: $at), $at))->toBe(100);
+})->with($schemes);
+
+it('only draws from unambiguous EGN years for age selection', function (): void {
+    $at = new DateTimeImmutable('1900-01-01');
+    expect(Egn::fake(maxAge: 0, seed: 42, now: $at)->getBirthDate()->format('Y-m-d'))->toBe('1900-01-01')
+        ->and(fn () => Egn::fake(minAge: 1, now: $at))->toThrow(InvalidArgumentException::class)
+        ->and(Egn::fake(birthDate: $at->modify('-1 day'), seed: 42, now: $at)->getBirthDate())->toBeNull();
+});

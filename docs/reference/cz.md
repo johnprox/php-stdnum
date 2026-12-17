@@ -15,6 +15,8 @@
 
 `cz.rc` · `Stdnum\CZ\Rc`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 **Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
 at midnight UTC within the supported width-based interpretation, 1854–1953
 for nine digits and 1954–2053 for ten. The year stays fixed across reference

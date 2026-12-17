@@ -41,18 +41,33 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
 
     private SensitiveParameterValue $number;
 
-    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
-    {
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $birthDate = null,
+        #[\SensitiveParameter] ?EncodedSex $sex = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
         if ($today < $first) {
             throw new InvalidArgumentException('The synthetic birth-date range starts on 1800-01-01.');
         }
         $last = min($today, new DateTimeImmutable('2099-12-31 UTC'));
+        $date = $birthDate === null ? null : Fake::toUtcMidnight($birthDate);
+        if ($date !== null && ($date < $first || $date > $last)) {
+            throw new InvalidArgumentException('Birth date outside the synthetic RIC range.');
+        }
+        [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
         $rng = Fake::rng($seed);
-        $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
-        $date = $first->modify(sprintf('%d days', $offset));
-        $body = sprintf('110105%s%03d', $date->format('Ymd'), $rng->nextInt(1, 999));
+        $date ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
+        $sequence = match ($sex) {
+            EncodedSex::Male => 2 * $rng->nextInt(1, 500) - 1,
+            EncodedSex::Female => 2 * $rng->nextInt(1, 499),
+            null => $rng->nextInt(1, 999),
+        };
+        $body = sprintf('110105%s%03d', $date->format('Ymd'), $sequence);
 
         return new self($body.self::control($body), $today);
     }

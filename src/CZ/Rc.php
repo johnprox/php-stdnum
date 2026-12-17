@@ -237,9 +237,15 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
      * Ordinary complete dates1854..2053, female month+50; no overflow, EČP or
      * exceptional remainder10 branch. Does not establish actual allocation.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return RcFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): static {
+        return RcFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null): ?self

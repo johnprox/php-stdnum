@@ -194,8 +194,10 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
         ?DateTimeImmutable $birthDate = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return AdoazonositoFaker::build($birthDate, $seed, $now);
+        return AdoazonositoFaker::build($birthDate, $seed, $now, $minAge, $maxAge);
     }
 
     /** Civil date encoded by digits 2–6, at midnight UTC. */

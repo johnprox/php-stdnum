@@ -730,9 +730,11 @@ function boundedDateFakerDomains(): array
         Stdnum\BE\Bis::class => ['1900-01-01', '2099-12-31'],
         Stdnum\BE\Rrn::class => ['1900-01-01', '2099-12-31'],
         Stdnum\BG\Egn::class => ['1800-01-01', '2099-12-31'],
+        Stdnum\CN\Ric::class => ['1800-01-01', '2099-12-31'],
         Stdnum\CZ\Rc::class => ['1854-01-01', '2053-12-31'],
         Stdnum\CZ\Vat::class => ['1900-01-01', '2053-12-31'],
         Stdnum\DK\Cpr::class => ['1858-01-01', '2057-12-31'],
+        Stdnum\EE\Isikukood::class => ['1800-01-01', '2099-12-31'],
         Stdnum\FI\Hetu::class => ['1800-01-01', '2099-12-31'],
         Stdnum\FR\Nir::class => ['1900-01-01', '2099-12-31'],
         Stdnum\GR\Amka::class => ['1900-01-01', '2099-12-31'],
@@ -806,7 +808,7 @@ it('refuses a birth date after now with InvalidArgumentException from every fake
         expect((string) $class::fake(birthDate: $now, seed: 1, now: $now))->not->toBe('');
     }
 
-    expect($population)->toBe([Stdnum\AT\Vnr::class, Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class, Stdnum\BG\Egn::class, Stdnum\CZ\Rc::class, Stdnum\CZ\Vat::class, Stdnum\DK\Cpr::class, Stdnum\FI\Hetu::class, Stdnum\FR\Nir::class, Stdnum\GR\Amka::class, Stdnum\HU\Adoazonosito::class, Stdnum\IT\CodiceFiscale\CodiceFiscale::class, Stdnum\LT\AsmensKodas::class, Stdnum\LU\Matricule::class, Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class, Stdnum\SE\Personnummer::class, Stdnum\SE\Samordningsnummer::class, Stdnum\SI\Emso::class, Stdnum\SK\Rc::class])
+    expect($population)->toBe([Stdnum\AT\Vnr::class, Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class, Stdnum\BG\Egn::class, Stdnum\CN\Ric::class, Stdnum\CZ\Rc::class, Stdnum\CZ\Vat::class, Stdnum\DK\Cpr::class, Stdnum\EE\Isikukood::class, Stdnum\FI\Hetu::class, Stdnum\FR\Nir::class, Stdnum\GR\Amka::class, Stdnum\HU\Adoazonosito::class, Stdnum\IT\CodiceFiscale\CodiceFiscale::class, Stdnum\LT\AsmensKodas::class, Stdnum\LU\Matricule::class, Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class, Stdnum\SE\Personnummer::class, Stdnum\SE\Samordningsnummer::class, Stdnum\SI\Emso::class, Stdnum\SK\Rc::class])
         ->and(array_map(static fn (array $r): array => [count($r[0]), $r[1]], $results))
         ->toBe(array_fill_keys($population, [1, []]));
 });
@@ -821,7 +823,7 @@ it('refuses an inverted or negative age window with InvalidArgumentException fro
         }
     }
 
-    expect($population)->toBe([Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class])
+    expect($population)->toBe(array_column(unfillableAgeWindows(), 0))
         ->and($results)->toBe(array_fill_keys(array_keys($results), []));
 });
 
@@ -834,8 +836,17 @@ it('refuses an inverted or negative age window with InvalidArgumentException fro
 function unfillableAgeWindows(): array
 {
     return [
+        'BG Egn' => [Stdnum\BG\Egn::class, '1799-12-31'],
+        'CN Ric' => [Stdnum\CN\Ric::class, '1799-12-31'],
+        'CZ Rc' => [Stdnum\CZ\Rc::class, '1853-12-31'],
+        'DK Cpr' => [Stdnum\DK\Cpr::class, '1857-12-31'],
+        'EE Isikukood' => [Stdnum\EE\Isikukood::class, '1799-12-31'],
+        'FI Hetu' => [Stdnum\FI\Hetu::class, '1799-12-31'],
+        'HU Adoazonosito' => [Stdnum\HU\Adoazonosito::class, '1866-12-31'],
+        'LT AsmensKodas' => [Stdnum\LT\AsmensKodas::class, '1799-12-31'],
         'PL\Pesel (the 1800s band is the earliest)' => [Stdnum\PL\Pesel\Pesel::class, '1799-12-31'],
         'RO\Cnp (S=3/4 cover the 1800s, the earliest)' => [Stdnum\RO\Cnp\Cnp::class, '1799-12-31'],
+        'SK Rc' => [Stdnum\SK\Rc::class, '1853-12-31'],
     ];
 }
 
@@ -853,7 +864,7 @@ it('covers every faker that takes an age window', function (): void {
     sort($covered);
 
     expect($covered)->toBe(fakeableWith('minAge', 'maxAge'))
-        ->and($covered)->toHaveCount(2);
+        ->and($covered)->toHaveCount(11);
 });
 
 /*
@@ -1578,7 +1589,7 @@ it('refuses a birth date outside the bound with one InvalidArgumentException nam
         ];
     }
 
-    expect($population)->toBe([Stdnum\AT\Vnr::class, Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class, Stdnum\BG\Egn::class, Stdnum\CZ\Rc::class, Stdnum\CZ\Vat::class, Stdnum\DK\Cpr::class, Stdnum\FI\Hetu::class, Stdnum\FR\Nir::class, Stdnum\GR\Amka::class, Stdnum\HU\Adoazonosito::class, Stdnum\IT\CodiceFiscale\CodiceFiscale::class, Stdnum\LT\AsmensKodas::class, Stdnum\LU\Matricule::class, Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class, Stdnum\SE\Personnummer::class, Stdnum\SE\Samordningsnummer::class, Stdnum\SI\Emso::class, Stdnum\SK\Rc::class])
+    expect($population)->toBe([Stdnum\AT\Vnr::class, Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class, Stdnum\BG\Egn::class, Stdnum\CN\Ric::class, Stdnum\CZ\Rc::class, Stdnum\CZ\Vat::class, Stdnum\DK\Cpr::class, Stdnum\EE\Isikukood::class, Stdnum\FI\Hetu::class, Stdnum\FR\Nir::class, Stdnum\GR\Amka::class, Stdnum\HU\Adoazonosito::class, Stdnum\IT\CodiceFiscale\CodiceFiscale::class, Stdnum\LT\AsmensKodas::class, Stdnum\LU\Matricule::class, Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class, Stdnum\SE\Personnummer::class, Stdnum\SE\Samordningsnummer::class, Stdnum\SI\Emso::class, Stdnum\SK\Rc::class])
         ->and($results)->toBe(array_fill_keys($population, [1, [], true, false]));
 })->with(datesOutsideTheFakerBound());
 
@@ -1601,7 +1612,7 @@ it('serves a request on the last day of the bound and refuses the same ages a da
         $results[$class] = [$invalid, count($messages), $other, reachedThePrng(static fn (): mixed => $class::fake(minAge: 7901, maxAge: 8200, now: $after))];
     }
 
-    expect($population)->toBe([Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class])
+    expect($population)->toBe(array_column(unfillableAgeWindows(), 0))
         ->and($results)->toBe(array_fill_keys($population, [[], 1, [], false]));
 });
 
@@ -1632,10 +1643,10 @@ it('refuses an age window that leaves the bound with InvalidArgumentException be
         }
     }
 
-    expect($population)->toBe([Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class])
-        ->and($refused)->toHaveCount(6)
+    expect($population)->toBe(array_column(unfillableAgeWindows(), 0))
+        ->and($refused)->toHaveCount(33)
         ->and($refused)->toBe(array_fill_keys(array_keys($refused), [1, [], false]))
-        ->and($clipped)->toHaveCount(4)
+        ->and($clipped)->toHaveCount(22)
         ->and($clipped)->toBe(array_fill_keys(array_keys($clipped), []));
 });
 
@@ -1643,7 +1654,7 @@ it('refuses an age window that leaves the bound with InvalidArgumentException be
 it('enumerates every bounded input-date generation domain and refuses its lower neighbour before drawing', function (): void {
     $domains = boundedDateFakerDomains();
     $newDated = array_values(array_diff(fakeableWith('birthDate'), [Stdnum\PL\Pesel\Pesel::class, Stdnum\RO\Cnp\Cnp::class]));
-    expect(array_keys($domains))->toBe($newDated)->and($domains)->toHaveCount(18);
+    expect(array_keys($domains))->toBe($newDated)->and($domains)->toHaveCount(20);
     foreach ($domains as $class => [$first, $last]) {
         $day = new DateTimeImmutable($first, new DateTimeZone('UTC'));
         [$messages, $other] = refusalsOver(static fn (int $seed): mixed => $class::fake(now: $day->modify('-1 day'), seed: $seed), 20);

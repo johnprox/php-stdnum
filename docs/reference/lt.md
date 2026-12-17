@@ -133,6 +133,8 @@ sensitive-output, historical-allocation or complete behavior parity.
 
 `lt.asmens_kodas` · `Stdnum\LT\AsmensKodas`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 **Encoded fields.** `getBirthDate(): ?DateTimeImmutable` gives the civil day at
 midnight UTC and `getSex(): ?Stdnum\Semantic\EncodedSex` reads the leading
 digit. Both return null on the 7/8 extrapolation, even when a future reference

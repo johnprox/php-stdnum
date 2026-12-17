@@ -209,8 +209,10 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return CprFaker::build($birthDate, $sex, $seed, $now);
+        return CprFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     /** Encoded CPR date at midnight UTC, independent of the allocation era. */
