@@ -16,6 +16,11 @@
 
 `no.d_nummer` · `Stdnum\NO\DNummer`
 
+**Encoded field.** `getDateCode(): string` reads DDMMYY under both checksum
+policies, removing the day offset (“det første tallet er økt med 4”, UDI).
+An administrative day and month can appear here. No century, actual birth
+date or corresponding fødselsnummer is inferred.
+
 Issuer rules and synthetic tests qualify the structural checks. No holder-register check establishes their coverage across all issued D-numbers.
 
 | Rule / facet | Exact competent source and period | Grade / limitation |
@@ -108,6 +113,12 @@ The Faker fixes the bank field to 1234 from SEB’s illustration and constructs 
 ## Norwegian fødselsnummer structural policy and formation
 
 `no.fodselsnummer` · `Stdnum\NO\Fodselsnummer`
+
+**Encoded field.** `getDateCode(): string` reads the DDMMYY field under both
+checksum policies. Skatteetaten explicitly qualifies the ordinary reading
+(“I de fleste tilfellene viser de 6 første sifrene fødselsdatoen din”).
+An administrative day and month may replace the actual ones. Neither the
+century nor the assignment period follows from this field.
 
 The checks implement the documented formation rules. No personal-register check establishes that every issued fødselsnummer passes them.
 

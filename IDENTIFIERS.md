@@ -414,8 +414,8 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `nl.postcode` | `Stdnum\NL\Postcode` | European Netherlands postal code · Postcode | postal_routing | Faker |
 | `nl.rsin` | `Stdnum\NL\Rsin` | Dutch Legal Entities and Partnerships Information Number · Rechtspersonen en Samenwerkingsverbanden Informatienummer · RSIN | company | Faker |
 | `nl.vat` | `Stdnum\NL\Vat` | Dutch VAT · btw-identificatienummer · btw-id | vat | Faker |
-| `no.d_nummer` | `Stdnum\NO\DNummer` | Norwegian D-number (structure only) · D-nummer | person, tax | Faker |
-| `no.fodselsnummer` | `Stdnum\NO\Fodselsnummer` | Norwegian national identity number (structure only) · fødselsnummer | person, tax | Faker |
+| `no.d_nummer` | `Stdnum\NO\DNummer` | Norwegian D-number (structure only) · D-nummer | person, tax | Faker, Semantics |
+| `no.fodselsnummer` | `Stdnum\NO\Fodselsnummer` | Norwegian national identity number (structure only) · fødselsnummer | person, tax | Faker, Semantics |
 | `no.kontonummer` | `Stdnum\NO\Kontonummer` | Norwegian domestic bank account number · Kontonummer | bank | Faker |
 | `no.organisasjonsnummer` | `Stdnum\NO\Organisasjonsnummer` | Norwegian organisation number · organisasjonsnummer · org.nr. | company | Faker |
 | `no.passport` | `Stdnum\NO\Passport` | Norwegian passport number (qualified 2020 ordinary envelope) · Passport | document, person | Faker |

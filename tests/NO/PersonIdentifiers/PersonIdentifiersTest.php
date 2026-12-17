@@ -9,6 +9,8 @@ declare(strict_types=1);
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\NationalVatNumber;
@@ -34,10 +36,10 @@ it('declares separate readonly Norwegian person types with checksum corroboratio
     expect(class_exists($exception))->toBeTrue()->and(enum_exists($format))->toBeTrue()->and(enum_exists(PersonalChecksumPolicy::class))->toBeTrue();
     $reflection = new ReflectionClass($class);
     expect($reflection->isFinal())->toBeTrue()->and($reflection->isReadOnly())->toBeTrue();
-    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
+    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, SemanticExtractor::class] as $contract) {
+    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, EncodesBirthDate::class, EncodesSex::class] as $contract) {
         expect($reflection->implementsInterface($contract))->toBeFalse();
     }
     foreach (['birthDate', 'getBirthDate', 'getGender', 'gender', 'getSex', 'sex', 'getBirthCentury', 'birthCentury', 'getAge', 'age', 'getCitizenship', 'getResidence', 'getStatus', 'isActive', 'verify'] as $method) {
@@ -167,3 +169,16 @@ it('uses only the two year digits for a leap day before a nonzero individual fie
     // Constructed 29 February 04, individual 101, controls 8 and 1 from the registry equations.
     expect(Fodselsnummer::check('29020410181'))->toBeNull();
 });
+
+// Independent synthetic rows from vectors.json. Same nominal DDMMYY,
+// separate control equations over the original six digits.
+it('reads Norwegian date components without inferring the century or actual birthday', function (string $fnr, string $d, string $code): void {
+    foreach ([Fodselsnummer::parse($fnr), DNummer::parse($d)] as $id) {
+        expect($id->getDateCode())->toBe($code)
+            ->and(unserialize(serialize($id))->getDateCode())->toBe($code);
+    }
+})->with([
+    ['01010000110', '41010000023', '010100'],
+    ['29020000064', '69020000058', '290200'],
+    ['31129900183', '71129900096', '311299'],
+]);

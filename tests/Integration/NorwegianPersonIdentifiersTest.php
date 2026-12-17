@@ -55,7 +55,8 @@ it('preserves all eleven Norwegian personal digits with explicit masks and canon
         foreach (['getBirthDate', 'getGender', 'getBirthCentury', 'getAge', 'birthDate', 'gender', 'birthCentury', 'age', 'isResident', 'getCitizenship', 'isIssued'] as $method) {
             expect(method_exists($object, $method))->toBeFalse();
         }
-        expect($object)->not->toBeInstanceOf(SemanticExtractor::class)
+        expect($object)->toBeInstanceOf(SemanticExtractor::class)
+            ->and($object->getDateCode())->toHaveLength(6)
             ->and($presenter->nullable(null))->toBeNull();
     }
 });
