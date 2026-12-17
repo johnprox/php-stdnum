@@ -595,7 +595,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 |---|---|---|---|---|
 | `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker, Semantics |
 | `global.bic` | `Stdnum\Global\Bic` | Business Identifier Code · BIC | bank | Faker |
-| `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | — |
+| `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | Semantics |
 | `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | — |
 | `global.cfi` | `Stdnum\Global\Cfi` | Classification of Financial Instruments · CFI | security | Faker |
 | `global.cusip` | `Stdnum\Global\Cusip` | CUSIP securities identifier · CUSIP | security | Faker, Semantics |

@@ -175,6 +175,16 @@ the unavailable IMANOR file or protected complete 2017 standard.
 
 Mainnet and testnet P2PKH/P2SH Base58Check, and native SegWit v0–16 with the network, program length, padding and Bech32/Bech32m rules.
 
+**Encoded fields.** `getAddressProfile(): BitcoinAddressProfile` distinguishes the six supported combinations in `Stdnum\Global`. The testnet cases describe an encoding shared by multiple test chains. `getWitnessVersion(): ?int` returns the native witness version, including zero, or `null` on either legacy format. Neither method identifies the receiving party or shows that a program is spendable. In particular P2SH does not reveal the underlying script.
+
+| Encoding | Mainnet case | Testnet case | Witness version |
+| --- | --- | --- | --- |
+| Base58Check P2PKH | `MainnetP2pkh` | `TestnetP2pkh` | `null` |
+| Base58Check P2SH | `MainnetP2sh` | `TestnetP2sh` | `null` |
+| Native SegWit | `MainnetSegwit` | `TestnetSegwit` | 0–16 |
+
+The [Bitcoin Developer Reference](https://developer.bitcoin.org/reference/transactions.html#address-conversion) specifies “0x05 for P2SH addresses on mainnet” alongside the three other version bytes. After full validation the first Base58 character suffices. Version zero contributes a leading `1`. For version `v` above zero, the entire 25-byte integer lies between `v × 256²⁴` inclusive and `(v + 1) × 256²⁴` exclusive. In base 58 those bounds give leading `3` for 5, `m` or `n` for 111, and `2` for 196. [BIP-173, Segwit address format](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0173.mediawiki) places “the witness version” in the first data character after `bc1` or `tb1`. See the BIP-350 update below.
+
 **Validation only.** The reviewed sources establish no independently qualified safe generation domain for this identity.
 
 **PASS for mainnet and testnet P2PKH, P2SH and native SegWit address encodings. Validator-only.** BIP-13 describes a Bitcoin address representing the encoded hash of a script. BIP-385 specifies that the `addr(ADDR)` descriptor produces the output script for that address. The Object facet therefore covers an encoded payment destination. The canonical text retains its version and network encoding. No wallet, payee, bank, account or transaction is identified by this contract. [BIP-13, address format](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0013.mediawiki) · [BIP-385, addr()](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0385.mediawiki)
