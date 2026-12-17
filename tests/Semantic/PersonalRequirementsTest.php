@@ -57,3 +57,38 @@ it('preserves CNP compatibility and declines inferred centuries even after resto
 it('rejects empty or impossible age requirements', function (?int $min, ?int $max): void {
     expect(fn () => new PersonalRequirements(new DateTimeImmutable('2026-03-14'), $min, $max))->toThrow(InvalidArgumentException::class);
 })->with([[null, null], [-1, null], [null, -1], [1, 0]]);
+
+it('compares a new binary field and distinguishes an absent field from a mismatch', function (): void {
+    // Independent GB 11643 and Taiwan Ministry of Finance cases in TemporalFieldsTest.
+    $birth = new DateTimeImmutable('2000-02-29 00:01 +14:00');
+    $current = Stdnum\CN\Ric::parse('440524200002290424', now: $birth);
+    $legacy = Stdnum\CN\Ric::parse('440524000229042');
+    $dateOnly = Stdnum\TW\TaxCode::parse('20000229zz', $birth);
+    $policy = new PersonalRequirements($birth, maxAge: 0, sex: EncodedSex::Female);
+
+    expect($policy->failure($current))->toBeNull()
+        ->and($policy->failure($legacy))->toBe(RequirementFailure::Unavailable)
+        ->and($policy->failure($dateOnly))->toBe(RequirementFailure::Unavailable)
+        ->and((new PersonalRequirements($birth, sex: EncodedSex::Male))->failure($current))->toBe(RequirementFailure::Mismatch)
+        ->and((new PersonalRequirements($birth, sex: EncodedSex::Male))->failure($legacy))->toBe(RequirementFailure::Unavailable)
+        ->and((new PersonalRequirements($birth, sex: EncodedSex::Female))->failure($dateOnly))->toBe(RequirementFailure::Unavailable)
+        ->and((new PersonalRequirements($birth, minAge: 1, sex: EncodedSex::Male))->failure($dateOnly))->toBe(RequirementFailure::Mismatch);
+});
+
+it('evaluates a matching complete date through the codec without native diagnostics', function (): void {
+    $day = new DateTimeImmutable('2000-02-29');
+    $rule = new PersonalRequirements($day, minAge: 0, maxAge: 0, birthDate: $day);
+    $codec = new Stdnum\Integration\IdentifierCodec(Pesel::class, requirements: $rule);
+    $diagnostic = false;
+    set_error_handler(static function () use (&$diagnostic): bool {
+        $diagnostic = true;
+
+        return true;
+    });
+    try {
+        $result = $codec->failureCode(TestVectors::LEAP_2000_FEB29);
+    } finally {
+        restore_error_handler();
+    }
+    expect($result)->toBeNull()->and($diagnostic)->toBeFalse();
+});
