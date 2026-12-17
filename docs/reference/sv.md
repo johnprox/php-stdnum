@@ -12,6 +12,8 @@
 
 `sv.nit` · `Stdnum\SV\Nit`
 
+**Encoded fields.** `getPlaceCode(): string`, `getDateCode(): string` and `getSequenceCode(): string` preserve the 4, 6 and 3 positions of the filing layout. [SSF NPB4-12 Annex 5, errors 003–005](https://ssf.gob.sv/descargas/upload/NPB4-12.pdf?v=1680542399) identifies “Posición 1-4 de NIT”, “Fecha en nit inválida” and “Correlativo no es válido” on the grouped form. These positions are SOURCED for this reporting context alone. They can contain unassigned or impossible values. Neither a person’s birth date nor a company’s registration date can be established. Reporting substitutes and the separate DUI have no such guarantee.
+
 Fourteen decimal digits, compact or in 4–6–3–1 hyphenated groups, for a separately assigned tax number.
 
 **PARTIAL.** The Dirección General de Impuestos Internos (DGII) administers the tax register. Its 2021 guide names the “Número de Identificación Tributaria (NIT)” and distinguishes the assignment of a DUI as NIT from application for a NIT by minors, foreigners, legal persons and other entities. The independently assigned number has Tax, Company and Person facets. None of its accepted spellings proves a holder class. The VAT registration number (NRC) is a separate field. [DGII guide MH.UVI.DGII/006.004/2021, §§I–IV](https://www.mh.gob.sv/wp-content/uploads/2022/01/Gu%C3%ADa-de-Orientaci%C3%B3n-General-para-los-Tr%C3%A1mites-Inscripci%C3%B3n-Modificaci%C3%B3n-y-Reposici%C3%B3n-de-NIT.pdf)

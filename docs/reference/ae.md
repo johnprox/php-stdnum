@@ -12,6 +12,8 @@
 
 `ae.emirates_id` · `Stdnum\AE\EmiratesId`
 
+**Encoded fields.** `getYearCode(): ?string` reads four positions on the documented 784 layout. It returns null on other accepted prefixes. The [issuer’s programme briefing, Smart Cards](https://icp.gov.ae/wp-content/uploads/2020/10/Breifing-on-The-UAE-National-ID-Card-Program-1.pdf) describes the “15 digit number” with “Country code (3)” and “Bdate YYYY (4)”. The [2020 ICP clarification](https://icp.gov.ae/en/media-center/emirates-id-the-id-number-may-not-be-amended-and-does-not-match-the-year-of-birth-necessarily/) explicitly allows a mismatch with the birth year. Even a plausible code is unsuitable for age checks.
+
 Fifteen ASCII digits, contiguous or grouped 3-4-7-1 with hyphens.
 
 **PARTIAL.** The Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) issues an identity number to citizens and residents registered in the population system. ICP distinguishes the permanent personal number from the card number assigned during manufacture. The FTA separately issues tax registration numbers. A compact input can match both the Emirates ID and the TRN through their fifteen-digit format. [ICP terminology, identity number and identity card number](https://icp.gov.ae/about-icp/ica-terminology/), [FTA TRN provenance](ae.md#ae-trn-provenance)

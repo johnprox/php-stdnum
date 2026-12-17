@@ -34,7 +34,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ad.codi_postal` | `Stdnum\AD\CodiPostal` | Andorran postal code · Codi postal | postal_routing | Faker |
 | `ad.nrt` | `Stdnum\AD\Nrt` | Andorran tax register number · Número de registre tributari · NRT | tax, company, person, vat | Faker |
 | `ad.passport` | `Stdnum\AD\Passport` | Andorran passport number (qualified historical and current ordinary lexical representations) · Passport | document, person | Faker |
-| `ae.emirates_id` | `Stdnum\AE\EmiratesId` | Emirates ID number · EID | person | Faker |
+| `ae.emirates_id` | `Stdnum\AE\EmiratesId` | Emirates ID number · EID | person | Faker, Semantics |
 | `ae.trn` | `Stdnum\AE\Trn` | UAE Tax Registration Number (complete FTA field) · TRN | tax | Faker |
 | `af.passport` | `Stdnum\AF\Passport` | Afghan ordinary passport number · Passport | document, person | Faker |
 | `af.postcode` | `Stdnum\AF\Postcode` | Afghan postcode · Postcode | postal_routing | Faker |
@@ -510,7 +510,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sn.ninea` | `Stdnum\SN\Ninea` | Senegalese enterprise and association identification number · Numéro d’identification national des entreprises et associations · NINEA | company, tax | Faker |
 | `sn.passport` | `Stdnum\SN\Passport` | Senegalese ordinary passport number · Passport | document, person | Faker |
 | `sv.codigo_postal` | `Stdnum\SV\CodigoPostal` | Salvadoran postal code · Código postal | postal_routing | Faker |
-| `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker |
+| `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker, Semantics |
 | `sv.passport` | `Stdnum\SV\Passport` | Salvadoran ordinary passport number · Passport | document, person | Faker |
 | `sz.postcode` | `Stdnum\SZ\Postcode` | Eswatini postcode · Post Code | postal_routing | Faker |
 | `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker |
@@ -545,7 +545,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ua.edrpou` | `Stdnum\UA\Edrpou` | Ukrainian enterprise and organisation register code · Ідентифікаційний код за ЄДРПОУ · EDRPOU | company, tax | Faker |
 | `ua.passport` | `Stdnum\UA\Passport` | Ukrainian international passport number (qualified receiving subset) · Passport | document, person | Faker |
 | `ua.postcode` | `Stdnum\UA\Postcode` | Ukrainian postcode · Поштовий індекс | postal_routing | Faker |
-| `ua.rntrc` | `Stdnum\UA\Rntrc` | Ukrainian taxpayer account card registration number · Реєстраційний номер облікової картки платника податків · RNOKPP | tax, person | Faker |
+| `ua.rntrc` | `Stdnum\UA\Rntrc` | Ukrainian taxpayer account card registration number · Реєстраційний номер облікової картки платника податків · RNOKPP | tax, person | Faker, Semantics |
 | `ug.passport` | `Stdnum\UG\Passport` | Ugandan ordinary passport number · Passport | document, person | Faker |
 | `ug.postcode` | `Stdnum\UG\Postcode` | Ugandan postcode · Postcode | postal_routing | Faker |
 | `us.atin` | `Stdnum\US\Atin` | Adoption Taxpayer Identification Number · ATIN | person, tax | Faker |
@@ -581,7 +581,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `xk.passport` | `Stdnum\XK\Passport` | Kosovo ordinary passport number · Passport | document, person | Faker |
 | `xk.postcode` | `Stdnum\XK\Postcode` | Kosovo postcode · Kodi postar | postal_routing | Faker |
 | `ye.passport` | `Stdnum\YE\Passport` | Yemeni ordinary passport number · Passport | document, person | Faker |
-| `za.enterprise_registration_number` | `Stdnum\ZA\EnterpriseRegistrationNumber` | South African enterprise registration number · CIPC | company | Faker |
+| `za.enterprise_registration_number` | `Stdnum\ZA\EnterpriseRegistrationNumber` | South African enterprise registration number · CIPC | company | Faker, Semantics |
 | `za.idnr` | `Stdnum\ZA\Idnr` | South African population-register identity number · Identity number · ID | person | Faker, Semantics |
 | `za.passport` | `Stdnum\ZA\Passport` | South African passport number (tourist and historical ordinary forms) · Passport | document, person | Faker |
 | `za.postcode` | `Stdnum\ZA\Postcode` | South African postcode · Postal code | postal_routing | Faker |

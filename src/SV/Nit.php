@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://transparencia.mh.gob.sv/downloads/pdf/700-DGII-2021-MN-05033.pdf
  */
 #[NumberType(iso: Iso::SV, kind: Kind::Tax, name: 'Salvadoran independently assigned tax identification number', localName: 'Número de Identificación Tributaria', abbreviation: 'NIT', additionalKinds: [Kind::Company, Kind::Person], id: 'sv.nit')]
-final readonly class Nit implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nit implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -112,6 +113,23 @@ final readonly class Nit implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** The reporting field can represent a department, municipality or country. */
+    public function getPlaceCode(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    /** Six opaque filing positions. The holder can be a person or an entity. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 4, 6);
+    }
+
+    public function getSequenceCode(): string
+    {
+        return substr($this->value(), 10, 3);
     }
 
     public function compact(): string

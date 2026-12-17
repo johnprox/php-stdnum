@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** South African full and historical enterprise registration number. See za.enterprise_registration_number. */
 #[NumberType(iso: Iso::ZA, kind: Kind::Company, name: 'South African enterprise registration number', abbreviation: 'CIPC', id: 'za.enterprise_registration_number')]
-final readonly class EnterpriseRegistrationNumber implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class EnterpriseRegistrationNumber implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -103,6 +104,26 @@ final readonly class EnterpriseRegistrationNumber implements Detectable, Fakeabl
         }
 
         return $value;
+    }
+
+    /** YYYY or historical YY, independent of any CK marker. */
+    public function getYearCode(): string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 12 ? substr($value, 0, 4) : substr($value, -9, 2);
+    }
+
+    public function getSequenceCode(): string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 12 ? substr($value, 4, 6) : substr($value, -7, 5);
+    }
+
+    public function getTypeCode(): string
+    {
+        return substr($this->value(), -2);
     }
 
     public function compact(): string
