@@ -54,3 +54,16 @@ it('reproduces independent first-draw anchors within the published formation dom
     expect(Outcome::of(fn () => Brn::fake()->value()))->toBe(Outcome::of(fn () => Brn::fake(seed: $seed)->value()))
         ->and(mt_rand())->toBe($next);
 });
+
+it('reads the complete converted UBI prefix without undoing Registry zero padding', function (string $input, ?string $prefix, string $digits): void {
+    // Companies Registry conversion note covers more than one register.
+    $brn = Brn::parse($input);
+    expect($brn->getConversionPrefix())->toBe($prefix)
+        ->and($brn->getRegistrationDigits())->toBe($digits)
+        ->and($brn->jsonSerialize())->toBe($prefix.$digits);
+})->with([
+    ['00012345', null, '00012345'],
+    ['C0012345', 'C', '0012345'],
+    ['MF000003', 'MF', '000003'],
+    ['ABCDEFG0', 'ABCDEFG', '0'],
+]);

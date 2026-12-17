@@ -267,8 +267,8 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `gw.postcode` | `Stdnum\GW\Postcode` | Guinea-Bissau postcode · Código postal | postal_routing | Faker |
 | `gy.passport` | `Stdnum\GY\Passport` | Guyanese ordinary passport number · Passport | document, person | Faker |
 | `gy.postcode` | `Stdnum\GY\Postcode` | Guyanese postcode · Postcode | postal_routing | Faker |
-| `hk.brn` | `Stdnum\HK\Brn` | Hong Kong business registration number or converted unique business identifier · BRN/UBI | company | Faker |
-| `hk.hkid` | `Stdnum\HK\Hkid` | Hong Kong identity card number · 香港身份證號碼 · HKID | person, tax | Faker |
+| `hk.brn` | `Stdnum\HK\Brn` | Hong Kong business registration number or converted unique business identifier · BRN/UBI | company | Faker, Semantics |
+| `hk.hkid` | `Stdnum\HK\Hkid` | Hong Kong identity card number · 香港身份證號碼 · HKID | person, tax | Faker, Semantics |
 | `hn.codigo_postal` | `Stdnum\HN\CodigoPostal` | Honduran five-digit postal code · Código postal | postal_routing | Faker |
 | `hr.passport` | `Stdnum\HR\Passport` | Croatian passport number (qualified representation) · Passport | document, person | Faker |
 | `hr.postanski_broj` | `Stdnum\HR\PostanskiBroj` | Croatian postal code · Poštanski broj | postal_routing | Faker |
