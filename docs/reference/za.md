@@ -125,7 +125,7 @@ The tests use the revenue service's worked example, fixed synthetic arithmetic c
 
 **Native generation.**
 
-SARS Appendix L form with a nonfuture date projected to YYMMDD, four sex/sequence positions, citizenship field 0, index 8 and Luhn control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw 0 through 9999 and pad to four digits. Luhn complement of the twelve-digit body. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
+SARS Appendix L form with a nonfuture date projected to YYMMDD, four sex/sequence positions, citizenship field 0, index 8 and Luhn control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. The second draw covers 0000–9999 by default. The optional trailing parameter `?EncodedSex $sex = null` restricts that same draw to 0000–4999 for `EncodedSex::Female` or 5000–9999 for `EncodedSex::Male`. The Luhn check digit completes the number. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
 
 <a id="za-postcode-provenance"></a>
 

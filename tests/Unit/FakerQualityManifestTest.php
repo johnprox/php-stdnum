@@ -107,5 +107,5 @@ it('distinguishes optional civil dates from a mandatory day draw', function (): 
     expect($rows['za.idnr']['clock'])->toBe([
         'policy' => 'CIVIL_DATE_DRAW',
         'details' => 'The written reference day bounds the generated date. Omitted now uses the current UTC day.',
-    ])->and(array_column($rows['za.idnr']['options'], 'name'))->toBe(['seed', 'now']);
+    ])->and(array_column($rows['za.idnr']['options'], 'name'))->toBe(['seed', 'now', 'sex']);
 });

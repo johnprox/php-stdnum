@@ -38,6 +38,16 @@ Romanian CNP supports `gender`, `minAge`, `maxAge`, `birthDate`, `county` and `f
 
 For an explicit CNP county of `'47'` or `'48'`, choose a birth date or an age window that allows a birth through 3 August 1979. The requested date must also parse back exactly at the supplied reference. For county 47, the validator accepts later dates and a foreign-resident category can resolve to a more recent century. [CNP fixture compatibility](../reference/ro.md#migrating-county-code-handling-from-v010)
 
+To select the encoded sex on a [South African identity number](../reference/za.md#za-idnr-provenance), pass the enum to the native generator. This narrows the sequence draw. The date field omits the century, so this generator has no age option.
+
+```php
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\ZA\Idnr;
+
+$number = Idnr::fake(seed: 42, now: new DateTimeImmutable('2026-03-01 UTC'), sex: EncodedSex::Female);
+assert($number->getSex() === EncodedSex::Female);
+```
+
 ### Optional age bounds
 
 `be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.

@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Stdnum\Contract\Corroboration;
 use Stdnum\GenericInvalidReason as Reason;
 use Stdnum\InputRejection;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Tests\CompanyTaxIdentifiers\Disclosure;
 use Stdnum\Tests\CompanyTaxIdentifiers\Outcome;
 use Stdnum\ZA\Idnr;
@@ -55,4 +56,29 @@ it('bounds national ID separators and protects explicit disclosure', function ()
 it('distinguishes a non-leap 02 year from the leap-year suffix 20 before accepting the SARS control', function (): void {
     // The Appendix L control is correct. February 29 cannot occur in a year ending in 02.
     expect(Idnr::check('0202292468081'))->toBe(Reason::InvalidDate);
+});
+
+it('narrows only the second ZA draw to the selected SARS sex band', function (): void {
+    // Synthetic first ten days of the domain. Mulberry32 second words 0 and
+    // 4294635405 pick the first and last of 5,000 positions in either band.
+    // Appendix L p. 149 odd and doubled-even digit sums are (0,14), (5,14),
+    // (13,31) and (18,31). The control complements each total modulo ten.
+    $at = new DateTimeImmutable('1800-01-10 00:01 +14:00');
+    foreach ([
+        [-3663131626, '000107', '0000086', '5000081'],
+        [27233, '000102', '4999086', '9999081'],
+        [42, '000107', '2241084', '7241089'],
+    ] as [$seed, $date, $female, $male]) {
+        foreach ([[EncodedSex::Female, $female], [EncodedSex::Male, $male]] as [$sex, $tail]) {
+            $number = Idnr::fake(seed: $seed, now: $at, sex: $sex);
+            expect($number->getSex())->toBe($sex)
+                ->and($number->compact())->toBe($date.$tail)
+                ->and($number->__debugInfo())->toBe([])
+                ->and(unserialize(serialize($number))->getSex())->toBe($sex);
+        }
+    }
+
+    // Without a selection the second word for seed 42 draws 4482 over the full range.
+    expect(Idnr::fake(42, $at)->compact())->toBe('0001074482082')
+        ->and(Idnr::fake(42, $at, sex: null)->compact())->toBe('0001074482082');
 });

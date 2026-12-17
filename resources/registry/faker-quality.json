@@ -12302,7 +12302,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE_DRAW",
-            "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw 0 through 9999 and pad to four digits.",
+            "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw and pad four digits from 0 to 9999, restricted to 0–4999 for Female or 5000–9999 for Male when sex is supplied.",
             "limitations": [
                 "The index and historical allocations remain incomplete and no general population-register test series was qualified."
             ],

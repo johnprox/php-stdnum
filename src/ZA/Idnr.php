@@ -39,8 +39,11 @@ final readonly class Idnr implements EncodesSex, Fakeable, Detectable, Sensitive
 
     private SensitiveParameterValue $number;
 
-    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
-    {
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?EncodedSex $sex = null,
+    ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
         if ($today < $first) {
@@ -50,7 +53,13 @@ final readonly class Idnr implements EncodesSex, Fakeable, Detectable, Sensitive
         $rng = Fake::rng($seed);
         $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
         $date = $first->modify(sprintf('%d days', $offset));
-        $body = $date->format('ymd').sprintf('%04d08', $rng->nextInt(0, 9999));
+        // SARS Appendix L puts the sex digit before the three-digit sequence.
+        $sequence = match ($sex) {
+            EncodedSex::Female => $rng->nextInt(0, 4999),
+            EncodedSex::Male => $rng->nextInt(5000, 9999),
+            null => $rng->nextInt(0, 9999),
+        };
+        $body = $date->format('ymd').sprintf('%04d08', $sequence);
 
         return new self($body.Luhn::checkDigit($body));
     }
