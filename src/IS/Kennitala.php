@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Icelandic civil and enterprise register number (docs/reference/is.md#is-kennitala-provenance). */
 #[NumberType(iso: Iso::IS, kind: Kind::Person, name: 'Icelandic identification number', localName: 'Kennitala', additionalKinds: [Kind::Company, Kind::Tax], id: 'is.kennitala')]
-final readonly class Kennitala implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Kennitala implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -58,8 +59,7 @@ final readonly class Kennitala implements Detectable, SensitiveIdentifier, Fakea
         }
         // The company register offsets its day by forty. Personal registrations
         // span two control regimes whose issuance dates cannot be read from the ID.
-        $day = (int) substr($number, 0, 2);
-        if ($day >= 41 && $day <= 71) {
+        if (self::inEntityBand($number)) {
             $sum = Weighted::sum($number, [3, 2, 7, 6, 5, 4, 3, 2, 1]);
             if ($sum % 11 !== 0) {
                 throw InvalidKennitalaException::invalidChecksum($value);
@@ -120,6 +120,25 @@ final readonly class Kennitala implements Detectable, SensitiveIdentifier, Fakea
         }
 
         return $value;
+    }
+
+    /** Raw date field, preserving the entity offset and exceptional values. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    /** Whether the day is in the ordinary entity band. Other values do not prove personal registration. */
+    public function usesEntityDayOffset(): bool
+    {
+        return self::inEntityBand($this->value());
+    }
+
+    private static function inEntityBand(#[\SensitiveParameter] string $number): bool
+    {
+        $day = (int) substr($number, 0, 2);
+
+        return $day >= 41 && $day <= 71;
     }
 
     public function compact(): string

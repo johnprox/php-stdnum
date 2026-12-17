@@ -103,6 +103,8 @@ holder identity, status, expiry or travel eligibility.
 
 `za.idnr` · `Stdnum\ZA\Idnr`
 
+**Encoded fields.** `getDateCode(): string` preserves YYMMDD without a century. `getSex(): EncodedSex` applies the SOURCED position-seven bands for the population-register number. [SARS Appendix L, p. 149](https://www.sars.gov.za/wp-content/uploads/Docs/3rdParty/BRS/SARS_External-BRS-MSC_v1.09-2.pdf) names “South African Identification Number” and specifies “G : Gender. 0-4 Female; 5-9 Male.” These readings establish no age or citizenship.
+
 Thirteen decimal positions, attainable YYMMDD, citizenship 0/1 and corroborated Luhn.
 
 **PARTIAL.** `za.idnr` names the identity number assigned by the Director-General of Home Affairs to citizens and permanent residents on the National Population Register. Section 7(1) names the field as “an identity number to every person whose particulars are included in the population register”. Sections 3 and 7(2) identify the covered persons and the encoded birth, gender and citizenship particulars, serial, index and control. Both the green identity book and the smart ID card can carry the number. A refugee identity document comes from a separate process. The 10-digit individual income tax reference number is independently issued. A financial institution can use a civil ID in some reporting fields. The primary kind is Person. [Identification Act 68 of 1997, ss. 3, 7–8](https://www.gov.za/sites/default/files/gcis_document/201409/a68-97.pdf), [Home Affairs on refugee documentation](https://www.gov.za/news/g-ntlakana-refugee-backlog-project-20-apr-2006), [South African jurisdiction TIN sheet][source-1]

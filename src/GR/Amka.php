@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\GR\Internal\AmkaFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -77,7 +78,7 @@ use Stringable;
     localName: 'Αριθμός Μητρώου Κοινωνικής Ασφάλισης',
     abbreviation: 'AMKA',
 )]
-final readonly class Amka implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -178,6 +179,12 @@ final readonly class Amka implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** DDMMYY with no century. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 0, 6);
     }
 
     /**

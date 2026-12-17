@@ -17,6 +17,8 @@
 
 `fr.nir` · `Stdnum\FR\Nir`
 
+**Encoded fields.** The [2022 INSEE RNIPP account, box 1](https://www.insee.fr/fr/information/6665188) states “Le NIR est composé de 13 chiffres” and “1 pour les hommes, 2 pour les femmes”. `getSex(): EncodedSex` reads this marker. `getDateCode(): string` returns YYMM, including administrative months, without a day or century. `getBirthplaceCode(): string` returns the complete five-position place field. It keeps 2A and 2B unchanged. Overseas and foreign codes need their own interpretation.
+
 15-character NIR:sex 1/2,YYMM,department including 2A/2B,commune/order,and 97-complement key; administrative month policy retained.
 
 **Generation.** Complete date 1900..2099 projected to YYMM; sex 1/2, fixed 77131, order 001..999 and 97 complement.

@@ -70,6 +70,8 @@ Further source material: [*Information über die Konstruktionsregeln der Umsatzs
 
 `at.vnr` · `Stdnum\AT\Vnr`
 
+**Encoded fields.** `getDateCode(): string` returns positions 5–10 unchanged. The [Dachverband](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.820902) states “Die Versicherungsnummer hat immer zehn Ziffern” and “üblicherweise das Geburtsdatum (aber nicht immer, siehe auch dazu weiter unten)”. These can be DDMMYY, artificial months or placeholders. Do not calculate age from them.
+
 10 digits, serial 100..999, control in position 4; remaining DDMMYY field is not calendar-restricted by the parser.
 
 **Generation.** Serial 100..999, control at position 4, DDMMYY projected from complete date 1800..2099.

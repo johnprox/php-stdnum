@@ -17,12 +17,14 @@ use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -31,7 +33,7 @@ use Stringable;
 
 /** South African population-register identity number (docs/reference/za.md#za-idnr-provenance). */
 #[NumberType(iso: Iso::ZA, kind: Kind::Person, name: 'South African population-register identity number', localName: 'Identity number', abbreviation: 'ID', id: 'za.idnr')]
-final readonly class Idnr implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Idnr implements EncodesSex, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -125,6 +127,17 @@ final readonly class Idnr implements Fakeable, Detectable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    /** YYMMDD with no century. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    public function getSex(): EncodedSex
+    {
+        return (int) $this->value()[6] < 5 ? EncodedSex::Female : EncodedSex::Male;
     }
 
     public function compact(): string

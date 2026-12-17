@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
@@ -80,7 +81,7 @@ use Stringable;
     localName: 'Versicherungsnummer',
     abbreviation: 'SVNR',
 )]
-final readonly class Vnr implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -180,6 +181,12 @@ final readonly class Vnr implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** The last six positions can contain administrative dates. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 4, 6);
     }
 
     /**

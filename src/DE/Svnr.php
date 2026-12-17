@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** German statutory pension insurance number. See de.svnr. */
 #[NumberType(iso: Iso::DE, kind: Kind::Person, name: 'German pension insurance number', localName: 'Versicherungsnummer', abbreviation: 'SVNR', id: 'de.svnr')]
-final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -137,6 +138,18 @@ final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, 
         }
 
         return $value;
+    }
+
+    /** Pension carrier area at assignment. */
+    public function getAreaCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    /** Ordinary DDMMYY or an administrative substitute. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 2, 6);
     }
 
     public function compact(): string
