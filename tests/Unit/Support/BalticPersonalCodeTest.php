@@ -16,13 +16,13 @@ use Stdnum\Semantic\EncodedSex;
 // EE regulation §4 and LT RST 1185-91 §§2–2.1 independently give these
 // sex/century pairs. Synthetic bodies with positional control sums in
 // tests/EE/Isikukood/TestVectors.php, also valid under LT's own weights.
-it('reads the six documented Baltic leading digits', function (string $code, string $date, string $sex): void {
+it('reads the six documented Baltic leading digits', function (string $code, string $date, EncodedSex $sex): void {
     foreach ([Isikukood::class, AsmensKodas::class] as $class) {
         $number = $class::parse($code, new DateTimeImmutable('2026-06-15'));
         $stored = serialize($number);
         foreach ([$number, unserialize($stored)] as $copy) {
             expect($copy->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
-                ->and($copy->getSex()->name)->toBe($sex)
+                ->and($copy->getSex())->toBe($sex)
                 ->and($copy)->toBeInstanceOf(EncodesBirthDate::class)
                 ->and($copy)->toBeInstanceOf(EncodesSex::class)
                 ->and($copy->getSex())->toBeInstanceOf(EncodedSex::class)
@@ -31,12 +31,12 @@ it('reads the six documented Baltic leading digits', function (string $code, str
         }
     }
 })->with([
-    ['10402290010', '1804-02-29', 'Male'],
-    ['28512319993', '1885-12-31', 'Female'],
-    ['30002280015', '1900-02-28', 'Male'],
-    ['49602290015', '1996-02-29', 'Female'],
-    ['50002290013', '2000-02-29', 'Male'],
-    ['62606150011', '2026-06-15', 'Female'],
+    ['10402290010', '1804-02-29', EncodedSex::Male],
+    ['28512319993', '1885-12-31', EncodedSex::Female],
+    ['30002280015', '1900-02-28', EncodedSex::Male],
+    ['49602290015', '1996-02-29', EncodedSex::Female],
+    ['50002290013', '2000-02-29', EncodedSex::Male],
+    ['62606150011', '2026-06-15', EncodedSex::Female],
 ]);
 
 it('withholds both fields for the extrapolated Lithuanian bands', function (string $code): void {

@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 use Stdnum\BE\Bis;
 use Stdnum\BE\Rrn;
+use Stdnum\Contract\Corroboration;
+use Stdnum\GenericInvalidReason;
 use Stdnum\Semantic\EncodedSex;
 
 // Synthetic day and counter pairs. Complement the nine-digit integer
@@ -74,3 +76,37 @@ it('reads back the complete modern dates supported by both Belgian generators', 
     expect($id->getSex())->toBe(EncodedSex::Female)
         ->and($id->getBirthDate()->format('Y-m-d H:i:s e'))->toBe('2000-02-29 00:00:00 UTC');
 })->with([Rrn::class, Bis::class]);
+
+it('keeps the first January day distinct from the January lower bound of an incomplete year', function (string $class, string $complete, string $partial): void {
+    // The 20xx control covers both 01-01 and 00-00. Only a complete
+    // calendar date contributes an embedded date to detection.
+    $day = new DateTimeImmutable('2024-01-01T00:01+14:00');
+    foreach ([$complete, $partial] as $code) {
+        expect($class::check($code, $day->modify('-1 day')))->toBe(GenericInvalidReason::InvalidDate)
+            ->and($class::check($code, $day))->toBeNull();
+    }
+    expect($class::parse($complete, $day)->corroborations())->toBe([Corroboration::Checksum, Corroboration::EmbeddedDate])
+        ->and($class::parse($partial, $day)->corroborations())->toBe([Corroboration::Checksum])
+        ->and($class::parse($partial, $day)->getBirthDate())->toBeNull();
+})->with([
+    [Rrn::class, '24010111705', '24000011728'],
+    [Bis::class, '24410111791', '24400011717'],
+]);
+
+it('distinguishes December BIS birth and creation fields at the top of each offset band', function (): void {
+    // December 31 with +20 and +60. Complement 2243231114 and 2247231113 modulo 97.
+    $day = new DateTimeImmutable('2024-12-31');
+    foreach (['24323111404', '24723111391'] as $code) {
+        expect(Bis::check($code, $day->modify('-1 day')))->toBe(GenericInvalidReason::InvalidDate)
+            ->and(Bis::check($code, $day))->toBeNull();
+    }
+
+    $birth = Bis::parse('24323111404', $day);
+    $created = Bis::parse('24723111391', $day);
+    expect($birth->getBirthDate()?->format('Y-m-d'))->toBe('2024-12-31')
+        ->and($birth->getSex())->toBeNull()
+        ->and($birth->getCreationDate())->toBeNull()
+        ->and($created->getCreationDate()?->format('Y-m-d'))->toBe('2024-12-31')
+        ->and($created->getSex())->toBeNull()
+        ->and($created->getBirthDate())->toBeNull();
+});

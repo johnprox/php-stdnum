@@ -14,6 +14,8 @@ use Stdnum\FI\Hetu;
 use Stdnum\HU\Adoazonosito;
 use Stdnum\LT\AsmensKodas;
 use Stdnum\Semantic\CivilAge;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Tests\CompanyTaxIdentifiers\Outcome;
 
 $schemes = [Egn::class, Ric::class, Cpr::class, Isikukood::class, Hetu::class, Adoazonosito::class, AsmensKodas::class, Stdnum\CZ\Rc::class, Stdnum\SK\Rc::class];
 
@@ -99,3 +101,30 @@ it('intersects Belgian age draws with complete unambiguous years and preserves e
             ->and($draw->getBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28');
     }
 })->with([Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class]);
+
+it('preserves the sex and counter draws after selecting the single eligible Belgian day', function (string $class, string $male, string $female): void {
+    // At 2000-01-01 age zero permits one definitive day. Independent
+    // mulberry32 second fractions 0.44829 and 0.62519 choose parity.
+    // Third fractions 0.85246 and 0.30066 select one of 500 BIS or 499 RRN
+    // counters per parity. Art. 4 controls include the prefix 2.
+    $day = new DateTimeImmutable('2000-01-01');
+    foreach ([[42, $male, EncodedSex::Male], [8, $female, EncodedSex::Female]] as [$seed, $expected, $sex]) {
+        $draw = $class::fake(seed: $seed, now: $day, maxAge: 0);
+        expect($draw->getSex())->toBe($sex)
+            ->and($draw->compact())->toBe($expected);
+    }
+})->with([
+    [Stdnum\BE\Bis::class, '00410185315', '00410130083'],
+    [Stdnum\BE\Rrn::class, '00010185128', '00010130292'],
+]);
+
+it('includes the first eligible RIC and isikukood day when clipping to age zero', function (string $class, string $expected): void {
+    // NativeProfiles independent endpoint calculations. Seed 42 uses a
+    // date draw even on a singleton interval, then sequence 448 for RIC
+    // or the male band and serial 606 for isikukood.
+    $day = new DateTimeImmutable('1800-01-01 00:01 +14:00');
+    expect(Outcome::of(fn () => $class::fake(seed: 42, now: $day, maxAge: 0)->compact() === $expected))->toBeTrue();
+})->with([
+    [Ric::class, '110105180001014484'],
+    [Isikukood::class, '10001016061'],
+]);

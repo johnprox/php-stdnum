@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\EE\Isikukood;
 use Stdnum\Semantic\EncodedSex;
+use Stdnum\Tests\CompanyTaxIdentifiers\Outcome;
 
 it('skips exactly the isikukood draws fixed by the caller', function (): void {
     // Independent JS mulberry32 seed 42. Mapping draws 1/2/3 to the
@@ -33,4 +34,11 @@ it('carries only ordinary Estonian century bands and the written day', function 
         expect(fn () => Isikukood::fake(now: $now, birthDate: new DateTimeImmutable($day)))->toThrow(InvalidArgumentException::class);
     }
     expect(fn () => Isikukood::fake(now: new DateTimeImmutable('2000-02-28'), birthDate: new DateTimeImmutable('2000-02-29')))->toThrow(InvalidArgumentException::class);
+});
+
+it('uses the second Estonian weight row when the seeded body gives remainder ten', function (): void {
+    // NativeProfiles seed 25 selects 1935-05-30, female, serial 409.
+    // DG TAXUD table 14 gives first sum 109 (remainder 10), then 139 (7).
+    $day = new DateTimeImmutable('2026-06-15');
+    expect(Outcome::of(fn () => Isikukood::fake(seed: 25, now: $day)->value()))->toBe('43505304097');
 });
