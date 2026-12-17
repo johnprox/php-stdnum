@@ -13,6 +13,14 @@
 
 `mk.jmbg` · `Stdnum\MK\Jmbg`
 
+**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
+`getBirthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `getRegisterCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[Article 4][source-1] identifies the “Матичниот број на граѓанинот” and specifies “за мажи од 000 до 499, а за жени од 500 до 999”.
+
 Thirteen digits with a possible DDMMYYY birth date, a citizen registration area from 41 to 49, three serial digits and one control digit.
 
 **PARTIAL.** The Personal Data Protection Agency names the citizen's number “Матичен број на граѓанинот (ЕМБГ)”. The Interior Ministry assigns it from the civil birth register. A citizen can use it as their tax identifier under the tax-registration rule, giving it Person and Tax facets. The Public Revenue Office's EDB has a separate issuing route. The passport and the physical identity card also have their own serials. [Personal Data Protection Agency](https://azlp.mk/gragjani/temi/matichen-broj-na-gragjaninot-embg/) · [Personal Number Act, arts. 3–9, 14][source-1] · [EDB and the tax registration rule](mk.md#mk-edb-provenance)
@@ -23,7 +31,7 @@ Thirteen digits with a possible DDMMYYY birth date, a citizen registration area 
 
 - **Terminal digit.** **SOURCED** for an automated final control. The historical federal instruction used weights 7 through 2 twice, modulo 11, zero for remainder zero, and advancement of the serial for remainder one. Macedonia's 1992 act ended application of the federal enabling law and delegated the terminal method to the Interior Minister. Current art. 9 specifies automation. The Act and the 2015 assignment rule do not supply the national weights or residue treatment. An all-period checksum rejection is **UNSOURCED**. A wrong final digit can pass. [Federal Gazette 36/77, item 480](https://www.sistory.si/media/legacy/publikacije/48001-49000/48120/UL_FLRJ_1977-07-15_036.pdf#page=9) · [1992 act, arts. 3, 11, 14 and 16][source-2] · [Current assignment procedure](https://portal.mdt.gov.mk/post-body-files/podzakonski-akti-mvr-file-LMdP.pdf).
 
-The Ministry corrects mistaken or duplicate assignments, may replace a number after a civil-record change, and cancels the earlier number on full adoption. A move or change of personal name alone preserves the identifier. Offline validation cannot establish which record survives. The statutory fields contain sensitive information, and the data-protection agency cautions against unnecessary display, printing and retrieval. No personal-number existence check or reserved generation domain was available. Erroneous records pending correction and earlier undocumented exceptions remain a false-negative risk. A matching date and area cannot establish issuance. The object exposes no demographic metadata. [Personal Number Act, arts. 9–12, 17][source-1] · [Personal Data Protection Agency](https://azlp.mk/gragjani/temi/matichen-broj-na-gragjaninot-embg/)
+The Ministry corrects mistaken or duplicate assignments, may replace a number after a civil-record change, and cancels the earlier number on full adoption. A move or change of personal name alone preserves the identifier. Offline validation cannot establish which record survives. The statutory fields contain sensitive information, and the data-protection agency cautions against unnecessary display, printing and retrieval. No personal-number existence check or reserved generation domain was available. Erroneous records pending correction and earlier undocumented exceptions remain a false-negative risk. A matching date and area cannot establish issuance. [Personal Number Act, arts. 9–12, 17][source-1] · [Personal Data Protection Agency](https://azlp.mk/gragjani/temi/matichen-broj-na-gragjaninot-embg/)
 
 **Native generation.**
 

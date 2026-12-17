@@ -111,11 +111,19 @@ Post of Serbia defines the “Postal Address Code (PAK)” as “a six-digit num
 
 `rs.jmbg` · `Stdnum\RS\Jmbg`
 
+**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
+`getBirthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `getRegisterCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[Act 24/18, art. 4][source-2] identifies the “Matični broj” and specifies “muškarci 000−499, žene 500−999”.
+
 Thirteen decimal digits with a possible Gregorian birth date in DDMMYYY positions.
 
 **PARTIAL.** The 2018 act calls the *jedinstveni matični broj građana* a unique identifier of a citizen, and art. 3 says “Matični broj određuje se državljaninu Republike Srbije”. The Interior Ministry assigns the JMBG from the civil birth register, including consular registrations. A resident foreigner's administrative record and the physical identity card have different issuing identities. The PIB regulation, art. 2, gives JMBG a tax use for specified resident natural persons. The distinct nine-digit PIB remains separately registered. [Act 24/18, arts. 1–4][source-2] · [Ministry rule 115/20, arts. 1–2][source-3] · [PIB regulation, art. 2][source-1]
 
-- **Width, components and spelling.** **SOURCED.** Art. 4 specifies “Matični broj se sastoji od 13 cifara” and defines six fields: day (2), month (2), year (3), registry area (2), sex/sequence (3) and control (1). The federal instruction's worked examples print the thirteen digits consecutively. Accept the contiguous ASCII field and retain every zero. Spaces, punctuation and the nine-digit tax number fail. No public accessor infers gender, geographical origin or a complete birth date. [2018 act, arts. 4–6][source-2] · [Federal Gazette 36/77, item 480, printed pp. 1433–34](https://www.sistory.si/media/legacy/publikacije/48001-49000/48120/UL_FLRJ_1977-07-15_036.pdf#page=9).
+- **Width, components and spelling.** **SOURCED.** Art. 4 specifies “Matični broj se sastoji od 13 cifara” and defines six fields: day (2), month (2), year (3), registry area (2), sex/sequence (3) and control (1). The federal instruction's worked examples print the thirteen digits consecutively. Accept the contiguous ASCII field and retain every zero. Spaces, punctuation and the nine-digit tax number fail. [2018 act, arts. 4–6][source-2] · [Federal Gazette 36/77, item 480, printed pp. 1433–34](https://www.sistory.si/media/legacy/publikacije/48001-49000/48120/UL_FLRJ_1977-07-15_036.pdf#page=9).
 
 - **Date.** **SOURCED.** Arts. 4 and 6 require the civil birth-register day, month and year. The three-digit year has no millennium indicator. Require a possible Gregorian date for that suffix. For example, 29 February is possible for suffix 000 (2000) and 200 (1200), but impossible for suffix 100. Inferring a single millennium, maximum age or chronological ordering from the field alone could reject a valid date. Malformed dates recorded before a correction remain an issuance risk. [Act, arts. 4, 6, 8–9][source-2].
 
@@ -125,7 +133,7 @@ Thirteen decimal digits with a possible Gregorian birth date in DDMMYYY position
 
 - **Current control.** **SOURCED** for a final digit calculated by the Serbian Interior Ministry using MOD 11. **UNSOURCED** for universal use of the federal weights and exceptional remainders across current allocations and retained records. The 2018 act repealed the 1976 enabling law. Its art. 6 names the method, and rule 115/20 refers to checking former-republic assignments, without specifying coefficients or remainder 1. The legal publisher's record of the federal instruction does not resolve that applicability. The birth year does not identify the issue period. The parser admits every final digit, including mistyped ones. [2018 act, arts. 6, 12 and 15][source-2] · [Ministry rule, art. 6][source-3] · [Federal instruction's publisher record](https://pravno-informacioni-sistem.rs/eli/rep/slsfrj/vlada/uputstvo/1977/36/1/reg).
 
-A personal-number existence check and a reserved generation domain were unavailable. The statutory examples qualify the historical grammar and calculation, while present-day issuance, clerical exceptions, duplication and later changes of civil status remain unverified. Synthetic fixtures exercise both sequence partitions, leap boundaries, region and control exposure. String conversion and JSON return canonical text. Select the masked format for display. Typed framework fields support editing and persistence. No semantic extraction is exposed.
+A personal-number existence check and a reserved generation domain were unavailable. The statutory examples qualify the historical grammar and calculation, while present-day issuance, clerical exceptions, duplication and later changes of civil status remain unverified. Synthetic fixtures exercise both sequence partitions, leap boundaries, region and control exposure. String conversion and JSON return canonical text. Select the masked format for display. Typed framework fields support editing and persistence.
 
 **Native generation.**
 

@@ -76,7 +76,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `az.postcode` | `Stdnum\AZ\Postcode` | Azerbaijani postal index · Poçt indeksi | postal_routing | Faker |
 | `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker |
 | `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker |
-| `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker |
+| `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker, Semantics |
 | `ba.passport` | `Stdnum\BA\Passport` | Bosnia and Herzegovina passport number (qualified historical W representation) · Passport | document, person | Faker |
 | `ba.postanski_broj` | `Stdnum\BA\PostanskiBroj` | Bosnian and Herzegovinian postcode · Poštanski broj | postal_routing | Faker |
 | `ba.vat` | `Stdnum\BA\Vat` | Bosnian and Herzegovinian indirect-tax registration number · PDV broj · PDV | vat, tax | Faker |
@@ -367,13 +367,13 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `md.cod_postal` | `Stdnum\MD\CodPostal` | Moldovan postal code · Cod poștal | postal_routing | Faker |
 | `md.idno` | `Stdnum\MD\Idno` | Moldovan state identification number of a legal unit · Numărul de identificare de stat al unității de drept · IDNO | company, tax | Faker |
 | `md.passport` | `Stdnum\MD\Passport` | Moldovan passport number (qualified citizen representation) · Passport | document, person | Faker |
-| `me.jmbg` | `Stdnum\ME\Jmbg` | Montenegrin personal master number · Jedinstveni matični broj lica · JMBG | person, tax | Faker |
+| `me.jmbg` | `Stdnum\ME\Jmbg` | Montenegrin personal master number · Jedinstveni matični broj lica · JMBG | person, tax | Faker, Semantics |
 | `me.passport` | `Stdnum\ME\Passport` | Montenegrin passport number (qualified historical alphanumeric envelope) · Passport | document, person | Faker |
 | `me.pib` | `Stdnum\ME\Pib` | Montenegrin eight-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
 | `me.postanski_broj` | `Stdnum\ME\PostanskiBroj` | Montenegrin postcode · Poštanski broj | postal_routing | Faker |
 | `mg.code_postal` | `Stdnum\MG\CodePostal` | Malagasy postal code · Code postal | postal_routing | Faker |
 | `mk.edb` | `Stdnum\MK\Edb` | North Macedonian unique tax number · Единствен даночен број · ЕДБ | tax, company, person | Faker |
-| `mk.jmbg` | `Stdnum\MK\Jmbg` | North Macedonian citizen identification number · Единствен матичен број на граѓанинот · ЕМБГ | person, tax | Faker |
+| `mk.jmbg` | `Stdnum\MK\Jmbg` | North Macedonian citizen identification number · Единствен матичен број на граѓанинот · ЕМБГ | person, tax | Faker, Semantics |
 | `mk.postenski_broj` | `Stdnum\MK\PostenskiBroj` | North Macedonian postcode · Поштенски број | postal_routing | Faker |
 | `mm.postcode` | `Stdnum\MM\Postcode` | Myanmar quarter or village tract postcode · Postcode | postal_routing | Faker |
 | `mn.postcode` | `Stdnum\MN\Postcode` | Mongolian postcode · Шуудангийн нэгдсэн код | postal_routing | Faker |
@@ -470,7 +470,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker |
 | `ro.passport` | `Stdnum\RO\Passport` | Romanian passport number (qualified numeric representation) · Passport | document, person | Faker |
 | `ro.vat` | `Stdnum\RO\Vat` | Romanian VAT · Cod de Identificare Fiscală · CIF | vat, person, tax | Faker |
-| `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker |
+| `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker, Semantics |
 | `rs.pak` | `Stdnum\RS\Pak` | Serbian postal address code · Poštanski adresni kod · PAK | postal_routing | Faker |
 | `rs.passport` | `Stdnum\RS\Passport` | Serbian passport number (qualified ordinary representation) · Passport | document, person | Faker |
 | `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
@@ -494,7 +494,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sg.passport` | `Stdnum\SG\Passport` | Singapore passport number (ordinary E and K BioPass series) · Passport | document, person | Faker |
 | `sg.postal_code` | `Stdnum\SG\PostalCode` | Singapore postal code | postal_routing | Faker |
 | `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker |
-| `si.emso` | `Stdnum\SI\Emso` | EMŠO · enotna matična številka občana | person | Faker |
+| `si.emso` | `Stdnum\SI\Emso` | EMŠO · enotna matična številka občana | person | Faker, Semantics |
 | `si.maticna` | `Stdnum\SI\Maticna` | Slovenian business register number · matična številka · MŠ | company | Faker, Semantics |
 | `si.passport` | `Stdnum\SI\Passport` | Slovenian passport number (qualified representation) · Passport | document, person | Faker |
 | `si.postna_stevilka` | `Stdnum\SI\PostnaStevilka` | Slovenian postcode · Poštna številka | postal_routing | Faker |

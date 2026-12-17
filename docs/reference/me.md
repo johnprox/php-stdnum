@@ -128,11 +128,19 @@ The [Interior Ministry's original report page](https://www.gov.me/dokumenta/4d9c
 
 `me.jmbg` · `Stdnum\ME\Jmbg`
 
+**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
+`getBirthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `getRegisterCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[Article 22][source-2] identifies the “Matični broj” and states “za muškarce od 000-499, a za žene od 500-999”.
+
 Thirteen digits, including a possible DDMMYYY birth date. Earlier assigned regional codes survive.
 
 **PARTIAL.** Montenegro's population-register law defines the *jedinstveni matični broj lica* as a personal identification code connecting official records. The authority assigns it to natural persons, including qualifying foreigners. The 2026 tax registration regulation uses the Interior Ministry's personal identifier for specified taxpayers, giving the scheme Person and Tax facets. The eight-digit PIB, identity-card serial and machine-readable travel-document control each have separate specifications. [Central Population Register Act, arts. 3–4, 22–26][source-2] · [Tax Regulation 004/26, art. 3][source-1] · [Travel document rule, arts. 4–5](https://wapi.gov.me/download/ae1efb8f-7901-4a0e-9ac0-896b12ada44f?version=1.0)
 
-- **Width and date.** **SOURCED.** Article 22 specifies “Matični broj sastoji se od 13 cifara, svrstanih u šest grupa”. Accept thirteen contiguous decimal characters preserving zeros. In order, the field widths are day (2), month (2), year (3), registry area (2), sex/serial (3) and control (1). Require a birth date possible for the three-digit year suffix in a Gregorian millennium. There is no millennium inference, exact birth date or demographic disclosure. A civil record pending correction could carry an impossible date. [Act, arts. 22, 26–27][source-2].
+- **Width and date.** **SOURCED.** Article 22 specifies “Matični broj sastoji se od 13 cifara, svrstanih u šest grupa”. Accept thirteen contiguous decimal characters preserving zeros. In order, the field widths are day (2), month (2), year (3), registry area (2), sex/serial (3) and control (1). Require a birth date possible for the three-digit year suffix in a Gregorian millennium. There is no millennium inference, exact birth date or age calculation. A civil record pending correction could carry an impossible date. [Act, arts. 22, 26–27][source-2].
 
 - **Areas and generations.** **SOURCED** for 21–29 in the domestic 2008 area rule; its municipality/sequence subdivisions concern assignment. Article 35 of the Act preserves prior numbers and permits a citizen to request a new one if the earlier one was assigned outside Montenegro. Rejecting all numbers outside the domestic range is **UNSOURCED** for the retained population. The parser admits other areas and both complete sex/serial ranges. Some unallocated combinations will pass. [MUP area regulation 15/08 and correction 19/08](https://wapi.gov.me/download/bd322e14-ffd1-41c5-a40f-321c05a94887?version=1.0) · [Act, arts. 22–23, 35][source-2].
 

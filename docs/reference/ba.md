@@ -101,6 +101,14 @@ lookup was used.
 
 `ba.jmbg` · `Stdnum\BA\Jmbg`
 
+**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
+`getBirthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `getRegisterCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[Article 4][source-1] names “JMB” and specifies “muškarci 000-499” and “žene 500-999”.
+
 Thirteen digits with DDMMYYY containing a possible Gregorian birth date. All regional, individual and control digits are retained.
 
 **PARTIAL.** The national law names the *jedinstveni matični broj* (JMB, also JMBG). Cantonal interior ministries, the RS Interior Ministry and the competent Brčko body handle citizen assignments. Article 4 defines the personal identifier as “13 cifara svrstanih u 6 grupa”. A citizen's JMB can also identify the individual for taxation. The separately issued taxpayer number has its own contract. [Parliamentary consolidation, arts. 1–4][source-1] · [RS tax regulation, art. 13][source-2]
