@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @link https://www.consultant.ru/document/cons_doc_LAW_288080/bfda7a84013d0ad8a3d6e57b229b1bbcbf923868/
  */
 #[NumberType(iso: Iso::RU, kind: Kind::Company, name: 'Russian primary state registration number', localName: 'Основной государственный регистрационный номер', abbreviation: 'OGRN', id: 'ru.ogrn')]
-final readonly class Ogrn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Ogrn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -110,6 +111,21 @@ final readonly class Ogrn implements Detectable, SensitiveIdentifier, Fakeable, 
     private static function checkDigit(#[\SensitiveParameter] string $body): string
     {
         return (string) ((int) $body % 11 % 10);
+    }
+
+    public function getRegistrationYearDigits(): string
+    {
+        return substr($this->value(), 1, 2);
+    }
+
+    public function getRegionCode(): string
+    {
+        return substr($this->value(), 3, 2);
+    }
+
+    public function getRecordNumber(): string
+    {
+        return substr($this->value(), 5, 7);
     }
 
     public function value(): string

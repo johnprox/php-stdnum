@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://www.onrc.ro/index.php/ro/
  */
 #[NumberType(iso: Iso::RO, kind: Kind::Company, name: 'Romanian trade register number', localName: 'Număr de ordine în registrul comerțului', abbreviation: 'ONRC', additionalKinds: [Kind::Person], id: 'ro.onrc')]
-final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -121,6 +122,37 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Sensit
         $body = sprintf('J2025%06d00', Fake::rng($seed)->nextInt(1, 999_999));
 
         return new static($body.self::checkDigit($body));
+    }
+
+    public function getRegisterCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function getCountyCode(): string
+    {
+        return $this->registrationParts()[0];
+    }
+
+    public function getSequenceNumber(): string
+    {
+        return $this->registrationParts()[1];
+    }
+
+    public function getRegistrationYearDigits(): string
+    {
+        return $this->registrationParts()[2];
+    }
+
+    /** @return list<string> County, sequence and registration year as written. */
+    private function registrationParts(): array
+    {
+        $value = $this->value();
+        if (str_contains($value, '/')) {
+            return explode('/', substr($value, 1));
+        }
+
+        return [substr($value, 11, 2), substr($value, 5, 6), substr($value, 1, 4)];
     }
 
     public function value(): string

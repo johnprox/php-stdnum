@@ -140,7 +140,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cn.passport` | `Stdnum\CN\Passport` | Mainland Chinese passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `cn.postal_code` | `Stdnum\CN\PostalCode` | Chinese postal code · 邮政编码 | postal_routing | Faker |
 | `cn.ric` | `Stdnum\CN\Ric` | Chinese Resident Identity Card number · 公民身份号码 · RIC | person, tax | Faker, Semantics |
-| `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker |
+| `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker, Semantics |
 | `co.codigo_postal` | `Stdnum\CO\CodigoPostal` | Colombian postal code · Código postal | postal_routing | Faker |
 | `co.nit` | `Stdnum\CO\Nit` | Colombian tax identification number · Número de Identificación Tributaria · NIT | tax, person, company | Faker |
 | `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker |
@@ -291,7 +291,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `il.idnr` | `Stdnum\IL\Idnr` | Israeli national identity number · מספר זהות · ID | person, tax | Faker |
 | `il.mikud` | `Stdnum\IL\Mikud` | Israeli postal code · מיקוד | postal_routing | Faker |
 | `in.aadhaar` | `Stdnum\IN\Aadhaar` | Indian Aadhaar number · Aadhaar · UID | person | Faker |
-| `in.cin` | `Stdnum\IN\Cin` | Indian corporate identity number · CIN | company | Faker |
+| `in.cin` | `Stdnum\IN\Cin` | Indian corporate identity number · CIN | company | Faker, Semantics |
 | `in.din` | `Stdnum\IN\Din` | Indian Director Identification Number · DIN | person | Faker |
 | `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker |
 | `in.gstin` | `Stdnum\IN\Gstin` | Indian GST identification number (envelope only) · GSTIN | vat, tax, person, company | Faker, Semantics |
@@ -467,7 +467,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ro.cnp` | `Stdnum\RO\Cnp\Cnp` | CNP · Cod Numeric Personal | person, tax | Faker, Semantics |
 | `ro.cod_postal` | `Stdnum\RO\CodPostal` | Romanian postal code · Cod poștal | postal_routing | Faker |
 | `ro.nif` | `Stdnum\RO\Nif` | NIF · număr de identificare fiscală | tax, person | Faker |
-| `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker |
+| `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker, Semantics |
 | `ro.passport` | `Stdnum\RO\Passport` | Romanian passport number (qualified numeric representation) · Passport | document, person | Faker |
 | `ro.vat` | `Stdnum\RO\Vat` | Romanian VAT · Cod de Identificare Fiscală · CIF | vat, person, tax | Faker |
 | `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker, Semantics |
@@ -475,7 +475,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `rs.passport` | `Stdnum\RS\Passport` | Serbian passport number (qualified ordinary representation) · Passport | document, person | Faker |
 | `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
 | `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker |
-| `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker |
+| `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker, Semantics |
 | `ru.passport` | `Stdnum\RU\Passport` | Russian international passport number (qualified international numeric representation) · Passport | document, person | Faker |
 | `ru.postcode` | `Stdnum\RU\Postcode` | Russian postcode · Почтовый индекс | postal_routing | Faker |
 | `sa.national_id` | `Stdnum\SA\NationalId` | Saudi citizen National Identity Number · National ID | person | Faker |

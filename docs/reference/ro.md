@@ -391,6 +391,8 @@ never strips a digit or compares documents automatically.
 
 `ro.onrc` · `Stdnum\RO\Onrc`
 
+Both layouts expose `getRegisterCode(): string`, `getCountyCode(): string`, `getSequenceNumber(): string` and `getRegistrationYearDigits(): string`. The uppercase register code preserves the J, F or C distinction. The other fields retain all digits, including a two-digit legacy year or a one-digit county. No century is supplied. Under the national format `00` marks a national allocation. A county retained at conversion does not establish a current address.
+
 **PARTIAL.** The Oficiul Național al Registrului Comerțului (ONRC) assigns this number to a professional entered in the trade register. Article 7 distinguishes the three registers. Articles 88(b) and 89(1)(a) list the trade register number, CUI and EUID separately. A fiscal code, VAT identification, EUID, company name or sequence alone cannot represent this field. [Law 265/2022][source-5]
 
 - **Holder facets.** **SOURCED.** Article 7(1)(c) assigns a register to “persoanelor fizice autorizate, întreprinderilor individuale și întreprinderilor familiale”. ONRC identifies this register with F. Its number can represent an individual professional or a family undertaking. The prefix cannot distinguish those forms. F carries Company and Person as possible facets. J and C carry Company. Both presentations preserve the section. [Law 265/2022, art. 7][source-5], [ONRC format notice](https://www.onrc.ro/index.php/ro/).
