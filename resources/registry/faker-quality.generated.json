@@ -2993,6 +2993,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -3004,7 +3014,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw"
+                "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw"
             },
             "assignment": {
                 "issued": false,
@@ -3298,6 +3308,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -3309,7 +3329,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw"
+                "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw"
             },
             "assignment": {
                 "issued": false,

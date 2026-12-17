@@ -279,9 +279,15 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
      * Structural only: no allocation, identity or reserved-test-number promise.
      * See be.bis and docs/guide/generation.md for the narrower generation domain.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return BisFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): static {
+        return BisFaker::build($birthDate, $sex, $seed, $now, $minAge, $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null): ?self

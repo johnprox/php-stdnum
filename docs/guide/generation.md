@@ -40,9 +40,9 @@ For an explicit CNP county of `'47'` or `'48'`, choose a birth date or an age wi
 
 ### Optional age bounds
 
-`bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.
+`be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.
 Omit both to keep the original sampling range and draw order. Supplying either activates an inclusive completed-year window with a missing lower bound of 0 or upper bound of 100.
-The window intersects each scheme's supported dates. The EGN age draw excludes years before 1900 because that band leaves the century uncertain.
+The window intersects each scheme's supported dates. The BIS and RRN age draws require the unambiguous 2000–2099 branch. The EGN age draw excludes years before 1900 because that band leaves the century uncertain.
 An explicit date takes precedence after validation of the bounds. A 29 February anniversary falls on 1 March in a common year.
 
 ```php

@@ -267,8 +267,10 @@ final readonly class Rrn implements EncodesBirthDate, EncodesSex, BranchCorrobor
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
     ): static {
-        return RrnFaker::build($birthDate, $sex, $seed, $now);
+        return RrnFaker::build($birthDate, $sex, $seed, $now, $minAge, $maxAge);
     }
 
     public function getSex(): EncodedSex

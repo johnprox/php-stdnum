@@ -1047,7 +1047,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw",
+            "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw",
             "limitations": [
                 "No unknown-sex, partial-date or creation-date branch; broader parser parity residual remains separate."
             ],
@@ -1160,7 +1160,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw",
+            "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw",
             "limitations": [
                 "Partial-date parser forms are outside generation."
             ],

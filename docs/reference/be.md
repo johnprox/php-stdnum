@@ -34,6 +34,8 @@ leave that encoding unchanged (art. 9).
 
 11 digits in the BIS month+20/+40 scope, two-digit 97 complement, date/partial-date and century policies.
 
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
+
 **Generation.** Complete dates 1900..2099; known-sex month+40; male odd 001..999/female even 000..998 counter; century-specific97 complement.
 
 ### Validation rules
@@ -108,7 +110,7 @@ leave that encoding unchanged (art. 9).
 **Generation**
 
 `Bis::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` constructs the
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` constructs the
 complete-date, known-sex form only. Art. 1 names the identifier as the
 «numéro d'identification des personnes physiques qui ne sont pas inscrites au
 Registre national»; art. 11 assigns it to the Banque-carrefour. This is the BIS,
@@ -117,7 +119,7 @@ and the BCSS reproduction are the primary formation sources (**SOURCED**).
 
 - Dates are 1900-01-01..2099-12-31, intersected with the civil reference day of
   `now`; a supplied date is preserved exactly. This finite subset follows the
-  parser's two unambiguous checksum centuries, not a claim about every issued BIS.
+  library's conventional century selection. A pre-2000 control does not uniquely encode the century.
 - Art. 2's known-sex month+40 branch is always selected; art. 3's three-digit order
   number is odd male/even female. Generation covers 000..998 even and 001..999 odd.
   Neither the decree nor the BCSS reproduction states the RRN 000/999 exclusion;
@@ -175,6 +177,8 @@ wordt het controlegetal uit dezelfde reeks getrokken.” See also the
 for parity, incomplete dates and counter exhaustion.
 
 11 digits in ordinary RRN month 00..12 scope,97 complement, partial-date and century policies.
+
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
 
 **Generation.** Complete dates 1900..2099; male odd 001..997/female even 002..998 counters; century-specific97 complement.
 

@@ -74,3 +74,28 @@ it('honours an explicit birthday even when the valid age bounds have no syntheti
     }
     expect($diagnostic)->toBeFalse();
 })->with($schemes);
+
+it('intersects Belgian age draws with complete unambiguous years and preserves explicit dates', function (string $class): void {
+    $day = new DateTimeImmutable('2024-02-29 23:59 -12:00');
+    $historical = new DateTimeImmutable('1999-12-31');
+    $first = new DateTimeImmutable('2000-01-01 00:01 +14:00');
+    $floorSeed = -1831565813; // First mulberry32 draw is zero.
+    $value = $class::fake(sex: 'female', seed: $floorSeed, now: $day, minAge: 24);
+    expect($value->getBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
+        ->and($value->getSex())->toBe(Stdnum\Semantic\EncodedSex::Female)
+        ->and(CivilAge::years($value, $day))->toBe(24)
+        ->and($class::fake(seed: 42, now: $first, maxAge: 0)->getBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
+        ->and(fn () => $class::fake(minAge: 25, now: $day))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => $class::fake(maxAge: 0, now: $historical))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => $class::fake(birthDate: $first, now: $day, minAge: 2, maxAge: 1))->toThrow(InvalidArgumentException::class);
+
+    $legacy = $class::fake(birthDate: $historical, seed: 42, now: $day, maxAge: 0);
+    expect($legacy->getBirthDate())->toBeNull()
+        ->and($legacy->compact())->toBe($class::fake(birthDate: $historical, seed: 42, now: $day)->compact());
+    foreach ([0, 1, 42, 1729] as $seed) {
+        $draw = $class::fake(sex: 'male', seed: $seed, now: $day, minAge: 23, maxAge: 23);
+        expect($draw->getSex())->toBe(Stdnum\Semantic\EncodedSex::Male)
+            ->and(CivilAge::years(unserialize(serialize($draw)), $day))->toBe(23)
+            ->and($draw->getBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28');
+    }
+})->with([Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class]);

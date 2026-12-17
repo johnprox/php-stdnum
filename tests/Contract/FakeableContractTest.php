@@ -836,6 +836,8 @@ it('refuses an inverted or negative age window with InvalidArgumentException fro
 function unfillableAgeWindows(): array
 {
     return [
+        'BE Bis' => [Stdnum\BE\Bis::class, '1899-12-31'],
+        'BE Rrn' => [Stdnum\BE\Rrn::class, '1899-12-31'],
         'BG Egn' => [Stdnum\BG\Egn::class, '1799-12-31'],
         'CN Ric' => [Stdnum\CN\Ric::class, '1799-12-31'],
         'CZ Rc' => [Stdnum\CZ\Rc::class, '1853-12-31'],
@@ -864,7 +866,7 @@ it('covers every faker that takes an age window', function (): void {
     sort($covered);
 
     expect($covered)->toBe(fakeableWith('minAge', 'maxAge'))
-        ->and($covered)->toHaveCount(11);
+        ->and($covered)->toHaveCount(13);
 });
 
 /*
@@ -1644,9 +1646,9 @@ it('refuses an age window that leaves the bound with InvalidArgumentException be
     }
 
     expect($population)->toBe(array_column(unfillableAgeWindows(), 0))
-        ->and($refused)->toHaveCount(33)
+        ->and($refused)->toHaveCount(39)
         ->and($refused)->toBe(array_fill_keys(array_keys($refused), [1, [], false]))
-        ->and($clipped)->toHaveCount(22)
+        ->and($clipped)->toHaveCount(26)
         ->and($clipped)->toBe(array_fill_keys(array_keys($clipped), []));
 });
 

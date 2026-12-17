@@ -18,8 +18,14 @@ use Stdnum\Support\Mod97Complement;
 /** @internal Complete ordinary dates only; IBZ I.T.000 (15.05.2016). */
 final class RrnFaker
 {
-    public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now): Rrn
-    {
+    public static function build(
+        ?DateTimeImmutable $birthDate,
+        ?string $sex,
+        ?int $seed,
+        ?DateTimeImmutable $now,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): Rrn {
         $now = Fake::today($now);
         if ($sex !== null && $sex !== 'male' && $sex !== 'female') {
             throw new InvalidArgumentException('RRN Faker sex must be male or female.');
@@ -36,6 +42,10 @@ final class RrnFaker
             throw new InvalidArgumentException('RRN Faker requires a nonfuture complete date in 1900-2099.');
         }
 
+        // Only the 20xx control convention yields a definitive birth century.
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates(new DateTimeImmutable('2000-01-01 UTC'), $last, $now, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $birthDate ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
