@@ -16,6 +16,22 @@ use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Registry\Registry;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 
+it('reads civil fields on a pre-existing scalar while persisting only that scalar', function (): void {
+    IdentifierTypeRegistry::registerAll();
+    $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    try {
+        $raw = '440524200002290424'; // Synthetic leap day from TemporalFieldsTest.
+        $id = $connection->convertToPHPValue($raw, 'stdnum_cn_ric');
+        expect($id)->toBeInstanceOf(\Stdnum\CN\Ric::class)
+            ->and(\Stdnum\Semantic\CivilAge::years($id, new DateTimeImmutable('2023-02-28')))->toBe(22)
+            ->and($id->getSex())->toBe(\Stdnum\Semantic\EncodedSex::Female)
+            ->and($connection->convertToDatabaseValue($id, 'stdnum_cn_ric'))->toBe($raw)
+            ->and($connection->convertToPHPValue(null, 'stdnum_cn_ric'))->toBeNull();
+    } finally {
+        $connection->close();
+    }
+});
+
 it('stores and hydrates scheme-specific examples and preserves null', function (): void {
     IdentifierTypeRegistry::registerAll();
     $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);

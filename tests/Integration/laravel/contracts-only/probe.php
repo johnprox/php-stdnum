@@ -11,6 +11,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Stdnum\Laravel\Resources\IdentifierResourceException;
 use Stdnum\Laravel\Rules\IdentifierRule;
 use Stdnum\RO\Cnp\Laravel\CnpRule;
+use Stdnum\Semantic\PersonalRequirements;
 
 require $argv[1];
 
@@ -23,7 +24,13 @@ $dedicated = new CnpRule();
 $oversized = str_repeat('x', 129);
 $sizeMessage = 'The value in :attribute is too long to check.';
 
+$policy = new PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+$age = IdentifierRule::for('pl.pesel', requirements: $policy);
+$optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $policy);
+
 foreach ([
+    [$age, '00222901536', 'The identifier does not meet the requirement.'],
+    [$optional, '131052-900W', 'The identifier does not provide enough information to check the requirement.'],
     [$generic, 'x', 'The :attribute has an invalid format.'],
     [$generic, $oversized, $sizeMessage],
     [$dedicated, 'x', 'The :attribute is not a valid CNP.'],
