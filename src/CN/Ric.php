@@ -16,6 +16,8 @@ use SensitiveParameterValue;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -23,6 +25,7 @@ use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -32,7 +35,7 @@ use Stringable;
 
 /** Mainland Chinese citizen identification number in the historical and current spellings (docs/reference/cn.md#cn-ric-provenance). */
 #[NumberType(iso: Iso::CN, kind: Kind::Person, name: 'Chinese Resident Identity Card number', localName: '公民身份号码', abbreviation: 'RIC', additionalKinds: [Kind::Tax], id: 'cn.ric')]
-final readonly class Ric implements Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -137,6 +140,36 @@ final readonly class Ric implements Fakeable, TemporalDetectable, SensitiveIdent
         }
 
         return $value;
+    }
+
+    public function getAddressCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    /** YYMMDD for the historical form, YYYYMMDD for GB 11643-1999. */
+    public function getDateCode(): string
+    {
+        $value = $this->value();
+
+        return substr($value, 6, strlen($value) === 18 ? 8 : 6);
+    }
+
+    public function getBirthDate(): ?DateTimeImmutable
+    {
+        $code = $this->getDateCode();
+
+        return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
+    }
+
+    public function getSex(): ?EncodedSex
+    {
+        $value = $this->value();
+        if (strlen($value) === 15) {
+            return null;
+        }
+
+        return (int) $value[16] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function compact(): string

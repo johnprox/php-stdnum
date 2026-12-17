@@ -144,6 +144,8 @@ implementation is bundled.
 
 `mx.curp` · `Stdnum\MX\Curp`
 
+**Encoded fields.** `getDateCode(): string` preserves YYMMDD. `usesPre2000Band(): bool` reads the numeric differentiator. Letters indicate 2000 or later. Neither band fixes a century, so age is unavailable. `getBirthplaceCode(): string` preserves both letters including DF and NE. The [2018 Instructivo, Tercero](https://sidof.segob.gob.mx/notas/docFuente/5526717) names “Clave Única de Registro de Población” and specifies “Sexo: H para hombre y M para mujer” and “Lugar de nacimiento codificado en dos posiciones”. `getSexCode(): string` also preserves X. `getSex(): ?EncodedSex` returns Male for H, Female for M and null for X. Use the original code when X matters. See the later evidence for position 11 below.
+
 The default reference day for the future-date check is today in UTC. An explicit `now` supplies its own calendar day.
 
 RENAPO CURP with historical century discriminators, civil-date and birthplace checks; the final digit is opaque.

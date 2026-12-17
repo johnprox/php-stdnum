@@ -23,6 +23,8 @@
 
 `cn.ric` · `Stdnum\CN\Ric`
 
+**Encoded fields.** `getAddressCode(): string` preserves the six registration digits. Their historical definition varies. They establish neither current residence nor an allocated district. `getDateCode(): string` returns YYMMDD for 15 digits and YYYYMMDD for 18 positions. Only the latter supplies `getBirthDate(): ?DateTimeImmutable` at UTC midnight and `getSex(): ?EncodedSex`. Both return null on the earlier spelling. [GB 11643-1999 §§5.1–5.1.3][source-1] names “公民身份号码”, defines “八位数字出生日期码” and specifies “顺序码的奇数分配给男性，偶数分配给女性” (odd sequence male, even female). This SOURCED assignment convention applies to the three-digit sequence, independent of the control.
+
 Both the current compact 18-position citizen number and its historical 15-digit representation preserve the original generation.
 
 **PARTIAL.** `cn.ric` (`CN\Ric`) covers the citizen identification number associated with the mainland Resident Identity Card and the earlier fifteen-digit card number. Person and Tax apply. The public-security authorities administer the number. Article 3 of the Resident Identity Card Law names the field “公民身份号码”. State Taxation Administration announcement 59 of 2018, section II, identifies this same number as the tax identifier for a person who has one. [Resident Identity Card Law](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/201110/t20111001_444437.html), [State Council decision](https://www.ningchengxian.gov.cn/jczwgk/jczwgk_zfbm/jczwgk_gaj/jczwgk_gaj_hjgl/jczwgk_gaj_hjgl_ssqk/202411/t20241104_2450315.html), [tax notice](https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3963416/content.html)

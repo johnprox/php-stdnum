@@ -133,6 +133,8 @@ FIA's worked positives include `04595257`, `04595252`, `10458574`, `10458575` an
 
 `tw.tax_code` · `Stdnum\TW\TaxCode`
 
+**Encoded fields.** `getDateCode(): string` preserves YYMMDD or YYYYMMDD. `getBirthDate(): ?DateTimeImmutable` returns the full date at UTC midnight for ten characters. Seven digits, including all generated examples, give null. The [Ministry’s “Tax Code” § II.3](https://www.mof.gov.tw/eng/download/16968) specifies “the last two numbers of the individuals’ birth year” versus “date of birth (yyyymmdd)”. The code does not confirm the claimant's name or qualification for either route.
+
 A leading 9 and six birth-date digits (YYMMDD), or eight birth-date digits (YYYYMMDD) and two passport-name letters. Canonical letters are uppercase.
 
 **PARTIAL.** The Republic of China Ministry of Finance lists “Tax Code (for individuals who do not acquire UI Number)” and explains that qualifying taxpayers “can produce Tax Codes themselves as their TINs”. This fiscal identifier is available to individuals who have neither a National ID Card Number nor a UI Number. Those two separate identifiers also serve as TINs for their holders. Businesses have a separate BAN. The Tax and Person facets reflect the purpose and holder of the Tax Code. [Ministry of Finance jurisdiction sheet, §§ I–III](https://www.mof.gov.tw/eng/download/16968) · [Ministry publication index, updated 29 April 2026](https://www.mof.gov.tw/eng/singlehtml/264?cntId=81940)

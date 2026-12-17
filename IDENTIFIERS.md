@@ -139,7 +139,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cl.rut` | `Stdnum\CL\Rut` | Chilean taxpayer registration number · Rol Único Tributario · RUT | tax, person, company | Faker |
 | `cn.passport` | `Stdnum\CN\Passport` | Mainland Chinese passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `cn.postal_code` | `Stdnum\CN\PostalCode` | Chinese postal code · 邮政编码 | postal_routing | Faker |
-| `cn.ric` | `Stdnum\CN\Ric` | Chinese Resident Identity Card number · 公民身份号码 · RIC | person, tax | Faker |
+| `cn.ric` | `Stdnum\CN\Ric` | Chinese Resident Identity Card number · 公民身份号码 · RIC | person, tax | Faker, Semantics |
 | `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker |
 | `co.codigo_postal` | `Stdnum\CO\CodigoPostal` | Colombian postal code · Código postal | postal_routing | Faker |
 | `co.nit` | `Stdnum\CO\Nit` | Colombian tax identification number · Número de Identificación Tributaria · NIT | tax, person, company | Faker |
@@ -332,7 +332,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `kr.brn` | `Stdnum\KR\Brn` | Korean business registration number · 사업자등록번호 · BRN | tax, company, person | Faker |
 | `kr.passport` | `Stdnum\KR\Passport` | Korean passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `kr.postal_code` | `Stdnum\KR\PostalCode` | South Korean postal code · 우편번호 | postal_routing | Faker |
-| `kr.rrn` | `Stdnum\KR\Rrn` | Korean resident registration number · 주민등록번호 · RRN | person, tax | — |
+| `kr.rrn` | `Stdnum\KR\Rrn` | Korean resident registration number · 주민등록번호 · RRN | person, tax | Semantics |
 | `kw.postcode` | `Stdnum\KW\Postcode` | Kuwaiti postcode · الرمز البريدي | postal_routing | Faker |
 | `ky.postcode` | `Stdnum\KY\Postcode` | Cayman Islands postcode · Postcode | postal_routing | Faker |
 | `kz.passport` | `Stdnum\KZ\Passport` | Kazakhstan passport number (qualified ordinary lexical representation) · Passport | document, person | Faker |
@@ -388,7 +388,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `mw.postcode` | `Stdnum\MW\Postcode` | Malawian postcode · Postcode | postal_routing | Faker |
 | `mx.clabe` | `Stdnum\MX\Clabe` | Mexican CLABE · Clave Bancaria Estandarizada · CLABE | bank | Faker, Semantics |
 | `mx.codigo_postal` | `Stdnum\MX\CodigoPostal` | Mexican postal code · Código postal | postal_routing | Faker |
-| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker |
+| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker, Semantics |
 | `mx.passport` | `Stdnum\MX\Passport` | Mexican passport number (qualified modern and historical lexical representations) · Passport | document, person | Faker |
 | `mx.rfc` | `Stdnum\MX\Rfc` | Mexican taxpayer identifier (structure only) · Registro Federal de Contribuyentes · RFC | tax, person, company | Faker, Semantics |
 | `my.nric` | `Stdnum\MY\Nric` | Malaysian National Registration Identity Card number · Nombor Kad Pengenalan · NRIC | person, tax | Faker |
@@ -535,7 +535,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `tv.postcode` | `Stdnum\TV\Postcode` | Tuvaluan postcode · Postcode | postal_routing | Faker |
 | `tw.natid` | `Stdnum\TW\Natid` | Taiwan national identification number · 國民身分證統一編號 · National ID | person, tax | Faker |
 | `tw.passport` | `Stdnum\TW\Passport` | Taiwan ordinary passport number (3-series) · Passport | document, person | Faker |
-| `tw.tax_code` | `Stdnum\TW\TaxCode` | Taiwanese individual Tax Code · 稅籍編號 | tax, person | Faker |
+| `tw.tax_code` | `Stdnum\TW\TaxCode` | Taiwanese individual Tax Code · 稅籍編號 | tax, person | Faker, Semantics |
 | `tw.ubn` | `Stdnum\TW\Ubn` | Taiwan unified business number · 營利事業統一編號 · UBN | company, tax | Faker |
 | `tw.ui` | `Stdnum\TW\Ui` | Taiwan UI number for foreign nationals · 外來人口統一證號 · UI No. | person, tax | Faker |
 | `tw.zip_code` | `Stdnum\TW\ZipCode` | Taiwan postal code · 郵遞區號 | postal_routing | Faker |

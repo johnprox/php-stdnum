@@ -15,6 +15,7 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -22,6 +23,7 @@ use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -31,7 +33,7 @@ use Stringable;
 
 /** RENAPO personal registration key (docs/reference/mx.md#mx-curp-provenance). The assigned final digit is opaque. */
 #[NumberType(iso: Iso::MX, kind: Kind::Person, name: 'Mexican population registration code', localName: 'Clave Única de Registro de Población', abbreviation: 'CURP', id: 'mx.curp')]
-final readonly class Curp implements TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Curp implements EncodesSex, TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -130,6 +132,37 @@ final readonly class Curp implements TemporalDetectable, Fakeable, SensitiveIden
         }
 
         return $value;
+    }
+
+    /** YYMMDD. Neither differentiator band supplies an exact century. */
+    public function getDateCode(): string
+    {
+        return substr($this->value(), 4, 6);
+    }
+
+    public function usesPre2000Band(): bool
+    {
+        return ctype_digit($this->value()[16]);
+    }
+
+    public function getBirthplaceCode(): string
+    {
+        return substr($this->value(), 11, 2);
+    }
+
+    public function getSexCode(): string
+    {
+        return $this->value()[10];
+    }
+
+    /** X has no equivalent in the binary comparison. */
+    public function getSex(): ?EncodedSex
+    {
+        return match ($this->getSexCode()) {
+            'H' => EncodedSex::Male,
+            'M' => EncodedSex::Female,
+            default => null,
+        };
     }
 
     public function compact(): string

@@ -152,6 +152,8 @@ Explicit `value()`, `compact()` and Raw presentation disclose the number.
 
 `kr.rrn` · `Stdnum\KR\Rrn`
 
+**Encoded fields.** `getBirthDate(): DateTimeImmutable` returns the complete date at UTC midnight. `getSex(): EncodedSex` reads position seven. Under the [2024 civil-service manual, pp. 191–192](https://edu.gwd.go.kr/egf/bp/common/front/2263/download) the “주민등록번호” pairs are “1800년대 출생자 : 남자 9, 여자 0”, “1900년대 출생자 : 남자 1, 여자 2”, “2000년대 출생자 : 남자 3, 여자 4” (male then female, SOURCED). Both readings survive the suffix change. Neither determines citizenship or verifies passport placeholder data. Generation remains unavailable.
+
 Thirteen digits with a citizen century code and a calendar birth date. New and changed RRNs can have a random suffix.
 
 **Validation only.** No issuer-qualified general test population. Legacy suffix allocation and control coverage remain open.
@@ -160,7 +162,7 @@ Thirteen digits with a citizen century code and a calendar birth date. New and c
 
 - **Width, date and separator.** **SOURCED.** The Resident Registration Act Enforcement Rule, article 2, says “주민등록번호는 생년월일ㆍ성별 등을 표시할 수 있는 13자리의 숫자로 부여한다.” The Gangwon civil-service manual, printed pp. 191–192, gives the order as two digits each for year, month and day, followed by a seven-digit group. Accept compact ASCII digits or one ASCII hyphen after digit six. Preserve leading zeros. [Enforcement Rule, art. 2](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267475), [2024 civil-service manual, pp. 191–192](https://edu.gwd.go.kr/egf/bp/common/front/2263/download).
 
-- **Citizen century codes.** **SOURCED.** The manual's explicit pairs at position seven are 9/0 for births in the 1800s, 1/2 in the 1900s and 3/4 in the 2000s. The following sentence distinguishes the foreigner registration number under the Immigration Act. Validate the corresponding Gregorian date and future birth date policy against the reference civil day. No sex, age, birthday or citizenship getter.
+- **Citizen century codes.** **SOURCED.** The manual's explicit pairs at position seven are 9/0 for births in the 1800s, 1/2 in the 1900s and 3/4 in the 2000s. The following sentence distinguishes the foreigner registration number under the Immigration Act. Validate the corresponding Gregorian date and future birth date policy against the reference civil day.
 
 - **Issuance epochs.** **SOURCED.** The manual dates the switch from the 1968 twelve-digit number to 25 August 1975. The previous six-digit region plus six-digit personal group belongs to the retired register layout and falls outside this 13-digit contract. The same manual dates replacement of the regional suffix to 5 October 2020. A changed number retains the date and sex field while the responsible committee changes the last six digits. An older birth can therefore have a random suffix. [RRN Change Committee](https://rrncc.go.kr/frt/biz/contents/0000000104/getContents.do).
 
