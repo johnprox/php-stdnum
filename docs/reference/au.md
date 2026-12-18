@@ -353,7 +353,7 @@ issuance evidence, not a census or a universal no-false-negative claim.
 | Five nine-digit administrative code refusals | ATO 4.0.3§7.48; current administrative PDF for first four | SOURCED reporting-substitute identity, not payroll exemption policy. |
 | Eight-zero absence sentinel | Explicit project policy; inspected sources name nine-digit codes | UNSOURCED rejection of one congruent string, `au-tfn-eight-zero-sentinel`. |
 | Tax/Person/Company purposes | OECD TFN individual/non-individual scope | SOURCED possible purposes; per-value maximal application UNSOURCED, `au-tfn-holder-possibility`. |
-| ASCII grammar, outer whitespace,128-byte bound,3-3-2, reason order and mask | Explicit project representation/privacy policy | No issuer allocation or historical display claim. |
+| ASCII grammar, outer whitespace, 128-byte bound, 3-3-2, reason order and mask | Explicit project representation/privacy policy | No issuer allocation or historical display claim. |
 | Nine-digit finite one-draw Faker subset | Declared construction over corroborated MOD11 | No allocation, existence, reservation or holder assurance. |
 
 There is no real-person TFN corpus or existence query. The absent real-issued
@@ -361,9 +361,9 @@ number test is an explicit **open issued-example risk for every rejecting struct
 rule**, including the eight-zero policy. Documentation and synthetic congruence
 cannot establish absence of false negatives among all historical/current issued
 TFNs. Complete formation history, exceptional allocations, assignment and holder
-association remain unqualified. Four per-constant residuals are recorded in
-Registry\Provenance and the generated README; no  The existing 43 reality corpora and 29 EU
-VIES files/1,820 values are preserved.
+association remain unqualified. The [provenance register](../../PROVENANCE.md#au-tfn-eight-digit-scope)
+records four limits covering eight-digit numbers, possible holder types, the
+all-zero exception and MOD 11 arithmetic.
 
 The jurisdiction-supplied [OECD Australia TIN sheet](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Australia-TIN.pdf)
 names the exact subject: “The TIN in Australia is referred to as the Tax File

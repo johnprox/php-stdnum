@@ -81,7 +81,7 @@ Generated values are never submitted to an authority.
 
 `VatRealityRouting` partitions all issued national VAT corpora. VIES requires an
 actual registered VAT type, EU jurisdiction and both NationalVatNumber and
-ExistenceVerifiable capabilities. This preserves all 29 EU files / 1,820 values,
+ExistenceVerifiable capabilities. The eligible set contains 29 EU files with 1,813 values,
 including both DK and both LV siblings and Italy. Norway has no implemented live
 provider: CLI output names its file, source, count and UTC observations as
 **offline-only authority evidence**. It contributes to no live-confirmed, invalid,

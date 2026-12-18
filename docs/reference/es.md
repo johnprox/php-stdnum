@@ -296,7 +296,7 @@ round trips prove parser conformance only, not VAT registration.
 
 - [Solicitar el Número de la Seguridad Social][source-4]. Tesorería General de la Seguridad Social (Import@ss), current, accessed 2026-07-23. `ES-TGSS`. «El Número de la Seguridad Social (NUSS) es el número con el que la Seguridad Social te identifica. También se conoce como Número de Afiliación (NAF).»
 
-- **K/L/M NIF with an alphanumeric middle** (`es-klm-nif`, es.vat): recognised offline and reported as `unsupported_identifier_class`. K, L or M, seven characters from 0–9 and A–Z that are not all digits, and a letter (RD 1065/2007 art. 19.2 for K and L, art. 20.2 for M). No check exists for a letter-bearing middle, so the shape alone decides. See §"Declared class: the K/L/M NIF with a letter in the middle".
+- **K/L/M NIF with an alphanumeric middle** (`es-klm-nif`, es.vat): recognised offline and reported as `unsupported_identifier_class`. K, L or M, seven characters from 0–9 and A–Z that are not all digits, and a letter (RD 1065/2007 art. 19.2 for K and L, art. 20.2 for M). No check exists for a letter-bearing middle, so the shape alone decides.
 
 Further source material: [Interior control publication](https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/)
 

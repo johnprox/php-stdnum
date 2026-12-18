@@ -308,7 +308,7 @@ The Royal Decree of 3 April 1984, as consolidated, describes the Belgian Nationa
 
 - **`BE.ENTERPRISE_NUMBER` — Numero d'entreprise / Ondernemingsnummer** (Banque-Carrefour des Entreprises / Kruispuntbank van Ondernemingen (CBE/KBO-BCE), FPS Economy). The authority issues it for: tax, vat, company. ⚠ The quote behind vat, company does not name the identifier. Sources: [OECD (jurisdiction-supplied by Belgium)][source-1], [FPS Finance (SPF Finances / FOD Financien), Belgium][source-3], [European Commission, DG TAXUD - European TIN Portal][source-2].
 
-- **establishment-unit number (vestigingseenheidsnummer)** (`be-establishment-unit`, be.vat): recognised offline and reported as `unsupported_identifier_class`. Ten digits, first digit 2–8 (RSZ DmfA zone 00042), last two the enterprise number's mod-97 complement (KBO cookbook R011.00 §2.6.1: «de test ‘delen door 97’»). 1,113 real numbers pass; the complement is stated by reference, and a leading 9 (the unofficial branch Id) stays `invalid_component`. See §"Declared class: the establishment-unit number".
+- **establishment-unit number (vestigingseenheidsnummer)** (`be-establishment-unit`, be.vat): recognised offline and reported as `unsupported_identifier_class`. Ten digits, first digit 2–8 (RSZ DmfA zone 00042), last two the enterprise number's mod-97 complement (KBO cookbook R011.00 §2.6.1: «de test ‘delen door 97’»). 1,113 real numbers pass; the complement is stated by reference, and a leading 9 (the unofficial branch Id) stays `invalid_component`.
 
 Further source material: [*UID construction rules*, November 2020, p. 2](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf)
 
