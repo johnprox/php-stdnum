@@ -21,7 +21,7 @@ Display validation failures in the reader’s language in plain PHP, Laravel or 
 ### Fixed
 
 - Clarify validation refusals, Resource input errors and Romanian checksum wording. Applications can continue to override the original Symfony phrases. Without a catalogue, literal Form and CNP paths retain the original English text.
-- Use a neutral field label in Laravel validation defaults when a wildcard key could introduce `:input`, including through successive attribute substitutions. Application messages and framework error bags can still disclose submitted data.
+- Laravel validation defaults now use a neutral field label when framework interpolation could expose submitted data. Keep Laravel patched and review custom messages and application logging.
 
 ## [0.2.1] - 2026-12-08
 
