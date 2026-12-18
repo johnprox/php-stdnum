@@ -14,7 +14,7 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\BE\Internal\RrnFaker;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
@@ -86,7 +86,7 @@ use Stringable;
     abbreviation: 'RRN',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Rrn implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Rrn implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 

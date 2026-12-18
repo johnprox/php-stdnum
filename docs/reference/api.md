@@ -77,7 +77,9 @@ Supply at least one comparison. Empty requirements, negative or inverted bounds 
 Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
 
 Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
-A known difference gives `RequirementFailure::Mismatch`. Otherwise any missing, artificial, ambiguous or inapplicable field gives `RequirementFailure::Unavailable`.
+A known difference gives `RequirementFailure::Mismatch`. A missing, artificial or inapplicable field otherwise gives `RequirementFailure::Unavailable`. You may apply the same policy across different types. An unsupported reading stays unavailable and a separate known mismatch still decides the result.
+
+`EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. For Belgian RRN and BIS the comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
 For example, the Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 These results leave structural validity unchanged. They establish neither issuance nor identity or legal eligibility.
 Laravel and Symfony use the requirement's reference day when parsing, including when revalidating an object. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.

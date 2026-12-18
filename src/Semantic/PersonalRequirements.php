@@ -11,6 +11,7 @@ namespace Stdnum\Semantic;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Validator;
 
@@ -52,25 +53,55 @@ final readonly class PersonalRequirements
             if (!$identifier instanceof EncodesBirthDate) {
                 return RequirementFailure::Unavailable;
             }
-            $birth = $identifier->encodedBirthDate();
-            if ($birth === null) {
-                return RequirementFailure::Unavailable;
-            }
-            if ($this->birthDate !== null && date_format($birth, 'Y-m-d') !== date_format($this->birthDate, 'Y-m-d')) {
-                return RequirementFailure::Mismatch;
-            }
-            if ($this->minAge !== null || $this->maxAge !== null) {
-                $age = CivilAge::fromDate($birth, $this->at);
-                if ($age === null) {
-                    return RequirementFailure::Unavailable;
-                }
-                if (($this->minAge !== null && $age < $this->minAge) || ($this->maxAge !== null && $age > $this->maxAge)) {
-                    return RequirementFailure::Mismatch;
-                }
+            $result = $this->dateResult($identifier);
+            if ($result !== null) {
+                return $result;
             }
         }
 
         return $unavailable ? RequirementFailure::Unavailable : null;
+    }
+
+    private function dateResult(#[\SensitiveParameter] EncodesBirthDate $identifier): ?RequirementFailure
+    {
+        if (!$identifier instanceof EncodesBirthDateCandidates) {
+            $birth = $identifier->encodedBirthDate();
+
+            return $birth === null ? RequirementFailure::Unavailable : $this->compareDate($birth);
+        }
+
+        $candidates = $identifier->birthDateCandidates();
+        if ($candidates === []) {
+            return RequirementFailure::Unavailable;
+        }
+
+        $first = $this->compareDate($candidates[0]);
+        foreach (array_slice($candidates, 1) as $candidate) {
+            if ($this->compareDate($candidate) !== $first) {
+                return RequirementFailure::Unavailable;
+            }
+        }
+
+        return $first;
+    }
+
+    private function compareDate(#[\SensitiveParameter] DateTimeImmutable $birth): ?RequirementFailure
+    {
+        if ($this->birthDate !== null && date_format($birth, 'Y-m-d') !== date_format($this->birthDate, 'Y-m-d')) {
+            return RequirementFailure::Mismatch;
+        }
+        if ($this->minAge === null && $this->maxAge === null) {
+            return null;
+        }
+        $age = CivilAge::fromDate($birth, $this->at);
+        if ($age === null) {
+            return RequirementFailure::Unavailable;
+        }
+        if (($this->minAge !== null && $age < $this->minAge) || ($this->maxAge !== null && $age > $this->maxAge)) {
+            return RequirementFailure::Mismatch;
+        }
+
+        return null;
     }
 
     /** @return array{} */

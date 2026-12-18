@@ -15,7 +15,7 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\BE\Internal\BisFaker;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
@@ -131,7 +131,7 @@ use Stringable;
     localName: 'BIS-nummer / Numéro BIS',
     abbreviation: 'BIS',
 )]
-final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -365,12 +365,24 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
     /** Only the complete 20xx birth-date branch. */
     public function encodedBirthDate(): ?DateTimeImmutable
     {
+        $dates = $this->birthDateCandidates();
+
+        return count($dates) === 1 ? $dates[0] : null;
+    }
+
+    public function birthDateCandidates(): array
+    {
         $field = (int) substr($this->value, 2, 2);
-        if ($field >= 61 || $field % 20 === 0 || BelgianNationalNumber::resolveCentury($this->value) !== 2000) {
-            return null;
+        if ($field >= 61 || $field % 20 === 0) {
+            return [];
         }
 
-        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate(2000 + (int) substr($this->value, 0, 2), $field % 20, (int) substr($this->value, 4, 2));
+        $date = sprintf('%s%02d%s', substr($this->value, 0, 2), $field % 20, substr($this->value, 4, 2));
+        if (BelgianNationalNumber::resolveCentury($this->value) === 2000) {
+            return [new DateTimeImmutable('20'.$date.' UTC')];
+        }
+
+        return [new DateTimeImmutable('19'.$date.' UTC'), new DateTimeImmutable('18'.$date.' UTC')];
     }
 
     /** Article 5/1 permits either control convention for this separate date. */

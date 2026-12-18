@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Registry;
 
 use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\NationalVatNumber;
@@ -134,6 +135,9 @@ final class InventoryDoc
                 }
                 if (is_a($class, EncodesBirthDate::class, true)) {
                     $capabilities[] = 'Birth date';
+                }
+                if (is_a($class, EncodesBirthDateCandidates::class, true)) {
+                    $capabilities[] = 'Birth date candidates';
                 }
                 $lines[] = sprintf(
                     '| `%s` | `%s` | %s | %s | %s |',

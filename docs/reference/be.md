@@ -20,6 +20,13 @@
 **Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the complete
 20xx birth reading only for the +20 and +40 bands. It withholds ambiguous
 pre-2000 years, unknown month or day, exhaustion tails and creation dates.
+`birthDateCandidates()` lists complete readings newest first, with both 19xx
+and 18xx for the older control convention. The +20 and +40 bands carry
+birth fields. An incomplete field or a +60 creation date gives an empty list.
+The [KSZ manual, pp. 8 and 16–17](https://www.ksz-bcss.fgov.be/sites/default/files/assets/diensten_en_support/cbss_manual_nl.pdf)
+describes the shared numbering structure and century conventions.
+A [comparison](api.md#comparing-personal-fields) can decide a requirement
+when the complete readings agree on its outcome.
 `birthYearSuffix(): ?string` returns YY except on the creation branch or
 where a zero year and unknown month may signal an unknown year.
 `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
@@ -168,7 +175,10 @@ control yields one 20xx date. The earlier series yields both 19xx and
 returns only a unique reading. Even a synthetic 19xx input loses its century.
 `birthYearSuffix(): ?string` returns YY, withholding a zero year with
 zero month because the year can be unknown. Never read an overflow digit
-as a day. `encodedSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
+as a day. The [original decree, pp. 5252–53](https://www.ejustice.just.fgov.be/mopdf/1984/04/21_1.pdf)
+uses a zero month for an unknown day or month, with an exhaustion
+increment in the last position. It does not identify a known month with
+day 01 as an incomplete date. `encodedSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
 
 [TI000, pp. 1, 3–4](https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf)
 identifies the Rijksregisternummer and states “Voor de dossiers 18xx en 19xx

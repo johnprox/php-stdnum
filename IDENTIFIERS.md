@@ -84,12 +84,12 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `bb.tin` | `Stdnum\BB\Tin` | Barbadian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker |
 | `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker, Semantics |
 | `bd.postcode` | `Stdnum\BD\Postcode` | Bangladeshi postcode · পোস্ট কোড | postal_routing | Faker |
-| `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker, Semantics, Encoded sex, Birth date |
+| `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker, Semantics, Encoded sex, Birth date, Birth date candidates |
 | `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker, Semantics |
 | `be.ogm_vcs` | `Stdnum\BE\OgmVcs` | OGM/VCS · Gestructureerde mededeling / Communication structuree | bank | Faker, Semantics |
 | `be.passport` | `Stdnum\BE\Passport` | Belgian passport number (qualified representation) · Passport | document, person | Faker |
 | `be.postcode` | `Stdnum\BE\Postcode` | Belgian postcode · Postcode / code postal | postal_routing | Faker |
-| `be.rrn` | `Stdnum\BE\Rrn` | Rijksregisternummer · Rijksregisternummer / Numéro de registre national · RRN | person, tax | Faker, Semantics, Encoded sex, Birth date |
+| `be.rrn` | `Stdnum\BE\Rrn` | Rijksregisternummer · Rijksregisternummer / Numéro de registre national · RRN | person, tax | Faker, Semantics, Encoded sex, Birth date, Birth date candidates |
 | `be.vat` | `Stdnum\BE\Vat` | Belgian VAT · ondernemingsnummer · BTW | vat, company | Faker |
 | `bf.code_postal` | `Stdnum\BF\CodePostal` | Burkinabè postal code · Code postal | postal_routing | Faker |
 | `bg.egn` | `Stdnum\BG\Egn` | ЕГН · единен граждански номер | person, tax | Faker, Semantics, Encoded sex, Birth date |

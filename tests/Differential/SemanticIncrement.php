@@ -10,6 +10,7 @@ namespace Stdnum\Tests\Differential;
 
 use ReflectionMethod;
 use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\SemanticExtractor;
 
@@ -19,7 +20,7 @@ final class SemanticIncrement
     public static function preserved(array $before, array $interfaces, ?array $after, ?array $newInterfaces): bool
     {
         if ($after === null || $newInterfaces === null || array_diff($interfaces, $newInterfaces) !== []
-            || array_diff($newInterfaces, $interfaces, [SemanticExtractor::class, EncodesBirthDate::class, EncodesSex::class]) !== []) {
+            || array_diff($newInterfaces, $interfaces, [SemanticExtractor::class, EncodesBirthDate::class, EncodesBirthDateCandidates::class, EncodesSex::class]) !== []) {
             return false;
         }
         foreach (array_diff_key($after, $before) as $name => $method) {
