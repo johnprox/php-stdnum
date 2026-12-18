@@ -3207,9 +3207,9 @@ This register covers 556 rules that affect acceptance or rejection. For 176 **co
 
 ### lt-asmens-century-7-8
 
-**UNSOURCED.** A leading 7 or 8 read as the 2100s (7 male, 8 female), continuing the century pairs 1/2, 3/4, 5/6
+**UNSOURCED.** Validation extrapolates the 2100s for a leading 7 or 8. Both `encodedBirthDate()` and `encodedSex()` return `null` for these digits.
 
-**Evidence.** The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. python-stdnum (lt/asmens imports ee/ik) reads 7/8 as the 2100s, one lineage. Cost: before 2100 a leading 7/8 code is InvalidDate (a future birth date) instead of InvalidComponent — the reason only; with a reference date after 2100 one with a real date and a correct check digit is accepted.
+**Evidence.** The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. python-stdnum (lt/asmens imports ee/ik) reads 7/8 as the 2100s, one lineage. Before 2100 the extrapolation gives InvalidDate instead of InvalidComponent. An otherwise valid value passes from its extrapolated date onwards, even if the register never assigns that series.
 
 **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/lt.md#lt-asmens-kodas-provenance)
 

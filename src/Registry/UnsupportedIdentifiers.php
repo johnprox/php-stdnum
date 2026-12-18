@@ -706,7 +706,7 @@ final class UnsupportedIdentifiers
                 // `-`) so classify() and AsmensKodas::check() agree on a
                 // `-`-separated input too.
                 'matches' => static fn (#[\SensitiveParameter] string $value): bool => preg_match('/^9\d{10}$/', preg_replace('/\s+/', '', $value) ?? $value) === 1,
-                'reason' => 'The 11-digit foreigner code (leading `9`, positions 2–10 a generated serial, position 11 a control digit) is primary-sourced in structure (Foreigners Register Regulations §34²) but its control-digit **algorithm is not** — no Lithuanian authority states it, and the mod-11 claim is python-stdnum folklore (Wikipedia-cited, and contradicted by LT Wikipedia). Enforcing it would assert an unsourced checksum (docs/development/architecture.md#vat-and-online-verification), so `LT\AsmensKodas` refuses the leading-`9` form. Blocked on sourcing (LST 1185-91 / a MIGRIS spec).',
+                'reason' => 'The Foreigners Register Regulations §34² specify a leading `9`, nine generated digits and a final control digit. The calculation remains unverified. `LT\AsmensKodas` recognises this eleven-digit layout and reports `unsupported_identifier_class`.',
                 'source_reference' => 'docs/reference/lt.md#lt-iltu-coverage-gap',
             ],
             [

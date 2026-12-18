@@ -40,35 +40,23 @@ use Stringable;
  * ({@see \Stdnum\EE\Isikukood}) — python-stdnum's `lt/asmens` likewise imports
  * `calc_check_digit` and `get_birth_date` from `ee/ik`.
  *
- * The first digit must be `1`–`8`: it names the century (`7,8` → 2100s), so every
- * asmens kodas carries a resolvable birth date and corroborates both the checksum and
- * that embedded date. Registrų centras reproduces the first page of
- * RST 1185-91 (p. 10, fig. 6), giving six entries. The OECD sheet also gives
- * 1–6. The 2100s reading of `7`/`8` remains [UNSOURCED:lt-asmens-century-7-8].
- * A leading `0` names no century; a leading `9` is the separately
- * defined **ILTU** foreigner code — a **distinct, real, issued identifier**, not
- * an asmens kodas, whose control-digit rule this library cannot primary-source —
- * so both are rejected as `InvalidComponent` (docs/reference/lt.md#lt-asmens-kodas-provenance). This is a
- * deliberate divergence from python-stdnum, whose `lt/asmens` copies the ILTU form
- * and accepts a `9`-led, checksum-only number.
+ * Registrų centras reproduces the first page of RST 1185-91 (p. 10, fig. 6).
+ * It and the OECD sheet give six entries. Validation extrapolates the
+ * 2100s for `7` and `8` [UNSOURCED:lt-asmens-century-7-8]. The future-date
+ * check applies to all eight digits, but encodedBirthDate() and encodedSex()
+ * return null for the two extrapolated digits.
  *
- * The ILTU code is **not** merely an invalid asmens kodas: it is a declared
- * **coverage gap** — a real identifier we do not yet validate because its control
- * digit is unsourced ({@see \Stdnum\Registry\UnsupportedIdentifiers}, ILTU register scope,
- * out-of-scope ≠ invalid Validation and typed failures) — revisitable if its issuing specification
- * surfaces.
+ * A leading `0` gives InvalidComponent. Eleven digits starting with `9` match
+ * the distinct ILTU foreigner code and give UnsupportedIdentifierClass.
+ * Its control calculation remains unverified.
  *
- * For every accepted form the century is explicit, so the birth date resolves and
- * **the future-date check applies** (the documented birth-date policy): a date after `now` is rejected — a
- * deliberate divergence from python-stdnum, which does not future-check. The
- * asmens kodas **is** the individual tax number, so it registers under both
- * {@see Kind::Person} and {@see Kind::Tax} (docs/reference/lt.md#lt-asmens-kodas-provenance); it is distinct from the
- * Lithuanian VAT ({@see Vat}).
+ * The personal code is also the individual tax number, so it registers under
+ * both {@see Kind::Person} and {@see Kind::Tax}. VAT uses {@see Vat}.
  *
  * Input may carry whitespace (the only separator the source recognises); it is
  * stripped. Pass `now` to override the reference date.
  *
- * Provenance: the leading-digit century/sex table, the date and the two-pass
+ * Provenance: the century/sex table for digits 1–6, the date and the two-pass
  * check digit are [SOURCED] (shared with EE, ee.isikukood); see lt.asmens_kodas.
  *
  * Rules, sources and grades: docs/reference/lt.md#lt-asmens-kodas-provenance
@@ -121,11 +109,7 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
                 throw InvalidAsmensKodasException::unsupportedIdentifierClass($normalized);
             }
 
-            // The first digit jointly encodes century and sex and must be 1..8 (1,2 →
-            // 1800s; 3,4 → 1900s; 5,6 → 2000s; 7,8 → 2100s, unsourced). A
-            // leading 0 names no century; 9 is the separately-defined ILTU foreigner
-            // code (a distinct identifier whose checksum this library does not
-            // primary-source), not an asmens kodas, so it is rejected here (docs/reference/lt.md#lt-asmens-kodas-provenance).
+            // The ILTU check above has already handled a leading 9.
             if ($normalized[0] < '1' || $normalized[0] > '8') {
                 throw InvalidAsmensKodasException::invalidComponent($normalized);
             }
