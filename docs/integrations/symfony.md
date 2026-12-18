@@ -290,7 +290,7 @@ For a policy failure, an injected translator checks the type-specific key and th
 
 ### Cached constraints
 
-Treat validator metadata as sensitive. It can include an expected birth date, sex and a fixed reference day. On every upgrade, rollback or mapping change, isolate caches per release or clear and rebuild them using the **destination** code and configuration. Include compiled PHP exports and serialized pools. Restart long-running workers and verify that a known mismatch fails under the destination policy before serving requests.
+Deploy or roll back the application mappings and library together. Treat validator metadata as sensitive. It can include an expected birth date, sex and a fixed reference day. On every upgrade, rollback or mapping change, isolate caches per release or clear and rebuild them using the **destination** code and configuration. Include compiled PHP exports and serialized pools. Restart long-running workers and verify that a known mismatch fails under the destination policy before serving requests.
 
 On Symfony 6.4 and 7.4, **any compiled `Identifier`** from this version can call `__wakeup()` on rollback. The previous version lacks that method, even for constraints without personal requirements. Ordinary PHP serialization is different. A serialized policy carries an option marker that the older validator rejects. A plain constraint can still load.
 

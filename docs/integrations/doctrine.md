@@ -9,7 +9,7 @@ Use a named DBAL type for each identifier column. A successful write stores cano
 Install the library and a compatible DBAL version in the application. For an ORM entity, also install a compatible Doctrine ORM 3.
 
 ```sh
-composer require php-stdnum/php-stdnum 'doctrine/dbal:^3.10 || ^4.5'
+composer require "php-stdnum/php-stdnum:^0.4.0" 'doctrine/dbal:^3.10 || ^4.5'
 ```
 
 Register the types once at bootstrap.

@@ -14,6 +14,8 @@ During the 0.x series, only the latest release receives security fixes. Laravel 
 
 String conversion, JSON, native serialization, editable fields and ORM converters can disclose the full identifier, including payment card and passport numbers. Select a masked representation explicitly when the recipient needs only a partial value. Application storage controls must protect both the database and serialized objects.
 
+Treat decoded fields and expected values in personal requirements as sensitive. Avoid logging policies, cached constraints or complete violations. A Symfony violation can retain its constraint even when its message discloses no personal details. [Cache isolation and deployment](docs/integrations/symfony.md#cached-constraints)
+
 Package-generated validation messages omit the submitted value. Input-bearing parameters use SensitiveParameter, and the per-type exception property retains its documented redacted or bounded form. Framework-owned requests, form error data, traces, logs and scalar queries have their own disclosure behavior. Applications decide who can access identifiers, how to protect transfer and storage, and when to delete them. The generic converter provides no PCI storage assurance. The Indian VID checker is transient. [Serialization and persistence](docs/guide/serialization.md)
 
 ## Data in this repository

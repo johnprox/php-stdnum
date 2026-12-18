@@ -56,7 +56,14 @@ The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtrac
 
 `Stdnum\Contract\EncodesBirthDate::encodedBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
 `Stdnum\Contract\EncodesSex::encodedSex(): ?Stdnum\Semantic\EncodedSex` reads a supported binary field (`Male` or `Female`).
-Check the individual scheme for branch limits. Existing Polish, Italian and Romanian methods retain their original enums.
+These 30 selectors implement at least one of the two contracts. The table shows which comparisons you can request with a supported reading. A particular value can still lack the field or a definitive interpretation. Consult the [identifier records](README.md) for branch and period limits.
+
+| Personal fields supported by the shared contracts | Selectors |
+| --- | --- |
+| Birth date and encoded sex | `be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `kr.rrn`, `lt.asmens_kodas`, `mx.curp`, `pl.pesel`, `ro.cnp`, `sk.rc` |
+| Birth date only | `hu.adoazonosito`, `lv.personas_kods`, `tw.tax_code` |
+| Encoded sex only | `ar.dni`, `ba.jmbg`, `fr.nir`, `it.codice_fiscale`, `me.jmbg`, `mk.jmbg`, `rs.jmbg`, `se.personnummer`, `se.samordningsnummer`, `si.emso`, `tw.natid`, `tw.ui`, `za.idnr` |
+
 
 `Stdnum\Semantic\CivilAge::years(EncodesBirthDate $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
 It returns null before birth, on an inferred CNP century or when the date is unavailable.

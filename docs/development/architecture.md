@@ -10,6 +10,8 @@ Registered scalar identifiers are immutable value objects. Construction validate
 
 The shared scalar guard checks 128 bytes before normalization. Exceeding it returns `InputRejection::TooLarge`. Structured interfaces define their own bounds. For ordinary scalar types, the character and empty-input checks generally precede length, component, date and checksum checks. Check each identifier's exact order when editing it. [Contract tests](../../tests/Contract)
 
+Use `SemanticExtractor` for explicitly requested, type-specific fields. Prefer a method such as `serialNumber()` to a new getter that an object normalizer could discover automatically. Implement [shared personal capabilities](../reference/api.md#comparing-personal-fields) only for supported interpretations. Missing information must remain distinguishable from a failed comparison. Keep native validation and the civil age reference independent.
+
 ## Portability and shared primitives
 
 The core uses 64-bit PHP, ctype and JSON. Composer autoloads the public functions with repeat-inclusion guards. Required tables live in the installed package. A missing, unreadable or malformed required resource raises `MissingResourceException`, including through a nullable parser.
