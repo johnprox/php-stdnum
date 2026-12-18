@@ -130,6 +130,17 @@ final readonly class Lei implements SemanticExtractor, Detectable, Fakeable, For
         return substr($this->value, 4, 2) === '00' && $control >= 2 && $control <= 98;
     }
 
+    /** Entity-specific positions under the modern layout, without dating issuance. */
+    public function entityCode(): ?string
+    {
+        return $this->usesModernLayout() ? substr($this->value, 6, 12) : null;
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value, 18, 2);
+    }
+
     public function value(): string
     {
         return $this->value;

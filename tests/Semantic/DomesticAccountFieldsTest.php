@@ -61,6 +61,7 @@ it('distinguishes Norwegian reserved series without imposing a settlement contro
             ->and($account->accountSeries())->toBe($series)
             ->and($account->seriesType())->toBe($type)
             ->and($account->individualNumber())->toBe('0625')
+            ->and($account->terminalDigit())->toBe($terminal)
             ->and($account->checkDigit())->toBe($series === '00' ? null : $terminal)
             ->and($account->corroborations())->toBe($series === '00' ? [] : [Corroboration::Checksum]);
     }

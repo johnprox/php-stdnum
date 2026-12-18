@@ -596,7 +596,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker, Semantics |
 | `global.bic` | `Stdnum\Global\Bic` | Business Identifier Code · BIC | bank | Faker |
 | `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | Semantics |
-| `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | — |
+| `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | Semantics |
 | `global.cfi` | `Stdnum\Global\Cfi` | Classification of Financial Instruments · CFI | security | Faker |
 | `global.cusip` | `Stdnum\Global\Cusip` | CUSIP securities identifier · CUSIP | security | Faker, Semantics |
 | `global.doi` | `Stdnum\Global\Doi` | Digital Object Identifier · DOI | object | Faker |
@@ -631,7 +631,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker, Semantics |
 | `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | Semantics |
 | `global.mic` | `Stdnum\Global\Mic` | Market Identifier Code · MIC | security | Faker |
-| `global.orcid` | `Stdnum\Global\Orcid` | Open Researcher and Contributor ID · ORCID | public_identity | Faker |
+| `global.orcid` | `Stdnum\Global\Orcid` | Open Researcher and Contributor ID · ORCID | public_identity | Faker, Semantics |
 | `global.payment_card_pan` | `Stdnum\Global\PaymentCardPan` | Payment card primary account number · PAN | bank | Faker |
 | `global.rf_creditor_reference` | `Stdnum\Global\RfCreditorReference` | RF Creditor Reference · RF | bank | Faker, Semantics |
 | `global.ror` | `Stdnum\Global\Ror` | Research Organization Registry identifier · ROR | public_identity | Faker |

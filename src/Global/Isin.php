@@ -135,6 +135,11 @@ final readonly class Isin implements SemanticExtractor, Detectable, Fakeable, Fo
         return substr($this->value(), 2, 9);
     }
 
+    public function checkDigit(): string
+    {
+        return $this->value()[11];
+    }
+
     public function compact(): string
     {
         return $this->value;

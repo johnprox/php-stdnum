@@ -141,6 +141,11 @@ final readonly class Grid implements SemanticExtractor, Detectable, Fakeable, Fo
         return substr($this->value(), 7, 10);
     }
 
+    public function checkCharacter(): string
+    {
+        return $this->value()[17];
+    }
+
     public function compact(): string
     {
         return $this->value;

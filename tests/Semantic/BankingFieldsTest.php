@@ -33,6 +33,7 @@ it('separates the assignment prefix and NSIN even for international allocation',
     $national = Isin::parse('DE0001234565');
     expect($international->assignmentPrefix())->toBe('XS')
         ->and($international->nsin())->toBe('001234567')
+        ->and($international->checkDigit())->toBe('3')
         ->and($national->assignmentPrefix())->toBe('DE')
         ->and($national->nsin())->toBe('000123456')
         ->and(Isin::check('DE0001234566'))->toBe(GenericInvalidReason::InvalidChecksum);
@@ -40,10 +41,13 @@ it('separates the assignment prefix and NSIN even for international allocation',
 
 it('keeps the SEPA creditor business code separate from the national identifier', function (): void {
     // Bundesbank test creditor. EPC262-08 excludes the business code from MOD97.
-    foreach (['ZZZ', '0XY'] as $business) {
+    foreach (['ZZZ' => null, '0XY' => '0XY'] as $business => $code) {
         $creditor = SepaCreditorIdentifier::parse('de98 '.strtolower($business).' 09999999999');
         expect($creditor->countryCode())->toBe('DE')
-            ->and($creditor->businessCode())->toBe($business)
+            ->and($creditor->checkDigits())->toBe('98')
+            ->and($creditor->businessCode())->toBe($code)
+            ->and($creditor->compact() === 'DE98'.$business.'09999999999')->toBeTrue()
+            ->and(unserialize(serialize($creditor))->businessCode())->toBe($code)
             ->and($creditor->nationalIdentifier())->toBe('09999999999');
     }
 });

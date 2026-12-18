@@ -96,7 +96,9 @@ keep those concepts distinct.
 
 **Domestic fields.** `bankRegisterNumber(): string` returns the four bank digits,
 `accountSeries(): string` the two series digits and `individualNumber(): string`
-the next four digits. Each retains leading zeros. `checkDigit(): ?string`
+the next four digits. Each retains leading zeros. `terminalDigit(): string`
+returns position 11 in the [Bits account number layout][source-1], including
+for settlement accounts with bank-specific processing. `checkDigit(): ?string`
 returns the ordinary final digit, including `'0'`, or null for series `00`.
 [SEB Telepay §8.1][source-2] states “The verification described below does not
 apply to account groups 00”.

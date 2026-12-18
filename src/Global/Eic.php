@@ -113,6 +113,16 @@ final readonly class Eic implements SemanticExtractor, Detectable, SensitiveIden
         return $this->value()[2];
     }
 
+    public function localCode(): string
+    {
+        return substr($this->value(), 3, 12);
+    }
+
+    public function checkCharacter(): string
+    {
+        return $this->value()[15];
+    }
+
     public function compact(): string
     {
         return $this->value();

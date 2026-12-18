@@ -211,6 +211,17 @@ final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formatt
         };
     }
 
+    /** Program size in bytes for native witness addresses. */
+    public function witnessProgramLength(): ?int
+    {
+        if ($this->witnessVersion() === null) {
+            return null;
+        }
+
+        // Exclude bc1/tb1, the version and six checksum symbols. Discard validated padding.
+        return intdiv((strlen($this->value()) - 10) * 5, 8);
+    }
+
     public function format(#[\SensitiveParameter] BitcoinFormat $format = BitcoinFormat::Raw): string
     {
         return match ($format) {

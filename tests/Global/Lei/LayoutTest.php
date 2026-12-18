@@ -14,6 +14,8 @@ it('separates the LEI prefix and modern layout from original issuance', function
     $lei = Lei::parse(strtolower($code));
     expect($lei->prefix())->toBe($prefix)
         ->and($lei->usesModernLayout())->toBe($modern)
+        ->and($lei->entityCode())->toBe($modern ? substr($code, 6, 12) : null)
+        ->and($lei->checkDigits())->toBe(substr($code, 18, 2))
         ->and(unserialize(serialize($lei))->usesModernLayout())->toBe($modern)
         ->and($lei->value())->toBe($code);
 })->with([

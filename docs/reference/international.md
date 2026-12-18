@@ -262,6 +262,8 @@ for the acquired official CDN texts.
 
 Two to seven decimal digits, two decimal digits, and one weighted modulo-ten digit. The canonical spelling includes two hyphens.
 
+**Encoded fields.** Following the [CAS check-digit guide](https://www.cas.org/training/documentation/chemical-substances/checkdig), `sequenceNumber(): string` joins the first two groups without hyphens, retaining leading zeros. `checkDigit(): string` returns the last group. The sequence alone carries no information about the substance.
+
 **Validation only.** The local parser cannot verify allocation. A CAS-authorised testing series for generation remains unqualified.
 
 **PASS for local syntax and check digit, validator only.** CAS, a division of the American Chemical Society, identifies the field as a “unique and unambiguous identifier for a specific substance”. CAS assigns numbers sequentially when substances enter the CAS REGISTRY® database. Chemical composition, substance names and commercial rights cannot be recovered from the digits. The Registry uses the global Object facet. [CAS REGISTRY and assignment FAQ](https://www.cas.org/cas-data/cas-registry)
@@ -300,7 +302,7 @@ The US federal transition to SAM UEI on 4 April 2022 changed the identifier of r
 
 `global.eic` · `Stdnum\Global\Eic`
 
-**Encoded fields.** `issuingOfficeCode(): string` and `objectTypeCode(): string` read the first two positions and the following character. The [ENTSO-E reference manual 5.5 §5.3][source-1] specifies “The 2-characters identifying the LIO” and “One character identifying the object type that the EIC code represents.” The remainder depends on local rules. A code does not establish a registered energy market participant.
+**Encoded fields.** `issuingOfficeCode(): string` and `objectTypeCode(): string` read the first two positions and the following character. The [ENTSO-E reference manual 5.5 §5.3][source-1] specifies “The 2-characters identifying the LIO” and “One character identifying the object type that the EIC code represents.” `localCode(): string` preserves the twelve characters allocated by the local issuing office in positions 4–15, including any minus signs. `checkCharacter(): string` returns the final character. The local allocation rules vary. A code does not establish a registered energy market participant.
 
 Two office digits, one of seven object types, twelve local characters and an alphanumeric modulus-37 control.
 
@@ -346,7 +348,7 @@ The historical examples in SGP.02 Annex J and GSMA's test constants provide inde
 
 `global.air_waybill` · `Stdnum\Global\AirWaybill`
 
-**Encoded fields.** `carrierCode(): string` returns the issuing carrier’s three positions. `serialNumber(): string` preserves the eight-digit serial including the control. [IATA Resolution 600a, attachment B §2.1][source-5] specifies “Air Waybill Number” and “The issuing carrier’s three-digit IATA airline code number”. Carrier identity and shipping status require separate checks.
+**Encoded fields.** `carrierCode(): string` returns the issuing carrier’s three positions. `serialNumber(): string` preserves the eight-digit serial including the control. [IATA Resolution 600a, attachment B §2.1][source-5] specifies “Air Waybill Number” and “The issuing carrier’s three-digit IATA airline code number”. `checkDigit(): string` reads the last digit of the serial. [IATA DG AutoCheck](https://dgautocheck.iata.org/help/AirWaybillnumbervalidation.html) states “The 11th is a check digit (unweighted Modulus 7).” Carrier identity and shipping status require separate checks.
 
 `global.air_waybill` identifies the airline-issued air waybill (AWB) under IATA Resolution 600a, including the master document for a consolidation. The global Document facet describes the contract of carriage. Resolution 600a, Attachment B, §2.1 names the field “Air Waybill Number” and requires “The issuing carrier’s three-digit IATA airline code number”. The resolution has indefinite expiry. Its 2026 Canadian handbook reproduction took effect on 1 October 2026. Earlier worldwide handbook editions reproduce the same arithmetic and printed field. [IATA Canadian handbook, edition 49][source-5] · [IATA worldwide handbook, edition 47](https://www.iata.org/contentassets/e9cb5a72b88f4f68a5cfc572a50b60c9/cah801-47-en-final.pdf)
 
@@ -460,7 +462,9 @@ Retain the assigned-block safeguard and validator-only support. GHA §§10.4.3 a
 
 `global.vin` · `Stdnum\Global\Vin`
 
-**Encoded fields.** `wmi(): string`, `vds(): string` and `vis(): string` return the 3, 6 and 8 characters of the world manufacturer identifier, vehicle descriptor and vehicle indicator sections. [ISO 3779:2009 §§4.2–4.4][source-9] states “The WMI shall be the first section of the VIN”. Low-volume identification can also require VIS characters. No maker, model year or assembly plant is inferred.
+**Encoded fields.** `wmi(): string`, `vds(): string` and `vis(): string` return the 3, 6 and 8 characters of the world manufacturer identifier, vehicle descriptor and vehicle indicator sections. [ISO 3779:2009 §§4.2–4.4][source-9] states “The WMI shall be the first section of the VIN”. A three-character WMI can be shared by low-volume manufacturers.
+
+Under the [Irish NSAI allocation scheme](https://www.nsai.ie/certification/automotive/transport-schemes/world-manufacturer-identifier/), a third character of `9` accompanies an extension at VIN positions 12–14 for manufacturers producing fewer than 500 vehicles per year. [ISO 3779 §4.4][source-9] places those positions in the VIS. `extendedWmi(): ?string` returns the WMI followed by those three characters when position 3 is `9`, otherwise `null`. Treat the six characters as a candidate. Allocation rules vary by jurisdiction. The VIN alone cannot establish production volume, an assigned maker, model year or assembly plant under this global profile.
 
 **PARTIAL.** ISO 3779 defines the VIN as a “structured combination of characters assigned to a vehicle by the manufacturer for identification purposes”. ISO 3780 covers the world manufacturer identifier (WMI) within that number. The global Object contract checks the documentary representation for road vehicles. ISO confirmed its 2009 edition in 2024. [ISO 3779:2009](https://www.iso.org/standard/52200.html), [ISO 3779, §§3–4 and Annex A][source-9], [National Standards Authority of Ireland, WMI](https://www.nsai.ie/certification/automotive/transport-schemes/world-manufacturer-identifier/)
 

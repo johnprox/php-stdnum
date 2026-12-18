@@ -120,6 +120,11 @@ final readonly class AirWaybill implements SemanticExtractor, Detectable, Fakeab
         return substr($this->value(), 3, 8);
     }
 
+    public function checkDigit(): string
+    {
+        return $this->value()[10];
+    }
+
     public function compact(): string
     {
         return $this->value();

@@ -111,6 +111,14 @@ final readonly class Vin implements SemanticExtractor, Detectable, SensitiveIden
         return substr($this->value(), 0, 3);
     }
 
+    /** Low-volume candidate under the NSAI layout, without inferring maker or volume. */
+    public function extendedWmi(): ?string
+    {
+        $wmi = $this->wmi();
+
+        return $wmi[2] === '9' ? $wmi.substr($this->vis(), 2, 3) : null;
+    }
+
     /** Vehicle descriptor section. */
     public function vds(): string
     {

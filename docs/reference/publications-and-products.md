@@ -169,7 +169,7 @@ GTIN-12 storage.
 
 `global.grid` · `Stdnum\Global\Grid`
 
-**Encoded fields.** `issuerCode(): string` preserves the five characters after A1. `releaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. Actual assignment or ownership needs separate evidence.
+**Encoded fields.** `issuerCode(): string` preserves the five characters after A1. `releaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. `checkCharacter(): string` returns the “Check Character element” in position 18. Actual assignment or ownership needs separate evidence.
 
 **PARTIAL.** IFPI’s GRid identifies a release, an abstract bundle of digital resources compiled for distribution. The Object facet describes that bundle. Different encodings or commercial products can carry the same release. ISRC identifies a recording, ISWC a musical work, ISAN an audiovisual work and ISNI a public identity. IFPI’s site links the 2007 v2.1 standard and a second document whose cover names Standard v2.2, last reviewed May 2022. Both prescribe the same formation and control. [IFPI registration authority](https://www.ifpi.org/resource/grid/), [v2.1](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Standard_v2_1.pdf), [v2.2 §§4–7, Annexes C/D][source-3].
 
@@ -475,7 +475,7 @@ attributed facts do not relicense GS1's protected standard or third-party data.
 
 `global.sscc` · `Stdnum\Global\Sscc`
 
-**Encoded fields.** `extensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” The varying company prefix and serial reference boundary requires additional information.
+**Encoded fields.** `extensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” `checkDigit(): string` returns the GS1 check digit in position 18. Separating the company prefix and serial reference requires additional information.
 
 Citation of record: GS1 AISBL,
 [General Specifications 26.0.0][source-1],
@@ -1017,6 +1017,12 @@ the conflicting grouped forms are not endorsed as component-aware presentation.
 ## Open Researcher and Contributor ID
 
 `global.orcid` · `Stdnum\Global\Orcid`
+
+**Encoded fields.** `body(): string` returns the first 15 digits, retaining
+leading zeros. `checkCharacter(): string` returns the final digit or `X`.
+[ORCID’s structure guide](https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier)
+states “The last character in the ORCID iD is a checksum.” The body is opaque.
+Neither field establishes registration or the holder’s identity.
 
 | Rule | Source and scope | Grade |
 | --- | --- | --- |

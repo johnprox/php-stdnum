@@ -173,6 +173,12 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         return substr($this->value(), 6, 4);
     }
 
+    /** Supplied final digit in every series, including settlement. */
+    public function terminalDigit(): string
+    {
+        return $this->value()[10];
+    }
+
     /** The ordinary check is inapplicable to the settlement series. */
     public function checkDigit(): ?string
     {

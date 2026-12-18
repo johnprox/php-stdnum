@@ -168,9 +168,17 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return substr($this->value(), 0, 2);
     }
 
-    public function businessCode(): string
+    public function checkDigits(): string
     {
-        return substr($this->value(), 4, 3);
+        return substr($this->value(), 2, 2);
+    }
+
+    /** EPC262-08 §§3–4. ZZZ means unused. The business code lies outside the creditor identity. */
+    public function businessCode(): ?string
+    {
+        $code = substr($this->value(), 4, 3);
+
+        return $code === 'ZZZ' ? null : $code;
     }
 
     /** National component in canonical spelling, including any punctuation. */
