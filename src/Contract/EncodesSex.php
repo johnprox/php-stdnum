@@ -13,5 +13,5 @@ use Stdnum\Semantic\EncodedSex;
 /** The scheme's binary sex indication where the branch supports it. */
 interface EncodesSex extends SemanticExtractor
 {
-    public function getSex(): ?EncodedSex;
+    public function encodedSex(): ?EncodedSex;
 }

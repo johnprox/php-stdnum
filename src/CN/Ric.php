@@ -159,27 +159,27 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
         return $value;
     }
 
-    public function getAddressCode(): string
+    public function addressCode(): string
     {
         return substr($this->value(), 0, 6);
     }
 
     /** YYMMDD for the historical form, YYYYMMDD for GB 11643-1999. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         $value = $this->value();
 
         return substr($value, 6, strlen($value) === 18 ? 8 : 6);
     }
 
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
-        $code = $this->getDateCode();
+        $code = $this->dateCode();
 
         return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
     }
 
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
         $value = $this->value();
         if (strlen($value) === 15) {

@@ -15,10 +15,10 @@ use Stdnum\JP\InvoiceRegistrationNumber;
 it('reads only the fields of the indicated Japanese Corporate Number series', function (string $code, ?string $category, ?string $office, ?string $organization): void {
     $id = CorporateNumber::parse($code);
     foreach ([$id, unserialize(serialize($id))] as $copy) {
-        expect($copy->getBaseNumber())->toBe(substr($code, 1))
-            ->and($copy->getCategory()?->name)->toBe($category)
-            ->and($copy->getRegistryOfficeCode())->toBe($office)
-            ->and($copy->getOrganizationCode())->toBe($organization)
+        expect($copy->baseNumber())->toBe(substr($code, 1))
+            ->and($copy->category()?->name)->toBe($category)
+            ->and($copy->registryOfficeCode())->toBe($office)
+            ->and($copy->organizationCode())->toBe($organization)
             ->and($copy->__debugInfo())->toBe([])
             ->and(json_encode($copy))->toBe('"'.$code.'"');
     }
@@ -40,6 +40,6 @@ it('reads only the fields of the indicated Japanese Corporate Number series', fu
 ]);
 
 it('keeps generation in the seven series and the invoice registration separate', function (): void {
-    expect(CorporateNumber::fake(seed: 42)->getCategory())->toBe(CorporateNumberCategory::OtherOrganization)
-        ->and(method_exists(InvoiceRegistrationNumber::class, 'getCategory'))->toBeFalse();
+    expect(CorporateNumber::fake(seed: 42)->category())->toBe(CorporateNumberCategory::OtherOrganization)
+        ->and(method_exists(InvoiceRegistrationNumber::class, 'category'))->toBeFalse();
 });

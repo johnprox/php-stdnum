@@ -256,12 +256,12 @@ it('keeps derived fields out of scalar output when the host also discovers publi
     $value = Stdnum\CN\Ric::parse('440524200002290424', now: new DateTimeImmutable('2000-02-29'));
     $host = [new Symfony\Component\Serializer\Normalizer\DateTimeNormalizer(), new Symfony\Component\Serializer\Normalizer\ObjectNormalizer()];
     $expanded = (new Serializer($host))->normalize($value);
-    expect($expanded)->toHaveKeys(['birthDate', 'addressCode', 'sex']);
+    expect($expanded)->toBe([]);
 
     $scalar = new Serializer([new IdentifierNormalizer(), ...$host], [new JsonEncoder()]);
     $restored = unserialize(serialize($value));
     expect($scalar->serialize($restored, 'json'))->toBe(json_encode($value->value()))
         ->and($scalar->normalize($restored, context: [IdentifierNormalizer::REPRESENTATION => 'masked']))
         ->toBe($value->format(Stdnum\CN\RicFormat::Masked))
-        ->and($restored->getBirthDate()?->format('Y-m-d'))->toBe('2000-02-29');
+        ->and($restored->encodedBirthDate()?->format('Y-m-d'))->toBe('2000-02-29');
 });

@@ -200,17 +200,17 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticE
         return [Corroboration::Checksum];
     }
 
-    public function getNiePrefix(): ?string
+    public function niePrefix(): ?string
     {
         return ctype_digit($this->value[0]) ? null : $this->value[0];
     }
 
-    public function getRegistrationDigits(): string
+    public function registrationDigits(): string
     {
-        return substr($this->value, $this->getNiePrefix() === null ? 0 : 1, -1);
+        return substr($this->value, $this->niePrefix() === null ? 0 : 1, -1);
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value[8];
     }

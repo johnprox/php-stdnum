@@ -24,7 +24,7 @@ it('clips a single-year choice to independently known civil boundaries', functio
     $at = new DateTimeImmutable('2024-02-29 23:59 -12:00');
     foreach ([0, 1, 42, -1, 1729] as $seed) {
         $value = $class::fake(minAge: 23, maxAge: 23, seed: $seed, now: $at);
-        expect($value->getBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28')
+        expect($value->encodedBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28')
             ->and(CivilAge::years($value, $at))->toBe(23)
             ->and($class::fake(minAge: 23, maxAge: 23, seed: $seed, now: $at)->compact())->toBe($value->compact());
     }
@@ -38,9 +38,9 @@ it('clips a single-year choice to independently known civil boundaries', functio
 
 it('only draws from unambiguous EGN years for age selection', function (): void {
     $at = new DateTimeImmutable('1900-01-01');
-    expect(Egn::fake(maxAge: 0, seed: 42, now: $at)->getBirthDate()->format('Y-m-d'))->toBe('1900-01-01')
+    expect(Egn::fake(maxAge: 0, seed: 42, now: $at)->encodedBirthDate()->format('Y-m-d'))->toBe('1900-01-01')
         ->and(fn () => Egn::fake(minAge: 1, now: $at))->toThrow(InvalidArgumentException::class)
-        ->and(Egn::fake(birthDate: $at->modify('-1 day'), seed: 42, now: $at)->getBirthDate())->toBeNull();
+        ->and(Egn::fake(birthDate: $at->modify('-1 day'), seed: 42, now: $at)->encodedBirthDate())->toBeNull();
 });
 
 it('includes the first civil day in new age draws regardless of the process timezone', function (string $class): void {
@@ -50,7 +50,7 @@ it('includes the first civil day in new age draws regardless of the process time
     try {
         date_default_timezone_set('Pacific/Kiritimati');
         $value = $class::fake(seed: -1831565813, now: $at, minAge: 23, maxAge: 23);
-        expect($value->getBirthDate()->format('c'))->toBe('2000-03-01T00:00:00+00:00');
+        expect($value->encodedBirthDate()->format('c'))->toBe('2000-03-01T00:00:00+00:00');
     } finally {
         date_default_timezone_set($zone);
     }
@@ -83,22 +83,22 @@ it('intersects Belgian age draws with complete unambiguous years and preserves e
     $first = new DateTimeImmutable('2000-01-01 00:01 +14:00');
     $floorSeed = -1831565813; // First mulberry32 draw is zero.
     $value = $class::fake(sex: 'female', seed: $floorSeed, now: $day, minAge: 24);
-    expect($value->getBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
-        ->and($value->getSex())->toBe(Stdnum\Semantic\EncodedSex::Female)
+    expect($value->encodedBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
+        ->and($value->encodedSex())->toBe(Stdnum\Semantic\EncodedSex::Female)
         ->and(CivilAge::years($value, $day))->toBe(24)
-        ->and($class::fake(seed: 42, now: $first, maxAge: 0)->getBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
+        ->and($class::fake(seed: 42, now: $first, maxAge: 0)->encodedBirthDate()->format('Y-m-d'))->toBe('2000-01-01')
         ->and(fn () => $class::fake(minAge: 25, now: $day))->toThrow(InvalidArgumentException::class)
         ->and(fn () => $class::fake(maxAge: 0, now: $historical))->toThrow(InvalidArgumentException::class)
         ->and(fn () => $class::fake(birthDate: $first, now: $day, minAge: 2, maxAge: 1))->toThrow(InvalidArgumentException::class);
 
     $legacy = $class::fake(birthDate: $historical, seed: 42, now: $day, maxAge: 0);
-    expect($legacy->getBirthDate())->toBeNull()
+    expect($legacy->encodedBirthDate())->toBeNull()
         ->and($legacy->compact())->toBe($class::fake(birthDate: $historical, seed: 42, now: $day)->compact());
     foreach ([0, 1, 42, 1729] as $seed) {
         $draw = $class::fake(sex: 'male', seed: $seed, now: $day, minAge: 23, maxAge: 23);
-        expect($draw->getSex())->toBe(Stdnum\Semantic\EncodedSex::Male)
+        expect($draw->encodedSex())->toBe(Stdnum\Semantic\EncodedSex::Male)
             ->and(CivilAge::years(unserialize(serialize($draw)), $day))->toBe(23)
-            ->and($draw->getBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28');
+            ->and($draw->encodedBirthDate()->format('Y-m-d'))->toBeGreaterThanOrEqual('2000-03-01')->toBeLessThanOrEqual('2001-02-28');
     }
 })->with([Stdnum\BE\Bis::class, Stdnum\BE\Rrn::class]);
 
@@ -110,7 +110,7 @@ it('preserves the sex and counter draws after selecting the single eligible Belg
     $day = new DateTimeImmutable('2000-01-01');
     foreach ([[42, $male, EncodedSex::Male], [8, $female, EncodedSex::Female]] as [$seed, $expected, $sex]) {
         $draw = $class::fake(seed: $seed, now: $day, maxAge: 0);
-        expect($draw->getSex())->toBe($sex)
+        expect($draw->encodedSex())->toBe($sex)
             ->and($draw->compact())->toBe($expected);
     }
 })->with([

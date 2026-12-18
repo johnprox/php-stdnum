@@ -161,13 +161,13 @@ final readonly class Meid implements BranchCorroborated, Detectable, SensitiveId
     }
 
     /** Eight uppercase hexadecimal positions, including the regional allocation code. */
-    public function getManufacturerCode(): string
+    public function manufacturerCode(): string
     {
         return substr($this->value(), 0, 8);
     }
 
     /** Six uppercase hexadecimal positions within the manufacturer code. */
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 8);
     }

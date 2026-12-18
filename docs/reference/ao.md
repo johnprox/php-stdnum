@@ -13,9 +13,9 @@
 `ao.bi` · `Stdnum\AO\Bi`
 
 **BI components.** In the fourteen-character layout of [article 9][source-1],
-`getSequenceNumber(): string` returns positions 1–9, preserving all zeros.
-`getVersionCode(): string` returns positions 12–13 as supplied, including
-accepted alphanumeric forms. `getCheckDigit(): string` returns the last
+`sequenceNumber(): string` returns positions 1–9, preserving all zeros.
+`versionCode(): string` returns positions 12–13 as supplied, including
+accepted alphanumeric forms. `checkDigit(): string` returns the last
 digit without verifying it. The law leaves the middle pair at 10–11
 unexplained. No province, version allocation or date of issue follows.
 

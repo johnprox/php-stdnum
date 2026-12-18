@@ -17,10 +17,10 @@ use Stdnum\Semantic\EncodedSex;
 it('retains the RRN century ambiguity and incomplete dates', function (string $code, array $dates, ?string $year, EncodedSex $sex): void {
     $id = Rrn::parse($code, new DateTimeImmutable('2026-06-15'));
     foreach ([$id, unserialize(serialize($id))] as $copy) {
-        expect(array_map(fn ($d) => $d->format('Y-m-d'), $copy->getBirthDateCandidates()))->toBe($dates)
-            ->and($copy->getBirthDate()?->format('Y-m-d'))->toBe(count($dates) === 1 ? $dates[0] : null)
-            ->and($copy->getBirthYearSuffix())->toBe($year)
-            ->and($copy->getSex())->toBe($sex);
+        expect(array_map(fn ($d) => $d->format('Y-m-d'), $copy->birthDateCandidates()))->toBe($dates)
+            ->and($copy->encodedBirthDate()?->format('Y-m-d'))->toBe(count($dates) === 1 ? $dates[0] : null)
+            ->and($copy->birthYearSuffix())->toBe($year)
+            ->and($copy->encodedSex())->toBe($sex);
     }
 })->with([
     ['00100911307', ['2000-10-09'], '00', EncodedSex::Male],
@@ -35,10 +35,10 @@ it('retains the RRN century ambiguity and incomplete dates', function (string $c
 it('separates birth, incomplete, sex-unknown and creation-date BIS readings', function (string $code, ?string $date, ?string $year, ?EncodedSex $sex, ?string $created): void {
     $id = Bis::parse($code, new DateTimeImmutable('2026-06-15'));
     foreach ([$id, unserialize(serialize($id))] as $copy) {
-        expect($copy->getBirthDate()?->format('Y-m-d'))->toBe($date)
-            ->and($copy->getBirthYearSuffix())->toBe($year)
-            ->and($copy->getSex())->toBe($sex)
-            ->and($copy->getCreationDate()?->format('Y-m-d'))->toBe($created)
+        expect($copy->encodedBirthDate()?->format('Y-m-d'))->toBe($date)
+            ->and($copy->birthYearSuffix())->toBe($year)
+            ->and($copy->encodedSex())->toBe($sex)
+            ->and($copy->creationDate()?->format('Y-m-d'))->toBe($created)
             ->and(json_encode($copy))->toBe('"'.$code.'"');
     }
 })->with([
@@ -62,7 +62,7 @@ it('returns every RRN calendar candidate at UTC midnight in a non-UTC process', 
     try {
         date_default_timezone_set('Pacific/Kiritimati');
         foreach (['00100911307', '84022911814'] as $code) {
-            foreach (Rrn::parse($code)->getBirthDateCandidates() as $date) {
+            foreach (Rrn::parse($code)->birthDateCandidates() as $date) {
                 expect($date->format('H:i:s e'))->toBe('00:00:00 UTC');
             }
         }
@@ -73,8 +73,8 @@ it('returns every RRN calendar candidate at UTC midnight in a non-UTC process', 
 
 it('reads back the complete modern dates supported by both Belgian generators', function (string $class): void {
     $id = $class::fake(birthDate: new DateTimeImmutable('2000-02-29'), sex: 'female', seed: 1);
-    expect($id->getSex())->toBe(EncodedSex::Female)
-        ->and($id->getBirthDate()->format('Y-m-d H:i:s e'))->toBe('2000-02-29 00:00:00 UTC');
+    expect($id->encodedSex())->toBe(EncodedSex::Female)
+        ->and($id->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe('2000-02-29 00:00:00 UTC');
 })->with([Rrn::class, Bis::class]);
 
 it('keeps the first January day distinct from the January lower bound of an incomplete year', function (string $class, string $complete, string $partial): void {
@@ -87,7 +87,7 @@ it('keeps the first January day distinct from the January lower bound of an inco
     }
     expect($class::parse($complete, $day)->corroborations())->toBe([Corroboration::Checksum, Corroboration::EmbeddedDate])
         ->and($class::parse($partial, $day)->corroborations())->toBe([Corroboration::Checksum])
-        ->and($class::parse($partial, $day)->getBirthDate())->toBeNull();
+        ->and($class::parse($partial, $day)->encodedBirthDate())->toBeNull();
 })->with([
     [Rrn::class, '24010111705', '24000011728'],
     [Bis::class, '24410111791', '24400011717'],
@@ -103,10 +103,10 @@ it('distinguishes December BIS birth and creation fields at the top of each offs
 
     $birth = Bis::parse('24323111404', $day);
     $created = Bis::parse('24723111391', $day);
-    expect($birth->getBirthDate()?->format('Y-m-d'))->toBe('2024-12-31')
-        ->and($birth->getSex())->toBeNull()
-        ->and($birth->getCreationDate())->toBeNull()
-        ->and($created->getCreationDate()?->format('Y-m-d'))->toBe('2024-12-31')
-        ->and($created->getSex())->toBeNull()
-        ->and($created->getBirthDate())->toBeNull();
+    expect($birth->encodedBirthDate()?->format('Y-m-d'))->toBe('2024-12-31')
+        ->and($birth->encodedSex())->toBeNull()
+        ->and($birth->creationDate())->toBeNull()
+        ->and($created->creationDate()?->format('Y-m-d'))->toBe('2024-12-31')
+        ->and($created->encodedSex())->toBeNull()
+        ->and($created->encodedBirthDate())->toBeNull();
 });

@@ -51,9 +51,9 @@ it('discloses the nine-digit civil number for each qualified register presentati
 it('reads the Costa Rican civil register, volume and entry after field normalization', function (string $input, string $register): void {
     // TSE civil field 1/4/4. The 1984 diagram adds an outer 0 and verifier positions.
     $number = Cpf::parse($input);
-    expect($number->getRegisterCode())->toBe($register)
-        ->and($number->getVolumeNumber())->toBe('0012')
-        ->and($number->getEntryNumber())->toBe('0034')
+    expect($number->registerCode())->toBe($register)
+        ->and($number->volumeNumber())->toBe('0012')
+        ->and($number->entryNumber())->toBe('0034')
         ->and($number->__serialize())->toBe(['value' => $register.'00120034']);
 })->with([
     ['100120034', '1'],
@@ -65,6 +65,6 @@ it('reads the Costa Rican civil register, volume and entry after field normaliza
 ]);
 
 it('keeps the Costa Rican physical-person register separate from the institutional marker', function (): void {
-    expect(Cpf::fake(seed: 42)->getRegisterCode())->toBe('1')
+    expect(Cpf::fake(seed: 42)->registerCode())->toBe('1')
         ->and(Cpf::check('0000120034'))->toBe(GenericInvalidReason::InvalidFormat);
 });

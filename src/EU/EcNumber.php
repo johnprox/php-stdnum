@@ -131,7 +131,7 @@ final readonly class EcNumber implements SemanticExtractor, Detectable, Fakeable
         return $this->value;
     }
 
-    public function getSeries(): EcNumberSeries
+    public function series(): EcNumberSeries
     {
         return match ($this->value[0]) {
             '4' => EcNumberSeries::Elincs,
@@ -141,7 +141,7 @@ final readonly class EcNumber implements SemanticExtractor, Detectable, Fakeable
     }
 
     /** As printed, including the historical ELINCS exception. */
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value[8];
     }

@@ -109,17 +109,17 @@ final readonly class Nuit implements SemanticExtractor, Detectable, Fakeable, Se
         return $value;
     }
 
-    public function getEntityTypeCode(): string
+    public function entityTypeCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 1, 7);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[8];
     }

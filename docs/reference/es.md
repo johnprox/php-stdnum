@@ -18,16 +18,16 @@
 
 `es.cups` · `Stdnum\ES\Cups`
 
-**Supply-point fields.** `getDistributorCode(): string` reads the four digits
-at assignment. `getSupplyPointNumber(): string` returns the twelve point digits
-within that namespace. `getControlLetters(): string` gives the next two letters
-as supplied, folded to uppercase. `getExtension(): ?string` returns both final
+**Supply-point fields.** `distributorCode(): string` reads the four digits
+at assignment. `supplyPointNumber(): string` returns the twelve point digits
+within that namespace. `controlLetters(): string` gives the next two letters
+as supplied, folded to uppercase. `extension(): ?string` returns both final
 characters in canonical case or null for a 20-character code. The grouping
 in [P.O. 10.8 §4.2][source-1] is “LL DDDD CCCC CCCC CCCC EE NT”.
 The [CNMC guide, p. 2](https://www.cnmc.es/sites/default/files/editor_contenidos/Energia/Consumidores/3.1.%20El%20CUPS.pdf)
 covers both electricity and gas.
 
-For example, `Cups::parse('es 0023 0001 2347 0010 mf 9 z')->getExtension()`
+For example, `Cups::parse('es 0023 0001 2347 0010 mf 9 z')->extension()`
 returns `'9Z'`. Neither field access nor the presence of an extension
 determines the sector or the current distributor. Select the electricity
 profile at parse time to check its control letters and permitted extensions.
@@ -64,7 +64,7 @@ The native Faker uses the unextended electricity form. The BOE operating procedu
 
 `es.dni` · `Stdnum\ES\Dni`
 
-**Encoded fields.** [Spain’s tax identification guide, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf) distinguishes the two layouts. `getNiePrefix(): ?string` returns X, Y or Z on the NIE and `null` on the DNI. `getRegistrationDigits(): string` preserves the seven NIE digits or eight DNI digits including leading zeros. `getControlLetter(): string` reads the verified final letter. The numerical substitution used for NIE verification is not part of the registration digits. These fields do not establish nationality or residence.
+**Encoded fields.** [Spain’s tax identification guide, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf) distinguishes the two layouts. `niePrefix(): ?string` returns X, Y or Z on the NIE and `null` on the DNI. `registrationDigits(): string` preserves the seven NIE digits or eight DNI digits including leading zeros. `controlLetter(): string` reads the verified final letter. The numerical substitution used for NIE verification is not part of the registration digits. These fields do not establish nationality or residence.
 
 **Deterministic generation.**
 
@@ -299,7 +299,7 @@ Further source material: [Interior control publication](https://www.interior.gob
 
 `es.referencia_catastral` · `Stdnum\ES\ReferenciaCatastral`
 
-**Encoded fields.** For the DGC exchange type `rc`, `getParcelReference(): string` returns the complete fourteen-character parcel reference, `getPropertyCode(): string` the four digits identifying the property within it (`car`) and `getControlCharacters(): string` the last two characters as supplied in canonical case. Positional hyphens and Ñ survive. This split does not establish urban or rural class, reconstruct a location or verify the controls.
+**Encoded fields.** For the DGC exchange type `rc`, `parcelReference(): string` returns the complete fourteen-character parcel reference, `propertyCode(): string` the four digits identifying the property within it (`car`) and `controlCharacters(): string` the last two characters as supplied in canonical case. Positional hyphens and Ñ survive. This split does not establish urban or rural class, reconstruct a location or verify the controls.
 
 Twenty-character DGC property reference with the four-digit cargo and both control positions.
 
@@ -325,11 +325,11 @@ The DGC describes the reference as “el identificador oficial y obligatorio de 
 
 `es.ccc` · `Stdnum\ES\Ccc`
 
-**Domestic fields.** `getInstitutionCode(): string`, `getOfficeCode(): string`,
-`getCheckDigits(): string` and `getAccountNumber(): string` preserve the 4/4/2/10
+**Domestic fields.** `institutionCode(): string`, `officeCode(): string`,
+`checkDigits(): string` and `accountNumber(): string` preserve the 4/4/2/10
 digits in the order of Cuaderno 34-11, Annex 1 §1.1 below. The final field
 is the bank's “Número de Cuenta: (10 dígitos)”. In the worked example on
-p. 8, `Ccc::parse('0012 0345 03 0000067890')->getCheckDigits()` returns
+p. 8, `Ccc::parse('0012 0345 03 0000067890')->checkDigits()` returns
 `'03'`. These national controls are distinct from the international IBAN pair.
 
 **PASS** for the standard twenty-digit CCC. Banks assign their own customer and office numbers. Banco de España assigns the credit institution code. The banking associations' Cuaderno 34-11 identifies the complete field as “El Código Cuenta Cliente (CCC) está formado por un conjunto de 20 dígitos numéricos”. Annex 1.2 specifies its two local controls. [Cuaderno 34-11, February 2008, Annex 1, pp. 7–8](https://www.caixabank.es/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/Reg34-11Febrero2008.pdf)
@@ -366,20 +366,20 @@ Python 2.2 also accepts inputs with embedded or surrounding whitespace and full-
 
 `es.cae` · `Stdnum\ES\Cae`
 
-**Registration fields.** `hasModernLayout(): bool` identifies the 13-character
+**Registration fields.** `usesModernLayout(): bool` identifies the 13-character
 spelling with `ES000`. Under [Royal Decree 87/2005, transitional provision 3](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-1572)
 existing registrations also took this prefix from 1 April 2005.
 It does not date the original registration.
 
 The [original regulation](https://www.boe.es/buscar/doc.php?id=BOE-A-1995-18266)
 and [consolidated art. 41(2)](https://www.boe.es/buscar/act.php?id=BOE-A-1995-18266#a41)
-give the same fields in the final eight positions. `getOfficeCode(): string`
-reads two digits for the registering office. `getActivityCode(): string` reads
-the next two characters. `getRegistrationSequence(): string` returns the three
+give the same fields in the final eight positions. `officeCode(): string`
+reads two digits for the registering office. `activityCode(): string` reads
+the next two characters. `registrationSequence(): string` returns the three
 positions for the “número secuencial de inscripción” within that office and activity.
 These can include letters in the modern profile. For example,
-`Cae::parse('ES00090BC0Z2A')->getRegistrationSequence()` returns `'0Z2'`.
-`getControlLetter(): string` reads the supplied final letter without checking
+`Cae::parse('ES00090BC0Z2A')->registrationSequence()` returns `'0Z2'`.
+`controlLetter(): string` reads the supplied final letter without checking
 its arithmetic. No activity lookup is performed.
 
 A historical eight-character activity and establishment field, or the modern ES000 prefix and eight characters. Two office digits, two activity characters, three serial places and a final uppercase letter. Historical serials are decimal. The modern serial uses a bounded alphanumeric envelope.
@@ -536,7 +536,7 @@ no behavioral-parity claim or national checksum borrowed from an MRZ.
 
 `es.nss` · `Stdnum\ES\Nss`
 
-**Encoded fields.** [BOE Appendix 1](https://www.boe.es/boe/dias/2021/09/02/pdfs/BOE-A-2021-14423.pdf) defines the NSS/NAF groups. `getProvinceCode(): string`, `getAssignedNumber(): string` and `getCheckDigits(): string` read two, eight and two digits respectively, including leading zeros. Special codes such as 99 prevent a universal geographic reading. The methods do not date the affiliation or verify the final pair.
+**Encoded fields.** [BOE Appendix 1](https://www.boe.es/boe/dias/2021/09/02/pdfs/BOE-A-2021-14423.pdf) defines the NSS/NAF groups. `provinceCode(): string`, `assignedNumber(): string` and `checkDigits(): string` read two, eight and two digits respectively, including leading zeros. Special codes such as 99 prevent a universal geographic reading. The methods do not date the affiliation or verify the final pair.
 
 Twelve ASCII digits, optionally slash-grouped as 2/8/2. All zeros are significant.
 

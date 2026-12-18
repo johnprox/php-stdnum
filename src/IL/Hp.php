@@ -127,7 +127,7 @@ final readonly class Hp implements SemanticExtractor, Detectable, Fakeable, Bran
     }
 
     /** Longest documented company prefix, including the 560 subclass of 56. */
-    public function getSeriesCode(): string
+    public function seriesCode(): string
     {
         $prefix = substr($this->value(), 0, 3);
 
@@ -138,7 +138,7 @@ final readonly class Hp implements SemanticExtractor, Detectable, Fakeable, Bran
     }
 
     /** As supplied, even where checksum corroboration is absent. */
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[8];
     }

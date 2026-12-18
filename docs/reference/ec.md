@@ -13,7 +13,7 @@
 
 `ec.ci` · `Stdnum\EC\Ci`
 
-**Encoded fields.** `getIssuancePrefix(): ?string` and `getCheckDigit(): ?string` return the first two and last digits on the ten-digit NUI. The [issuer’s notice](https://www.registrocivil.gob.ec/informativo/) describes “código inicial No. 30” for consular assignments and also discusses provisional 50. Neither the series nor the last digit proves location, arithmetic validity or definitive assignment. Both methods return `null` for the historical nine-digit spelling.
+**Encoded fields.** `issuancePrefix(): ?string` and `checkDigit(): ?string` return the first two and last digits on the ten-digit NUI. The [issuer’s notice](https://www.registrocivil.gob.ec/informativo/) describes “código inicial No. 30” for consular assignments and also discusses provisional 50. Neither the series nor the last digit proves location, arithmetic validity or definitive assignment. Both methods return `null` for the historical nine-digit spelling.
 
 Ten-digit NUI in compact or 9–1 presentation, and the separate nine-digit historical cédula spelling. Preserve width and zeros.
 
@@ -71,7 +71,7 @@ A ten-digit personal identifier or an unissued serial can pass. Other genuine or
 
 `ec.ruc` · `Stdnum\EC\Ruc`
 
-**Encoded fields.** `getRegistrationPrefix(): string` reads the initial two digits across the cédula-based and SRI-assigned branches. Article 3 refers to where the cédula was obtained or the taxpayer registered. Read the digits as supplied, including unfamiliar series. They do not prove a province or current location. The third position alone cannot select a holder or an applicable serial and control layout.
+**Encoded fields.** `registrationPrefix(): string` reads the initial two digits across the cédula-based and SRI-assigned branches. Article 3 refers to where the cédula was obtained or the taxpayer registered. Read the digits as supplied, including unfamiliar series. They do not prove a province or current location. The third position alone cannot select a holder or an applicable serial and control layout.
 
 **PARTIAL.** The Servicio de Rentas Internas (SRI) administers the Registro Único de Contribuyentes. Article 3 of Executive Decree 2167 specifies its register number. It says “El número de registro estará compuesto por trece dígitos” and fixes the last three at “cero cero uno (001) para todos los contribuyentes”. The jurisdiction sheet illustrates the individual, private-organisation and public-entity layouts. The maximal purposes are Tax, Person and Company. [SRI regulation, arts. 1–4, consolidated February 2024](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/cc9751bf-9123-4219-bf2c-79daba57116a/Reglamento_Ley_RUC_ultmodificacion_09022024.pdf), [Ecuador jurisdiction sheet, § II][source-1]
 

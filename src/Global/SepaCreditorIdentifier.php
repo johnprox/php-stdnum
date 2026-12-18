@@ -163,18 +163,18 @@ final readonly class SepaCreditorIdentifier implements SemanticExtractor, Detect
         return $value;
     }
 
-    public function getCountryCode(): string
+    public function countryCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getBusinessCode(): string
+    public function businessCode(): string
     {
         return substr($this->value(), 4, 3);
     }
 
     /** National component in canonical spelling, including any punctuation. */
-    public function getNationalIdentifier(): string
+    public function nationalIdentifier(): string
     {
         return substr($this->value(), 7);
     }

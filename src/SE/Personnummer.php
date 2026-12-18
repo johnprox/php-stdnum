@@ -238,18 +238,18 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
     }
 
     /** YYYYMMDD, using the century fixed by parsing. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value, 0, 8);
     }
 
     /** The register permits a nearby day in the same month. */
-    public function getResolvedDate(): DateTimeImmutable
+    public function resolvedDate(): DateTimeImmutable
     {
-        return new DateTimeImmutable($this->getDateCode().' UTC');
+        return new DateTimeImmutable($this->dateCode().' UTC');
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value[10] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }

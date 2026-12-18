@@ -112,12 +112,12 @@ final readonly class WIdNr implements SemanticExtractor, Detectable, Fakeable, S
         return $value;
     }
 
-    public function getBaseNumber(): string
+    public function baseNumber(): string
     {
         return substr($this->value(), 0, 11);
     }
 
-    public function getActivityDiscriminator(): ?string
+    public function activityDiscriminator(): ?string
     {
         $value = $this->value();
 

@@ -139,12 +139,12 @@ final readonly class Idnr implements EncodesSex, Fakeable, Detectable, Sensitive
     }
 
     /** YYMMDD with no century. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 0, 6);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value()[6] < 5 ? EncodedSex::Female : EncodedSex::Male;
     }

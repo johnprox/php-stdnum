@@ -97,22 +97,22 @@ final readonly class Cui implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('%08d%d0101', $rng->nextInt(0, 99_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getAssignedDigits(): string
+    public function assignedDigits(): string
     {
         return substr($this->value(), 0, 8);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[8];
     }
 
-    public function getDepartmentCode(): string
+    public function departmentCode(): string
     {
         return substr($this->value(), 9, 2);
     }
 
-    public function getMunicipalityCode(): string
+    public function municipalityCode(): string
     {
         return substr($this->value(), 11, 2);
     }

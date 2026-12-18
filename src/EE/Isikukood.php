@@ -210,12 +210,12 @@ final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
     }
 
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         return EstonianLithuanianCode::ordinaryBirthDate($this->value);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return EstonianLithuanianCode::ordinarySex($this->value);
     }

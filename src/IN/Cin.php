@@ -101,32 +101,32 @@ final readonly class Cin implements Detectable, SemanticExtractor, SensitiveIden
         return new static('U01122GJ2022PTC'.Fake::rng($seed)->nextInt(134700, 134799));
     }
 
-    public function getListingCode(): string
+    public function listingCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getIndustryCode(): string
+    public function industryCode(): string
     {
         return substr($this->value(), 1, 5);
     }
 
-    public function getStateCode(): string
+    public function stateCode(): string
     {
         return substr($this->value(), 6, 2);
     }
 
-    public function getIncorporationYearDigits(): string
+    public function incorporationYearDigits(): string
     {
         return substr($this->value(), 8, 4);
     }
 
-    public function getOwnershipCode(): string
+    public function ownershipCode(): string
     {
         return substr($this->value(), 12, 3);
     }
 
-    public function getRegistrationNumber(): string
+    public function registrationNumber(): string
     {
         return substr($this->value(), 15, 6);
     }

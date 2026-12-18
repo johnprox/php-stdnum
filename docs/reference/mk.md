@@ -13,12 +13,12 @@
 
 `mk.jmbg` · `Stdnum\MK\Jmbg`
 
-**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
-`getBirthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `getRegisterCode(): string` preserves
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
-`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
 [Article 4][source-1] identifies the “Матичниот број на граѓанинот” and specifies “за мажи од 000 до 499, а за жени од 500 до 999”.
 
 Thirteen digits with a possible DDMMYYY birth date, a citizen registration area from 41 to 49, three serial digits and one control digit.

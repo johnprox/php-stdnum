@@ -111,12 +111,12 @@ Post of Serbia defines the “Postal Address Code (PAK)” as “a six-digit num
 
 `rs.jmbg` · `Stdnum\RS\Jmbg`
 
-**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
-`getBirthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `getRegisterCode(): string` preserves
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
-`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
 [Act 24/18, art. 4][source-2] identifies the “Matični broj” and specifies “muškarci 000−499, žene 500−999”.
 
 Thirteen decimal digits with a possible Gregorian birth date in DDMMYYY positions.

@@ -99,12 +99,12 @@ final readonly class Nrt implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static('A'.$rng->nextInt(700_000, 799_999).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
     }
 
-    public function getClassCode(): string
+    public function classCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[7];
     }

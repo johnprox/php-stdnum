@@ -111,15 +111,15 @@ final readonly class Nipt implements SemanticExtractor, Detectable, Fakeable, Se
         return $value;
     }
 
-    public function getIssueYearCode(): string
+    public function issueYearCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
     /** Only the explicitly documented decades have an absolute reading. */
-    public function getIssueYear(): ?int
+    public function issueYear(): ?int
     {
-        $code = $this->getIssueYearCode();
+        $code = $this->issueYearCode();
 
         return match ($code[0]) {
             'J' => 1990 + (int) $code[1],
@@ -128,22 +128,22 @@ final readonly class Nipt implements SemanticExtractor, Detectable, Fakeable, Se
         };
     }
 
-    public function getMonthCode(): string
+    public function monthCode(): string
     {
         return substr($this->value(), 2, 2);
     }
 
-    public function getDayCode(): string
+    public function dayCode(): string
     {
         return substr($this->value(), 4, 2);
     }
 
-    public function getOrderCode(): string
+    public function orderCode(): string
     {
         return substr($this->value(), 6, 3);
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[9];
     }

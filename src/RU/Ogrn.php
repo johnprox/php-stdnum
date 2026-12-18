@@ -113,17 +113,17 @@ final readonly class Ogrn implements Detectable, SemanticExtractor, SensitiveIde
         return (string) ((int) $body % 11 % 10);
     }
 
-    public function getRegistrationYearDigits(): string
+    public function registrationYearDigits(): string
     {
         return substr($this->value(), 1, 2);
     }
 
-    public function getRegionCode(): string
+    public function regionCode(): string
     {
         return substr($this->value(), 3, 2);
     }
 
-    public function getRecordNumber(): string
+    public function recordNumber(): string
     {
         return substr($this->value(), 5, 7);
     }

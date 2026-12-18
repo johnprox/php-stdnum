@@ -142,22 +142,22 @@ final readonly class Ccc implements SemanticExtractor, Detectable, Fakeable, Sen
         return $value;
     }
 
-    public function getInstitutionCode(): string
+    public function institutionCode(): string
     {
         return substr($this->value(), 0, 4);
     }
 
-    public function getOfficeCode(): string
+    public function officeCode(): string
     {
         return substr($this->value(), 4, 4);
     }
 
-    public function getCheckDigits(): string
+    public function checkDigits(): string
     {
         return substr($this->value(), 8, 2);
     }
 
-    public function getAccountNumber(): string
+    public function accountNumber(): string
     {
         return substr($this->value(), 10, 10);
     }

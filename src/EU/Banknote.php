@@ -107,13 +107,13 @@ final readonly class Banknote implements SemanticExtractor, Detectable, Fakeable
     }
 
     /** First series only. */
-    public function getCommissioningBankCode(): ?string
+    public function commissioningBankCode(): ?string
     {
         return ctype_digit($this->value[1]) ? $this->value[0] : null;
     }
 
     /** Europa series only. */
-    public function getPrintingWorksCode(): ?string
+    public function printingWorksCode(): ?string
     {
         return ctype_digit($this->value[1]) ? null : $this->value[0];
     }

@@ -13,7 +13,7 @@
 
 ## Taiwan national identification number
 
-**Encoded fields.** The [government data standard](https://schema.gov.tw/lists/167) names “國民身分證統一編號” and specifies “第2碼編碼：1為男性、2為女性”. For this ten-position layout, `getRegionCode(): string` returns the first letter. `getSex(): EncodedSex` reads 1 as male and 2 as female. [Interior Ministry plan, printed p. 3, Table 3](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) labels the third position “身分碼” and positions 4–9 “流水號”. Read these as `getCategoryCode(): string` and `getSerialNumber(): string`. The [sex requirement](api.md#comparing-personal-fields) compares the encoded indication only. These fields cannot establish residence, nationality or a person's present status. Generation stays within the B12 profile.
+**Encoded fields.** The [government data standard](https://schema.gov.tw/lists/167) names “國民身分證統一編號” and specifies “第2碼編碼：1為男性、2為女性”. For this ten-position layout, `regionCode(): string` returns the first letter. `encodedSex(): EncodedSex` reads 1 as male and 2 as female. [Interior Ministry plan, printed p. 3, Table 3](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) labels the third position “身分碼” and positions 4–9 “流水號”. Read these as `categoryCode(): string` and `serialNumber(): string`. The [sex requirement](api.md#comparing-personal-fields) compares the encoded indication only. These fields cannot establish residence, nationality or a person's present status. Generation stays within the B12 profile.
 
 `tw.natid` · `Stdnum\TW\Natid`
 
@@ -135,7 +135,7 @@ FIA's worked positives include `04595257`, `04595252`, `10458574`, `10458575` an
 
 `tw.tax_code` · `Stdnum\TW\TaxCode`
 
-**Encoded fields.** `getDateCode(): string` preserves YYMMDD or YYYYMMDD. `getBirthDate(): ?DateTimeImmutable` returns the full date at UTC midnight for ten characters. Seven digits, including all generated examples, give null. The [Ministry’s “Tax Code” § II.3](https://www.mof.gov.tw/eng/download/16968) specifies “the last two numbers of the individuals’ birth year” versus “date of birth (yyyymmdd)”. The code does not confirm the claimant's name or qualification for either route.
+**Encoded fields.** `dateCode(): string` preserves YYMMDD or YYYYMMDD. `encodedBirthDate(): ?DateTimeImmutable` returns the full date at UTC midnight for ten characters. Seven digits, including all generated examples, give null. The [Ministry’s “Tax Code” § II.3](https://www.mof.gov.tw/eng/download/16968) specifies “the last two numbers of the individuals’ birth year” versus “date of birth (yyyymmdd)”. The code does not confirm the claimant's name or qualification for either route.
 
 A leading 9 and six birth-date digits (YYMMDD), or eight birth-date digits (YYYYMMDD) and two passport-name letters. Canonical letters are uppercase.
 
@@ -159,7 +159,7 @@ MOF mainland-area self-composed field 9 followed by YYMMDD from 1985. The passpo
 
 ## Taiwanese UI number for foreign nationals
 
-**Encoded fields.** The [Interior Ministry plan, printed pp. 2–3, Tables 1–2](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) compares the “外來人口統一證號” layouts. Both begin with a region letter (`getRegionCode(): string`). Under “性別” the old layout pairs A/B and C/D in male/female order. The new rule reads “8為男性，9為女性”. `getSex(): EncodedSex` supports [sex comparisons](api.md#comparing-personal-fields) on either form. Before the 2021 change, `getCategoryCode(): ?string` returns null and `getSerialNumber(): string` preserves positions 3–9. The new layout has a separate category digit at position 3 and a six-digit serial at 4–9. The fields describe the numbering scheme only. They cannot establish a holder's identity, nationality, residence or immigration status. Generation retains the A90 profile.
+**Encoded fields.** The [Interior Ministry plan, printed pp. 2–3, Tables 1–2](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) compares the “外來人口統一證號” layouts. Both begin with a region letter (`regionCode(): string`). Under “性別” the old layout pairs A/B and C/D in male/female order. The new rule reads “8為男性，9為女性”. `encodedSex(): EncodedSex` supports [sex comparisons](api.md#comparing-personal-fields) on either form. Before the 2021 change, `categoryCode(): ?string` returns null and `serialNumber(): string` preserves positions 3–9. The new layout has a separate category digit at position 3 and a six-digit serial at 4–9. The fields describe the numbering scheme only. They cannot establish a holder's identity, nationality, residence or immigration status. Generation retains the A90 profile.
 
 `tw.ui` · `Stdnum\TW\Ui`
 

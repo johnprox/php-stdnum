@@ -101,21 +101,21 @@ final readonly class Voen implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('%09d', Fake::rng($seed)->nextInt(1, 999_999_999)));
     }
 
-    public function getTerritoryCode(): ?string
+    public function territoryCode(): ?string
     {
         $value = $this->value();
 
         return strlen($value) === 10 ? substr($value, 0, 2) : null;
     }
 
-    public function getSerialNumber(): ?string
+    public function serialNumber(): ?string
     {
         $value = $this->value();
 
         return strlen($value) === 10 ? substr($value, 2, 6) : null;
     }
 
-    public function getHolderTypeCode(): ?string
+    public function holderTypeCode(): ?string
     {
         $value = $this->value();
 

@@ -184,7 +184,7 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
     }
 
     /** The last six positions can contain administrative dates. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 4, 6);
     }

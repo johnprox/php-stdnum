@@ -140,22 +140,22 @@ final readonly class Uscc implements Detectable, SemanticExtractor, SensitiveIde
         return substr(self::ALPHABET, (31 - $sum % 31) % 31, 1);
     }
 
-    public function getRegistrationDepartmentCode(): string
+    public function registrationDepartmentCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getCategoryCode(): string
+    public function categoryCode(): string
     {
         return $this->value()[1];
     }
 
-    public function getRegistrationAreaCode(): string
+    public function registrationAreaCode(): string
     {
         return substr($this->value(), 2, 6);
     }
 
-    public function getOrganizationCode(): string
+    public function organizationCode(): string
     {
         return substr($this->value(), 8, 9);
     }

@@ -36,8 +36,8 @@ No individual registration was queried. An invoice date, actual approval, curren
 
 `jp.corporate_number` · `Stdnum\JP\CorporateNumber`
 
-**Encoded fields.** `getBaseNumber(): string` returns the twelve digits
-following the control. `getCategory(): ?Stdnum\JP\CorporateNumberCategory`
+**Encoded fields.** `baseNumber(): string` returns the twelve digits
+following the control. `category(): ?Stdnum\JP\CorporateNumberCategory`
 reads the [NTA composition chart](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf)
 (“法人番号の構成”, column “法人等の区分”) under [Ordinance 70,
 art. 3](https://www.houjin-bangou.nta.go.jp/documents/bangouhou_syorei.pdf).
@@ -51,8 +51,8 @@ art. 3](https://www.houjin-bangou.nta.go.jp/documents/bangouhou_syorei.pdf).
 | Other | null, including unused series |
 
 Only the registered corporation layout returns a four-digit registry office
-code from `getRegistryOfficeCode(): ?string` (“登記所コード”) and a two-digit
-organization classification from `getOrganizationCode(): ?string` (“組織区分”).
+code from `registryOfficeCode(): ?string` (“登記所コード”) and a two-digit
+organization classification from `organizationCode(): ?string` (“組織区分”).
 Other layouts return null for both. The chart describes the number series.
 It cannot establish that an office or entity exists or that the registration
 is current. Avoid applying this interpretation to invoice registrations.

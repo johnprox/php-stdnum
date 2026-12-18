@@ -12,7 +12,7 @@
 
 `ad.nrt` · `Stdnum\AD\Nrt`
 
-`getClassCode(): string` and `getControlLetter(): string` return the two uppercase letters described in §II of the jurisdiction submission. The class can be unlisted or ambiguous. In particular, E applies to both nonresident individuals and entities. Reading the control letter does not verify its calculation.
+`classCode(): string` and `controlLetter(): string` return the two uppercase letters described in §II of the jurisdiction submission. The class can be unlisted or ambiguous. In particular, E applies to both nonresident individuals and entities. Reading the control letter does not verify its calculation.
 
 A class letter, six decimal digits and a terminal letter. Accept the compact field and documented hyphenated card layouts.
 

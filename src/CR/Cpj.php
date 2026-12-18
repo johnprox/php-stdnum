@@ -100,17 +100,17 @@ final readonly class Cpj implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('3101%06d', Fake::rng($seed)->nextInt(0, 999_999)));
     }
 
-    public function getTypeCode(): string
+    public function typeCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getClassCode(): string
+    public function classCode(): string
     {
         return substr($this->value(), 1, 3);
     }
 
-    public function getSerialNumber(): ?string
+    public function serialNumber(): ?string
     {
         $value = $this->value();
         // The 1984 diagram can also read the final pair as a verifier.

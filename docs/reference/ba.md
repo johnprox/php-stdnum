@@ -101,12 +101,12 @@ lookup was used.
 
 `ba.jmbg` · `Stdnum\BA\Jmbg`
 
-**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
-`getBirthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `getRegisterCode(): string` preserves
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
-`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
 [Article 4][source-1] names “JMB” and specifies “muškarci 000-499” and “žene 500-999”.
 
 Thirteen digits with DDMMYYY containing a possible Gregorian birth date. All regional, individual and control digits are retained.
@@ -131,12 +131,12 @@ Domestic Bosnian JMB for a February 2016 birth, region 11, lower 000–499 seque
 
 `ba.jib` · `Stdnum\BA\Jib`
 
-**Registration fields.** `getRegistrationSeries(): ?string` reads a
+**Registration fields.** `registrationSeries(): ?string` reads a
 documented two- or three-digit series when the layout matches, including
 any required zeros. These are structural readings. They cannot establish
 the issuer or the actual taxpayer category.
 
-| Series | `getUnitCode(): ?string` | `getSequenceNumber(): ?string` | `getCountryCode(): ?string` |
+| Series | `unitCode(): ?string` | `sequenceNumber(): ?string` | `countryCode(): ?string` |
 | --- | --- | --- | --- |
 | 42, 43, 44, 48 | 10–12 | — | — |
 | 45 | 10–12 | 3–8 | — |
@@ -147,11 +147,11 @@ the issuer or the actual taxpayer category.
 | 500–504, with 0 at 12 | — | — | 4–6 |
 | 61–63, with 0000 at 9–12 | — | — | 6–8 |
 
-Positions count from one. A dash means `null`. `getCheckDigit(): ?string`
+Positions count from one. A dash means `null`. `checkDigit(): ?string`
 returns the supplied last digit for these layouts except 46. Other layouts,
 including possible civil numbers or nonresident individuals' NJIBs, yield
 `null` for all five methods. These limits leave ordinary validity unchanged.
-For example, `Jib::parse('4200123450078')->getUnitCode()` returns `'007'`.
+For example, `Jib::parse('4200123450078')->unitCode()` returns `'007'`.
 
 - [FBiH 39/02, arts. 11 and 14](https://www.pufbih.ba/v1/public/upload/zakoni/86ce7-5b381-pravilnik_o_dodjeljivanju_idrojeva_i_poreznoj_registraciji_39_02.pdf)
   specifies “naredne tri cifre određuju podružnice i poslovne jedinice”

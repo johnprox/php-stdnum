@@ -109,15 +109,15 @@ final readonly class CorporateNumber implements SemanticExtractor, Detectable, S
     }
 
     /** Twelve digits after the leading control. */
-    public function getBaseNumber(): string
+    public function baseNumber(): string
     {
         return substr($this->value(), 1);
     }
 
     /** Category of the published series. Unmapped and unused prefixes give null. */
-    public function getCategory(): ?CorporateNumberCategory
+    public function category(): ?CorporateNumberCategory
     {
-        $base = $this->getBaseNumber();
+        $base = $this->baseNumber();
         if ($base[0] === '7') {
             return CorporateNumberCategory::OtherOrganization;
         }
@@ -135,15 +135,15 @@ final readonly class CorporateNumber implements SemanticExtractor, Detectable, S
         };
     }
 
-    public function getRegistryOfficeCode(): ?string
+    public function registryOfficeCode(): ?string
     {
-        return $this->getCategory() === CorporateNumberCategory::RegisteredCorporation
+        return $this->category() === CorporateNumberCategory::RegisteredCorporation
             ? substr($this->value(), 1, 4) : null;
     }
 
-    public function getOrganizationCode(): ?string
+    public function organizationCode(): ?string
     {
-        return $this->getCategory() === CorporateNumberCategory::RegisteredCorporation
+        return $this->category() === CorporateNumberCategory::RegisteredCorporation
             ? substr($this->value(), 5, 2) : null;
     }
 

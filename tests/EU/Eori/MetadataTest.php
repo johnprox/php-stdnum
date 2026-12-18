@@ -93,8 +93,8 @@ it('separates the EU issuing prefix from both extremes of the national EORI fiel
     // Annex 12-01 and R0928. Synthetic transport fields, without a national allocation claim.
     foreach (['0', '0a234567890123Z'] as $body) {
         $number = Eori::tryParse('ro'.$body);
-        expect($number?->getJurisdictionCode())->toBe('RO')
-            ->and($number?->getNationalIdentifier())->toBe($body)
+        expect($number?->jurisdictionCode())->toBe('RO')
+            ->and($number?->nationalIdentifier())->toBe($body)
             ->and(Eori::check('CH'.$body))->toBe(GenericInvalidReason::InvalidComponent);
     }
 

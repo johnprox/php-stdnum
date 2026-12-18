@@ -109,7 +109,7 @@ final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** A documented layout, including its fixed zeros. Does not determine the issuer. */
-    public function getRegistrationSeries(): ?string
+    public function registrationSeries(): ?string
     {
         $number = $this->value();
         $prefix = substr($number, 0, 2);
@@ -132,17 +132,17 @@ final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** Fixed zero fillers on 495, 496 and 497 carry no unit information. */
-    public function getUnitCode(): ?string
+    public function unitCode(): ?string
     {
-        return match ($this->getRegistrationSeries()) {
+        return match ($this->registrationSeries()) {
             '42', '43', '44', '45', '48', '494', '498' => substr($this->value(), 9, 3),
             default => null,
         };
     }
 
-    public function getSequenceNumber(): ?string
+    public function sequenceNumber(): ?string
     {
-        return match ($this->getRegistrationSeries()) {
+        return match ($this->registrationSeries()) {
             '45' => substr($this->value(), 2, 6),
             '494', '495', '496', '497' => substr($this->value(), 3, 6),
             '498' => substr($this->value(), 3, 5),
@@ -151,9 +151,9 @@ final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** Three digits as printed, without assuming an ISO mapping. */
-    public function getCountryCode(): ?string
+    public function countryCode(): ?string
     {
-        return match ($this->getRegistrationSeries()) {
+        return match ($this->registrationSeries()) {
             '61', '62', '63' => substr($this->value(), 5, 3),
             '500', '501', '502', '503', '504' => substr($this->value(), 3, 3),
             default => null,
@@ -161,9 +161,9 @@ final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** Only the terminal control. The District's own 46 layout is unresolved. */
-    public function getCheckDigit(): ?string
+    public function checkDigit(): ?string
     {
-        return match ($this->getRegistrationSeries()) {
+        return match ($this->registrationSeries()) {
             null, '46' => null,
             default => $this->value()[12],
         };

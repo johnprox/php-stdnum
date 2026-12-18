@@ -129,23 +129,23 @@ final readonly class CitizenCard implements SemanticExtractor, Detectable, Fakea
         return $value;
     }
 
-    public function getCivilNumberDigits(): string
+    public function civilNumberDigits(): string
     {
         return substr($this->value(), 0, 8);
     }
 
     /** Included in the document check, without independent civil verification. */
-    public function getCivilCheckDigit(): string
+    public function civilCheckDigit(): string
     {
         return $this->value()[8];
     }
 
-    public function getVersionCode(): string
+    public function versionCode(): string
     {
         return substr($this->value(), 9, 2);
     }
 
-    public function getDocumentCheckDigit(): string
+    public function documentCheckDigit(): string
     {
         return $this->value()[11];
     }

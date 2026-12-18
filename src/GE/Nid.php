@@ -97,12 +97,12 @@ final readonly class Nid implements SemanticExtractor, Detectable, Fakeable, Sen
         return new static(sprintf('01001%06d', Fake::rng($seed)->nextInt(1, 999_999)));
     }
 
-    public function getAssignmentPrefix(): string
+    public function assignmentPrefix(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), -6);
     }

@@ -13,8 +13,8 @@
 
 `py.cedula` · `Stdnum\PY\Cedula`
 
-**Civil fields.** `getSerialNumber(): string` returns the digits with all
-leading zeros. `getDuplicateLetter(): ?string` returns the optional final
+**Civil fields.** `serialNumber(): string` returns the digits with all
+leading zeros. `duplicateLetter(): ?string` returns the optional final
 letter or `null`. For example, `Cedula::parse('000.001-B')` yields
 `'000001'` and `'B'`. The letter distinguishes otherwise identical
 serials under the Comptroller's duplicate convention. Keep it when
@@ -40,10 +40,10 @@ The Police and Comptroller material supplies the reality checks for short, dotte
 
 `py.ruc` · `Stdnum\PY\Ruc`
 
-**RUC fields.** `getNumericPart(): string` preserves all digits of the
-body. `getSuffixLetter(): ?string` returns its optional A–D or `null`.
+**RUC fields.** `numericPart(): string` preserves all digits of the
+body. `suffixLetter(): ?string` returns its optional A–D or `null`.
 Keep the letter in the identifier. Under [RG 79/2021, art. 7][source-1],
-the DV is separate. `getCheckDigit(): ?string` returns that verified
+the DV is separate. `checkDigit(): ?string` returns that verified
 digit only when supplied, including after PHP serialization.
 `Ruc::parse('12C-0')` yields `'12'`, `'C'` and `'0'`.
 Parsing just `'12C'` yields a `null` check even though

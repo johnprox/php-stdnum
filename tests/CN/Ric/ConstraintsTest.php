@@ -21,8 +21,8 @@ it('uses the first draw for the positive sequence when a civil date is specified
     ] as [$seed, $sex, $expected]) {
         $number = Ric::fake(seed: $seed, now: $birth, birthDate: $birth, sex: $sex);
         expect($number->compact())->toBe($expected)
-            ->and($number->getSex())->toBe($sex)
-            ->and($number->getBirthDate()->format('Y-m-d'))->toBe('2000-02-29');
+            ->and($number->encodedSex())->toBe($sex)
+            ->and($number->encodedBirthDate()->format('Y-m-d'))->toBe('2000-02-29');
     }
     expect(Ric::fake(seed: -1831565813, birthDate: $birth)->compact())->toBe('110105200002290013')
         ->and(Ric::fake(seed: 42, birthDate: $birth)->compact())->toBe('11010520000229601X');
@@ -31,10 +31,10 @@ it('uses the first draw for the positive sequence when a civil date is specified
 it('keeps the original date draw with an explicit parity and refuses impossible dates before seeding', function (): void {
     $now = new DateTimeImmutable('2100-01-01 UTC');
     $number = Ric::fake(42, $now, sex: EncodedSex::Female);
-    expect($number->getSex())->toBe(EncodedSex::Female)
-        ->and($number->getBirthDate())->toEqual(Ric::fake(42, $now)->getBirthDate());
+    expect($number->encodedSex())->toBe(EncodedSex::Female)
+        ->and($number->encodedBirthDate())->toEqual(Ric::fake(42, $now)->encodedBirthDate());
     foreach (['1800-01-01', '2099-12-31'] as $date) {
-        expect(Ric::fake(seed: 42, now: $now, birthDate: new DateTimeImmutable($date))->getBirthDate()->format('Y-m-d'))->toBe($date);
+        expect(Ric::fake(seed: 42, now: $now, birthDate: new DateTimeImmutable($date))->encodedBirthDate()->format('Y-m-d'))->toBe($date);
     }
     foreach (['1799-12-31', '2100-01-01', '2100-01-02'] as $date) {
         mt_srand(73);

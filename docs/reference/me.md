@@ -128,12 +128,12 @@ The [Interior Ministry's original report page](https://www.gov.me/dokumenta/4d9c
 
 `me.jmbg` · `Stdnum\ME\Jmbg`
 
-**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
-`getBirthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `getRegisterCode(): string` preserves
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
-`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
 [Article 22][source-2] identifies the “Matični broj” and states “za muškarce od 000-499, a za žene od 500-999”.
 
 Thirteen digits, including a possible DDMMYYY birth date. Earlier assigned regional codes survive.

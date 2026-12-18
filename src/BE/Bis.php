@@ -344,7 +344,7 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
     }
 
     /** The counter carries sex only in the +40 month band. */
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
         $field = (int) substr($this->value, 2, 2);
         if ($field < 40 || $field > 52) {
@@ -354,7 +354,7 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
         return (int) $this->value[8] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
-    public function getBirthYearSuffix(): ?string
+    public function birthYearSuffix(): ?string
     {
         $field = (int) substr($this->value, 2, 2);
         $year = substr($this->value, 0, 2);
@@ -363,7 +363,7 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
     }
 
     /** Only the complete 20xx birth-date branch. */
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
         $field = (int) substr($this->value, 2, 2);
         if ($field >= 61 || $field % 20 === 0 || BelgianNationalNumber::resolveCentury($this->value) !== 2000) {
@@ -374,7 +374,7 @@ final readonly class Bis implements EncodesBirthDate, EncodesSex, BranchCorrobor
     }
 
     /** Article 5/1 permits either control convention for this separate date. */
-    public function getCreationDate(): ?DateTimeImmutable
+    public function creationDate(): ?DateTimeImmutable
     {
         $field = (int) substr($this->value, 2, 2);
         if ($field < 61) {

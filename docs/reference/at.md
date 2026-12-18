@@ -70,7 +70,7 @@ Further source material: [*Information über die Konstruktionsregeln der Umsatzs
 
 `at.vnr` · `Stdnum\AT\Vnr`
 
-**Encoded fields.** `getDateCode(): string` returns positions 5–10 unchanged. The [Dachverband](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.820902) states “Die Versicherungsnummer hat immer zehn Ziffern” and “üblicherweise das Geburtsdatum (aber nicht immer, siehe auch dazu weiter unten)”. These can be DDMMYY, artificial months or placeholders. Do not calculate age from them.
+**Encoded fields.** `dateCode(): string` returns positions 5–10 unchanged. The [Dachverband](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.820902) states “Die Versicherungsnummer hat immer zehn Ziffern” and “üblicherweise das Geburtsdatum (aber nicht immer, siehe auch dazu weiter unten)”. These can be DDMMYY, artificial months or placeholders. Do not calculate age from them.
 
 10 digits, serial 100..999, control in position 4; remaining DDMMYY field is not calendar-restricted by the parser.
 
@@ -128,7 +128,7 @@ Further source material: [Dachverband formation publication](https://www.sozialv
 
 ## Austrian Firmenbuchnummer
 
-**Register fields.** The federal ZG transfer specification below distinguishes “FIRMENBUCHNUMMER” and “PRÜFBUCHSTABE”. `getSerialNumber(): string` reads the unpadded canonical serial. `getControlLetter(): string` returns the verified lowercase letter. An optional FN label, input padding and original case cannot be recovered. Neither field identifies the register court.
+**Register fields.** The federal ZG transfer specification below distinguishes “FIRMENBUCHNUMMER” and “PRÜFBUCHSTABE”. `serialNumber(): string` reads the unpadded canonical serial. `controlLetter(): string` returns the verified lowercase letter. An optional FN label, input padding and original case cannot be recovered. Neither field identifies the register court.
 
 `at.businessid` · `Stdnum\AT\Firmenbuchnummer`
 
@@ -272,7 +272,7 @@ The pinned Python 2.2 directory omits the UPU box example 1011 and the operator 
 
 `at.tin` · `Stdnum\AT\Tin`
 
-**Encoded fields.** [PSA EBICS §3.1](https://zv.psa.at/download/send/3-ebics/160-ebics-fa-zahlung-v1001) defines the first two positions as “Nummer des FA, das die Steuernummer ausgestellt hat”. `getTaxOfficeCode(): string` reads that issuing-office code, `getSerialNumber(): string` the next six digits and `getCheckDigit(): string` the verified final digit. All spellings preserve leading zeros. The office code alone cannot establish the current office or a payment destination.
+**Encoded fields.** [PSA EBICS §3.1](https://zv.psa.at/download/send/3-ebics/160-ebics-fa-zahlung-v1001) defines the first two positions as “Nummer des FA, das die Steuernummer ausgestellt hat”. `taxOfficeCode(): string` reads that issuing-office code, `serialNumber(): string` the next six digits and `checkDigit(): string` the verified final digit. All spellings preserve leading zeros. The office code alone cannot establish the current office or a payment destination.
 
 **PARTIAL.** Austria issues this tax-office number to persons and entities with tax accounts. BMF connects its “neunstelligen Steuernummer” directly to assignment of the account (“Vergabe eines Abgabenkontos”). UID, the social insurance VNR, the company register, the tax office's IBAN and the remittance instruction identify other things. [BMF payment and assignment guidance][source-5], [Austria's TIN sheet][source-3]
 

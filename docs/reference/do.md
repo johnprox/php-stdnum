@@ -14,7 +14,7 @@
 
 `do.rnc` · `Stdnum\DO\Rnc`
 
-**Encoded fields.** `getHolderTypeCode(): string` returns the first digit. [DGII answer CA3762][source-1] says “El primer dígito identifica el tipo de contribuyente”. `getSequenceNumber(): string` returns the next seven digits including leading zeros and `getCheckDigit(): string` the final digit. All documented hyphenations yield the same fields. Unlisted class codes and unchecked verifiers remain available without asserting an assignment or class label.
+**Encoded fields.** `holderTypeCode(): string` returns the first digit. [DGII answer CA3762][source-1] says “El primer dígito identifica el tipo de contribuyente”. `sequenceNumber(): string` returns the next seven digits including leading zeros and `checkDigit(): string` the final digit. All documented hyphenations yield the same fields. Unlisted class codes and unchecked verifiers remain available without asserting an assignment or class label.
 
 Nine decimal digits, bare or in the three documented hyphenated layouts.
 
@@ -38,7 +38,7 @@ DGII for-profit legal-person RNC with class 1, seven sequence digits and the fin
 
 `do.ncf` · `Stdnum\DO\Ncf`
 
-**Encoded fields.** `getSeriesCode(): string` returns the uppercase letter. `getReceiptTypeCode(): string` reads the two type digits and `getSequenceNumber(): string` preserves all eight sequence digits, or ten on the thirteen-character electronic layout. The [DGII 2013 manual, p. 6](https://proinnova.promerica.com.do/media/rbfbhgba/10-dgii-comprobantes-fiscales-ncf.pdf) identifies “División de Negocios”, “Punto de Emisión” and “Area de Impresión”. Only the nineteen-character canonical form carries those fields. `getDivisionCode(): ?string`, `getIssuePointCode(): ?string` and `getPrintAreaCode(): ?string` return their two, three and three digits respectively, or `null` on the newer layouts.
+**Encoded fields.** `seriesCode(): string` returns the uppercase letter. `receiptTypeCode(): string` reads the two type digits and `sequenceNumber(): string` preserves all eight sequence digits, or ten on the thirteen-character electronic layout. The [DGII 2013 manual, p. 6](https://proinnova.promerica.com.do/media/rbfbhgba/10-dgii-comprobantes-fiscales-ncf.pdf) identifies “División de Negocios”, “Punto de Emisión” and “Area de Impresión”. Only the nineteen-character canonical form carries those fields. `divisionCode(): ?string`, `issuePointCode(): ?string` and `printAreaCode(): ?string` return their two, three and three digits respectively, or `null` on the newer layouts.
 
 Read the series together with the canonical layout. B and E also occur in historical records. A padded fiscal-printer B receipt normalizes to eleven characters before extraction. No field proves authorization, issue date or issuer identity.
 

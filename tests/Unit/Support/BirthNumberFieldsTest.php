@@ -18,12 +18,12 @@ it('reads both birth-number widths across the 53/54 seam', function (string $cod
     foreach ([Czech::class, Slovak::class] as $class) {
         $number = $class::parse($code, $reference);
         foreach ([$number, unserialize(serialize($number))] as $copy) {
-            expect($copy->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($expected.' 00:00:00 UTC')
-                ->and($copy->getSex())->toBe($sex);
+            expect($copy->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe($expected.' 00:00:00 UTC')
+                ->and($copy->encodedSex())->toBe($sex);
         }
         $made = $class::fake(birthDate: new DateTimeImmutable($expected), sex: strtolower($sex->name), seed: 3, now: $reference);
-        expect($made->getBirthDate()->format('Y-m-d'))->toBe($expected)
-            ->and($made->getSex())->toBe($sex);
+        expect($made->encodedBirthDate()->format('Y-m-d'))->toBe($expected)
+            ->and($made->encodedSex())->toBe($sex);
     }
 })->with([
     ['545101/888', '1854-01-01', EncodedSex::Female],
@@ -35,8 +35,8 @@ it('reads both birth-number widths across the 53/54 seam', function (string $cod
 
 it('removes Czech overflow only on the admitted ten-digit bands', function (string $code, string $expected, EncodedSex $sex): void {
     $number = Czech::parse($code);
-    expect($number->getBirthDate()->format('Y-m-d'))->toBe($expected)
-        ->and($number->getSex())->toBe($sex)
+    expect($number->encodedBirthDate()->format('Y-m-d'))->toBe($expected)
+        ->and($number->encodedSex())->toBe($sex)
         ->and(Slovak::check($code))->toBe(GenericInvalidReason::InvalidDate);
 })->with([
     ['007101/4328', '2000-01-01', EncodedSex::Female],

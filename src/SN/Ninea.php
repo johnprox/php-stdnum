@@ -108,12 +108,12 @@ final readonly class Ninea implements SemanticExtractor, Detectable, Fakeable, S
         return $value;
     }
 
-    public function hasModernLayout(): bool
+    public function usesModernLayout(): bool
     {
         return strlen($this->value()) === 9;
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[-1];
     }

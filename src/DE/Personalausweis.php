@@ -101,7 +101,7 @@ final readonly class Personalausweis implements Fakeable, Detectable, SemanticEx
         return [];
     }
 
-    public function getIssuingAuthorityCode(): ?string
+    public function issuingAuthorityCode(): ?string
     {
         $value = $this->value();
 

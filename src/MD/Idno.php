@@ -101,17 +101,17 @@ final readonly class Idno implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('1012001%05d%d', $rng->nextInt(0, 99_999), $rng->nextInt(0, 9)));
     }
 
-    public function getAllocationYearDigits(): string
+    public function allocationYearDigits(): string
     {
         return substr($this->value(), 1, 3);
     }
 
-    public function getRegistrationOfficeCode(): string
+    public function registrationOfficeCode(): string
     {
         return substr($this->value(), 4, 3);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 7, 5);
     }

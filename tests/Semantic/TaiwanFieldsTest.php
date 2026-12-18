@@ -23,14 +23,14 @@ it('reads the Taiwanese regional, sex and sequence fields in their own layouts',
 ): void {
     $id = $class::parse($text);
     $day = new DateTimeImmutable('2026-03-01');
-    expect($id->getRegionCode())->toBe($text[0])
-        ->and($id->getSex())->toBe($sex)
-        ->and($id->getCategoryCode())->toBe($category)
-        ->and($id->getSerialNumber())->toBe($serial)
+    expect($id->regionCode())->toBe($text[0])
+        ->and($id->encodedSex())->toBe($sex)
+        ->and($id->categoryCode())->toBe($category)
+        ->and($id->serialNumber())->toBe($serial)
         ->and($id->value())->toBe($text)
         ->and((new PersonalRequirements($day, sex: $sex))->failure($id))->toBeNull()
         ->and((new PersonalRequirements($day, minAge: 0))->failure($id))->toBe(RequirementFailure::Unavailable)
-        ->and(unserialize(serialize($id))->getSex())->toBe($sex)
+        ->and(unserialize(serialize($id))->encodedSex())->toBe($sex)
         ->and($class::tryParse(substr($text, 1)))->toBeNull();
 })->with([
     [Natid::class, 'P180000012', EncodedSex::Male, '8', '000001'],

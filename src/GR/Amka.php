@@ -182,7 +182,7 @@ final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Fo
     }
 
     /** DDMMYY with no century. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 0, 6);
     }

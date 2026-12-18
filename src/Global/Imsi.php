@@ -106,7 +106,7 @@ final readonly class Imsi implements SemanticExtractor, Detectable, SensitiveIde
     }
 
     /** MCC only. Shared and private codes exist. */
-    public function getMobileCountryCode(): string
+    public function mobileCountryCode(): string
     {
         return substr($this->value(), 0, 3);
     }

@@ -101,17 +101,17 @@ final readonly class ReferenciaCatastral implements Detectable, Fakeable, Semant
         return new static(sprintf('13077A018%05d0000--', Fake::rng($seed)->nextInt(1, 99_999)));
     }
 
-    public function getParcelReference(): string
+    public function parcelReference(): string
     {
         return substr($this->value(), 0, 14);
     }
 
-    public function getPropertyCode(): string
+    public function propertyCode(): string
     {
         return substr($this->value(), 14, 4);
     }
 
-    public function getControlCharacters(): string
+    public function controlCharacters(): string
     {
         return substr($this->value(), 18);
     }

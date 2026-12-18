@@ -116,13 +116,13 @@ final readonly class Nik implements SemanticExtractor, Fakeable, Detectable, Sen
     }
 
     /** Initial registration area or mission field. */
-    public function getRegistrationCode(): string
+    public function registrationCode(): string
     {
         return substr($this->value(), 0, 6);
     }
 
     /** Raw, including day offsets and non-calendar legacy codes. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 6, 6);
     }

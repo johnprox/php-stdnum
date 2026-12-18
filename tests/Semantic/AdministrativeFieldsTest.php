@@ -16,9 +16,9 @@ use Stdnum\RU\Inn;
 it('retains Andorran NRT class codes including ambiguous and unlisted prefixes', function (): void {
     // Andorra jurisdiction sheet §II, synthetic values.
     $tax = Nrt::parse('e - 012345 - z');
-    expect($tax->getClassCode())->toBe('E')
-        ->and($tax->getControlLetter())->toBe('Z')
-        ->and(Nrt::parse('Z000000A')->getClassCode())->toBe('Z')
+    expect($tax->classCode())->toBe('E')
+        ->and($tax->controlLetter())->toBe('Z')
+        ->and(Nrt::parse('Z000000A')->classCode())->toBe('Z')
         ->and(Nrt::isValid('E0123450'))->toBeFalse();
 });
 
@@ -26,13 +26,13 @@ it('distinguishes the three Revenu Québec representations without deriving supp
     $general = Qst::parse("12 3456 7890\nTQ0001");
     $specified = Qst::parse('NR 0000 0001');
     $short = Qst::parse('000000001');
-    expect($general->getVariant())->toBe(QstVariant::General)
-        ->and($general->getAccountSuffix())->toBe('0001')
-        ->and(Qst::parse('0000000000TQ9876')->getAccountSuffix())->toBe('9876')
-        ->and($specified->getVariant())->toBe(QstVariant::Specified)
-        ->and($specified->getAccountSuffix())->toBeNull()
-        ->and($short->getVariant())->toBe(QstVariant::NineDigit)
-        ->and($short->getAccountSuffix())->toBeNull()
+    expect($general->variant())->toBe(QstVariant::General)
+        ->and($general->accountSuffix())->toBe('0001')
+        ->and(Qst::parse('0000000000TQ9876')->accountSuffix())->toBe('9876')
+        ->and($specified->variant())->toBe(QstVariant::Specified)
+        ->and($specified->accountSuffix())->toBeNull()
+        ->and($short->variant())->toBe(QstVariant::NineDigit)
+        ->and($short->accountSuffix())->toBeNull()
         ->and(Qst::check('NR0000000'))->toBe(GenericInvalidReason::InvalidLength);
 });
 
@@ -41,13 +41,13 @@ it('preserves fine address case and its absence under KoSIT v2', function (): vo
     $receiver = LeitwegId::parse('99661-WebServiceOZG-28');
     $state = LeitwegId::parse('04011000-1234512345-06');
     $short = LeitwegId::parse('01-95');
-    expect($receiver->getCoarseAddress())->toBe('99661')
-        ->and($receiver->getJurisdictionCode())->toBe('99')
-        ->and($receiver->getFineAddress())->toBe('WebServiceOZG')
-        ->and($state->getJurisdictionCode())->toBe('04')
-        ->and($state->getFineAddress())->toBe('1234512345')
-        ->and($short->getCoarseAddress())->toBe('01')
-        ->and($short->getFineAddress())->toBeNull()
+    expect($receiver->coarseAddress())->toBe('99661')
+        ->and($receiver->jurisdictionCode())->toBe('99')
+        ->and($receiver->fineAddress())->toBe('WebServiceOZG')
+        ->and($state->jurisdictionCode())->toBe('04')
+        ->and($state->fineAddress())->toBe('1234512345')
+        ->and($short->coarseAddress())->toBe('01')
+        ->and($short->fineAddress())->toBeNull()
         ->and(LeitwegId::check('01-96'))->toBe(GenericInvalidReason::InvalidChecksum);
 });
 
@@ -55,9 +55,9 @@ it('reads the administrative and taxpayer fields across FTS INN widths', functio
     // Synthetic office 0012 and serial 3. Moscow receiving weights yield 7 and 4, 5.
     $organisation = Inn::parse('0012000037');
     $individual = Inn::parse('001200000345');
-    expect($organisation->getAdministrativeCode())->toBe('0012')
-        ->and($organisation->getTaxpayerCode())->toBe('00003')
-        ->and($individual->getAdministrativeCode())->toBe('0012')
-        ->and($individual->getTaxpayerCode())->toBe('000003')
+    expect($organisation->administrativeCode())->toBe('0012')
+        ->and($organisation->taxpayerCode())->toBe('00003')
+        ->and($individual->administrativeCode())->toBe('0012')
+        ->and($individual->taxpayerCode())->toBe('000003')
         ->and(Inn::check('001200000346'))->toBe(GenericInvalidReason::InvalidChecksum);
 });

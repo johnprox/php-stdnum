@@ -38,13 +38,13 @@ it('reads Ecuadorian NUI series and verifier without extending them to historica
     // Resolution 140 and INEC printed p. 12. Synthetic entries, no arithmetic filter.
     $current = Ci::parse('010000045-6');
     $historical = Ci::parse('010000045');
-    expect($current->getIssuancePrefix())->toBe('01')
-        ->and($current->getCheckDigit())->toBe('6')
-        ->and(Ci::parse('3000000000')->getIssuancePrefix())->toBe('30')
-        ->and(Ci::parse('5000000000')->getIssuancePrefix())->toBe('50')
-        ->and(Ci::parse('9999999999')->getIssuancePrefix())->toBe('99')
-        ->and($historical->getIssuancePrefix())->toBeNull()
-        ->and($historical->getCheckDigit())->toBeNull()
-        ->and(Ci::fake(seed: 42)->getIssuancePrefix())->toBe('30')
+    expect($current->issuancePrefix())->toBe('01')
+        ->and($current->checkDigit())->toBe('6')
+        ->and(Ci::parse('3000000000')->issuancePrefix())->toBe('30')
+        ->and(Ci::parse('5000000000')->issuancePrefix())->toBe('50')
+        ->and(Ci::parse('9999999999')->issuancePrefix())->toBe('99')
+        ->and($historical->issuancePrefix())->toBeNull()
+        ->and($historical->checkDigit())->toBeNull()
+        ->and(Ci::fake(seed: 42)->issuancePrefix())->toBe('30')
         ->and(Ci::check('01000004-5'))->toBe(GenericInvalidReason::InvalidFormat);
 });

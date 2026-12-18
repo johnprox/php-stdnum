@@ -26,14 +26,14 @@ it('keeps NIPT issue codes without inventing a district or calendar date', funct
         ['A99999999D', 'A9', null, '99', '99', '999', 'D'],
     ] as [$input, $code, $year, $month, $day, $order, $letter]) {
         $number = Nipt::parse($input);
-        expect($number->getIssueYearCode())->toBe($code)
-            ->and($number->getIssueYear())->toBe($year)
-            ->and($number->getMonthCode())->toBe($month)
-            ->and($number->getDayCode())->toBe($day)
-            ->and($number->getOrderCode())->toBe($order)
-            ->and($number->getControlLetter())->toBe($letter);
+        expect($number->issueYearCode())->toBe($code)
+            ->and($number->issueYear())->toBe($year)
+            ->and($number->monthCode())->toBe($month)
+            ->and($number->dayCode())->toBe($day)
+            ->and($number->orderCode())->toBe($order)
+            ->and($number->controlLetter())->toBe($letter);
     }
-    expect(Nipt::fake(seed: 42)->getIssueYear())->toBe(2001)
+    expect(Nipt::fake(seed: 42)->issueYear())->toBe(2001)
         ->and(Nipt::check('j12345678N'))->toBe(GenericInvalidReason::InvalidFormat);
 });
 
@@ -46,9 +46,9 @@ it('preserves the VKN alpha group and sequence as separate digit strings', funct
         ['9999876543', '999', '987654', '3'],
     ] as [$input, $group, $sequence, $check]) {
         $number = Vkn::parse($input);
-        expect($number->getAlphaGroupCode())->toBe($group)
-            ->and($number->getSequenceNumber())->toBe($sequence)
-            ->and($number->getCheckDigit())->toBe($check);
+        expect($number->alphaGroupCode())->toBe($group)
+            ->and($number->sequenceNumber())->toBe($sequence)
+            ->and($number->checkDigit())->toBe($check);
     }
     expect(Vkn::check('0000000070'))->toBe(GenericInvalidReason::InvalidComponent);
 });
@@ -57,10 +57,10 @@ it('reads the organisational GRA TIN series without treating every prefix as a h
     // Ghana's jurisdiction sheet §II and statistical service J1. Synthetic
     // endings exercise the four series, V02 and an unqualified subseries.
     foreach (['c00' => 'C', 'G00' => 'G', 'q00' => 'Q', 'V00' => 'V', 'v02' => 'V', 'qAZ' => 'Q'] as $prefix => $series) {
-        expect(OrganisationalTin::parse($prefix.'00000123')->getSeriesCode())->toBe($series);
+        expect(OrganisationalTin::parse($prefix.'00000123')->seriesCode())->toBe($series);
     }
     expect(OrganisationalTin::check('P0000000123'))->toBe(GenericInvalidReason::InvalidComponent)
-        ->and(OrganisationalTin::fake(seed: 42)->getSeriesCode())->toBe('C');
+        ->and(OrganisationalTin::fake(seed: 42)->seriesCode())->toBe('C');
 });
 
 it('distinguishes the Senegalese NINEA editions without padding the older spelling', function (): void {
@@ -68,14 +68,14 @@ it('distinguishes the Senegalese NINEA editions without padding the older spelli
     foreach (['1234000', '0000019'] as $legacy) {
         $old = Ninea::parse($legacy);
         $modern = Ninea::parse('00'.$legacy);
-        expect($old->hasModernLayout())->toBeFalse()
-            ->and($old->getCheckDigit())->toBe($legacy[6])
-            ->and($modern->hasModernLayout())->toBeTrue()
-            ->and($modern->getCheckDigit())->toBe($legacy[6])
+        expect($old->usesModernLayout())->toBeFalse()
+            ->and($old->checkDigit())->toBe($legacy[6])
+            ->and($modern->usesModernLayout())->toBeTrue()
+            ->and($modern->checkDigit())->toBe($legacy[6])
             ->and($old->compact())->not->toBe($modern->compact());
     }
     expect(Ninea::check('00000000'))->toBe(GenericInvalidReason::InvalidLength)
-        ->and(Ninea::fake(seed: 42)->hasModernLayout())->toBeTrue();
+        ->and(Ninea::fake(seed: 42)->usesModernLayout())->toBeTrue();
 });
 
 it('keeps tax registration readings opt-in on restored values', function (): void {

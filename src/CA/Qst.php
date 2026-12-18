@@ -112,7 +112,7 @@ final readonly class Qst implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('%05d%05dTQ0001', $rng->nextInt(0, 99_999), $rng->nextInt(0, 99_999)));
     }
 
-    public function getVariant(): QstVariant
+    public function variant(): QstVariant
     {
         return match (strlen($this->value())) {
             9 => QstVariant::NineDigit,
@@ -121,9 +121,9 @@ final readonly class Qst implements Detectable, Fakeable, SemanticExtractor, Sen
         };
     }
 
-    public function getAccountSuffix(): ?string
+    public function accountSuffix(): ?string
     {
-        return $this->getVariant() === QstVariant::General ? substr($this->value(), -4) : null;
+        return $this->variant() === QstVariant::General ? substr($this->value(), -4) : null;
     }
 
     public function value(): string

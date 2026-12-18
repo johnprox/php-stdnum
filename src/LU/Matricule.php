@@ -257,17 +257,17 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
     }
 
     /** Birth year or year of entry. The number cannot distinguish them. */
-    public function getEncodedYear(): int
+    public function encodedYear(): int
     {
         return (int) substr($this->value, 0, 4);
     }
 
-    public function getBirthMonth(): ?int
+    public function birthMonth(): ?int
     {
         return (int) substr($this->value, 4, 2) ?: null;
     }
 
-    public function getBirthDay(): ?int
+    public function birthDay(): ?int
     {
         return (int) substr($this->value, 6, 2) ?: null;
     }

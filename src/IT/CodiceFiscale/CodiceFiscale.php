@@ -15,10 +15,10 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
-use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\IT\CodiceFiscale\Enum\CodiceFiscaleFormat;
@@ -30,6 +30,7 @@ use Stdnum\IT\CodiceFiscale\Internal\DateDecoder;
 use Stdnum\IT\CodiceFiscale\Internal\Faker;
 use Stdnum\IT\CodiceFiscale\Internal\Omocodia;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
 use Stdnum\Support\InputBound;
@@ -80,7 +81,7 @@ use Stringable;
     // so it registers under Kind::Tax as well (docs/development/architecture.md#registry-and-detection).
     additionalKinds: [Kind::Tax],
 )]
-final readonly class CodiceFiscale implements BranchCorroborated, TemporalDetectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
+final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, TemporalDetectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     private const PATTERN = '/\A[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]\z/';
 
@@ -295,10 +296,10 @@ final readonly class CodiceFiscale implements BranchCorroborated, TemporalDetect
     }
 
     /**
-     * Every birth date this codice fiscale could encode, most recent first.
+     * The parser’s 20YY and 19YY readings, most recent first.
      *
-     * The century is never encoded, so this is the set of readings that form a
-     * real, non-future calendar date — normally two — and {@see getBirthDate()} is
+     * The century is never encoded, so these readings omit earlier centuries. Each is a
+     * real, non-future calendar date and {@see getBirthDate()} is
      * merely the first of them. A caller that must not guess should present the
      * set, or resolve it against context the number does not carry.
      *
@@ -323,6 +324,14 @@ final readonly class CodiceFiscale implements BranchCorroborated, TemporalDetect
         }
 
         return $candidates === [] ? [$this->birthDate] : $candidates;
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return match ($this->getSex()) {
+            Sex::Female => EncodedSex::Female,
+            Sex::Male => EncodedSex::Male,
+        };
     }
 
     public function getSex(): Sex

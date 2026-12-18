@@ -26,8 +26,8 @@ it('carries only ordinary Estonian century bands and the written day', function 
     foreach (['1800-01-01', '1900-01-01', '2000-01-01', '2099-12-31'] as $day) {
         foreach ([EncodedSex::Male, EncodedSex::Female] as $sex) {
             $number = Isikukood::fake(seed: 2, now: $now, birthDate: new DateTimeImmutable($day), sex: $sex);
-            expect($number->getBirthDate()->format('Y-m-d'))->toBe($day)
-                ->and($number->getSex())->toBe($sex);
+            expect($number->encodedBirthDate()->format('Y-m-d'))->toBe($day)
+                ->and($number->encodedSex())->toBe($sex);
         }
     }
     foreach (['1799-12-31', '2100-01-01'] as $day) {

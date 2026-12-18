@@ -23,9 +23,9 @@ it('preserves the year width and sequence in both CIPC layouts without convertin
         ['ck01/12345/23', '01', '12345', '23'],
     ] as [$value, $year, $sequence, $type]) {
         $number = EnterpriseRegistrationNumber::parse($value);
-        expect($number->getRegistrationYearDigits())->toBe($year)
-            ->and($number->getSequenceNumber())->toBe($sequence)
-            ->and($number->getTypeCode())->toBe($type);
+        expect($number->registrationYearDigits())->toBe($year)
+            ->and($number->sequenceNumber())->toBe($sequence)
+            ->and($number->typeCode())->toBe($type);
     }
     expect(EnterpriseRegistrationNumber::check('1999/123456-07'))->toBe(GenericInvalidReason::InvalidFormat);
 });
@@ -33,17 +33,17 @@ it('preserves the year width and sequence in both CIPC layouts without convertin
 it('limits the Emirates ID diagram reading to the illustrated country field', function (): void {
     // Historical 3-4-7-1 diagram, deliberately unusable year positions.
     $id = EmiratesId::parse('784-0000-0000042-0');
-    expect($id->getYearCode())->toBe('0000')
-        ->and(EmiratesId::parse('784190012345678')->getYearCode())->toBe('1900')
-        ->and(EmiratesId::parse('000190012345678')->getYearCode())->toBeNull()
+    expect($id->yearCode())->toBe('0000')
+        ->and(EmiratesId::parse('784190012345678')->yearCode())->toBe('1900')
+        ->and(EmiratesId::parse('000190012345678')->yearCode())->toBeNull()
         ->and($id)->not->toBeInstanceOf(EncodesBirthDate::class);
 });
 
 it('reads the Ukrainian register sequences without interpreting them as a date or sex', function (): void {
     // State Tax Service, Order 822 §XIII XXXXXNNNNK, invented sequences.
     $number = Rntrc::parse('0004200079');
-    expect($number->getBirthDayRegistrationCode())->toBe('00042')
-        ->and($number->getAccountCardSequence())->toBe('0007')
+    expect($number->birthDayRegistrationCode())->toBe('00042')
+        ->and($number->accountCardSequence())->toBe('0007')
         ->and($number)->not->toBeInstanceOf(EncodesBirthDate::class)
         ->and($number)->not->toBeInstanceOf(EncodesSex::class);
 });
@@ -51,10 +51,10 @@ it('reads the Ukrainian register sequences without interpreting them as a date o
 it('reports only the Salvadoran NIT filing components on the separately assigned spelling', function (): void {
     // SSF NPB4-12 Annex 5 items 003–005. Even an impossible date field can parse.
     $nit = Nit::parse('0614-000000-004-7');
-    expect($nit->getPlaceCode())->toBe('0614')
-        ->and($nit->getDateCode())->toBe('000000')
-        ->and(Nit::parse('0614-290204-137-0')->getDateCode())->toBe('290204')
-        ->and($nit->getSequenceNumber())->toBe('004')
+    expect($nit->placeCode())->toBe('0614')
+        ->and($nit->dateCode())->toBe('000000')
+        ->and(Nit::parse('0614-290204-137-0')->dateCode())->toBe('290204')
+        ->and($nit->sequenceNumber())->toBe('004')
         ->and($nit)->not->toBeInstanceOf(EncodesBirthDate::class)
         ->and(Nit::check('000000000'))->toBe(GenericInvalidReason::InvalidLength);
 });

@@ -18,29 +18,29 @@ use Stdnum\Semantic\EncodedSex;
  */
 trait PersonalRegisterFields
 {
-    public function getBirthDay(): int
+    public function birthDay(): int
     {
         return (int) substr($this->value(), 0, 2);
     }
 
-    public function getBirthMonth(): int
+    public function birthMonth(): int
     {
         return (int) substr($this->value(), 2, 2);
     }
 
     /** Three digits, including any leading zeroes. */
-    public function getBirthYearSuffix(): string
+    public function birthYearSuffix(): string
     {
         return substr($this->value(), 4, 3);
     }
 
     /** Two-digit register field. No inference about place of birth. */
-    public function getRegisterCode(): string
+    public function registerCode(): string
     {
         return substr($this->value(), 7, 2);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return $this->value()[9] < '5' ? EncodedSex::Male : EncodedSex::Female;
     }

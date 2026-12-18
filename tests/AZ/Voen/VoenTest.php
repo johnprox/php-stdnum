@@ -36,18 +36,18 @@ it('preserves the Voen field under explicit disclosure and redacts diagnostic su
 it('reads only the modern territorial, serial and holder fields of a VÖEN', function (): void {
     // Azerbaijan jurisdiction sheet §II. Synthetic 03 / 000064 / 7 / 1 or 2.
     $registration = Voen::parse('0300006471');
-    expect($registration->getTerritoryCode())->toBe('03')
-        ->and($registration->getSerialNumber())->toBe('000064')
-        ->and($registration->getHolderTypeCode())->toBe('1')
-        ->and(Voen::parse('0300006472')->getHolderTypeCode())->toBe('2')
+    expect($registration->territoryCode())->toBe('03')
+        ->and($registration->serialNumber())->toBe('000064')
+        ->and($registration->holderTypeCode())->toBe('1')
+        ->and(Voen::parse('0300006472')->holderTypeCode())->toBe('2')
         ->and(Voen::check('0300006473'))->toBe(GenericInvalidReason::InvalidComponent);
 });
 
 it('withholds all modern VÖEN fields even on a nine-digit value ending in a class digit', function (): void {
     // Cabinet resolution 222, annex §3.4. No modern field boundaries supplied.
     $historic = Voen::parse('030000642');
-    expect($historic->getTerritoryCode())->toBeNull()
-        ->and($historic->getSerialNumber())->toBeNull()
-        ->and($historic->getHolderTypeCode())->toBeNull()
-        ->and(Voen::fake(seed: 42)->getHolderTypeCode())->toBeNull();
+    expect($historic->territoryCode())->toBeNull()
+        ->and($historic->serialNumber())->toBeNull()
+        ->and($historic->holderTypeCode())->toBeNull()
+        ->and(Voen::fake(seed: 42)->holderTypeCode())->toBeNull();
 });

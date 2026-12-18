@@ -40,9 +40,9 @@ it('admits the last seven-digit prefixed DNI and rejects the next number', funct
 it('separates the retained matrícula prefix without assigning one to a bare DNI', function (string $input, ?string $marker, string $digits): void {
     // RENAPER Disposition 1255/2023 Annex I, field 10. The same serial can have two markers.
     $dni = Dni::parse($input);
-    expect($dni->getRegistrationPrefix())->toBe($marker)
-        ->and($dni->getRegistrationDigits())->toBe($digits)
-        ->and(unserialize(serialize($dni))->getRegistrationPrefix())->toBe($marker)
+    expect($dni->registrationPrefix())->toBe($marker)
+        ->and($dni->registrationDigits())->toBe($digits)
+        ->and(unserialize(serialize($dni))->registrationPrefix())->toBe($marker)
         ->and($dni->jsonSerialize())->toBe($marker.$digits);
 })->with([
     ['F01.000.007', 'F', '01000007'],

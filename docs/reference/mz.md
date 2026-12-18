@@ -13,10 +13,10 @@
 
 `mz.bi` · `Stdnum\MZ\Bi`
 
-**BI layout.** `hasModernLayout(): bool` identifies the thirteen-character
+**BI layout.** `usesModernLayout(): bool` identifies the thirteen-character
 form. Under Law 6/2022 art. 24 and Decree 34/2026 art. 28,
-`getBirthProvinceCode(): ?string`, `getBirthDistrictCode(): ?string`,
-`getSequenceNumber(): ?string` and `getControlCharacter(): ?string` read
+`birthProvinceCode(): ?string`, `birthDistrictCode(): ?string`,
+`sequenceNumber(): ?string` and `controlCharacter(): ?string` read
 two, two, eight and one characters respectively. All four return `null`
 for both shorter forms. The control is unverified. Births abroad or aboard
 use Maputo city and KaMpfumo district codes, so even a recognised pair
@@ -45,8 +45,8 @@ Modern Mozambican BI with the observed province/district spelling 11/01, eight s
 
 **Tax registration fields.** Both [the 2003 decree, art. 1][source-2]
 and [its 2012 successor, art. 4][source-3] define the same fields.
-`getEntityTypeCode(): string` returns the first digit,
-`getSequenceNumber(): string` the next seven and `getCheckDigit(): string`
+`entityTypeCode(): string` returns the first digit,
+`sequenceNumber(): string` the next seven and `checkDigit(): string`
 the last. Both compact and spaced inputs preserve all zeros. The library
 neither identifies an entity from the code nor verifies the check.
 

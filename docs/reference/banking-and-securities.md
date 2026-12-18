@@ -175,7 +175,7 @@ the unavailable IMANOR file or protected complete 2017 standard.
 
 Mainnet and testnet P2PKH/P2SH Base58Check, and native SegWit v0–16 with the network, program length, padding and Bech32/Bech32m rules.
 
-**Encoded fields.** `getAddressProfile(): BitcoinAddressProfile` distinguishes the six supported combinations in `Stdnum\Global`. The testnet cases describe an encoding shared by multiple test chains. `getWitnessVersion(): ?int` returns the native witness version, including zero, or `null` on either legacy format. Neither method identifies the receiving party or shows that a program is spendable. In particular P2SH does not reveal the underlying script.
+**Encoded fields.** `addressProfile(): BitcoinAddressProfile` distinguishes the six supported combinations in `Stdnum\Global`. The testnet cases describe an encoding shared by multiple test chains. `witnessVersion(): ?int` returns the native witness version, including zero, or `null` on either legacy format. Neither method identifies the receiving party or shows that a program is spendable. In particular P2SH does not reveal the underlying script.
 
 | Encoding | Mainnet case | Testnet case | Witness version |
 | --- | --- | --- | --- |
@@ -506,12 +506,12 @@ lookup or registration request occurs.
 
 `global.lei` · `Stdnum\Global\Lei`
 
-**Encoded fields.** `getPrefix(): string` reads the four leading characters.
+**Encoded fields.** `prefix(): string` reads the four leading characters.
 The [Regulatory Oversight Committee](https://www.leiroc.org/lei.htm) describes
 “The LEI Code” and “A four character prefix allocated uniquely to each Local
 Operating Unit (LOU) issuing LEIs.” The prefix may lack this meaning before
 30 November 2012. A later transfer can change the managing LOU.
-`hasModernLayout(): bool` checks the reserved 00 field and control range
+`usesModernLayout(): bool` checks the reserved 00 field and control range
 02–98 against the modern structure below. A match cannot establish an issue
 date or issuer. A mismatch leaves the existing compatibility checks intact.
 
@@ -777,7 +777,7 @@ allocation, account formation or domestic checksum layer.
 
 `global.isin` · `Stdnum\Global\Isin`
 
-**Encoded fields.** `getAssignmentPrefix(): string` returns the two letters, including non-national namespaces such as XS. `getNsin(): string` returns the nine local positions including padding. [ANNA, The structure of an ISIN](https://anna-web.org/identifiers/) specifies “The next nine characters are taken up by the local numbering code”. Neither field establishes issuer domicile or assignment.
+**Encoded fields.** `assignmentPrefix(): string` returns the two letters, including non-national namespaces such as XS. `nsin(): string` returns the nine local positions including padding. [ANNA, The structure of an ISIN](https://anna-web.org/identifiers/) specifies “The next nine characters are taken up by the local numbering code”. Neither field establishes issuer domicile or assignment.
 
 Two ASCII assignment-prefix letters, nine alphanumeric NSIN characters, one decimal international control; qualified finite prefix policy.
 
@@ -1051,7 +1051,7 @@ conversion or equivalence inferred.
 
 `global.sepa_creditor_identifier` · `Stdnum\Global\SepaCreditorIdentifier`
 
-**Encoded fields.** `getCountryCode(): string`, `getBusinessCode(): string` and `getNationalIdentifier(): string` return the two issuing-country letters, three business characters and complete national component. [EPC262-08 v12.0 §3][source-1] identifies the CI fields, including “Position 5-7 filled with the Creditor Business Code”. National punctuation survives even if excluded from the control calculation. No mandate or creditor is verified.
+**Encoded fields.** `countryCode(): string`, `businessCode(): string` and `nationalIdentifier(): string` return the two issuing-country letters, three business characters and complete national component. [EPC262-08 v12.0 §3][source-1] identifies the CI fields, including “Position 5-7 filled with the Creditor Business Code”. National punctuation survives even if excluded from the control calculation. No mandate or creditor is verified.
 
 **PARTIAL.** The European Payments Council (EPC) names the scheme attribute “The Identifier of the Creditor” (AT-E005). It identifies a creditor independently of its PSP account. The unique mandate reference is a different field. The combination identifies a mandate. A single CI can cover multiple business units. The German issuer accepts natural persons as well as legal entities. The international scheme includes Switzerland and other countries outside the EU, so the registry uses the existing global scheme and banking purpose. [EPC262-08 v12.0 §§2–4, 8][source-1], [Bundesbank][source-2]
 

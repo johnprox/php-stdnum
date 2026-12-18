@@ -13,11 +13,11 @@
 
 `nz.bank_account` · `Stdnum\NZ\BankAccount`
 
-**Domestic fields.** `getBankCode(): string`, `getBranchCode(): string`,
-`getAccountBase(): string` and `getAccountSuffix(): string` return 2/4/8/4
+**Domestic fields.** `bankCode(): string`, `branchCode(): string`,
+`accountBase(): string` and `accountSuffix(): string` return 2/4/8/4
 digits respectively. [IRD 2026/27 §7, p. 99][source-1] names “Bank account
 number validation” and requires right justification with zero padding for
-its processing fields. For example, `BankAccount::parse('1-10-4-12')->getAccountSuffix()`
+its processing fields. For example, `BankAccount::parse('1-10-4-12')->accountSuffix()`
 returns `'0012'`. The same padding applies after parsing any accepted spelling,
 including a 15- or 16-digit domestic number. The original widths are lost.
 Unlisted bank and branch combinations also expose their fields. No routing

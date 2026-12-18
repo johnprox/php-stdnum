@@ -267,12 +267,12 @@ final readonly class LegalMatricule implements SemanticExtractor, BranchCorrobor
     }
 
     /** Constitution or initial Luxembourg roster year. Zero denotes unknown. */
-    public function getEncodedYear(): ?int
+    public function encodedYear(): ?int
     {
         return (int) substr($this->value, 0, 4) ?: null;
     }
 
-    public function getLegalFormCode(): string
+    public function legalFormCode(): string
     {
         return substr($this->value, 4, 2);
     }

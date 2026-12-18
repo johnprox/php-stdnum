@@ -38,8 +38,8 @@ it('keeps Npwp values private across parsing, rendering, errors and storage', fu
 it('reads the historical NPWP taxpayer and administrative codes only at fifteen digits', function (string $input, ?string $taxpayer, ?string $administration): void {
     // PER-44/PJ/2008 art. 1(9). A current zero prefix cannot prove a conversion.
     $npwp = Npwp::parse($input);
-    expect($npwp->getTaxpayerCode())->toBe($taxpayer)
-        ->and($npwp->getTaxAdministrationCode())->toBe($administration);
+    expect($npwp->taxpayerCode())->toBe($taxpayer)
+        ->and($npwp->taxAdministrationCode())->toBe($administration);
 })->with([
     ['01.002.003.4-056.001', '010020034', '056001'],
     ['123456789072000', '123456789', '072000'],

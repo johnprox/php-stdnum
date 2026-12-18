@@ -18,8 +18,8 @@ it('separates the nine ISWC work digits from the prefix and control without losi
         [Iswc::fake(seed: 3543772583), '999999999', '4'],
     ] as [$parsed, $work, $control]) {
         foreach ([$parsed, unserialize(serialize($parsed))] as $code) {
-            expect($code->getWorkIdentifier())->toBe($work)
-                ->and($code->getCheckDigit())->toBe($control)
+            expect($code->workIdentifier())->toBe($work)
+                ->and($code->checkDigit())->toBe($control)
                 ->and($code)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($code->jsonSerialize())->toBe('T'.$work.$control);
         }

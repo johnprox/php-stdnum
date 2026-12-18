@@ -14,12 +14,12 @@
 
 `si.emso` · `Stdnum\SI\Emso`
 
-**Encoded fields.** `getBirthDay(): int`, `getBirthMonth(): int` and
-`getBirthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `getRegisterCode(): string` preserves
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
-`getSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
 [The formation regulation][source-1] calls this field “emšo” and gives “000-499 za moške in 500-999 za ženske”. See also [ZCRP, art. 8](https://pisrs.si/pregledPredpisa?id=ZAKO1708) for the updated register field.
 
 ### Validation rules

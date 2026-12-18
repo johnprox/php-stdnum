@@ -145,7 +145,7 @@ Ukrposhta’s address API names the `postcode` string and specifies “Пошт�
 
 `ua.rntrc` · `Stdnum\UA\Rntrc`
 
-**Encoded fields.** `getBirthDayRegistrationCode(): string` returns the five-digit registration sequence. `getAccountCardSequence(): string` returns the four card positions. The [State Tax Service on Order 822 §XIII](https://poltava.tax.gov.ua/media-ark/news-ark/490039.html) specifies “Структура реєстраційного номера облікової картки платника податків: XXXXXNNNNK” and “порядковий номер реєстрації дня народження”. One day can have multiple assigned codes. Neither sequence supports age or sex checks.
+**Encoded fields.** `birthDayRegistrationCode(): string` returns the five-digit registration sequence. `accountCardSequence(): string` returns the four card positions. The [State Tax Service on Order 822 §XIII](https://poltava.tax.gov.ua/media-ark/news-ark/490039.html) specifies “Структура реєстраційного номера облікової картки платника податків: XXXXXNNNNK” and “порядковий номер реєстрації дня народження”. One day can have multiple assigned codes. Neither sequence supports age or sex checks.
 
 Ten contiguous digits for a registration card in the individual taxpayer register.
 

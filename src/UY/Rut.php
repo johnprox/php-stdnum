@@ -102,17 +102,17 @@ final readonly class Rut implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('22%06d001%d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getRegistrationPrefix(): string
+    public function registrationPrefix(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 2, 6);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[11];
     }

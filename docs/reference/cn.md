@@ -25,7 +25,7 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-**Encoded fields.** `getAddressCode(): string` preserves the six registration digits. Their historical definition varies. They establish neither current residence nor an allocated district. `getDateCode(): string` returns YYMMDD for 15 digits and YYYYMMDD for 18 positions. Only the latter supplies `getBirthDate(): ?DateTimeImmutable` at UTC midnight and `getSex(): ?EncodedSex`. Both return null on the earlier spelling. [GB 11643-1999 §§5.1–5.1.3][source-1] names “公民身份号码”, defines “八位数字出生日期码” and specifies “顺序码的奇数分配给男性，偶数分配给女性” (odd sequence male, even female). This SOURCED assignment convention applies to the three-digit sequence, independent of the control.
+**Encoded fields.** `addressCode(): string` preserves the six registration digits. Their historical definition varies. They establish neither current residence nor an allocated district. `dateCode(): string` returns YYMMDD for 15 digits and YYYYMMDD for 18 positions. Only the latter supplies `encodedBirthDate(): ?DateTimeImmutable` at UTC midnight and `encodedSex(): ?EncodedSex`. Both return null on the earlier spelling. [GB 11643-1999 §§5.1–5.1.3][source-1] names “公民身份号码”, defines “八位数字出生日期码” and specifies “顺序码的奇数分配给男性，偶数分配给女性” (odd sequence male, even female). This SOURCED assignment convention applies to the three-digit sequence, independent of the control.
 
 Both the current compact 18-position citizen number and its historical 15-digit representation preserve the original generation.
 
@@ -53,7 +53,7 @@ Current 18-position GB 11643 spelling with Annex A.1 address 110105, full nonfut
 
 `cn.uscc` · `Stdnum\CN\Uscc`
 
-The GB 32100-2015 fields are available as `getRegistrationDepartmentCode(): string`, `getCategoryCode(): string`, `getRegistrationAreaCode(): string` and `getOrganizationCode(): string`. The area is the registering authority’s code (登记管理机关行政区划码). The nine-character organization code includes its own control. The methods preserve the fields without assigning labels, validating allocations or locating the organization.
+The GB 32100-2015 fields are available as `registrationDepartmentCode(): string`, `categoryCode(): string`, `registrationAreaCode(): string` and `organizationCode(): string`. The area is the registering authority’s code (登记管理机关行政区划码). The nine-character organization code includes its own control. The methods preserve the fields without assigning labels, validating allocations or locating the organization.
 
 **PARTIAL, 24 November 2026.** `cn.uscc` validates the 18-character 统一社会信用代码 assigned to legal entities and other organizations. Registration departments issue the code. The national code centre coordinates allocation. The Company and Tax facets describe its organizational and taxpayer-register uses. Individuals' personal TINs, pre-reform 15-digit TINs, separate tax-office numbers and the stand-alone nine-character organization code have different identities. The State Taxation Administration states “实体的纳税人识别号即统一社会信用代码。” [Management measures, articles 3–10](https://www.sac.gov.cn/xxgk/flfg/art/2026/art_d346959a589f40f6a60a30baee5a8f3d.html), [SAT taxpayer identification guide, pp. 4–5](https://www.chinatax.gov.cn/download/ssxxjhzt/china.pdf), [China's jurisdiction sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/china-tin.pdf).
 

@@ -8,7 +8,7 @@
 
 `fj.tin` · `Stdnum\FJ\Tin`
 
-**Encoded fields.** `getRegistrationPrefix(): string` returns the first two digits. `usesTposFormat(): bool` identifies the ten-digit registration format in the [FRCS April 2025 brochure][source-1]. The historical allocation table distinguishes taxpayer groups but the TPOS prefix 29 applies across groups. A nine-digit invoice illustration also starts with 29. Neither the prefix nor the width confirms registration or holder type.
+**Encoded fields.** `registrationPrefix(): string` returns the first two digits. `usesTposFormat(): bool` identifies the ten-digit registration format in the [FRCS April 2025 brochure][source-1]. The historical allocation table distinguishes taxpayer groups but the TPOS prefix 29 applies across groups. A nine-digit invoice illustration also starts with 29. Neither the prefix nor the width confirms registration or holder type.
 
 **PARTIAL.** The Fiji Revenue and Customs Service (FRCS) assigns the Taxpayer Identification Number (TIN) to individuals and non-individuals. Its registration guidance calls it a “sequence of unique numbers that consists of 9 or 10 digits”. Tax is primary, with Company and Person facets. Existing taxpayers continue to use registrations issued before November 2019. TPOS issues the same tax identity under a new numbering scheme. The joint FRCS/FNPF card can display separate identifiers for the two agencies. [FRCS registration guidance](https://frcs.org.fj/our-services/taxation-section/individuals/registrations/) · [FRCS brochure, April 2025][source-1]
 

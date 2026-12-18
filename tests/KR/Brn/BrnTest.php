@@ -52,10 +52,10 @@ it('reads the NTS category and sequence independently of the Korean BRN prefix',
     // NTS assignment FAQ items 2–3. Synthetic eGovFrame weighted sums 29 and 64.
     $synthetic = Brn::parse('001-02-00031');
     $ordinary = Brn::parse('4238100236');
-    expect($synthetic->getCategoryCode())->toBe('02')
-        ->and($synthetic->getSerialNumber())->toBe('0003')
-        ->and($ordinary->getCategoryCode())->toBe('81')
-        ->and($ordinary->getSerialNumber())->toBe('0023')
-        ->and(Brn::fake(seed: 42)->getCategoryCode())->toBe('81')
+    expect($synthetic->categoryCode())->toBe('02')
+        ->and($synthetic->serialNumber())->toBe('0003')
+        ->and($ordinary->categoryCode())->toBe('81')
+        ->and($ordinary->serialNumber())->toBe('0023')
+        ->and(Brn::fake(seed: 42)->categoryCode())->toBe('81')
         ->and(Brn::check('001-02-00032'))->toBe(GenericInvalidReason::InvalidChecksum);
 });

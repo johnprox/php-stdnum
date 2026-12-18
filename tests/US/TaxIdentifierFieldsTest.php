@@ -25,9 +25,9 @@ it('reads area, group and serial within each US intake profile', function (
     $id = $class::parse($text);
     foreach ([$id, unserialize(serialize($id))] as $copy) {
         expect($copy)->toBeInstanceOf(SemanticExtractor::class)
-            ->and($copy->getAreaNumber())->toBe($area)
-            ->and($copy->getGroupNumber())->toBe($group)
-            ->and($copy->getSerialNumber())->toBe($serial)
+            ->and($copy->areaNumber())->toBe($area)
+            ->and($copy->groupNumber())->toBe($group)
+            ->and($copy->serialNumber())->toBe($serial)
             ->and(json_encode($copy))->toBe(json_encode($area.$group.$serial));
     }
 })->with([
@@ -43,7 +43,7 @@ it('preserves the assigned EIN prefix field including obsolete or leading-zero v
     foreach (['01', '20', '69'] as $prefix) {
         $id = Ein::parse($prefix.'-1061958');
         expect($id)->toBeInstanceOf(SemanticExtractor::class)
-            ->and($id->getPrefix())->toBe($prefix)
+            ->and($id->prefix())->toBe($prefix)
             ->and($id->compact())->toBe($prefix.'1061958');
     }
 });

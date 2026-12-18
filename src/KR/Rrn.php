@@ -121,14 +121,14 @@ final readonly class Rrn implements EncodesBirthDate, EncodesSex, TemporalDetect
         };
     }
 
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         $value = $this->value();
 
         return new DateTimeImmutable((self::century($value) + (int) substr($value, 0, 2)).substr($value, 2, 4).' UTC');
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value()[6] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }

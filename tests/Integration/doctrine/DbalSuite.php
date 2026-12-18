@@ -24,7 +24,7 @@ it('reads civil fields on a pre-existing scalar while persisting only that scala
         $id = $connection->convertToPHPValue($raw, 'stdnum_cn_ric');
         expect($id)->toBeInstanceOf(\Stdnum\CN\Ric::class)
             ->and(\Stdnum\Semantic\CivilAge::years($id, new DateTimeImmutable('2023-02-28')))->toBe(22)
-            ->and($id->getSex())->toBe(\Stdnum\Semantic\EncodedSex::Female)
+            ->and($id->encodedSex())->toBe(\Stdnum\Semantic\EncodedSex::Female)
             ->and($connection->convertToDatabaseValue($id, 'stdnum_cn_ric'))->toBe($raw)
             ->and($connection->convertToPHPValue(null, 'stdnum_cn_ric'))->toBeNull();
     } finally {

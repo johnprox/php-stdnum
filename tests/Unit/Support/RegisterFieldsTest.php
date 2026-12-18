@@ -32,11 +32,11 @@ it('reads register and date fields without attributing a millennium', function (
         foreach ([$number, unserialize(serialize($number))] as $copy) {
             expect($copy)->toBeInstanceOf(EncodesSex::class)
                 ->and($copy)->not->toBeInstanceOf(EncodesBirthDate::class)
-                ->and($copy->getBirthDay())->toBe($day)
-                ->and($copy->getBirthMonth())->toBe($month)
-                ->and($copy->getBirthYearSuffix())->toBe($suffix)
-                ->and($copy->getRegisterCode())->toBe($area)
-                ->and($copy->getSex())->toBe($sex)
+                ->and($copy->birthDay())->toBe($day)
+                ->and($copy->birthMonth())->toBe($month)
+                ->and($copy->birthYearSuffix())->toBe($suffix)
+                ->and($copy->registerCode())->toBe($area)
+                ->and($copy->encodedSex())->toBe($sex)
                 ->and(json_encode($copy))->toBe('"'.$value.'"');
         }
     }
@@ -50,9 +50,9 @@ it('reads register and date fields without attributing a millennium', function (
 
 it('preserves the restricted synthetic register profiles', function (string $class, string $register, string $year): void {
     $id = $class::fake(seed: 77, now: new DateTimeImmutable('2026-06-15'));
-    expect($id->getRegisterCode())->toBe($register)
-        ->and($id->getBirthYearSuffix())->toBe($year)
-        ->and($id->getSex())->toBe(EncodedSex::Male);
+    expect($id->registerCode())->toBe($register)
+        ->and($id->birthYearSuffix())->toBe($year)
+        ->and($id->encodedSex())->toBe(EncodedSex::Male);
 })->with([
     [Bosnia::class, '11', '016'],
     [Montenegro::class, '24', '009'],
@@ -62,8 +62,8 @@ it('preserves the restricted synthetic register profiles', function (string $cla
 
 it('returns only the EMŠO year suffix even with explicit date generation', function (): void {
     $number = Emso::fake(birthDate: new DateTimeImmutable('2000-02-29'), sex: 'female', seed: 1);
-    expect($number->getBirthYearSuffix())->toBe('000')
-        ->and($number->getBirthMonth())->toBe(2)
-        ->and($number->getBirthDay())->toBe(29)
-        ->and($number->getSex())->toBe(EncodedSex::Female);
+    expect($number->birthYearSuffix())->toBe('000')
+        ->and($number->birthMonth())->toBe(2)
+        ->and($number->birthDay())->toBe(29)
+        ->and($number->encodedSex())->toBe(EncodedSex::Female);
 });

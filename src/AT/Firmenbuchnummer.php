@@ -111,12 +111,12 @@ final readonly class Firmenbuchnummer implements SemanticExtractor, Detectable, 
         return new static($serial.self::checkLetter($serial));
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 0, -1);
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return substr($this->value(), -1);
     }

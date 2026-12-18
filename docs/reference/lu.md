@@ -34,9 +34,9 @@ The parser accepts a structurally valid number with an unmatched control as `Leg
 
 `lu.legal_matricule` · `Stdnum\LU\LegalMatricule`
 
-**Encoded fields.** `getEncodedYear(): ?int` reads the constitution year
+**Encoded fields.** `encodedYear(): ?int` reads the constitution year
 or the first entry on the applicable Luxembourg roster for foreign entities.
-It returns null for 0000. `getLegalFormCode(): string` preserves the two
+It returns null for 0000. `legalFormCode(): string` preserves the two
 digits (“la forme juridique codifiée exprimée par 2 chiffres”, art. 1(2)(b)
 below). These positions remain readable with an unverified control series.
 A code alone cannot establish the entity's present legal form.
@@ -158,9 +158,9 @@ remain unchanged and no new validator rejection is introduced.
 
 `lu.matricule` · `Stdnum\LU\Matricule`
 
-**Encoded fields.** `getEncodedYear(): int` can represent the birth year
+**Encoded fields.** `encodedYear(): int` can represent the birth year
 or the year of entry under art. 1 of the 2013 regulation below.
-`getBirthMonth(): ?int` and `getBirthDay(): ?int` each return null for 00.
+`birthMonth(): ?int` and `birthDay(): ?int` each return null for 00.
 Even when all three fields are present, combining them can yield an
 impossible date, such as 29 February in a common year. No full birth
 date or age follows from this number alone.

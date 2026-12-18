@@ -13,12 +13,12 @@
 
 `il.hp` · `Stdnum\IL\Hp`
 
-**Company registration fields.** `getSeriesCode(): string` returns the
+**Company registration fields.** `seriesCode(): string` returns the
 longest documented prefix. [SI 4186, table 1][source-1] gives 51, 52,
 560 and 591. Other 56 numbers return `'56'` under the Ministry of Justice
 registration instructions. This distinguishes the code without claiming
 a company's origin, status or register membership.
-`getCheckDigit(): string` returns the supplied last digit, including on
+`checkDigit(): string` returns the supplied last digit, including on
 values without checksum corroboration.
 
 **PARTIAL.** The Registrar of Companies assigns and maintains company registration numbers. The Tax Authority’s accounting specification names field 1015 “מספר חברה ברשם החברות” (company number in the Companies Register). SI 4186 names the company number in §5.1. The jurisdiction’s tax sheet identifies corporate documents as the source of a company’s nine-digit TIN. The separate population-register number used for an individual has its own `il.idnr` contract. [Companies Registrar](https://www.gov.il/en/pages/about_registrar_of_companies), [Tax Authority accounting format 1.31, opening record](https://www.gov.il/BlobFolder/service/registration-software-designed-managing-computerized-accounting-system/he/Service_Pages_Income_tax_horaot-131.pdf), [Israel’s official TIN sheet, §§II–III](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/israel-tin.pdf)

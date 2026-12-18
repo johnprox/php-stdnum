@@ -145,7 +145,7 @@ final readonly class DNummer implements SemanticExtractor, Detectable, Fakeable,
     }
 
     /** DDMMYY after removing the D-number offset, possibly administrative. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return sprintf('%02d', (int) substr($this->value, 0, 2) - 40).substr($this->value, 2, 4);
     }

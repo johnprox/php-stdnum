@@ -100,7 +100,7 @@ final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('29%08d', Fake::rng($seed)->nextInt(0, 99_999_999)));
     }
 
-    public function getRegistrationPrefix(): string
+    public function registrationPrefix(): string
     {
         return substr($this->value(), 0, 2);
     }

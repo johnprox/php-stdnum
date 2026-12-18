@@ -110,7 +110,7 @@ final readonly class OrganisationalTin implements SemanticExtractor, Fakeable, D
         return $value;
     }
 
-    public function getSeriesCode(): string
+    public function seriesCode(): string
     {
         return $this->value()[0];
     }

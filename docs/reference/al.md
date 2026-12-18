@@ -113,14 +113,14 @@ lookup was used.
 
 `al.nipt` · `Stdnum\AL\Nipt`
 
-**Issue codes.** `getIssueYearCode(): string` returns the first two characters.
-`getIssueYear(): ?int` decodes J0–J9 as 1990–99 and K0–K9 as 2000–09.
+**Issue codes.** `issueYearCode(): string` returns the first two characters.
+`issueYear(): ?int` decodes J0–J9 as 1990–99 and K0–K9 as 2000–09.
 Other letters yield `null` because [§II][source-1] illustrates only those
-two decade mappings. `getMonthCode(): string`, `getDayCode(): string` and
-`getOrderCode(): string` preserve the next two, two and three digits. The
+two decade mappings. `monthCode(): string`, `dayCode(): string` and
+`orderCode(): string` preserve the next two, two and three digits. The
 month and order depend on the district. Even the official illustration
 carries day code 45. No calendar date, district or actual registration
-follows. `getControlLetter(): string` reads the supplied final letter
+follows. `controlLetter(): string` reads the supplied final letter
 without verifying it.
 
 An uppercase Latin letter, eight decimal digits and a terminal uppercase Latin letter.

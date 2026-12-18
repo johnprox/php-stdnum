@@ -110,11 +110,11 @@ Parse bare text or the uppercase display marker `ISIL `. The prefix is uppercase
 use Stdnum\Global\Isil;
 
 $unit = Isil::parse('ISIL kr-011001');
-$unit->getPrefix();                    // KR
-$unit->getUnitIdentifier();            // 011001
-$unit->getKoreanOrganizationTypeCode(); // 0
-$unit->getKoreanAreaCode();            // 11
-$unit->getKoreanSerialNumber();        // 001
+$unit->prefix();                    // KR
+$unit->unitIdentifier();            // 011001
+$unit->koreanOrganizationTypeCode(); // 0
+$unit->koreanAreaCode();            // 11
+$unit->koreanSerialNumber();        // 001
 ```
 
 The three Korean fields return `null` outside the six- and fourteen-digit Korean layouts. Keep these codes as strings.
@@ -214,8 +214,8 @@ use Stdnum\Global\IswcFormat;
 // Official structural illustration; no registered-work assertion.
 $code = Iswc::parse('ISWC T-034.524.680-1');
 $code->compact();                    // T0345246801
-$code->getWorkIdentifier();          // 034524680
-$code->getCheckDigit();              // 1
+$code->workIdentifier();          // 034524680
+$code->checkDigit();              // 1
 $code->format(IswcFormat::Separated); // T-034.524.680-1
 $code->format(IswcFormat::Printed);   // ISWC T-034.524.680-1
 $code->format(IswcFormat::Masked);    // T*********1

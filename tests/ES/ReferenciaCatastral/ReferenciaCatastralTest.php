@@ -38,9 +38,9 @@ it('preserves canonical ES ReferenciaCatastral text and masks every implicit dis
 it('reads DGC parcel, property and both control characters regardless of presentation', function (string $input, string $parcel, string $property, string $controls): void {
     // DGC LDC type rc permits positional hyphens and multibyte control characters.
     $ref = ReferenciaCatastral::parse($input);
-    expect($ref->getParcelReference())->toBe($parcel)
-        ->and($ref->getPropertyCode())->toBe($property)
-        ->and($ref->getControlCharacters())->toBe($controls)
+    expect($ref->parcelReference())->toBe($parcel)
+        ->and($ref->propertyCode())->toBe($property)
+        ->and($ref->controlCharacters())->toBe($controls)
         ->and($ref->jsonSerialize())->toBe($parcel.$property.$controls);
 })->with([
     ['12a4567 b-9cd0e 0003 ñ-', '12A4567B-9CD0E', '0003', 'Ñ-'],

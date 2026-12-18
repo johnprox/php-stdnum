@@ -122,12 +122,12 @@ final readonly class Inn implements Detectable, Fakeable, BranchFaceted, Semanti
         return Weighted::sum($digits, [2, 4, 10, 3, 5, 9, 4, 6, 8]) % 11 % 10;
     }
 
-    public function getAdministrativeCode(): string
+    public function administrativeCode(): string
     {
         return substr($this->value(), 0, 4);
     }
 
-    public function getTaxpayerCode(): string
+    public function taxpayerCode(): string
     {
         $value = $this->value();
 

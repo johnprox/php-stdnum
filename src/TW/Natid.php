@@ -103,22 +103,22 @@ final readonly class Natid implements EncodesSex, Detectable, SensitiveIdentifie
         return new static('B12'.$serial.((10 - $sum % 10) % 10));
     }
 
-    public function getRegionCode(): string
+    public function regionCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return $this->value()[1] === '1' ? EncodedSex::Male : EncodedSex::Female;
     }
 
-    public function getCategoryCode(): string
+    public function categoryCode(): string
     {
         return $this->value()[2];
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 3, 6);
     }

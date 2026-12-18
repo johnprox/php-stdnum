@@ -93,5 +93,5 @@ ORM 3.7.6 compares replacement objects by identity, so an equivalent new object 
 
 ## Read derived fields after hydration
 
-Use the existing column type to persist canonical text. For example, after loading a non-null `stdnum_pl_pesel` value, call `$record->pesel->getAgeInYears($reference)` with a civil reference day.
+Use the existing column type to persist canonical text. For example, after loading a non-null `stdnum_pl_pesel` value, call `$record->pesel->ageInYears($reference)` with a civil reference day.
 Keep [personal requirements](../reference/api.md#comparing-personal-fields) at the application boundary. They add no columns or automatic checks to DBAL, and nullable columns still hydrate as null.

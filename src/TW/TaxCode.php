@@ -129,16 +129,16 @@ final readonly class TaxCode implements EncodesBirthDate, Fakeable, TemporalDete
     }
 
     /** YYMMDD after the leading 9, or YYYYMMDD before the name letters. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         $value = $this->value();
 
         return strlen($value) === 7 ? substr($value, 1) : substr($value, 0, 8);
     }
 
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
-        $code = $this->getDateCode();
+        $code = $this->dateCode();
 
         return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
     }

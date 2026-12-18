@@ -94,34 +94,34 @@ final readonly class Nid implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('%09d%d', $rng->nextInt(0, 999_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getBirthYearDigits(): ?string
+    public function birthYearDigits(): ?string
     {
         $value = $this->value();
 
         return strlen($value) === 17 ? substr($value, 0, 4) : null;
     }
 
-    public function getDistrictCode(): ?string
+    public function districtCode(): ?string
     {
         return $this->laminatedCode(-13, 2);
     }
 
-    public function getRmoCode(): ?string
+    public function rmoCode(): ?string
     {
         return $this->laminatedCode(-11, 1);
     }
 
-    public function getThanaOrUpazilaCode(): ?string
+    public function thanaOrUpazilaCode(): ?string
     {
         return $this->laminatedCode(-10, 2);
     }
 
-    public function getWardOrUnionCode(): ?string
+    public function wardOrUnionCode(): ?string
     {
         return $this->laminatedCode(-8, 2);
     }
 
-    public function getCheckDigit(): ?string
+    public function checkDigit(): ?string
     {
         $value = $this->value();
 

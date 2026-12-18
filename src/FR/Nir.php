@@ -205,18 +205,18 @@ final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattabl
     }
 
     /** YYMM including administrative month codes. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 1, 4);
     }
 
     /** All five place positions, including any Corsican letter. */
-    public function getBirthplaceCode(): string
+    public function birthplaceCode(): string
     {
         return substr($this->value(), 5, 5);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return $this->value()[0] === '1' ? EncodedSex::Male : EncodedSex::Female;
     }

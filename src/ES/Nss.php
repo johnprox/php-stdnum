@@ -97,17 +97,17 @@ final readonly class Nss implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('011%07d%02d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 99)));
     }
 
-    public function getProvinceCode(): string
+    public function provinceCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getAssignedNumber(): string
+    public function assignedNumber(): string
     {
         return substr($this->value(), 2, 8);
     }
 
-    public function getCheckDigits(): string
+    public function checkDigits(): string
     {
         return substr($this->value(), 10);
     }

@@ -12,7 +12,7 @@
 
 `sv.nit` · `Stdnum\SV\Nit`
 
-**Encoded fields.** `getPlaceCode(): string`, `getDateCode(): string` and `getSequenceNumber(): string` preserve the 4, 6 and 3 positions of the filing layout. [SSF NPB4-12 Annex 5, errors 003–005](https://ssf.gob.sv/descargas/upload/NPB4-12.pdf?v=1680542399) identifies “Posición 1-4 de NIT”, “Fecha en nit inválida” and “Correlativo no es válido” on the grouped form. These positions are SOURCED for this reporting context alone. They can contain unassigned or impossible values. Neither a person’s birth date nor a company’s registration date can be established. Reporting substitutes and the separate DUI have no such guarantee.
+**Encoded fields.** `placeCode(): string`, `dateCode(): string` and `sequenceNumber(): string` preserve the 4, 6 and 3 positions of the filing layout. [SSF NPB4-12 Annex 5, errors 003–005](https://ssf.gob.sv/descargas/upload/NPB4-12.pdf?v=1680542399) identifies “Posición 1-4 de NIT”, “Fecha en nit inválida” and “Correlativo no es válido” on the grouped form. These positions are SOURCED for this reporting context alone. They can contain unassigned or impossible values. Neither a person’s birth date nor a company’s registration date can be established. Reporting substitutes and the separate DUI have no such guarantee.
 
 Fourteen decimal digits, compact or in 4–6–3–1 hyphenated groups, for a separately assigned tax number.
 

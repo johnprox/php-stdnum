@@ -109,17 +109,17 @@ final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, Sens
         return $value;
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 0, 9);
     }
 
-    public function getVersionCode(): string
+    public function versionCode(): string
     {
         return substr($this->value(), 11, 2);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[13];
     }

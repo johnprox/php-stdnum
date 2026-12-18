@@ -12,7 +12,7 @@ use Stdnum\Tests\Differential\SemanticIncrement;
 
 it('admits only additive field methods, interfaces and trailing optional generator arguments', function (): void {
     $old = ['fake' => [17, 'static', false, [['seed', '?int', null, true, false, false, []]]], 'parse' => [17, 'self', false, []]];
-    $new = $old + ['getBirthDate' => [1, 'DateTimeImmutable', false, []]];
+    $new = $old + ['encodedBirthDate' => [1, 'DateTimeImmutable', false, []]];
     $new['fake'][3][] = ['minAge', '?int', null, true, false, false, []];
     $check = static fn (array $candidate): bool => SemanticIncrement::preserved($old, [SemanticExtractor::class], $candidate, [SemanticExtractor::class, EncodesBirthDate::class]);
     expect($check($new))->toBeTrue()

@@ -36,9 +36,9 @@ it('preserves the Cpj field under explicit disclosure and redacts diagnostic sur
 
 it('preserves the two CPJ header codes and only an unambiguous consecutive', function (string $input, string $type, string $class, ?string $serial): void {
     $record = Cpj::parse($input);
-    expect($record->getTypeCode())->toBe($type)
-        ->and($record->getClassCode())->toBe($class)
-        ->and($record->getSerialNumber())->toBe($serial)
+    expect($record->typeCode())->toBe($type)
+        ->and($record->classCode())->toBe($class)
+        ->and($record->serialNumber())->toBe($serial)
         ->and($record->value())->toBe(str_replace('-', '', $input));
 })->with([
     // Synthetic widths under 44648-MJP art. 137 and 34691-J art. 3.
@@ -53,8 +53,8 @@ it('preserves the two CPJ header codes and only an unambiguous consecutive', fun
 
 it('retains the Costa Rican numeric generator profile and refuses longer mixed serials', function (): void {
     $record = Cpj::fake(seed: 42);
-    expect($record->getTypeCode())->toBe('3')
-        ->and($record->getClassCode())->toBe('101')
-        ->and($record->getSerialNumber())->toHaveLength(6)
+    expect($record->typeCode())->toBe('3')
+        ->and($record->classCode())->toBe('101')
+        ->and($record->serialNumber())->toHaveLength(6)
         ->and(Cpj::check('3-101-a000001'))->toBe(GenericInvalidReason::InvalidLength);
 });

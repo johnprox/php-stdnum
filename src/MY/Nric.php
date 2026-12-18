@@ -116,12 +116,12 @@ final readonly class Nric implements SemanticExtractor, Fakeable, Detectable, Se
     }
 
     /** YYMMDD with no century. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 0, 6);
     }
 
-    public function getBirthplaceCode(): string
+    public function birthplaceCode(): string
     {
         return substr($this->value(), 6, 2);
     }

@@ -14,9 +14,9 @@
 
 `cr.cpj` · `Stdnum\CR\Cpj`
 
-**Encoded fields.** `getTypeCode(): string` returns the first digit and `getClassCode(): string` the next three, using the **current** article 137 names. These are positional codes only. [Decree 34691-J, art. 3](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=63759&param2=142500&param3=1) used “clase” for the first digit and “tipo” for the next three. The 1984 diagram instead shows a literal 3 and three type digits.
+**Encoded fields.** `typeCode(): string` returns the first digit and `classCode(): string` the next three, using the **current** article 137 names. These are positional codes only. [Decree 34691-J, art. 3](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=63759&param2=142500&param3=1) used “clase” for the first digit and “tipo” for the next three. The 1984 diagram instead shows a literal 3 and three type digits.
 
-`getSerialNumber(): ?string` retains case and leading zeros, including on longer historical decimal sequences. It returns `null` for exactly twelve digits beginning with 3. That spelling fits both a long consecutive under the 2008 decree and a six-digit consecutive with two verifier positions under the 1984 diagram. The canonical text retains the whole value in either case.
+`serialNumber(): ?string` retains case and leading zeros, including on longer historical decimal sequences. It returns `null` for exactly twelve digits beginning with 3. That spelling fits both a long consecutive under the 2008 decree and a six-digit consecutive with two verifier positions under the 1984 diagram. The canonical text retains the whole value in either case.
 
 **PARTIAL.** The Registro de Personas Jurídicas assigns the cédula jurídica to registered legal persons and specified other legal entities under article 134. The same article provides a separate número identificador for structures for which the law requires one. These records can share the same printed pattern. The contract accepts the cédula in legal-person context. It cannot resolve the register, entity or legal capacity from the string. A physical person’s cédula and a DIMEX have distinct issuing contexts. [Reglamento del Registro de Personas Jurídicas, Decree 44648-MJP, arts. 134, 137–138 and 200–202](https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=102851&param2=142498&param3=1)
 
@@ -68,7 +68,7 @@ Source-derived fixtures use synthetic strings and the DGME's illustrated documen
 
 `cr.cpf` · `Stdnum\CR\Cpf`
 
-**Encoded fields.** `getRegisterCode(): string`, `getVolumeNumber(): string` and `getEntryNumber(): string` read the one, four and four canonical digits in the [TSE guide, §1.8][source-2]. A shortened spelling such as `1-12-34` yields `1`, `0012` and `0034`. The last group retains only the encoded entry digits. Special registers 8 and 9 preclude treating every first digit as a province. The outer institutional zero and historical verifier are outside the canonical civil number and cannot be recovered.
+**Encoded fields.** `registerCode(): string`, `volumeNumber(): string` and `entryNumber(): string` read the one, four and four canonical digits in the [TSE guide, §1.8][source-2]. A shortened spelling such as `1-12-34` yields `1`, `0012` and `0034`. The last group retains only the encoded entry digits. Special registers 8 and 9 preclude treating every first digit as a province. The outer institutional zero and historical verifier are outside the canonical civil number and cannot be recovered.
 
 **PARTIAL.** The Tribunal Supremo de Elecciones (TSE) and Registro Civil identify Costa Rican nationals by a birth or naturalisation register entry. Hacienda uses the same civil number in the physical-person tax field. The national register, volume and seat give nine digits of canonical identity. The 2025 card redesign changes the medium and machine-readable elements. The TSE allowed older cards to remain in use. [TSE training guide, §1.8][source-2], [TSE 2025 redesign](https://tse.go.cr/comunicado1081.html), [Hacienda registration instructions](https://atv.hacienda.go.cr/ATV/Seguridad/frmRegistroUsuario.aspx)
 

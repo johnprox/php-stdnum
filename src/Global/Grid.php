@@ -131,12 +131,12 @@ final readonly class Grid implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
-    public function getIssuerCode(): string
+    public function issuerCode(): string
     {
         return substr($this->value(), 2, 5);
     }
 
-    public function getReleaseNumber(): string
+    public function releaseNumber(): string
     {
         return substr($this->value(), 7, 10);
     }

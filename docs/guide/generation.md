@@ -45,7 +45,7 @@ use Stdnum\Semantic\EncodedSex;
 use Stdnum\ZA\Idnr;
 
 $number = Idnr::fake(seed: 42, now: new DateTimeImmutable('2026-03-01 UTC'), sex: EncodedSex::Female);
-assert($number->getSex() === EncodedSex::Female);
+assert($number->encodedSex() === EncodedSex::Female);
 ```
 
 ### Optional age bounds

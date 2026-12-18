@@ -221,12 +221,12 @@ final readonly class AsmensKodas implements EncodesBirthDate, EncodesSex, Tempor
     }
 
     /** Withhold the unsupported 7/8 century extrapolation used in validation. */
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
         return $this->value[0] > '6' ? null : EstonianLithuanianCode::ordinaryBirthDate($this->value);
     }
 
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
         return $this->value[0] > '6' ? null : EstonianLithuanianCode::ordinarySex($this->value);
     }

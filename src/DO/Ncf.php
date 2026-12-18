@@ -111,36 +111,36 @@ final readonly class Ncf implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('B01%08d', Fake::rng($seed)->nextInt(1, 99_999_999)));
     }
 
-    public function getSeriesCode(): string
+    public function seriesCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getReceiptTypeCode(): string
+    public function receiptTypeCode(): string
     {
         $value = $this->value();
 
         return substr($value, strlen($value) === 19 ? 9 : 1, 2);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         $value = $this->value();
 
         return substr($value, strlen($value) === 13 ? -10 : -8);
     }
 
-    public function getDivisionCode(): ?string
+    public function divisionCode(): ?string
     {
         return $this->historicalField(1, 2);
     }
 
-    public function getIssuePointCode(): ?string
+    public function issuePointCode(): ?string
     {
         return $this->historicalField(3, 3);
     }
 
-    public function getPrintAreaCode(): ?string
+    public function printAreaCode(): ?string
     {
         return $this->historicalField(6, 3);
     }

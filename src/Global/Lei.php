@@ -117,13 +117,13 @@ final readonly class Lei implements SemanticExtractor, Detectable, Fakeable, For
     }
 
     /** Raw four-character prefix. A historical value need not encode an issuer. */
-    public function getPrefix(): string
+    public function prefix(): string
     {
         return substr($this->value, 0, 4);
     }
 
     /** A layout comparison only. Legacy spellings remain valid. */
-    public function hasModernLayout(): bool
+    public function usesModernLayout(): bool
     {
         $control = (int) substr($this->value, -2);
 

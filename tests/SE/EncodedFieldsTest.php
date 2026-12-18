@@ -17,9 +17,9 @@ it('retains the resolved Swedish year but does not assert a birthday', function 
     $id = $class::parse($input, new DateTimeImmutable('2026-06-15'));
     foreach ([$id, unserialize(serialize($id))] as $copy) {
         expect($copy)->not->toBeInstanceOf(EncodesBirthDate::class)
-            ->and($copy->getDateCode())->toBe($fields)
-            ->and($copy->getResolvedDate()?->format('Y-m-d'))->toBe($calendar)
-            ->and($copy->getSex())->toBe($sex)
+            ->and($copy->dateCode())->toBe($fields)
+            ->and($copy->resolvedDate()?->format('Y-m-d'))->toBe($calendar)
+            ->and($copy->encodedSex())->toBe($sex)
             ->and($copy->compact())->toBe($id->compact());
     }
 })->with([
@@ -43,8 +43,8 @@ it('recovers the explicit date and serial parity in both Swedish generation subs
         date_default_timezone_set('Europe/Stockholm');
         foreach ([EncodedSex::Male, EncodedSex::Female] as $sex) {
             $id = $class::fake(birthDate: $date, sex: strtolower($sex->name), seed: 7);
-            expect($id->getSex())->toBe($sex)
-                ->and($id->getResolvedDate()->format('Y-m-d H:i:s e'))->toBe('1912-02-29 00:00:00 UTC');
+            expect($id->encodedSex())->toBe($sex)
+                ->and($id->resolvedDate()->format('Y-m-d H:i:s e'))->toBe('1912-02-29 00:00:00 UTC');
         }
     } finally {
         date_default_timezone_set($zone);
@@ -65,9 +65,9 @@ it('separates the first of December from the unknown-day branch at the local cut
 
     $value = new Samordningsnummer($calendar, $at);
     $partial = new Samordningsnummer($unknown, $at);
-    expect($value->getResolvedDate()?->format('Y-m-d H:i:s e'))->toBe('2024-12-01 00:00:00 UTC')
+    expect($value->resolvedDate()?->format('Y-m-d H:i:s e'))->toBe('2024-12-01 00:00:00 UTC')
         ->and($value->corroborations())->toContain(Stdnum\Contract\Corroboration::EmbeddedDate)
-        ->and($partial->getDateCode())->toBe('20240000')
-        ->and($partial->getResolvedDate())->toBeNull()
+        ->and($partial->dateCode())->toBe('20240000')
+        ->and($partial->resolvedDate())->toBeNull()
         ->and($partial->corroborations())->not->toContain(Stdnum\Contract\Corroboration::EmbeddedDate);
 });

@@ -109,7 +109,7 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `A[0-9]{7}`. The mo
 
 `is.kennitala` · `Stdnum\IS\Kennitala`
 
-**Encoded fields.** `getDateCode(): string` preserves the six birth or registration positions including any day offset. `usesEntityDayOffset(): bool` identifies the 41–71 band subject to the entity control. [Iceland’s “Icelandic Identification Number (kennitala)” description, §II][source-1] specifies “the initial registration date” and “the number 4 is added to the first digit”. A false result does not imply a person. Neither field verifies the date, registration class or issue period.
+**Encoded fields.** `dateCode(): string` preserves the six birth or registration positions including any day offset. `usesEntityDayOffset(): bool` identifies the 41–71 band subject to the entity control. [Iceland’s “Icelandic Identification Number (kennitala)” description, §II][source-1] specifies “the initial registration date” and “the number 4 is added to the first digit”. A false result does not imply a person. Neither field verifies the date, registration class or issue period.
 
 **PARTIAL, one Person, Company and Tax contract.** Iceland calls the shared identifier the “Icelandic Identification Number (kennitala)”. Registers Iceland issues it for people and Fyrirtækjaskrá for entities. Both use it for taxation. The tax authority separately issues VAT registration numbers. This contract does not resolve the holder, classify an individual or identify a system registration. [Iceland's TIN sheet, §§ I–II][source-1]
 

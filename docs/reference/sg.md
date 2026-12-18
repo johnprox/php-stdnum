@@ -12,7 +12,7 @@
 
 ## Singapore Foreign Identification Number
 
-**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `getSeriesCode(): string` for the uppercase F, G or M and `getSerialNumber(): string` for the seven digits, including any leading zeros. A series introduction year cannot date a particular assignment or establish immigration status. The generator exclusion is unchanged.
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase F, G or M and `serialNumber(): string` for the seven digits, including any leading zeros. A series introduction year cannot date a particular assignment or establish immigration status. The generator exclusion is unchanged.
 
 `sg.fin` · `Stdnum\SG\Fin`
 
@@ -36,7 +36,7 @@ Keep `sg.fin` validator-only for the first stable release. Singpass limits its c
 
 ## Singapore National Registration Identity Card number
 
-**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `getSeriesCode(): string` for the uppercase S or T and `getSerialNumber(): string` for the seven digits, including any leading zeros. The older NRIC series includes assignments with no birth-year digits. Do not derive a birth date or age. The generator exclusion is unchanged.
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase S or T and `serialNumber(): string` for the seven digits, including any leading zeros. The older NRIC series includes assignments with no birth-year digits. Do not derive a birth date or age. The generator exclusion is unchanged.
 
 `sg.nric` · `Stdnum\SG\Nric`
 
@@ -144,9 +144,9 @@ or travel eligibility. An MRZ control belongs to the separate TD3 contract.
 
 `sg.uen` · `Stdnum\SG\Uen`
 
-**Encoded fields.** `getVariant(): Stdnum\SG\UenVariant` distinguishes the `Business`, `LocalCompany` and `OtherEntity` layouts in [LTA circular VRL/02/2020, p. 1](https://onemotoring.lta.gov.sg/content/dam/onemotoring/pdf/Circulars%20to%20ESAs/2020/VRL_02_2020.pdf). The circular identifies the “Unique Entity Number (UEN)” and specifies “PQ = Entity-type”. `getEntityTypeCode(): ?string` returns the two PQ characters only for `OtherEntity`. `getControlLetter(): string` returns the final letter without checking its calculation.
+**Encoded fields.** `variant(): Stdnum\SG\UenVariant` distinguishes the `Business`, `LocalCompany` and `OtherEntity` layouts in [LTA circular VRL/02/2020, p. 1](https://onemotoring.lta.gov.sg/content/dam/onemotoring/pdf/Circulars%20to%20ESAs/2020/VRL_02_2020.pdf). The circular identifies the “Unique Entity Number (UEN)” and specifies “PQ = Entity-type”. `entityTypeCode(): ?string` returns the two PQ characters only for `OtherEntity`. `controlLetter(): string` returns the final letter without checking its calculation.
 
-`getIssueYearDigits(): ?string` is `null` for `Business`. For `LocalCompany` it preserves all four digits, even `0000`. For `OtherEntity` it expands R, S and T to 18, 19 and 20 respectively under LTA note 3, then appends the two year digits. For example, S99 yields `1999`. This reading describes the encoding only. It cannot establish a plausible year, actual allocation or date of incorporation.
+`issueYearDigits(): ?string` is `null` for `Business`. For `LocalCompany` it preserves all four digits, even `0000`. For `OtherEntity` it expands R, S and T to 18, 19 and 20 respectively under LTA note 3, then appends the two year digits. For example, S99 yields `1999`. This reading describes the encoding only. It cannot establish a plausible year, actual allocation or date of incorporation.
 
 ACRA and other issuing-agency UEN formats with an opaque check letter.
 

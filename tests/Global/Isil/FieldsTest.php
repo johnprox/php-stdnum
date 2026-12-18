@@ -18,8 +18,8 @@ it('preserves the case and punctuation of an ISIL unit after the first hyphen', 
         ['01aB--0', '01AB', '-0'],
     ] as [$text, $prefix, $unit]) {
         $isil = Isil::parse($text);
-        expect($isil->getPrefix())->toBe($prefix)
-            ->and($isil->getUnitIdentifier())->toBe($unit)
+        expect($isil->prefix())->toBe($prefix)
+            ->and($isil->unitIdentifier())->toBe($unit)
             ->and($isil)->toBeInstanceOf(SemanticExtractor::class)
             ->and($isil->jsonSerialize())->toBe($prefix.'-'.$unit);
     }
@@ -40,16 +40,16 @@ it('limits Korean ISIL fields to both numeric envelopes in the National Library 
     ] as [$text, $type, $area, $serial]) {
         $parsed = Isil::parse($text);
         foreach ([$parsed, unserialize(serialize($parsed))] as $isil) {
-            expect($isil->getKoreanOrganizationTypeCode())->toBe($type)
-                ->and($isil->getKoreanAreaCode())->toBe($area)
-                ->and($isil->getKoreanSerialNumber())->toBe($serial);
+            expect($isil->koreanOrganizationTypeCode())->toBe($type)
+                ->and($isil->koreanAreaCode())->toBe($area)
+                ->and($isil->koreanSerialNumber())->toBe($serial);
         }
     }
 
     $generated = Isil::fake(seed: 42);
-    expect($generated->getPrefix())->toBe('KR')
-        ->and($generated->getUnitIdentifier())->toBe('01011000000601')
-        ->and($generated->getKoreanOrganizationTypeCode())->toBe('1')
-        ->and($generated->getKoreanAreaCode())->toBe('011')
-        ->and($generated->getKoreanSerialNumber())->toBe('601');
+    expect($generated->prefix())->toBe('KR')
+        ->and($generated->unitIdentifier())->toBe('01011000000601')
+        ->and($generated->koreanOrganizationTypeCode())->toBe('1')
+        ->and($generated->koreanAreaCode())->toBe('011')
+        ->and($generated->koreanSerialNumber())->toBe('601');
 });

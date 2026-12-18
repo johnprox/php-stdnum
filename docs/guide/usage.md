@@ -25,7 +25,7 @@ use Stdnum\Semantic\CivilAge;
 
 $at = new DateTimeImmutable('2026-06-15 Europe/Helsinki');
 $code = Hetu::fake(seed: 42, now: $at);
-$birthDate = $code->getBirthDate();
+$birthDate = $code->encodedBirthDate();
 $years = CivilAge::years($code, $at);
 ```
 
@@ -40,13 +40,13 @@ use Stdnum\CZ\BankAccount;
 use Stdnum\SG\Uen;
 
 $account = BankAccount::parse('27/0071');
-$bank = $account->getPaymentSystemCode(); // '0071'
-$main = $account->getMainAccountNumber(); // '0000000027'
+$bank = $account->paymentSystemCode(); // '0071'
+$main = $account->mainAccountNumber(); // '0000000027'
 
 $entity = Uen::parse($submittedUen);
-$layout = $entity->getVariant();
-$issueYear = $entity->getIssueYearDigits(); // null on the business layout
-$typeCode = $entity->getEntityTypeCode();  // only on the other-entity layout
+$layout = $entity->variant();
+$issueYear = $entity->issueYearDigits(); // null on the business layout
+$typeCode = $entity->entityTypeCode();  // only on the other-entity layout
 ```
 
 See [Czech payment accounts](../reference/cz.md#cz-bank-account-provenance) and [Singapore UEN](../reference/sg.md#sg-uen-provenance) for field widths and the limits of classification. No directory lookup runs.
@@ -63,7 +63,7 @@ use Stdnum\Semantic\RequirementFailure;
 
 $day = new DateTimeImmutable('2026-03-01 Europe/Brussels');
 $rrn = Rrn::parse($submittedNumber, now: $day);
-$alternatives = $rrn->getBirthDate() === null ? $rrn->getBirthDateCandidates() : [];
+$alternatives = $rrn->encodedBirthDate() === null ? $rrn->birthDateCandidates() : [];
 $policy = new PersonalRequirements($day, minAge: 18, maxAge: 30, sex: EncodedSex::Female);
 $outcome = match ($policy->failure($rrn)) {
     null => 'matches',

@@ -23,14 +23,14 @@ it('identifies the EC series without reinterpreting a historical ELINCS control'
     ] as [$canonical, $series, $control]) {
         foreach ([$canonical, str_replace('-', '', $canonical)] as $spelling) {
             $number = EcNumber::parse($spelling);
-            expect($number->getSeries())->toBe($series)
-                ->and($number->getCheckDigit())->toBe($control)
+            expect($number->series())->toBe($series)
+                ->and($number->checkDigit())->toBe($control)
                 ->and($number)->toBeInstanceOf(SemanticExtractor::class)
-                ->and(unserialize(serialize($number))->getSeries())->toBe($series)
+                ->and(unserialize(serialize($number))->series())->toBe($series)
                 ->and(json_encode($number))->toBe('"'.$canonical.'"');
         }
     }
-    expect(EcNumber::fake(seed: 42)->getSeries())->toBe(EcNumberSeries::Einecs)
+    expect(EcNumber::fake(seed: 42)->series())->toBe(EcNumberSeries::Einecs)
         ->and(EcNumber::check('418-070-0'))->toBe(GenericInvalidReason::InvalidChecksum)
         ->and(EcNumber::check('400-009-1'))->toBe(GenericInvalidReason::InvalidComponent)
         ->and(EcNumber::check('600-001-1'))->toBe(GenericInvalidReason::InvalidComponent);

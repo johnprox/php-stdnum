@@ -17,10 +17,10 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day
 at midnight UTC within the supported width-based interpretation, 1854–1953
 for nine digits and 1954–2053 for ten. The year stays fixed across reference
-changes. `getSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
 Only the +50 female offset applies. A ten-digit number beginning in 54
 continues to read as 1954 even under a 2054 reference.
 
@@ -186,7 +186,7 @@ Further source material: [*Konstruktionsregeln der Umsatzsteuer-Identifikationsn
 
 `sk.ico` · `Stdnum\SK\Ico`
 
-**Encoded fields.** `getBaseNumber(): string` returns the eight canonical base digits, including any padding applied to six-digit input. `getUnitReference(): ?string` returns the four remaining digits on the twelve-digit layout and `null` otherwise. The [Finance Ministry’s 2016 form MF/015696/2016-721, p. 20](https://www.finance.gov.sk/files/archiv/priloha-stranky/3541/82/Poucenie-DP-FO-typ-B.pdf#page=20) and [Financial Administration guidance 2/PO/2026/IM, p. 1](https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Aktualne/DP/DPPO/2026/2026.01.15_002_PO_2026_IM_poukaz_podiel_dane.pdf#page=1) describe the association-unit form. “Organizačné jednotky občianskych združení môžu mať 8 alebo 12 miestne IČO.” The last four positions are distinguishing characters (“po starom SID, po novom poradové čísla”). A missing suffix therefore cannot rule out a unit. Retain the complete IČO for filing. The base alone cannot verify a parent relationship.
+**Encoded fields.** `baseNumber(): string` returns the eight canonical base digits, including any padding applied to six-digit input. `unitReference(): ?string` returns the four remaining digits on the twelve-digit layout and `null` otherwise. The [Finance Ministry’s 2016 form MF/015696/2016-721, p. 20](https://www.finance.gov.sk/files/archiv/priloha-stranky/3541/82/Poucenie-DP-FO-typ-B.pdf#page=20) and [Financial Administration guidance 2/PO/2026/IM, p. 1](https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Aktualne/DP/DPPO/2026/2026.01.15_002_PO_2026_IM_poukaz_podiel_dane.pdf#page=1) describe the association-unit form. “Organizačné jednotky občianskych združení môžu mať 8 alebo 12 miestne IČO.” The last four positions are distinguishing characters (“po starom SID, po novom poradové čísla”). A missing suffix therefore cannot rule out a unit. Retain the complete IČO for filing. The base alone cannot verify a parent relationship.
 
 Six historical digits padded to eight, eight-digit organization or twelve-digit organizational-unit field. Documented grouping accepted on eight-digit forms.
 

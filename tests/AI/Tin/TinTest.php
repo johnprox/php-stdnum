@@ -36,8 +36,8 @@ it('preserves the Tin field under explicit disclosure and redacts diagnostic sur
 
 it('reads the Anguillan taxpayer prefix independently of the trailing digits', function (): void {
     // IRD jurisdiction sheet §II. Synthetic strings with opposite end digits.
-    expect(Tin::parse('1000000002')->getHolderTypeCode())->toBe('1')
-        ->and(Tin::parse('2000000001')->getHolderTypeCode())->toBe('2')
-        ->and(Tin::fake(seed: 42)->getHolderTypeCode())->toBe('2')
+    expect(Tin::parse('1000000002')->holderTypeCode())->toBe('1')
+        ->and(Tin::parse('2000000001')->holderTypeCode())->toBe('2')
+        ->and(Tin::fake(seed: 42)->holderTypeCode())->toBe('2')
         ->and(Tin::check('3000000001'))->toBe(GenericInvalidReason::InvalidComponent);
 });

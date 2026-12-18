@@ -17,53 +17,53 @@ use Stdnum\Global\Vin;
 
 it('preserves the IMSI mobile country code independently of network length', function (): void {
     // ITU-T E.212 §3.3, synthetic short and private network fields.
-    expect(Imsi::parse('001234')->getMobileCountryCode())->toBe('001')
-        ->and(Imsi::parse('999123456789012')->getMobileCountryCode())->toBe('999')
+    expect(Imsi::parse('001234')->mobileCountryCode())->toBe('001')
+        ->and(Imsi::parse('999123456789012')->mobileCountryCode())->toBe('999')
         ->and(Imsi::check('00123'))->toBe(GenericInvalidReason::InvalidLength);
 });
 
 it('separates all three ISO VIN sections without projecting a year or maker', function (): void {
     // ISO 3779 §§4.2–4.4. Synthetic WMI, VDS with A in position nine and VIS.
     $vin = Vin::parse('AZ91BC23A0D100012');
-    expect($vin->getWmi())->toBe('AZ9')
-        ->and($vin->getVds())->toBe('1BC23A')
-        ->and($vin->getVis())->toBe('0D100012')
+    expect($vin->wmi())->toBe('AZ9')
+        ->and($vin->vds())->toBe('1BC23A')
+        ->and($vin->vis())->toBe('0D100012')
         ->and(Vin::check('AZ91BC23A0D10001A'))->toBe(GenericInvalidReason::InvalidFormat);
 });
 
 it('retains the SSCC extension without assigning a variable GS1 company prefix', function (): void {
     // GS1 §3.3.1 extension endpoints, alternating 3/1 from the right yields controls 0 and 3.
-    expect(Sscc::parse('012345678901234560')->getExtensionDigit())->toBe('0')
-        ->and(Sscc::parse('912345678901234563')->getExtensionDigit())->toBe('9')
+    expect(Sscc::parse('012345678901234560')->extensionDigit())->toBe('0')
+        ->and(Sscc::parse('912345678901234563')->extensionDigit())->toBe('9')
         ->and(Sscc::check('912345678901234560'))->toBe(GenericInvalidReason::InvalidChecksum);
 });
 
 it('keeps the air waybill control as part of the issued serial', function (): void {
     // IATA 600a Appendix D. Synthetic prefix and serial 1234567 with remainder 5.
     $waybill = AirWaybill::parse('001-1234 5675');
-    expect($waybill->getCarrierCode())->toBe('001')
-        ->and($waybill->getSerialNumber())->toBe('12345675')
+    expect($waybill->carrierCode())->toBe('001')
+        ->and($waybill->serialNumber())->toBe('12345675')
         ->and(AirWaybill::check('00112345676'))->toBe(GenericInvalidReason::InvalidChecksum);
 });
 
 it('reads the EIC office and object code without touching its local body', function (): void {
     // ENTSO-E reference manual §5.1 non-random example.
     $eic = Eic::parse('10X---ENTSOE---L');
-    expect($eic->getIssuingOfficeCode())->toBe('10')
-        ->and($eic->getObjectTypeCode())->toBe('X')
+    expect($eic->issuingOfficeCode())->toBe('10')
+        ->and($eic->objectTypeCode())->toBe('X')
         ->and(Eic::check('10X---ENTSOE---M'))->toBe(GenericInvalidReason::InvalidChecksum)
         ->and(method_exists(Eic::class, 'fake'))->toBeFalse();
 });
 
 it('reads the IFPI release issuer and release number from the GRid §5 example', function (): void {
     $release = Grid::parse('A1-2425g-ABC1234002-M');
-    expect($release->getIssuerCode())->toBe('2425G')
-        ->and($release->getReleaseNumber())->toBe('ABC1234002');
+    expect($release->issuerCode())->toBe('2425G')
+        ->and($release->releaseNumber())->toBe('ABC1234002');
 });
 
 it('reads the 2021 IFPI handbook 5 + 2 + 5 ISRC structure', function (): void {
     $recording = Isrc::parse('us-aaa-20-00001');
-    expect($recording->getPrefixCode())->toBe('USAAA')
-        ->and($recording->getReferenceYearCode())->toBe('20')
-        ->and($recording->getDesignationCode())->toBe('00001');
+    expect($recording->prefixCode())->toBe('USAAA')
+        ->and($recording->referenceYearCode())->toBe('20')
+        ->and($recording->designationCode())->toBe('00001');
 });

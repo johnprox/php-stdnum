@@ -99,14 +99,14 @@ final readonly class Ci implements Detectable, Fakeable, SemanticExtractor, Sens
         return new static(sprintf('30%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getIssuancePrefix(): ?string
+    public function issuancePrefix(): ?string
     {
         $value = $this->value();
 
         return strlen($value) === 10 ? substr($value, 0, 2) : null;
     }
 
-    public function getCheckDigit(): ?string
+    public function checkDigit(): ?string
     {
         $value = $this->value();
 

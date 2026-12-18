@@ -99,17 +99,17 @@ final readonly class Rnc implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('1%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getHolderTypeCode(): string
+    public function holderTypeCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 1, 7);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[8];
     }

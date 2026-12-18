@@ -72,7 +72,7 @@ Machine-readable Jamaican ordinary-book visual field A followed by seven decimal
 
 `jm.trn` · `Stdnum\JM\Trn`
 
-**Primary TRN series.** `getSeries(): ?TrnSeries` applies the convention
+**Primary TRN series.** `series(): ?TrnSeries` applies the convention
 described in the [2023 jurisdiction response, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/jamaica-tin.pdf)
 and illustrated in the [2007 procedures, §3.0.2][source-1].
 Leading 1 returns `TrnSeries::Individual`, leading 0 returns

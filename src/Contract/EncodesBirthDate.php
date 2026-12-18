@@ -14,5 +14,5 @@ use DateTimeImmutable;
 interface EncodesBirthDate extends SemanticExtractor
 {
     /** Civil date carried at midnight UTC. */
-    public function getBirthDate(): ?DateTimeImmutable;
+    public function encodedBirthDate(): ?DateTimeImmutable;
 }

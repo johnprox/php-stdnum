@@ -135,7 +135,7 @@ final readonly class Curp implements EncodesSex, TemporalDetectable, Fakeable, S
     }
 
     /** YYMMDD. Neither differentiator band supplies an exact century. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 4, 6);
     }
@@ -145,20 +145,20 @@ final readonly class Curp implements EncodesSex, TemporalDetectable, Fakeable, S
         return ctype_digit($this->value()[16]);
     }
 
-    public function getBirthplaceCode(): string
+    public function birthplaceCode(): string
     {
         return substr($this->value(), 11, 2);
     }
 
-    public function getSexCode(): string
+    public function sexCode(): string
     {
         return $this->value()[10];
     }
 
     /** X has no equivalent in the binary comparison. */
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
-        return match ($this->getSexCode()) {
+        return match ($this->sexCode()) {
             'H' => EncodedSex::Male,
             'M' => EncodedSex::Female,
             default => null,

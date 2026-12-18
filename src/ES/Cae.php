@@ -118,28 +118,28 @@ final readonly class Cae implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** The ES000 layout, regardless of the original date of registration. */
-    public function hasModernLayout(): bool
+    public function usesModernLayout(): bool
     {
         return strlen($this->value()) === 13;
     }
 
-    public function getOfficeCode(): string
+    public function officeCode(): string
     {
         return substr($this->value(), -8, 2);
     }
 
-    public function getActivityCode(): string
+    public function activityCode(): string
     {
         return substr($this->value(), -6, 2);
     }
 
-    public function getRegistrationSequence(): string
+    public function registrationSequence(): string
     {
         return substr($this->value(), -4, 3);
     }
 
     /** The supplied letter. No control arithmetic is applied. */
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[-1];
     }

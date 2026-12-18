@@ -121,12 +121,12 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
         return (string) ((10 - $sum % 10) % 10);
     }
 
-    public function getCategoryCode(): string
+    public function categoryCode(): string
     {
         return substr($this->value(), 3, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 5, 4);
     }

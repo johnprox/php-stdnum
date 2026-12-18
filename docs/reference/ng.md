@@ -123,12 +123,12 @@ NIPOST’s National Addressing Standard §8.2 specifies the Nigerian Postcode Sy
 `ng.tax_id` · `Stdnum\NG\TaxId`
 
 **Tax ID fields.** The NRS diagram labels the opening fields “YY”,
-“SRC” and “SC”. `getIssueYearSuffix(): string`, `getSourceCode(): string`
-and `getStateCode(): string` return two, one and two digits respectively.
+“SRC” and “SC”. `issueYearSuffix(): string`, `sourceCode(): string`
+and `stateCode(): string` return two, one and two digits respectively.
 These encode the year suffix, source category and registration location.
 No century, taxpayer class or place name is inferred.
-`getHashFragment(): string` reads the next seven digits exactly.
-`getCheckDigit(): string` returns the Luhn digit. Treat the fragment as
+`hashFragment(): string` reads the next seven digits exactly.
+`checkDigit(): string` returns the Luhn digit. Treat the fragment as
 sensitive. It cannot verify a NIN or CAC record. This type remains
 validation-only with no generator.
 

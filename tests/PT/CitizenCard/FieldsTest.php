@@ -21,17 +21,17 @@ it('distinguishes civil and document controls on Portuguese card numbers', funct
     ] as [$input, $civil, $control, $version, $whole]) {
         $number = CitizenCard::parse($input);
         foreach ([$number, unserialize(serialize($number))] as $copy) {
-            expect($copy->getCivilNumberDigits())->toBe($civil)
-                ->and($copy->getCivilCheckDigit())->toBe($control)
-                ->and($copy->getVersionCode())->toBe($version)
-                ->and($copy->getDocumentCheckDigit())->toBe($whole)
+            expect($copy->civilNumberDigits())->toBe($civil)
+                ->and($copy->civilCheckDigit())->toBe($control)
+                ->and($copy->versionCode())->toBe($version)
+                ->and($copy->documentCheckDigit())->toBe($whole)
                 ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($copy->__debugInfo())->toBe([])
                 ->and(json_encode($copy))->toBe('"'.$civil.$control.$version.$whole.'"');
         }
     }
     $generated = CitizenCard::fake(seed: 42);
-    expect($generated->getVersionCode())->toBe('ZZ')
-        ->and($generated->getCivilCheckDigit())->toBe('0')
+    expect($generated->versionCode())->toBe('ZZ')
+        ->and($generated->civilCheckDigit())->toBe('0')
         ->and(CitizenCard::check('00123456 9 A19'))->toBe(GenericInvalidReason::InvalidChecksum);
 });

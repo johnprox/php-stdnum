@@ -22,13 +22,13 @@ DDMMYY,recognized century marker, 3 individual digits,mod31 character; current d
 
 **Generation.** Complete dates 1800..2099; classic +,-,A century marker; ordinary 002..899 sex-parity individual number.
 
-**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` returns the civil
-date at midnight UTC. `getSex(): ?Stdnum\Semantic\EncodedSex` reads the
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the civil
+date at midnight UTC. `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the
 individual number. [Decree 690/2022, §2](https://www.finlex.fi/api/media/statute/17253/mainPdf/main.pdf?timestamp=2022-07-08T00%3A00%3A00.000Z#page=1)
 specifies the HETU formation rule and “miespuolisilla pariton ja naispuolisilla parillinen”
 (odd male, even female). The expanded marker set took effect on 1 January 2023.
 
-`isArtificial(): bool` identifies the opt-in 900–999 series. Both getters
+`usesArtificialSeries(): bool` identifies the opt-in 900–999 series. Both getters
 return `null` on that series, even with a valid calendar date and control.
 [HE 132/2022, p. 19](https://www.finlex.fi/api/media/government-proposal/692431/mainPdf/main.pdf?timestamp=2022-09-14T21%3A00%3A00.000Z#page=19)
 describes the artificial convention “joiden loppuosa alkaa 9:llä”.

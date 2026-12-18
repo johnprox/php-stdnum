@@ -136,19 +136,19 @@ final readonly class Steuernummer implements SemanticExtractor, Detectable, Sens
         return $value;
     }
 
-    public function getTaxOfficeNumber(): string
+    public function taxOfficeNumber(): string
     {
         return substr($this->value(), 0, 4);
     }
 
-    public function getDistrictNumber(): ?string
+    public function districtNumber(): ?string
     {
         $width = $this->districtWidth();
 
         return $width === null ? null : substr($this->value(), 5, $width);
     }
 
-    public function getDistinguishingNumber(): ?string
+    public function distinguishingNumber(): ?string
     {
         $width = $this->districtWidth();
 
@@ -156,7 +156,7 @@ final readonly class Steuernummer implements SemanticExtractor, Detectable, Sens
     }
 
     /** As supplied, including under the structural policy. */
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[12];
     }
@@ -164,7 +164,7 @@ final readonly class Steuernummer implements SemanticExtractor, Detectable, Sens
     /** ELSTER Bundesschema. The layout is independent of the control procedure. */
     private function districtWidth(): ?int
     {
-        $office = $this->getTaxOfficeNumber();
+        $office = $this->taxOfficeNumber();
 
         return match ($office[0]) {
             '5' => 4,

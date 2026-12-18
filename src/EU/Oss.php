@@ -123,13 +123,13 @@ final readonly class Oss implements SemanticExtractor, BranchFaceted, Detectable
     }
 
     /** EU, IM or IN. */
-    public function getSchemeCode(): string
+    public function schemeCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
     /** Numeric issuing code, including leading zeroes. */
-    public function getJurisdictionCode(): string
+    public function jurisdictionCode(): string
     {
         return substr($this->value(), 2, 3);
     }

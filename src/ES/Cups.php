@@ -66,7 +66,7 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
             if (strlen($canonical) === 22 && preg_match('/[0-9][FPRCXYZ]\z/D', $canonical) !== 1) {
                 throw InvalidCupsException::invalidComponent($value);
             }
-            if (substr($canonical, 18, 2) !== self::controlLetters(substr($canonical, 2, 16))) {
+            if (substr($canonical, 18, 2) !== self::computeControlLetters(substr($canonical, 2, 16))) {
                 throw InvalidCupsException::invalidChecksum($value);
             }
         }
@@ -116,10 +116,10 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         $rng = Fake::rng($seed);
         $digits = sprintf('0987%06d%06d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 999_999));
 
-        return new static('ES'.$digits.self::controlLetters($digits), CupsProfile::Electricity);
+        return new static('ES'.$digits.self::computeControlLetters($digits), CupsProfile::Electricity);
     }
 
-    private static function controlLetters(#[\SensitiveParameter] string $digits): string
+    private static function computeControlLetters(#[\SensitiveParameter] string $digits): string
     {
         $residue = DecimalString::mod($digits, 529);
 
@@ -136,23 +136,23 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         return $value;
     }
 
-    public function getDistributorCode(): string
+    public function distributorCode(): string
     {
         return substr($this->value(), 2, 4);
     }
 
-    public function getSupplyPointNumber(): string
+    public function supplyPointNumber(): string
     {
         return substr($this->value(), 6, 12);
     }
 
-    public function getControlLetters(): string
+    public function controlLetters(): string
     {
         return substr($this->value(), 18, 2);
     }
 
     /** No sector or electricity-specific role is inferred from this pair. */
-    public function getExtension(): ?string
+    public function extension(): ?string
     {
         $value = $this->value();
 

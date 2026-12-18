@@ -102,7 +102,7 @@ final readonly class Pin implements Fakeable, Detectable, SemanticExtractor, Sen
         return [];
     }
 
-    public function getHolderTypeCode(): string
+    public function holderTypeCode(): string
     {
         return $this->value()[0];
     }

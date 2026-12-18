@@ -99,11 +99,11 @@ The structural and checksum rules are source-qualified. No issued-person corpus 
 
 **Generation.** Complete date 1800..2099; century month offsets; sex-parity serial 000..999.
 
-**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` returns midnight
-UTC for the 1900–1999 and 2000–2099 branches. `isPre1900(): bool` identifies
-the +20 month offset. On this branch `getBirthDate()` returns `null` because
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns midnight
+UTC for the 1900–1999 and 2000–2099 branches. `usesPre1900Code(): bool` identifies
+the +20 month offset. On this branch `encodedBirthDate()` returns `null` because
 the century is uncertain. Validation and synthetic generation still use
-the 1800s projection. `getSex(): Stdnum\Semantic\EncodedSex` reads digit
+the 1800s projection. `encodedSex(): Stdnum\Semantic\EncodedSex` reads digit
 nine across all three branches. Even means male and odd means female.
 The serial does not support a regional lookup here. These methods belong
 only to the ЕГН field, including when another scheme accepts the same digits.

@@ -97,12 +97,12 @@ final readonly class Pin implements SemanticExtractor, Detectable, Fakeable, Sen
         return new static(sprintf('11001%05d%02d%d', $rng->nextInt(0, 99_999), $rng->nextInt(0, 99), $rng->nextInt(0, 9)));
     }
 
-    public function getCategoryCode(): string
+    public function categoryCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getRegistryOfficeCode(): string
+    public function registryOfficeCode(): string
     {
         return substr($this->value(), 1, 4);
     }

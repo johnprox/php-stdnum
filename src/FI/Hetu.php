@@ -207,15 +207,15 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
     }
 
     /** Individual numbers 900–999 require explicit opt-in when parsing. */
-    public function isArtificial(): bool
+    public function usesArtificialSeries(): bool
     {
         return $this->value[7] === '9';
     }
 
     /** Ordinary HETU birth date at midnight UTC, unavailable for artificial codes. */
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
-        if ($this->isArtificial()) {
+        if ($this->usesArtificialSeries()) {
             return null;
         }
 
@@ -223,9 +223,9 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
             ->setDate(self::year($this->value), (int) substr($this->value, 2, 2), (int) substr($this->value, 0, 2));
     }
 
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
-        if ($this->isArtificial()) {
+        if ($this->usesArtificialSeries()) {
             return null;
         }
 

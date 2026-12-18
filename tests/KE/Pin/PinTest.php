@@ -35,7 +35,7 @@ it('preserves the Kenyan taxpayer PIN canonical digits and protects every disclo
 
 it('reads the KRA holder code independently of the unverified last letter', function (): void {
     // Kenya jurisdiction submission §II.
-    expect(Pin::parse('A000000024X')->getHolderTypeCode())->toBe('A')
-        ->and(Pin::parse('P000000024X')->getHolderTypeCode())->toBe('P')
-        ->and(Pin::parse('P000000024A')->getHolderTypeCode())->toBe('P');
+    expect(Pin::parse('A000000024X')->holderTypeCode())->toBe('A')
+        ->and(Pin::parse('P000000024X')->holderTypeCode())->toBe('P')
+        ->and(Pin::parse('P000000024A')->holderTypeCode())->toBe('P');
 });

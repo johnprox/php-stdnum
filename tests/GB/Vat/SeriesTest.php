@@ -23,18 +23,18 @@ it('retains the GB VAT numeric core with and without a branch or group suffix', 
     ] as [$input, $control, $suffix]) {
         $number = Vat::parse($input);
         foreach ([$number, unserialize(serialize($number))] as $copy) {
-            expect($copy->getSeries())->toBe(VatSeries::Numeric)
-                ->and($copy->getNumericCore())->toBe('3000000'.$control)
-                ->and($copy->getCheckDigits())->toBe($control)
-                ->and($copy->getSuffix())->toBe($suffix)
+            expect($copy->series())->toBe(VatSeries::Numeric)
+                ->and($copy->numericCore())->toBe('3000000'.$control)
+                ->and($copy->checkDigits())->toBe($control)
+                ->and($copy->suffix())->toBe($suffix)
                 ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($copy->corroborations())->toBe([Corroboration::Checksum])
                 ->and(json_encode($copy))->toBe('"GB3000000'.$control.$suffix.'"');
         }
     }
     $generated = Vat::fake(seed: 42);
-    expect($generated->getSeries())->toBe(VatSeries::Numeric)
-        ->and($generated->getSuffix())->toBeNull()
+    expect($generated->series())->toBe(VatSeries::Numeric)
+        ->and($generated->suffix())->toBeNull()
         ->and(Vat::check('300000072000'))->toBe(GenericInvalidReason::InvalidChecksum)
         ->and(Vat::check('XI300000073'))->toBe(GenericInvalidReason::UnsupportedIdentifierClass);
 });
@@ -48,10 +48,10 @@ it('does not interpret the last three GD or HA digits as a VAT group suffix', fu
         ['HA999', VatSeries::HealthAuthority],
     ] as [$input, $series]) {
         $number = Vat::parse($input);
-        expect($number->getSeries())->toBe($series)
-            ->and($number->getNumericCore())->toBeNull()
-            ->and($number->getCheckDigits())->toBeNull()
-            ->and($number->getSuffix())->toBeNull()
+        expect($number->series())->toBe($series)
+            ->and($number->numericCore())->toBeNull()
+            ->and($number->checkDigits())->toBeNull()
+            ->and($number->suffix())->toBeNull()
             ->and($number->corroborations())->toBe([]);
     }
     expect(Vat::check('GD500'))->toBe(GenericInvalidReason::InvalidComponent)

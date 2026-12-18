@@ -6,6 +6,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ### Added
 
+- Call the new [component methods](docs/reference/api.md#discover-encoded-components) explicitly. Ordinary Symfony ObjectNormalizer discovery keeps its previous keys. Review custom field discovery and [serializer ordering](docs/guide/serialization.md).
 - Read encoded dates, sex, registration fields and routing codes on supported identifiers. Individual guides explain partial dates, historical ranges and artificial numbers. See the [inventory](IDENTIFIERS.md).
 - Read account components on Czech, Spanish, Norwegian and New Zealand accounts, distinguish address profiles on Bitcoin and access scheme-specific fields on tax and document identifiers.
 - Compare birth dates, inclusive ages and encoded sex in [plain PHP](docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. Applications can distinguish a mismatch from an unavailable reading in all 76 locales. Fluent review of the two new messages remains open.

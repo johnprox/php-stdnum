@@ -104,14 +104,14 @@ final readonly class Cedula implements SemanticExtractor, Detectable, Fakeable, 
         return $value;
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         $number = $this->value();
 
         return ctype_digit($number[-1]) ? $number : substr($number, 0, -1);
     }
 
-    public function getDuplicateLetter(): ?string
+    public function duplicateLetter(): ?string
     {
         $last = $this->value()[-1];
 

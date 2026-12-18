@@ -152,11 +152,11 @@ it('treats the NSI annex examples dated in the future as future dates', function
 it('reads EGN sex independently of the pre-1900 date limitation', function (string $input, ?string $date, bool $male): void {
     $number = Egn::parse($input, new DateTimeImmutable('2099-12-31 00:01 +14:00'));
     foreach ([$number, unserialize(serialize($number))] as $copy) {
-        expect($copy->isPre1900())->toBe($date === null)
+        expect($copy->usesPre1900Code())->toBe($date === null)
             ->and($copy)->toBeInstanceOf(EncodesBirthDate::class)
             ->and($copy)->toBeInstanceOf(EncodesSex::class)
-            ->and($copy->getBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date === null ? null : $date.' 00:00:00 UTC')
-            ->and($copy->getSex())->toBe($male ? EncodedSex::Male : EncodedSex::Female);
+            ->and($copy->encodedBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date === null ? null : $date.' 00:00:00 UTC')
+            ->and($copy->encodedSex())->toBe($male ? EncodedSex::Male : EncodedSex::Female);
     }
 })->with([
     ['0021019999', null, false],
@@ -172,8 +172,8 @@ it('keeps the EGN synthetic 1800s convention separate from date disclosure', fun
     $early = Egn::fake(birthDate: new DateTimeImmutable('1899-12-31'), sex: 'male', seed: 11, now: $now);
     $later = Egn::fake(birthDate: new DateTimeImmutable('1900-01-01'), sex: 'female', seed: 11, now: $now);
     expect(substr($early->compact(), 0, 6))->toBe('993231')
-        ->and($early->getBirthDate())->toBeNull()
-        ->and($early->getSex())->toBe(EncodedSex::Male)
-        ->and($later->getBirthDate()?->format('Y-m-d'))->toBe('1900-01-01')
-        ->and($later->getSex())->toBe(EncodedSex::Female);
+        ->and($early->encodedBirthDate())->toBeNull()
+        ->and($early->encodedSex())->toBe(EncodedSex::Male)
+        ->and($later->encodedBirthDate()?->format('Y-m-d'))->toBe('1900-01-01')
+        ->and($later->encodedSex())->toBe(EncodedSex::Female);
 });

@@ -14,8 +14,8 @@ it('reads only the common Georgian assignment fields across the changing positio
     // and (7) assign a control to position three in both issuance routes.
     foreach (['01'.'001'.'006661', '02'.'9'.'17'.'000042'] as $index => $raw) {
         $id = Nid::parse($raw);
-        expect($id->getAssignmentPrefix())->toBe(['01', '02'][$index])
-            ->and($id->getSequenceNumber())->toBe(['006661', '000042'][$index])
+        expect($id->assignmentPrefix())->toBe(['01', '02'][$index])
+            ->and($id->sequenceNumber())->toBe(['006661', '000042'][$index])
             ->and($id->compact())->toBe($raw);
     }
 });
@@ -25,9 +25,9 @@ it('preserves all four Egyptian serial digits and reads the opaque control', fun
     foreach (['0001', '0432'] as $serial) {
         foreach (['0', '8'] as $check) {
             $id = NationalId::parse('304022901'.$serial.$check);
-            expect($id->getSerialNumber())->toBe($serial)
-                ->and($id->getCheckDigit())->toBe($check)
-                ->and($id->getGovernorateCode())->toBe('01');
+            expect($id->serialNumber())->toBe($serial)
+                ->and($id->checkDigit())->toBe($check)
+                ->and($id->governorateCode())->toBe('01');
         }
     }
 });

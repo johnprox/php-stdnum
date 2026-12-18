@@ -162,16 +162,16 @@ it('reads HETU birth dates and parity across the complete marker set', function 
     $sex = $male ? EncodedSex::Male : EncodedSex::Female;
     foreach (str_split($markers) as $marker) {
         $number = Hetu::parse(strtolower($digits.$marker.$tail), $reference);
-        expect($number->getBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+        expect($number->encodedBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
             ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
             ->and($number)->toBeInstanceOf(EncodesSex::class)
-            ->and($number->getSex())->toBe($sex)
-            ->and($number->isArtificial())->toBeFalse();
+            ->and($number->encodedSex())->toBe($sex)
+            ->and($number->usesArtificialSeries())->toBeFalse();
     }
 
     $generated = Hetu::fake(birthDate: $reference, sex: $male ? 'male' : 'female', seed: 11, now: $reference);
-    expect($generated->getBirthDate()?->format('Y-m-d'))->toBe($date)
-        ->and($generated->getSex())->toBe($sex);
+    expect($generated->encodedBirthDate()?->format('Y-m-d'))->toBe($date)
+        ->and($generated->encodedSex())->toBe($sex);
 })->with([
     ['130163', '+', '899E', '1863-01-13', true],
     ['130163', '-YXWVU', '002H', '1963-01-13', false],
@@ -183,9 +183,9 @@ it('withholds both HETU readings throughout artificial range after opt-in and re
     expect(Hetu::check($input, $now))->toBe(GenericInvalidReason::InvalidComponent);
     $number = Hetu::parse($input, $now, allowArtificial: true);
     foreach ([$number, unserialize(serialize($number))] as $copy) {
-        expect($copy->isArtificial())->toBeTrue()
-            ->and($copy->getBirthDate())->toBeNull()
-            ->and($copy->getSex())->toBeNull()
+        expect($copy->usesArtificialSeries())->toBeTrue()
+            ->and($copy->encodedBirthDate())->toBeNull()
+            ->and($copy->encodedSex())->toBeNull()
             ->and($copy->jsonSerialize())->toBe($input);
     }
 })->with(['011299-900W', '011299-9993']);

@@ -24,8 +24,8 @@ it('reads the longest documented company series and the supplied Israeli company
         ['59-100000-9', '591', '9'],
     ] as [$text, $series, $check]) {
         $number = unserialize(serialize(Hp::parse($text)));
-        expect($number->getSeriesCode())->toBe($series)
-            ->and($number->getCheckDigit())->toBe($check)
+        expect($number->seriesCode())->toBe($series)
+            ->and($number->checkDigit())->toBe($check)
             ->and($number)->toBeInstanceOf(SemanticExtractor::class)
             ->and($number->__debugInfo())->toBe([])
             ->and(json_encode($number))->toBe('"'.str_replace('-', '', $text).'"');
@@ -33,5 +33,5 @@ it('reads the longest documented company series and the supplied Israeli company
     expect(Hp::parse('520014465')->corroborations())->toBe([Corroboration::Checksum])
         ->and(Hp::parse('520014464')->corroborations())->toBe([])
         ->and(Hp::check('59-200000-9'))->toBe(GenericInvalidReason::InvalidComponent)
-        ->and(Hp::fake(seed: 42)->getSeriesCode())->toBeIn(['51', '52']);
+        ->and(Hp::fake(seed: 42)->seriesCode())->toBeIn(['51', '52']);
 });

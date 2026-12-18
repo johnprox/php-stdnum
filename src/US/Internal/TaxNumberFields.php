@@ -17,17 +17,17 @@ namespace Stdnum\US\Internal;
 trait TaxNumberFields
 {
     /** No inference about place of issue or residence. */
-    public function getAreaNumber(): string
+    public function areaNumber(): string
     {
         return substr($this->value, 0, 3);
     }
 
-    public function getGroupNumber(): string
+    public function groupNumber(): string
     {
         return substr($this->value, 3, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value, 5);
     }

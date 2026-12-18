@@ -101,27 +101,27 @@ final readonly class Mf implements Detectable, Fakeable, SemanticExtractor, Sens
         return new static(sprintf('%07d', $rng->nextInt(0, 9_999_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
     }
 
-    public function getRegistrationNumber(): string
+    public function registrationNumber(): string
     {
         return substr($this->value(), 0, 7);
     }
 
-    public function getFiscalKey(): string
+    public function fiscalKey(): string
     {
         return $this->value()[7];
     }
 
-    public function getVatCode(): ?string
+    public function vatCode(): ?string
     {
         return $this->value()[8] ?? null;
     }
 
-    public function getCategoryCode(): ?string
+    public function categoryCode(): ?string
     {
         return $this->value()[9] ?? null;
     }
 
-    public function getEstablishmentNumber(): ?string
+    public function establishmentNumber(): ?string
     {
         $value = $this->value();
 

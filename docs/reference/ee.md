@@ -16,8 +16,8 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day at
-midnight UTC. `getSex(): Stdnum\Semantic\EncodedSex` reads the first digit.
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day at
+midnight UTC. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the first digit.
 Both use §4 below, independently of the serial range and control algorithm.
 They describe the code alone.
 

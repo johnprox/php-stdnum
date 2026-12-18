@@ -21,21 +21,21 @@ it('preserves the UPN allocation fields and distinguishes both serial layouts', 
     ] as [$input, $authority, $establishment, $year, $serial, $temporary]) {
         $number = Upn::parse($input);
         foreach ([$number, unserialize(serialize($number))] as $copy) {
-            expect($copy->getLocalAuthorityCode())->toBe($authority)
-                ->and($copy->getEstablishmentNumber())->toBe($establishment)
-                ->and($copy->getAllocationYearDigits())->toBe($year)
-                ->and($copy->getSerialNumber())->toBe($serial)
-                ->and($copy->isTemporary())->toBe($temporary)
-                ->and($copy->getControlLetter())->toBe($input[0])
+            expect($copy->localAuthorityCode())->toBe($authority)
+                ->and($copy->establishmentNumber())->toBe($establishment)
+                ->and($copy->allocationYearDigits())->toBe($year)
+                ->and($copy->serialNumber())->toBe($serial)
+                ->and($copy->usesTemporarySeries())->toBe($temporary)
+                ->and($copy->controlLetter())->toBe($input[0])
                 ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($copy->__debugInfo())->toBe([])
                 ->and(json_encode($copy))->toBe('"'.$input.'"');
         }
     }
     $generated = Upn::fake(seed: 42);
-    expect($generated->getLocalAuthorityCode())->toBe('801')
-        ->and($generated->getEstablishmentNumber())->toBe('2000')
-        ->and($generated->isTemporary())->toBeFalse()
+    expect($generated->localAuthorityCode())->toBe('801')
+        ->and($generated->establishmentNumber())->toBe('2000')
+        ->and($generated->usesTemporarySeries())->toBeFalse()
         ->and(Upn::check('G00100090000I'))->toBe(GenericInvalidReason::InvalidFormat)
         ->and(Upn::check('A00100090000H'))->toBe(GenericInvalidReason::InvalidChecksum);
 });

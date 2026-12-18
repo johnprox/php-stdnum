@@ -23,11 +23,11 @@ it('keeps Spanish CAE office and activity offsets independent of the 2005 prefix
     ] as [$input, $modern, $office, $activity, $serial, $letter]) {
         $cae = Cae::parse($input);
         foreach ([$cae, unserialize(serialize($cae))] as $copy) {
-            expect($copy->hasModernLayout())->toBe($modern)
-                ->and($copy->getOfficeCode())->toBe($office)
-                ->and($copy->getActivityCode())->toBe($activity)
-                ->and($copy->getRegistrationSequence())->toBe($serial)
-                ->and($copy->getControlLetter())->toBe($letter)
+            expect($copy->usesModernLayout())->toBe($modern)
+                ->and($copy->officeCode())->toBe($office)
+                ->and($copy->activityCode())->toBe($activity)
+                ->and($copy->registrationSequence())->toBe($serial)
+                ->and($copy->controlLetter())->toBe($letter)
                 ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($copy->__debugInfo())->toBe([])
                 ->and(json_encode($copy))->toBe('"'.$input.'"');
@@ -48,10 +48,10 @@ it('preserves both CUPS extension characters without inferring the supply sector
         foreach (CupsProfile::cases() as $profile) {
             $number = Cups::parse($input, $profile);
             foreach ([$number, unserialize(serialize($number))] as $copy) {
-                expect($copy->getDistributorCode())->toBe('0023')
-                    ->and($copy->getSupplyPointNumber())->toBe('000123470010')
-                    ->and($copy->getControlLetters())->toBe('MF')
-                    ->and($copy->getExtension())->toBe($extension)
+                expect($copy->distributorCode())->toBe('0023')
+                    ->and($copy->supplyPointNumber())->toBe('000123470010')
+                    ->and($copy->controlLetters())->toBe('MF')
+                    ->and($copy->extension())->toBe($extension)
                     ->and($copy)->toBeInstanceOf(SemanticExtractor::class)
                     ->and($copy->__debugInfo())->toBe([])
                     ->and(json_encode($copy))->toBe('"ES0023000123470010MF'.$extension.'"');
@@ -59,8 +59,8 @@ it('preserves both CUPS extension characters without inferring the supply sector
         }
     }
     $general = Cups::parse('es0023000123470010aBx0');
-    expect($general->getExtension())->toBe('X0')
-        ->and($general->getControlLetters())->toBe('AB')
+    expect($general->extension())->toBe('X0')
+        ->and($general->controlLetters())->toBe('AB')
         ->and(Cups::check($general->value(), CupsProfile::Electricity))->toBe(GenericInvalidReason::InvalidComponent)
         ->and(Cups::check('ES0023000123470010AB', CupsProfile::Electricity))->toBe(GenericInvalidReason::InvalidChecksum);
 });
@@ -68,11 +68,11 @@ it('preserves both CUPS extension characters without inferring the supply sector
 it('reads modern excise and unextended electricity fixtures inside their original domains', function (): void {
     $cae = Cae::fake(seed: 42);
     $cups = Cups::fake(seed: 42);
-    expect($cae->hasModernLayout())->toBeTrue()
-        ->and($cae->getOfficeCode())->toBe('02')
-        ->and($cae->getActivityCode())->toBe('DP')
-        ->and($cae->getRegistrationSequence())->toMatch('/^[0-9]{3}$/')
-        ->and($cups->getDistributorCode())->toBe('0987')
-        ->and($cups->getExtension())->toBeNull()
+    expect($cae->usesModernLayout())->toBeTrue()
+        ->and($cae->officeCode())->toBe('02')
+        ->and($cae->activityCode())->toBe('DP')
+        ->and($cae->registrationSequence())->toMatch('/^[0-9]{3}$/')
+        ->and($cups->distributorCode())->toBe('0987')
+        ->and($cups->extension())->toBeNull()
         ->and(Cups::check($cups->compact(), CupsProfile::Electricity))->toBeNull();
 });

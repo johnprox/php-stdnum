@@ -106,7 +106,7 @@ final readonly class Trn implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** TAJ's documented convention, with no assumption about other periods. */
-    public function getSeries(): ?TrnSeries
+    public function series(): ?TrnSeries
     {
         return match ($this->value()[0]) {
             '1' => TrnSeries::Individual,

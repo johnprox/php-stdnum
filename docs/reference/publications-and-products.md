@@ -169,7 +169,7 @@ GTIN-12 storage.
 
 `global.grid` · `Stdnum\Global\Grid`
 
-**Encoded fields.** `getIssuerCode(): string` preserves the five characters after A1. `getReleaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. Actual assignment or ownership needs separate evidence.
+**Encoded fields.** `issuerCode(): string` preserves the five characters after A1. `releaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. Actual assignment or ownership needs separate evidence.
 
 **PARTIAL.** IFPI’s GRid identifies a release, an abstract bundle of digital resources compiled for distribution. The Object facet describes that bundle. Different encodings or commercial products can carry the same release. ISRC identifies a recording, ISWC a musical work, ISAN an audiovisual work and ISNI a public identity. IFPI’s site links the 2007 v2.1 standard and a second document whose cover names Standard v2.2, last reviewed May 2022. Both prescribe the same formation and control. [IFPI registration authority](https://www.ifpi.org/resource/grid/), [v2.1](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Standard_v2_1.pdf), [v2.2 §§4–7, Annexes C/D][source-3].
 
@@ -475,7 +475,7 @@ attributed facts do not relicense GS1's protected standard or third-party data.
 
 `global.sscc` · `Stdnum\Global\Sscc`
 
-**Encoded fields.** `getExtensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” The varying company prefix and serial reference boundary requires additional information.
+**Encoded fields.** `extensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” The varying company prefix and serial reference boundary requires additional information.
 
 Citation of record: GS1 AISBL,
 [General Specifications 26.0.0][source-1],
@@ -584,15 +584,15 @@ standard; it does not supersede it. <a id="global-isil-provenance"></a>
 
 `global.isil` · `Stdnum\Global\Isil`
 
-**Encoded fields.** [ISO 15511:2019 §4.1][source-4] states “An ISIL shall consist of three components” and names “a prefix” and “a unit identifier”. `getPrefix(): string` returns the uppercase allocation prefix. `getUnitIdentifier(): string` preserves everything after the first hyphen, including local case, zeros and further hyphens. The prefix alone cannot establish that an agency assigned the unit.
+**Encoded fields.** [ISO 15511:2019 §4.1][source-4] states “An ISIL shall consist of three components” and names “a prefix” and “a unit identifier”. `prefix(): string` returns the uppercase allocation prefix. `unitIdentifier(): string` preserves everything after the first hyphen, including local case, zeros and further hyphens. The prefix alone cannot establish that an agency assigned the unit.
 
 The [National Library of Korea](https://www.nl.go.kr/LI/contents/L10405020000.do) identifies its “8 characters ISIL code” and “16 characters ISIL code” and labels “Organization type”, “Area code” and “Serial number” in both. The following positions count only digits after `KR-`. All three methods return `null` for other prefixes and other unit shapes. These are raw codes. No local allocation, type or current address is verified.
 
 | Method | Six-digit unit | Fourteen-digit unit |
 | --- | --- | --- |
-| `getKoreanOrganizationTypeCode(): ?string` | 1 | 2 |
-| `getKoreanAreaCode(): ?string` | 2–3 | 3–5 |
-| `getKoreanSerialNumber(): ?string` | 4–6 | 12–14 |
+| `koreanOrganizationTypeCode(): ?string` | 1 | 2 |
+| `koreanAreaCode(): ?string` | 2–3 | 3–5 |
+| `koreanSerialNumber(): ?string` | 4–6 | 12–14 |
 
 **PARTIAL.** ISO 15511 identifies a library, museum, archive, related organization or one of its units. The Danish registration authority appoints allocation agencies for country and non-country prefixes. A local code can distinguish two units within the same organization. ISNI identifies a public identity, and ISAN identifies an audiovisual work. This contract uses the PublicIdentity facet for the public organizational identifier. Local validation does not establish registration or continued operation. ISO confirmed the corrected 2019 fourth edition in 2024. [ISO 15511:2019](https://www.iso.org/standard/77849.html), [ISIL registration authority](https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies).
 
@@ -676,7 +676,7 @@ outside Git.
 
 `global.isrc` · `Stdnum\Global\Isrc`
 
-**Encoded fields.** `getPrefixCode(): string`, `getReferenceYearCode(): string` and `getDesignationCode(): string` preserve the five-character prefix, two-digit assignment year and five-digit designation. [IFPI’s ISRC Handbook, fourth edition §§3.3.2–3.3.4](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf) names “Prefix Code” and “Year of Reference” and states “The Designation Code consists of five digits”. No recording date, country of origin or rights holder follows.
+**Encoded fields.** `prefixCode(): string`, `referenceYearCode(): string` and `designationCode(): string` preserve the five-character prefix, two-digit assignment year and five-digit designation. [IFPI’s ISRC Handbook, fourth edition §§3.3.2–3.3.4](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf) names “Prefix Code” and “Year of Reference” and states “The Designation Code consists of five digits”. No recording date, country of origin or rights holder follows.
 
 Twelve ASCII characters: prefix 2 letters+3alphanumeric, reference-year 2 digits, designation 5 digits; October 2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.
 
@@ -843,7 +843,7 @@ The Agency's worked example is `978-92-95055-12-4`. Its manual specifies width, 
 
 `global.iswc` · `Stdnum\Global\Iswc`
 
-**Encoded fields.** The [ISWC Registration Authority](https://www.iswc.org/iswc) describes the “International Standard Musical Work Code (ISWC)” and specifies “nine digits (the "work identifier"), and a numeric check digit.” On the ordinary T profile, `getWorkIdentifier(): string` preserves all nine digits and `getCheckDigit(): string` returns the final digit. The fields cannot establish registration, rights or relationships to recordings. The existing arithmetic grade below is unchanged.
+**Encoded fields.** The [ISWC Registration Authority](https://www.iswc.org/iswc) describes the “International Standard Musical Work Code (ISWC)” and specifies “nine digits (the "work identifier"), and a numeric check digit.” On the ordinary T profile, `workIdentifier(): string` preserves all nine digits and `checkDigit(): string` returns the final digit. The fields cannot establish registration, rights or relationships to recordings. The existing arithmetic grade below is unchanged.
 
 Identifier-naming quotation from ISO section 1: “The International Standard Musical
 Work Code (ISWC) identifies musical works as intangible creations.”

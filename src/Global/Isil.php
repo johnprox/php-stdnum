@@ -107,25 +107,25 @@ final readonly class Isil implements Detectable, Fakeable, Formattable, Semantic
     }
 
     /** Canonical allocation prefix, including non-country prefixes. */
-    public function getPrefix(): string
+    public function prefix(): string
     {
         return explode('-', $this->value, 2)[0];
     }
 
     /** Local case, punctuation and leading zeros are significant. */
-    public function getUnitIdentifier(): string
+    public function unitIdentifier(): string
     {
         return explode('-', $this->value, 2)[1];
     }
 
-    public function getKoreanOrganizationTypeCode(): ?string
+    public function koreanOrganizationTypeCode(): ?string
     {
         $unit = $this->koreanUnit();
 
         return $unit === null ? null : $unit[strlen($unit) === 6 ? 0 : 1];
     }
 
-    public function getKoreanAreaCode(): ?string
+    public function koreanAreaCode(): ?string
     {
         $unit = $this->koreanUnit();
         if ($unit === null) {
@@ -135,7 +135,7 @@ final readonly class Isil implements Detectable, Fakeable, Formattable, Semantic
         return strlen($unit) === 6 ? substr($unit, 1, 2) : substr($unit, 2, 3);
     }
 
-    public function getKoreanSerialNumber(): ?string
+    public function koreanSerialNumber(): ?string
     {
         $unit = $this->koreanUnit();
 
@@ -148,7 +148,7 @@ final readonly class Isil implements Detectable, Fakeable, Formattable, Semantic
         if (! str_starts_with($this->value, 'KR-')) {
             return null;
         }
-        $unit = $this->getUnitIdentifier();
+        $unit = $this->unitIdentifier();
 
         return in_array(strlen($unit), [6, 14], true) && ctype_digit($unit) ? $unit : null;
     }

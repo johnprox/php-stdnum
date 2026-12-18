@@ -12,7 +12,7 @@
 
 `ae.emirates_id` · `Stdnum\AE\EmiratesId`
 
-**Encoded fields.** `getYearCode(): ?string` reads four positions on the documented 784 layout. It returns null on other accepted prefixes. The [issuer’s programme briefing, Smart Cards](https://icp.gov.ae/wp-content/uploads/2020/10/Breifing-on-The-UAE-National-ID-Card-Program-1.pdf) describes the “15 digit number” with “Country code (3)” and “Bdate YYYY (4)”. The [2020 ICP clarification](https://icp.gov.ae/en/media-center/emirates-id-the-id-number-may-not-be-amended-and-does-not-match-the-year-of-birth-necessarily/) explicitly allows a mismatch with the birth year. Even a plausible code is unsuitable for age checks.
+**Encoded fields.** `yearCode(): ?string` reads four positions on the documented 784 layout. It returns null on other accepted prefixes. The [issuer’s programme briefing, Smart Cards](https://icp.gov.ae/wp-content/uploads/2020/10/Breifing-on-The-UAE-National-ID-Card-Program-1.pdf) describes the “15 digit number” with “Country code (3)” and “Bdate YYYY (4)”. The [2020 ICP clarification](https://icp.gov.ae/en/media-center/emirates-id-the-id-number-may-not-be-amended-and-does-not-match-the-year-of-birth-necessarily/) explicitly allows a mismatch with the birth year. Even a plausible code is unsuitable for age checks.
 
 Fifteen ASCII digits, contiguous or grouped 3-4-7-1 with hyphens.
 

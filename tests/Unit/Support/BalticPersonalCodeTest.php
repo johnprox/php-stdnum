@@ -21,11 +21,11 @@ it('reads the six documented Baltic leading digits', function (string $code, str
         $number = $class::parse($code, new DateTimeImmutable('2026-06-15'));
         $stored = serialize($number);
         foreach ([$number, unserialize($stored)] as $copy) {
-            expect($copy->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
-                ->and($copy->getSex())->toBe($sex)
+            expect($copy->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+                ->and($copy->encodedSex())->toBe($sex)
                 ->and($copy)->toBeInstanceOf(EncodesBirthDate::class)
                 ->and($copy)->toBeInstanceOf(EncodesSex::class)
-                ->and($copy->getSex())->toBeInstanceOf(EncodedSex::class)
+                ->and($copy->encodedSex())->toBeInstanceOf(EncodedSex::class)
                 ->and(serialize($copy))->toBe($stored)
                 ->and(json_encode($copy))->toBe('"'.$code.'"');
         }
@@ -42,8 +42,8 @@ it('reads the six documented Baltic leading digits', function (string $code, str
 it('withholds both fields for the extrapolated Lithuanian bands', function (string $code): void {
     $reference = new DateTimeImmutable('2103-01-01');
     $number = unserialize(serialize(AsmensKodas::parse($code, $reference)));
-    expect($number->getBirthDate())->toBeNull()
-        ->and($number->getSex())->toBeNull()
+    expect($number->encodedBirthDate())->toBeNull()
+        ->and($number->encodedSex())->toBeNull()
         ->and(Isikukood::tryParse($code, $reference))->toBeNull();
 })->with(['70101019235', '80202029240']);
 
@@ -52,8 +52,8 @@ it('withholds both fields for the extrapolated Lithuanian bands', function (stri
 it('distinguishes dated Latvian codes from modern or out-of-period readings', function (string $code, bool $legacy, ?string $date): void {
     $number = PersonasKods::parse($code, new DateTimeImmutable('2026-06-15'));
     foreach ([$number, unserialize(serialize($number))] as $copy) {
-        expect($copy->isLegacy())->toBe($legacy)
-            ->and($copy->getBirthDate()?->format('Y-m-d'))->toBe($date)
+        expect($copy->usesLegacyLayout())->toBe($legacy)
+            ->and($copy->encodedBirthDate()?->format('Y-m-d'))->toBe($date)
             ->and($copy)->toBeInstanceOf(EncodesBirthDate::class);
     }
 })->with([

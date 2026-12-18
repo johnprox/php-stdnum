@@ -200,10 +200,10 @@ it('reads the elapsed civil days of the Hungarian tax mark', function (string $i
     $number = Adoazonosito::parse($input, $reference);
     $generated = Adoazonosito::fake(birthDate: $reference, seed: 11, now: $reference);
 
-    expect($number->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+    expect($number->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
         ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
-        ->and($generated->getBirthDate())->toEqual($number->getBirthDate())
-        ->and(unserialize(serialize($number))->getBirthDate())->toEqual($number->getBirthDate())
+        ->and($generated->encodedBirthDate())->toEqual($number->encodedBirthDate())
+        ->and(unserialize(serialize($number))->encodedBirthDate())->toEqual($number->encodedBirthDate())
         ->and(Adoazonosito::check($input, $reference->modify('-1 day')))->toBe(GenericInvalidReason::InvalidDate);
 })->with([
     ['8-00000-999-4', '1867-01-01'],

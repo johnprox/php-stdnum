@@ -17,13 +17,13 @@
 
 `be.bis` · `Stdnum\BE\Bis`
 
-**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` returns the complete
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the complete
 20xx birth reading only for the +20 and +40 bands. It withholds ambiguous
 pre-2000 years, unknown month or day, exhaustion tails and creation dates.
-`getBirthYearSuffix(): ?string` returns YY except on the creation branch or
+`birthYearSuffix(): ?string` returns YY except on the creation branch or
 where a zero year and unknown month may signal an unknown year.
-`getSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
-`getCreationDate(): ?DateTimeImmutable` reads only the +60 branch under
+`encodedSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
+`creationDate(): ?DateTimeImmutable` reads only the +60 branch under
 either control convention. Both dates use midnight UTC.
 
 The [Royal Decree of 8 February 1991, arts. 1–5/1](https://www.ejustice.just.fgov.be/eli/arrete/1991/02/08/1991022467/justel)
@@ -161,14 +161,14 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 
 `be.rrn` · `Stdnum\BE\Rrn`
 
-**Encoded fields.** `getBirthDateCandidates(): array` lists complete
+**Encoded fields.** `birthDateCandidates(): array` lists complete
 `DateTimeImmutable` readings newest first at midnight UTC. The prefixed
 control yields one 20xx date. The earlier series yields both 19xx and
-18xx. Incomplete dates yield an empty list. `getBirthDate(): ?DateTimeImmutable`
+18xx. Incomplete dates yield an empty list. `encodedBirthDate(): ?DateTimeImmutable`
 returns only a unique reading. Even a synthetic 19xx input loses its century.
-`getBirthYearSuffix(): ?string` returns YY, withholding a zero year with
+`birthYearSuffix(): ?string` returns YY, withholding a zero year with
 zero month because the year can be unknown. Never read an overflow digit
-as a day. `getSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
+as a day. `encodedSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
 
 [TI000, pp. 1, 3–4](https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf)
 identifies the Rijksregisternummer and states “Voor de dossiers 18xx en 19xx
@@ -308,7 +308,7 @@ The Royal Decree of 24 June 2003 identifies the enterprise number and its compon
 
 ## Belgian citizen electronic identity card number
 
-**Production and control fields.** [IT195 type 0000][source-4] names “Identiteitsbewijs van Belg” and “nummer van 12 cijfers beginnend met 59x”. `getSeriesCode(): string` returns this three-digit group as printed. A 595 prefix alone cannot distinguish every card edition. For the citizen eID, INAMI record 52 field 16 identifies the “check digit (les deux derniers chiffres)”. `getCheckDigits(): string` preserves that supplied pair without asserting arithmetic or authenticity.
+**Production and control fields.** [IT195 type 0000][source-4] names “Identiteitsbewijs van Belg” and “nummer van 12 cijfers beginnend met 59x”. `seriesCode(): string` returns this three-digit group as printed. A 595 prefix alone cannot distinguish every card edition. For the citizen eID, INAMI record 52 field 16 identifies the “check digit (les deux derniers chiffres)”. `checkDigits(): string` preserves that supplied pair without asserting arithmetic or authenticity.
 
 `be.eid` · `Stdnum\BE\Eid`
 

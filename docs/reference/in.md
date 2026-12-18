@@ -232,7 +232,7 @@ Python 2.2 and JavaScript 1.16.0 both check sixteen digits and Verhoeff after cl
 
 `in.cin` · `Stdnum\IN\Cin`
 
-Read the six fields in MoSPI §9.3 with `getListingCode(): string`, `getIndustryCode(): string`, `getStateCode(): string`, `getIncorporationYearDigits(): string`, `getOwnershipCode(): string` and `getRegistrationNumber(): string`. The last field is the six-digit ROC serial. Leading zeros, unknown codes and even impossible four-digit years survive. Neither listing nor ownership information establishes current status.
+Read the six fields in MoSPI §9.3 with `listingCode(): string`, `industryCode(): string`, `stateCode(): string`, `incorporationYearDigits(): string`, `ownershipCode(): string` and `registrationNumber(): string`. The last field is the six-digit ROC serial. Leading zeros, unknown codes and even impossible four-digit years survive. Neither listing nor ownership information establishes current status.
 
 **PARTIAL.** `in.cin` validates the compact 21-character company identifier. Section 7(3) of the Companies Act says the Registrar “shall allot to the company a corporate identity number”. The Registrar includes it on the incorporation certificate. PAN and GSTIN identify tax registrations. LLPIN identifies an LLP, FCRN a foreign company registered in India and the ROC's local registration serial occupies only the last six places of the CIN. Domestic incorporation with foreign ownership can still produce a CIN. [Companies Act 2013, §7](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf), [RBI, MCA21 §§VII.41–42](https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=542)
 
@@ -276,7 +276,7 @@ The Comptroller and Auditor General’s 2021 MCA21 audit, Annex XVIII, shows twe
 
 `in.epic` · `Stdnum\IN\Epic`
 
-**Encoded fields.** In the [ECI Manual §14.4.1][source-3] standard layout, `getFusnCode(): string` reads the three-letter constituency code in uppercase, `getSerialNumber(): string` the six running digits and `getCheckDigit(): string` the final supplied digit. A retained number can outlive constituency changes. The code cannot establish current electoral registration, and the final digit is not arithmetically checked.
+**Encoded fields.** In the [ECI Manual §14.4.1][source-3] standard layout, `fusnCode(): string` reads the three-letter constituency code in uppercase, `serialNumber(): string` the six running digits and `checkDigit(): string` the final supplied digit. A retained number can outlive constituency changes. The code cannot establish current electoral registration, and the final digit is not arithmetically checked.
 
 Three Latin letters and seven ASCII digits in the standard FUSN series. Letter case normalizes to uppercase. Every serial zero is preserved.
 
@@ -300,7 +300,7 @@ Standard EPIC with illustrative FUSN prefix ABC, six decimal serial positions an
 
 `in.ifsc` · `Stdnum\IN\Ifsc`
 
-**Encoded fields.** `getBankCode(): string` returns the four uppercase letters. `getBranchCode(): string` preserves all six branch characters after the fixed zero. [RBI NEFT FAQ 4](https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=274) defines “Indian Financial System Code (IFSC)” with “first 4 alpha characters representing the bank” and “last 6 characters representing the branch”. These codes do not establish participation or reachability.
+**Encoded fields.** `bankCode(): string` returns the four uppercase letters. `branchCode(): string` preserves all six branch characters after the fixed zero. [RBI NEFT FAQ 4](https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=274) defines “Indian Financial System Code (IFSC)” with “first 4 alpha characters representing the bank” and “last 6 characters representing the branch”. These codes do not establish participation or reachability.
 
 Four ASCII letters, 0, and six ASCII alphanumerics. Canonical spelling is uppercase.
 
@@ -482,7 +482,7 @@ Three uppercase series letters, company class C, synthetic initial A, a four-pla
 
 `in.tan` · `Stdnum\IN\Tan`
 
-**Encoded fields.** For the current TAN, `getJurisdictionCode(): string` reads the three-letter code, `getNameInitial(): string` the following letter, `getSerialNumber(): string` the five digits including leading zeros, and `getControlLetter(): string` the final letter. The [Income Tax Department, Meaning of TAN](https://www.incometaxindia.gov.in/en/tax-deductor) describes the fourth letter as “the initial of the name of the TAN holder”. Letters use canonical uppercase. Reading these fields verifies neither a name nor the control calculation.
+**Encoded fields.** For the current TAN, `jurisdictionCode(): string` reads the three-letter code, `nameInitial(): string` the following letter, `serialNumber(): string` the five digits including leading zeros, and `controlLetter(): string` the final letter. The [Income Tax Department, Meaning of TAN](https://www.incometaxindia.gov.in/en/tax-deductor) describes the fourth letter as “the initial of the name of the TAN holder”. Letters use canonical uppercase. Reading these fields verifies neither a name nor the control calculation.
 
 Four ASCII letters, serial 00001–99999 and one letter. Case folds to uppercase.
 

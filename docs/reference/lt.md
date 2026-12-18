@@ -135,8 +135,8 @@ sensitive-output, historical-allocation or complete behavior parity.
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-**Encoded fields.** `getBirthDate(): ?DateTimeImmutable` gives the civil day at
-midnight UTC and `getSex(): ?Stdnum\Semantic\EncodedSex` reads the leading
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` gives the civil day at
+midnight UTC and `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the leading
 digit. Both return null on the 7/8 extrapolation, even when a future reference
 allows parsing. The 1–6 readings follow §§2–2.1 of RST 1185-91, effective
 1991-12-01, [reproduced by Registrų centras, p. 10, fig. 6](https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf#page=10).

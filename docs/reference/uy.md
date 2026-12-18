@@ -90,7 +90,7 @@ Board resolution 395/2025 distinguishes public postal-code data from the Código
 
 `uy.rut` · `Stdnum\UY\Rut`
 
-**Encoded fields.** `getRegistrationPrefix(): string` and `getSequenceNumber(): string` read the first two and following six digits. The DGI IT annex at folio 43 states “La serie de seis dígitos es un número secuencial”. `getCheckDigit(): string` reads the final digit after the fixed `001`, without verifying its arithmetic. The [October 2024 transition](https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/nueva-numeracion-del-rut) preserves older registrations and introduces nationwide 22. The prefix alone cannot establish a registration office or date.
+**Encoded fields.** `registrationPrefix(): string` and `sequenceNumber(): string` read the first two and following six digits. The DGI IT annex at folio 43 states “La serie de seis dígitos es un número secuencial”. `checkDigit(): string` reads the final digit after the fixed `001`, without verifying its arithmetic. The [October 2024 transition](https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/nueva-numeracion-del-rut) preserves older registrations and introduces nationwide 22. The prefix alone cannot establish a registration office or date.
 
 Twelve decimal digits with 001 in positions nine through eleven, including historic office prefixes and the nationwide 22 series.
 

@@ -101,7 +101,7 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
         return new static(self::EXAMPLES[Fake::rng($seed)->nextInt(0, count(self::EXAMPLES) - 1)]);
     }
 
-    public function getConversionPrefix(): ?string
+    public function conversionPrefix(): ?string
     {
         $value = $this->value();
         $length = strcspn($value, '0123456789');
@@ -109,9 +109,9 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
         return $length === 0 ? null : substr($value, 0, $length);
     }
 
-    public function getRegistrationDigits(): string
+    public function registrationDigits(): string
     {
-        return substr($this->value(), strlen($this->getConversionPrefix() ?? ''));
+        return substr($this->value(), strlen($this->conversionPrefix() ?? ''));
     }
 
     public function value(): string

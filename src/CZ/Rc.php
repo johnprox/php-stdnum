@@ -299,14 +299,14 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
         return $this->branchCorroborations;
     }
 
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         $month = (int) substr($this->value, 2, 2) % 50;
 
         return CzechoslovakBirthNumber::birthDate($this->value, $month > 20 ? $month - 20 : $month);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return $this->value[2] >= '5' ? EncodedSex::Female : EncodedSex::Male;
     }

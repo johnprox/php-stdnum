@@ -110,7 +110,7 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
     }
 
     /** Canonical text loses any grouping used to select the parser branch. */
-    public function getVariant(): ?MoaVariant
+    public function variant(): ?MoaVariant
     {
         $value = $this->value();
         if (! str_contains(self::MEMORANDUM_CLASSES, $value[3])) {
@@ -120,21 +120,21 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
         return str_contains(self::MEMORANDUM_CLASSES, $value[5]) ? null : MoaVariant::Modern;
     }
 
-    public function getProvinceCode(): string
+    public function provinceCode(): string
     {
         return substr($this->value(), 1, 2);
     }
 
-    public function getRegistrationOfficeCode(): ?string
+    public function registrationOfficeCode(): ?string
     {
-        return $this->getVariant() === MoaVariant::Historical ? substr($this->value(), 3, 2) : null;
+        return $this->variant() === MoaVariant::Historical ? substr($this->value(), 3, 2) : null;
     }
 
-    public function getClassCode(): ?string
+    public function classCode(): ?string
     {
         $value = $this->value();
 
-        return match ($this->getVariant()) {
+        return match ($this->variant()) {
             MoaVariant::Historical => $value[5],
             MoaVariant::Modern => $value[3],
             null => $value[3] === $value[5] ? $value[3] : null,
@@ -142,18 +142,18 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
     }
 
     /** Final digits of the Buddhist registration year, with their original precision. */
-    public function getRegistrationYearDigits(): ?string
+    public function registrationYearDigits(): ?string
     {
-        return match ($this->getVariant()) {
+        return match ($this->variant()) {
             MoaVariant::Historical => substr($this->value(), 6, 2),
             MoaVariant::Modern => substr($this->value(), 4, 3),
             null => null,
         };
     }
 
-    public function getSequenceNumber(): ?string
+    public function sequenceNumber(): ?string
     {
-        return match ($this->getVariant()) {
+        return match ($this->variant()) {
             MoaVariant::Historical => substr($this->value(), 8, 4),
             MoaVariant::Modern => substr($this->value(), 7, 5),
             null => null,

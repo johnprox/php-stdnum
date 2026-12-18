@@ -101,22 +101,22 @@ final readonly class Tan implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('MUMN%05d', $rng->nextInt(1, 99_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
     }
 
-    public function getJurisdictionCode(): string
+    public function jurisdictionCode(): string
     {
         return substr($this->value(), 0, 3);
     }
 
-    public function getNameInitial(): string
+    public function nameInitial(): string
     {
         return $this->value()[3];
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 4, 5);
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[9];
     }

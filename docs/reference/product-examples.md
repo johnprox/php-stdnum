@@ -107,7 +107,7 @@ Before 2003 the first eight places combined a six-digit Type Approval Code and a
 
 `global.meid` (`Stdnum\Global\Meid`) validates the separate TIA equipment identifier. Fourteen uppercase hexadecimal positions encode manufacturer and serial. The parser accepts the qualified decimal-only multimode ranges, two-field decimal rendering and RFC 8464 URN. It verifies an optional printed control in the appropriate radix and removes it from canonical text. String conversion and JSON return canonical text. Select the masked format for display. `compact()` discloses the field. MEID is validator-only. [MEID ranges and privacy](international.md#global-meid-provenance)
 
-For an already parsed MEID, `$meid->getManufacturerCode()` returns the first eight hexadecimal positions and `$meid->getSerialNumber()` returns the last six. Both strings preserve leading zeros. Keep these fields out of logs.
+For an already parsed MEID, `$meid->manufacturerCode()` returns the first eight hexadecimal positions and `$meid->serialNumber()` returns the last six. Both strings preserve leading zeros. Keep these fields out of logs.
 
 ## IMO ship identification
 

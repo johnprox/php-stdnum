@@ -89,12 +89,12 @@ final readonly class Ci implements Detectable, Fakeable, SemanticExtractor, Sens
         return new static((string) Fake::rng($seed)->nextInt(100_000, 999_999));
     }
 
-    public function getRoot(): string
+    public function root(): string
     {
         return explode('-', $this->value())[0];
     }
 
-    public function getComplement(): ?string
+    public function complement(): ?string
     {
         return explode('-', $this->value())[1] ?? null;
     }

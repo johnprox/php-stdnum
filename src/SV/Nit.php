@@ -116,18 +116,18 @@ final readonly class Nit implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** The reporting field can represent a department, municipality or country. */
-    public function getPlaceCode(): string
+    public function placeCode(): string
     {
         return substr($this->value(), 0, 4);
     }
 
     /** Six opaque filing positions. The holder can be a person or an entity. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 4, 6);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 10, 3);
     }

@@ -317,15 +317,15 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
     }
 
     /** YYYYMMDD with the day offset removed. Zero fields and impossible days survive. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value, 0, 6).sprintf('%02d', (int) substr($this->value, 6, 2) - 60);
     }
 
     /** A calendar reading only. Never normalize an administrative day into another month. */
-    public function getResolvedDate(): ?DateTimeImmutable
+    public function resolvedDate(): ?DateTimeImmutable
     {
-        $code = $this->getDateCode();
+        $code = $this->dateCode();
         if (! self::isCalendarDate((int) substr($code, 0, 4), (int) substr($code, 4, 2), (int) substr($code, 6, 2))) {
             return null;
         }
@@ -333,7 +333,7 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
         return new DateTimeImmutable($code.' UTC');
     }
 
-    public function getSex(): ?EncodedSex
+    public function encodedSex(): ?EncodedSex
     {
         if (substr($this->value, 8, 3) === '000') {
             return null;

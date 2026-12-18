@@ -120,12 +120,12 @@ final readonly class Iswc implements Detectable, Fakeable, Formattable, Semantic
     }
 
     /** Nine work digits with leading zeros preserved. */
-    public function getWorkIdentifier(): string
+    public function workIdentifier(): string
     {
         return substr($this->value, 1, 9);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value[10];
     }

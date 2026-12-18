@@ -31,35 +31,35 @@ The optional [plain PHP presenter](../guide/localization.md) `Stdnum\Localizatio
 | `compact()` | Canonical text. Each scheme defines which separators, prefixes, case and zeros are significant. |
 | `format()`, `format(TypeFormat::…)` | Default or explicitly selected presentation. The format enum belongs to the type. |
 | String conversion and JSON | Canonical text for registered value objects. Select an explicit masked format or presentation when displaying sensitive data. |
-| Type-specific getters | Offer documented components such as a country prefix, date field or check digit. The source record states which facts can be inferred. |
+| Type-specific component methods | Offer documented components such as a country prefix, date field or check digit. The source record states which facts can be inferred. |
 | `fake(...)` on a `Fakeable` class | A locally valid object from that generator’s declared domain. Optional named constraints vary by type. |
 
 For code that crosses an application boundary, select the presentation explicitly. The shared presenter and storage contracts are documented in the [serialization guide](../guide/serialization.md). For seeds, clock-sensitive types and generation guarantees, see [native generation](../guide/generation.md).
 
 ## Discover encoded components
 
-The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtractor` implementations. This marker signals type-specific access. It promises no common getter names. Use the individual reference for a concrete class or check `instanceof EncodesBirthDate` and `instanceof EncodesSex` for the typed capabilities below. A class can narrow the nullable return type when every supported layout has a reading.
+The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtractor` implementations. This marker signals type-specific access. Call component methods explicitly, for example `$number->dateCode()` where supported. The marker alone promises no common method names. Use the individual reference for a concrete class or check `instanceof EncodesBirthDate` and `instanceof EncodesSex` for the typed capabilities below. A class can narrow the nullable return type when every supported layout has a reading.
 
 | Reading | Interpretation |
 | --- | --- |
-| `getDateCode()` | A scheme-specific string. It may include offsets, a substitute day or an incomplete year. |
-| `getResolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
-| `getBirthDay()`, `getBirthMonth()`, `getEncodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
-| `getBirthYearSuffix()`, `getRegistrationYearDigits()`, `getAllocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
-| `getIssueYearSuffix()`, `getIssueYearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |
-| `getYearCode()` | A scheme-specific field without a guaranteed calendar interpretation. |
-| `getCountryCode()`, `getJurisdictionCode()` | The documented country or jurisdiction field, which may identify an authority instead of a place of residence. |
+| `dateCode()` | A scheme-specific string. It may include offsets, a substitute day or an incomplete year. |
+| `resolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
+| `birthDay()`, `birthMonth()`, `encodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
+| `birthYearSuffix()`, `registrationYearDigits()`, `allocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
+| `issueYearSuffix()`, `issueYearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |
+| `yearCode()` | A scheme-specific field without a guaranteed calendar interpretation. |
+| `countryCode()`, `jurisdictionCode()` | The documented country or jurisdiction field, which may identify an authority instead of a place of residence. |
 
 ## Comparing personal fields
 
-`Stdnum\Contract\EncodesBirthDate::getBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
-`Stdnum\Contract\EncodesSex::getSex(): ?Stdnum\Semantic\EncodedSex` reads a supported binary field (`Male` or `Female`).
+`Stdnum\Contract\EncodesBirthDate::encodedBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
+`Stdnum\Contract\EncodesSex::encodedSex(): ?Stdnum\Semantic\EncodedSex` reads a supported binary field (`Male` or `Female`).
 Check the individual scheme for branch limits. Existing Polish, Italian and Romanian methods retain their original enums.
 
-`Stdnum\Semantic\CivilAge::years(EncodesBirthDate|Cnp $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
+`Stdnum\Semantic\CivilAge::years(EncodesBirthDate $identifier, DateTimeImmutable $at): ?int` counts completed years on the reference's local day.
 It returns null before birth, on an inferred CNP century or when the date is unavailable.
 The library counts a leap-day anniversary on 1 March in a common year. Local legal rules can differ.
-Romanian CNP retains `getGender()` and its own age API. Its compatibility getter can return an inferred date. The shared policy excludes that reading from date and age comparisons. PESEL and codice fiscale keep their existing sex enums. `PersonalRequirements` adapts these legacy types directly, including CNP, so application code can use the same policy with them.
+Romanian CNP retains `getGender()` and its own age API. Its compatibility getter can return an inferred date. The shared policy excludes that reading from date and age comparisons. PESEL and codice fiscale keep their existing sex enums. These types map their own enums through `encodedSex()`. PESEL and CNP also implement `encodedBirthDate()`. The Italian candidate list cannot establish one birth date.
 
 ```php
 use Stdnum\PL\Pesel\Pesel;

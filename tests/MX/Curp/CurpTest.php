@@ -142,5 +142,5 @@ it('includes the first civil day of the synthetic CURP range', function (): void
     expect(fn () => Curp::fake(seed: 42, now: $first->modify('-1 minute -1 second')))
         ->toThrow(InvalidArgumentException::class)
         ->and($make)->not->toThrow(InvalidArgumentException::class)
-        ->and($make()->getDateCode())->toBe('840201');
+        ->and($make()->dateCode())->toBe('840201');
 });

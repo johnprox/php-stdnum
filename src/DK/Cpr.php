@@ -216,7 +216,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     }
 
     /** Encoded CPR date at midnight UTC, independent of the allocation era. */
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         $year = self::resolveYear((int) substr($this->value, 4, 2), $this->value[6]);
 
@@ -225,7 +225,7 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, E
     }
 
     /** The last digit carries sex even when the sequence has no mod-11 control. */
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value[9] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }

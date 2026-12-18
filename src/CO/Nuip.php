@@ -113,12 +113,12 @@ final readonly class Nuip implements Detectable, SemanticExtractor, SensitiveIde
         return new static('2'.sprintf('%09d', Fake::rng($seed)->nextInt(0, 999_999_999)));
     }
 
-    public function getRegistrationOfficeCode(): ?string
+    public function registrationOfficeCode(): ?string
     {
         return $this->hasOfficeFields() ? substr($this->value(), 0, 3) : null;
     }
 
-    public function getSequenceNumber(): ?string
+    public function sequenceNumber(): ?string
     {
         return $this->hasOfficeFields() ? substr($this->value(), 3) : null;
     }

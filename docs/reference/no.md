@@ -16,7 +16,7 @@
 
 `no.d_nummer` · `Stdnum\NO\DNummer`
 
-**Encoded field.** `getDateCode(): string` reads DDMMYY under both checksum
+**Encoded field.** `dateCode(): string` reads DDMMYY under both checksum
 policies, removing the day offset (“det første tallet er økt med 4”, UDI).
 An administrative day and month can appear here. No century, actual birth
 date or corresponding fødselsnummer is inferred.
@@ -94,17 +94,17 @@ keep those concepts distinct.
 
 `no.kontonummer` · `Stdnum\NO\Kontonummer`
 
-**Domestic fields.** `getBankRegisterNumber(): string` returns the four bank digits,
-`getAccountSeries(): string` the two series digits and `getIndividualNumber(): string`
-the next four digits. Each retains leading zeros. `getCheckDigit(): ?string`
+**Domestic fields.** `bankRegisterNumber(): string` returns the four bank digits,
+`accountSeries(): string` the two series digits and `individualNumber(): string`
+the next four digits. Each retains leading zeros. `checkDigit(): ?string`
 returns the ordinary final digit, including `'0'`, or null for series `00`.
 [SEB Telepay §8.1][source-2] states “The verification described below does not
 apply to account groups 00”.
 
-`getSeriesType(): Stdnum\NO\AccountSeries` applies the [Bits v1.0][source-1]
+`seriesType(): Stdnum\NO\AccountSeries` applies the [Bits v1.0][source-1]
 BBAN restrictions of 11 October 2024. The cases are `Settlement` for `00`,
 `Ordinary` for `01`–`89` and `Internal` for `90`–`99`.
-For example, `Kontonummer::parse('0193.90.06253')->getSeriesType()` returns
+For example, `Kontonummer::parse('0193.90.06253')->seriesType()` returns
 `AccountSeries::Internal`. This describes the reserved series only.
 Neither the series nor the bank digits establish an account's actual use.
 
@@ -128,7 +128,7 @@ The Faker fixes the bank field to 1234 from SEB’s illustration and constructs 
 
 `no.fodselsnummer` · `Stdnum\NO\Fodselsnummer`
 
-**Encoded field.** `getDateCode(): string` reads the DDMMYY field under both
+**Encoded field.** `dateCode(): string` reads the DDMMYY field under both
 checksum policies. Skatteetaten explicitly qualifies the ordinary reading
 (“I de fleste tilfellene viser de 6 første sifrene fødselsdatoen din”).
 An administrative day and month may replace the actual ones. Neither the

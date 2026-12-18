@@ -144,17 +144,17 @@ final readonly class BankAccount implements SemanticExtractor, Detectable, Fakea
         return $value;
     }
 
-    public function getAccountPrefix(): string
+    public function accountPrefix(): string
     {
         return substr($this->value(), 0, 6);
     }
 
-    public function getMainAccountNumber(): string
+    public function mainAccountNumber(): string
     {
         return substr($this->value(), 6, 10);
     }
 
-    public function getPaymentSystemCode(): string
+    public function paymentSystemCode(): string
     {
         return substr($this->value(), 16, 4);
     }

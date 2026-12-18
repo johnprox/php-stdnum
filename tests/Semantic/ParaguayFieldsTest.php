@@ -24,14 +24,14 @@ it('separates Paraguayan civil serials and duplicate letters without adopting ta
         ['1.234.567Z', '1234567', 'Z'],
     ] as [$text, $serial, $letter]) {
         $number = unserialize(serialize(Cedula::parse($text)));
-        expect($number->getSerialNumber())->toBe($serial)
-            ->and($number->getDuplicateLetter())->toBe($letter)
+        expect($number->serialNumber())->toBe($serial)
+            ->and($number->duplicateLetter())->toBe($letter)
             ->and($number)->toBeInstanceOf(SemanticExtractor::class)
             ->and($number->__debugInfo())->toBe([])
             ->and(json_encode($number))->toBe('"'.$serial.$letter.'"');
     }
     expect(Cedula::check('000.001-b'))->toBe(GenericInvalidReason::InvalidFormat)
-        ->and(Cedula::fake(seed: 42)->getDuplicateLetter())->toBeNull();
+        ->and(Cedula::fake(seed: 42)->duplicateLetter())->toBeNull();
 });
 
 it('keeps the RUC letter inside the identifier and its supplied DV separate', function (): void {
@@ -49,9 +49,9 @@ it('keeps the RUC letter inside the identifier and its supplied DV separate', fu
         $printed = $body.'-'.$check;
         foreach ([$body, $printed] as $input) {
             $number = unserialize(serialize(Ruc::parse($input)));
-            expect($number->getNumericPart())->toBe($digits)
-                ->and($number->getSuffixLetter())->toBe($letter)
-                ->and($number->getCheckDigit())->toBe($input === $body ? null : $check)
+            expect($number->numericPart())->toBe($digits)
+                ->and($number->suffixLetter())->toBe($letter)
+                ->and($number->checkDigit())->toBe($input === $body ? null : $check)
                 ->and($number->corroborations())->toBe($input === $body ? [] : [Corroboration::Checksum])
                 ->and($number->format(RucFormat::Separated))->toBe($printed)
                 ->and($number)->toBeInstanceOf(SemanticExtractor::class)
@@ -62,7 +62,7 @@ it('keeps the RUC letter inside the identifier and its supplied DV separate', fu
     $generated = Ruc::fake(seed: 42);
     expect(Ruc::check('12E'))->toBe(GenericInvalidReason::InvalidFormat)
         ->and(Ruc::check('12D-9'))->toBe(GenericInvalidReason::InvalidChecksum)
-        ->and($generated->getNumericPart())->toBe($generated->compact())
-        ->and($generated->getSuffixLetter())->toBeNull()
-        ->and($generated->getCheckDigit())->toBe($generated->format(RucFormat::Separated)[-1]);
+        ->and($generated->numericPart())->toBe($generated->compact())
+        ->and($generated->suffixLetter())->toBeNull()
+        ->and($generated->checkDigit())->toBe($generated->format(RucFormat::Separated)[-1]);
 });

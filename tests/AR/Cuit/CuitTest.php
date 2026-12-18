@@ -38,10 +38,10 @@ it('keeps Cuit values private across parsing, rendering, errors and storage', fu
 it('retains the three CUIT fields without classifying the identification component', function (): void {
     // Argentina TIN submission §II. Synthetic 2+8+1, including an unlisted prefix.
     $number = Cuit::parse('27-00001234-5');
-    expect($number->getTypeCode())->toBe('27')
-        ->and($number->getIdentificationComponent())->toBe('00001234')
-        ->and($number->getCheckDigit())->toBe('5')
-        ->and(Cuit::parse('00000000001')->getTypeCode())->toBe('00')
-        ->and(Cuit::fake(seed: 42)->getTypeCode())->toBe('30')
+    expect($number->typeCode())->toBe('27')
+        ->and($number->identificationComponent())->toBe('00001234')
+        ->and($number->checkDigit())->toBe('5')
+        ->and(Cuit::parse('00000000001')->typeCode())->toBe('00')
+        ->and(Cuit::fake(seed: 42)->typeCode())->toBe('30')
         ->and(Cuit::check('27-0000123-5'))->toBe(GenericInvalidReason::InvalidFormat);
 });

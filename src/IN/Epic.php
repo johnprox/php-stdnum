@@ -103,17 +103,17 @@ final readonly class Epic implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('ABC%06d%d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getFusnCode(): string
+    public function fusnCode(): string
     {
         return substr($this->value(), 0, 3);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 3, 6);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[9];
     }

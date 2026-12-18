@@ -188,7 +188,7 @@ final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formatt
     }
 
     /** Classify the validated address without decoding the Base58 payload again. */
-    public function getAddressProfile(): BitcoinAddressProfile
+    public function addressProfile(): BitcoinAddressProfile
     {
         // At exactly 25 decoded bytes, each accepted legacy version has a disjoint initial.
         return match ($this->value()[0]) {
@@ -203,9 +203,9 @@ final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formatt
     }
 
     /** Native SegWit versions 0–16. A legacy address carries no witness version. */
-    public function getWitnessVersion(): ?int
+    public function witnessVersion(): ?int
     {
-        return match ($this->getAddressProfile()) {
+        return match ($this->addressProfile()) {
             BitcoinAddressProfile::MainnetSegwit, BitcoinAddressProfile::TestnetSegwit => (int) strpos(self::BECH32, $this->value()[3]),
             default => null,
         };

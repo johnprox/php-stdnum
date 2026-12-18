@@ -100,12 +100,12 @@ final readonly class Eid implements SemanticExtractor, Detectable, Fakeable, Sen
         return new static(sprintf('595%07d%02d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 99)));
     }
 
-    public function getSeriesCode(): string
+    public function seriesCode(): string
     {
         return substr($this->value(), 0, 3);
     }
 
-    public function getCheckDigits(): string
+    public function checkDigits(): string
     {
         return substr($this->value(), -2);
     }

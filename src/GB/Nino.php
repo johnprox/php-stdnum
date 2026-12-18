@@ -131,17 +131,17 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, Semantic
         return new static('AB'.sprintf('%06d', $rng->nextInt(0, 999_999)).'ABCD'[$rng->nextInt(0, 3)]);
     }
 
-    public function getPrefix(): string
+    public function prefix(): string
     {
         return substr($this->value, 0, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value, 2, 6);
     }
 
-    public function getSuffix(): string
+    public function suffix(): string
     {
         return $this->value[8];
     }

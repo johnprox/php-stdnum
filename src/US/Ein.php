@@ -130,7 +130,7 @@ final readonly class Ein implements SemanticExtractor, Detectable, Formattable, 
         return new static('20'.$first.sprintf('%06d', $rng->nextInt(0, 999_999)));
     }
 
-    public function getPrefix(): string
+    public function prefix(): string
     {
         return substr($this->value, 0, 2);
     }

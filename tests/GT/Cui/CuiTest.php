@@ -37,13 +37,13 @@ it('preserves the Cui field under explicit disclosure and redacts diagnostic sur
 it('separates four RENAP components of a CUI independently of the printed grouping', function (): void {
     // Decree 39-2010 amendment of RENAP art. 4. Synthetic 8 + 1 + 2 + 2.
     $number = Cui::parse('0001 23456 0712');
-    expect($number->getAssignedDigits())->toBe('00012345')
-        ->and($number->getCheckDigit())->toBe('6')
-        ->and($number->getDepartmentCode())->toBe('07')
-        ->and($number->getMunicipalityCode())->toBe('12')
-        ->and(Cui::parse('0000000009900')->getMunicipalityCode())->toBe('00')
+    expect($number->assignedDigits())->toBe('00012345')
+        ->and($number->checkDigit())->toBe('6')
+        ->and($number->departmentCode())->toBe('07')
+        ->and($number->municipalityCode())->toBe('12')
+        ->and(Cui::parse('0000000009900')->municipalityCode())->toBe('00')
         ->and(Cui::check('000123456071'))->toBe(GenericInvalidReason::InvalidLength);
     $generated = Cui::fake(seed: 42);
-    expect($generated->getDepartmentCode())->toBe('01')
-        ->and($generated->getMunicipalityCode())->toBe('01');
+    expect($generated->departmentCode())->toBe('01')
+        ->and($generated->municipalityCode())->toBe('01');
 });

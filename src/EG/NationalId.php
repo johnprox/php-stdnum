@@ -115,28 +115,28 @@ final readonly class NationalId implements SemanticExtractor, Detectable, Fakeab
         return $value;
     }
 
-    public function getCenturyCode(): string
+    public function centuryCode(): string
     {
         return $this->value()[0];
     }
 
     /** Six opaque birth-date digits. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 1, 6);
     }
 
-    public function getGovernorateCode(): string
+    public function governorateCode(): string
     {
         return substr($this->value(), 7, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 9, 4);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[13];
     }

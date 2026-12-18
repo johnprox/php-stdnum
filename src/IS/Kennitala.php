@@ -123,7 +123,7 @@ final readonly class Kennitala implements SemanticExtractor, Detectable, Sensiti
     }
 
     /** Raw date field, preserving the entity offset and exceptional values. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 0, 6);
     }

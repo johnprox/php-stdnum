@@ -104,7 +104,7 @@ final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('%08d', $rng->nextInt(0, 99_999_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
     }
 
-    public function getVariant(): UenVariant
+    public function variant(): UenVariant
     {
         $value = $this->value();
         if (strlen($value) === 9) {
@@ -115,11 +115,11 @@ final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, Sen
     }
 
     /** Four issue-year digits, including the century expansion from VRL/02/2020 note 3. */
-    public function getIssueYearDigits(): ?string
+    public function issueYearDigits(): ?string
     {
         $value = $this->value();
 
-        return match ($this->getVariant()) {
+        return match ($this->variant()) {
             UenVariant::Business => null,
             UenVariant::LocalCompany => substr($value, 0, 4),
             UenVariant::OtherEntity => match ($value[0]) {
@@ -130,12 +130,12 @@ final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, Sen
         };
     }
 
-    public function getEntityTypeCode(): ?string
+    public function entityTypeCode(): ?string
     {
-        return $this->getVariant() === UenVariant::OtherEntity ? substr($this->value(), 3, 2) : null;
+        return $this->variant() === UenVariant::OtherEntity ? substr($this->value(), 3, 2) : null;
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[-1];
     }

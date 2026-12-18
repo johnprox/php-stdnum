@@ -57,8 +57,8 @@ it('fully masks each accepted HKID width and protects native inspection and exce
 it('keeps the optional processing character separate from the HKID number', function (string $input, string $civilNumber, ?string $control): void {
     // DPO COM000002 and COM000003. Eight positions can represent either case.
     $hkid = Hkid::parse($input);
-    expect($hkid->getCivilNumber())->toBe($civilNumber)
-        ->and($hkid->getCheckCharacter())->toBe($control)
+    expect($hkid->civilNumber())->toBe($civilNumber)
+        ->and($hkid->checkCharacter())->toBe($control)
         ->and($hkid->jsonSerialize())->toBe($civilNumber.$control);
 })->with([
     ['a000123', 'A000123', null],

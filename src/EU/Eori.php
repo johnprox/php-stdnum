@@ -143,12 +143,12 @@ final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
-    public function getJurisdictionCode(): string
+    public function jurisdictionCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getNationalIdentifier(): string
+    public function nationalIdentifier(): string
     {
         return substr($this->value(), 2);
     }

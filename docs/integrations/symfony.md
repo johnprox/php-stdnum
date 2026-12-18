@@ -186,7 +186,7 @@ $masked = $serializer->serialize($vat, 'json', [
 
 The normalizer uses priority 1000 ahead of ObjectNormalizer and JsonSerializableNormalizer. Higher-priority application normalizers can take precedence. Standalone consumers can register `Stdnum\Symfony\Serializer\IdentifierNormalizer` before their general normalizers. Its constructor accepts an optional presenter, translator and `defaultRepresentation` of `masked` or `canonical`.
 
-If a general-purpose `ObjectNormalizer` handles an identifier first, it can discover public getters such as `getBirthDate()`, `getSex()` and `getAddressCode()`. It can expand those fields even when `json_encode()` produces a single string. A host that lacks a normalizer for a nested date or enum can also fail. Review custom priorities and any application-defined resources that enumerate getters.
+The new component methods, such as `encodedBirthDate()` and `addressCode()`, require explicit calls. Ordinary `ObjectNormalizer` discovery skips them. It can still expose existing public properties and getters such as PESEL’s `getBirthDate()`. Handling of nested dates and enums depends on the installed normalizers and context. Compare the output shape as well as the keys before upgrading a custom stack.
 
 For standalone DTO serialization, put the identifier normalizer first. This example opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
 

@@ -175,13 +175,13 @@ it('reads CPR centuries and sex with or without a historical control digit', fun
     $sex = $male ? EncodedSex::Male : EncodedSex::Female;
     $generated = Cpr::fake(birthDate: $reference, sex: $male ? 'male' : 'female', seed: 11, now: $reference);
 
-    expect($number->getBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+    expect($number->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
         ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
         ->and($number)->toBeInstanceOf(EncodesSex::class)
-        ->and($number->getSex())->toBe($sex)
-        ->and(unserialize(serialize($number))->getBirthDate())->toEqual($number->getBirthDate())
-        ->and($generated->getBirthDate())->toEqual($number->getBirthDate())
-        ->and($generated->getSex())->toBe($sex);
+        ->and($number->encodedSex())->toBe($sex)
+        ->and(unserialize(serialize($number))->encodedBirthDate())->toEqual($number->encodedBirthDate())
+        ->and($generated->encodedBirthDate())->toEqual($number->encodedBirthDate())
+        ->and($generated->encodedSex())->toBe($sex);
 })->with([
     ['010100-0001', '1900-01-01', true],
     ['1301633001', '1963-01-13', true],

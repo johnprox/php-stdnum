@@ -103,12 +103,12 @@ final readonly class Eic implements SemanticExtractor, Detectable, SensitiveIden
         return $value;
     }
 
-    public function getIssuingOfficeCode(): string
+    public function issuingOfficeCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getObjectTypeCode(): string
+    public function objectTypeCode(): string
     {
         return $this->value()[2];
     }

@@ -113,7 +113,7 @@ final readonly class Sscc implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
-    public function getExtensionDigit(): string
+    public function extensionDigit(): string
     {
         return $this->value()[0];
     }

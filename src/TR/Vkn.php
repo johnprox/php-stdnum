@@ -113,17 +113,17 @@ final readonly class Vkn implements SemanticExtractor, Detectable, Fakeable, Sen
         return $value;
     }
 
-    public function getAlphaGroupCode(): string
+    public function alphaGroupCode(): string
     {
         return substr($this->value(), 0, 3);
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return substr($this->value(), 3, 6);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[9];
     }

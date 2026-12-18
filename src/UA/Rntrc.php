@@ -109,12 +109,12 @@ final readonly class Rntrc implements SemanticExtractor, Detectable, Fakeable, S
     }
 
     /** A register sequence. One birth day can have multiple codes. */
-    public function getBirthDayRegistrationCode(): string
+    public function birthDayRegistrationCode(): string
     {
         return substr($this->value(), 0, 5);
     }
 
-    public function getAccountCardSequence(): string
+    public function accountCardSequence(): string
     {
         return substr($this->value(), 5, 4);
     }

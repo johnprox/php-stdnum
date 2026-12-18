@@ -116,12 +116,12 @@ final readonly class Excise implements SemanticExtractor, Detectable, SensitiveI
         return $value;
     }
 
-    public function getJurisdictionCode(): string
+    public function jurisdictionCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getNationalIdentifier(): string
+    public function nationalIdentifier(): string
     {
         return substr($this->value(), 2);
     }

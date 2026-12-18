@@ -140,8 +140,8 @@ Structural checks use the documented CPR rules and exceptions. No personal-regis
 
 **Generation.** Complete dates 1858..2057, official century-table seventh digit, positive serial, sex parity.
 
-**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil
-date at midnight UTC. `getSex(): Stdnum\Semantic\EncodedSex` reads digit ten.
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil
+date at midnight UTC. `encodedSex(): Stdnum\Semantic\EncodedSex` reads digit ten.
 The [CPR Office][source-1] specifies “10. position i personnummeret angiver personens køn”.
 Its [1 July 2008 allocation guide, pp. 2–7][source-2] states “ulige ciffer = mænd”
 and “lige ciffer = kvinder”. The same date and sex interpretation applies

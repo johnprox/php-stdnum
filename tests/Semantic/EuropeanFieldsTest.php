@@ -16,18 +16,18 @@ it('preserves EORI punctuation and UK territories independently of the holder', 
     // Annex 12-01 and HMRC. Synthetic bodies with a Finnish-style separator and a UK leading zero.
     $eu = Eori::parse(' fi0a23456-8 ');
     $uk = Eori::parse('xi000123456789');
-    expect($eu->getJurisdictionCode())->toBe('FI')
-        ->and($eu->getNationalIdentifier())->toBe('0a23456-8')
-        ->and($uk->getJurisdictionCode())->toBe('XI')
-        ->and($uk->getNationalIdentifier())->toBe('000123456789')
+    expect($eu->jurisdictionCode())->toBe('FI')
+        ->and($eu->nationalIdentifier())->toBe('0a23456-8')
+        ->and($uk->jurisdictionCode())->toBe('XI')
+        ->and($uk->nationalIdentifier())->toBe('000123456789')
         ->and(Eori::check('xi00012345678'))->toBe(GenericInvalidReason::InvalidLength);
 });
 
 it('keeps the SEED jurisdiction and the case-sensitive excise code', function (): void {
     // Regulation 612/2013 Annex II, synthetic operator code with the Greek EMCS prefix.
     $excise = Excise::parse('EL0a1234Bc789');
-    expect($excise->getJurisdictionCode())->toBe('EL')
-        ->and($excise->getNationalIdentifier())->toBe('0a1234Bc789')
+    expect($excise->jurisdictionCode())->toBe('EL')
+        ->and($excise->nationalIdentifier())->toBe('0a1234Bc789')
         ->and(Excise::check('GR0a1234Bc789'))->toBe(GenericInvalidReason::InvalidComponent);
 });
 
@@ -40,8 +40,8 @@ it('reads OSS scheme and issuing jurisdiction across historical and import layou
         ['IN0560000123', 'IN', '056'],
     ] as [$value, $scheme, $issuer]) {
         $number = Oss::parse($value);
-        expect($number->getSchemeCode())->toBe($scheme)
-            ->and($number->getJurisdictionCode())->toBe($issuer);
+        expect($number->schemeCode())->toBe($scheme)
+            ->and($number->jurisdictionCode())->toBe($issuer);
     }
     expect(Oss::check('EU900000012'))->toBe(GenericInvalidReason::InvalidComponent);
 });
@@ -50,10 +50,10 @@ it('distinguishes the ECB first-series bank and Europa printer codes on a shared
     // Synthetic serials with one or two letters, equal first letter and a distinct capacity letter.
     $first = Banknote::parse('S01234567890');
     $europa = Banknote::parse('SV1234567890');
-    expect($first->getCommissioningBankCode())->toBe('S')
-        ->and($first->getPrintingWorksCode())->toBeNull()
-        ->and($europa->getCommissioningBankCode())->toBeNull()
-        ->and($europa->getPrintingWorksCode())->toBe('S')
+    expect($first->commissioningBankCode())->toBe('S')
+        ->and($first->printingWorksCode())->toBeNull()
+        ->and($europa->commissioningBankCode())->toBeNull()
+        ->and($europa->printingWorksCode())->toBe('S')
         ->and(Banknote::check('B12345678901'))->toBeNull()
         ->and(Banknote::check('BV1234567890'))->toBe(GenericInvalidReason::InvalidComponent);
 });

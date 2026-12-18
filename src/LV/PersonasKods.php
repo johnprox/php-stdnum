@@ -209,14 +209,14 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
     }
 
     /** Legacy layout, independent of actual assignment. */
-    public function isLegacy(): bool
+    public function usesLegacyLayout(): bool
     {
         return ! LatvianPersonalCode::isDateless($this->value);
     }
 
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
-        if (! $this->isLegacy()) {
+        if (! $this->usesLegacyLayout()) {
             return null;
         }
         $year = 1800 + (int) $this->value[6] * 100 + (int) substr($this->value, 4, 2);

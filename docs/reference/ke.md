@@ -24,7 +24,7 @@ The P.O. box number preceding the office name is a different field. Post offices
 
 `ke.pin` · `Stdnum\KE\Pin`
 
-**Encoded fields.** `getHolderTypeCode(): string` returns A for the individual series or P for the entity series described by Kenya’s jurisdiction sheet. A sole proprietor can use an individual PIN. The letter does not verify the holder or registration, and the final letter supplies no independently qualified category.
+**Encoded fields.** `holderTypeCode(): string` returns A for the individual series or P for the entity series described by Kenya’s jurisdiction sheet. A sole proprietor can use an individual PIN. The letter does not verify the holder or registration, and the final letter supplies no independently qualified category.
 
 Current KRA number with A or P, nine decimal digits and a capital letter.
 

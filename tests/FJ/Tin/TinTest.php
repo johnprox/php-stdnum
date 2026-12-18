@@ -37,7 +37,7 @@ it('preserves the FJ TIN field under explicit disclosure and redacts diagnostic 
 it('distinguishes the FRCS registration systems independently of prefix alone', function (string $input, string $prefix, bool $tpos): void {
     // FRCS 2025 registration table and the older invoice example using prefix 29.
     $tin = Tin::parse($input);
-    expect($tin->getRegistrationPrefix())->toBe($prefix)
+    expect($tin->registrationPrefix())->toBe($prefix)
         ->and($tin->usesTposFormat())->toBe($tpos);
 })->with([
     ['01-00002-3-4', '01', false],

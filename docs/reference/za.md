@@ -15,7 +15,7 @@
 
 `za.enterprise_registration_number` · `Stdnum\ZA\EnterpriseRegistrationNumber`
 
-**Encoded fields.** `getRegistrationYearDigits(): string`, `getSequenceNumber(): string` and `getTypeCode(): string` preserve four, six and two digits or the historical two, five and two. The year excludes any CK marker. [CIPC](https://www.cipc.co.za/wp-content/uploads/2023/01/Eservices-and-BizPortal-Quick-Reference-Guide_13Jan2023.pdf) describes the “full registration number (year/sequence/type)”. [Notice 1762, Schedule §§2 and 4](https://images.policy.mofcom.gov.cn/flaw/200904/7fe0790e-1773-4736-8d6a-5a59fbc97270.pdf) distinguishes “YYYY/NNNNNN/NN” and “YY/NNNNN/NN”. Do not infer the incorporation year or current legal form.
+**Encoded fields.** `registrationYearDigits(): string`, `sequenceNumber(): string` and `typeCode(): string` preserve four, six and two digits or the historical two, five and two. The year excludes any CK marker. [CIPC](https://www.cipc.co.za/wp-content/uploads/2023/01/Eservices-and-BizPortal-Quick-Reference-Guide_13Jan2023.pdf) describes the “full registration number (year/sequence/type)”. [Notice 1762, Schedule §§2 and 4](https://images.policy.mofcom.gov.cn/flaw/200904/7fe0790e-1773-4736-8d6a-5a59fbc97270.pdf) distinguishes “YYYY/NNNNNN/NN” and “YY/NNNNN/NN”. Do not infer the incorporation year or current legal form.
 
 **PARTIAL.** `za.enterprise_registration_number` covers the complete company and close-corporation registration number and the documented legacy forms. Today's Companies and Intellectual Property Commission (CIPC) calls the complete spelling the “full registration number (year/sequence/type)”. SARS income-tax and VAT numbers, proposed enterprise names and CIPC application tracking numbers belong to different fields. [CIPC service reference, pp. 2–3](https://www.cipc.co.za/wp-content/uploads/2023/01/Eservices-and-BizPortal-Quick-Reference-Guide_13Jan2023.pdf), [Registrar's transition instructions](https://archive.treasury.gov.za/legislation/pfma/practice%20notes/oag/2001-14%20Practice%20%20Note.pdf)
 
@@ -105,7 +105,7 @@ holder identity, status, expiry or travel eligibility.
 
 `za.idnr` · `Stdnum\ZA\Idnr`
 
-**Encoded fields.** `getDateCode(): string` preserves YYMMDD without a century. `getSex(): EncodedSex` applies the SOURCED position-seven bands for the population-register number. [SARS Appendix L, p. 149](https://www.sars.gov.za/wp-content/uploads/Docs/3rdParty/BRS/SARS_External-BRS-MSC_v1.09-2.pdf) names “South African Identification Number” and specifies “G : Gender. 0-4 Female; 5-9 Male.” These readings establish no age or citizenship.
+**Encoded fields.** `dateCode(): string` preserves YYMMDD without a century. `encodedSex(): EncodedSex` applies the SOURCED position-seven bands for the population-register number. [SARS Appendix L, p. 149](https://www.sars.gov.za/wp-content/uploads/Docs/3rdParty/BRS/SARS_External-BRS-MSC_v1.09-2.pdf) names “South African Identification Number” and specifies “G : Gender. 0-4 Female; 5-9 Male.” These readings establish no age or citizenship.
 
 Thirteen decimal positions, attainable YYMMDD, citizenship 0/1 and corroborated Luhn.
 

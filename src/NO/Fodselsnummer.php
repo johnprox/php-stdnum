@@ -144,7 +144,7 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
     }
 
     /** DDMMYY, potentially an administrative substitution. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value, 0, 6);
     }

@@ -37,7 +37,7 @@ it('preserves the Personalausweis field under explicit disclosure and redacts di
 it('reads the ordinary card authority code only on nine-position German serials', function (string $input, ?string $authority): void {
     // PAuswG §2(8) and the historical Saxony-Anhalt four-position rule.
     $card = Personalausweis::parse($input);
-    expect($card->getIssuingAuthorityCode())->toBe($authority)
+    expect($card->issuingAuthorityCode())->toBe($authority)
         ->and($card->jsonSerialize())->toBe($input);
 })->with([
     ['001234567', '0012'],

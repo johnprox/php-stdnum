@@ -11,7 +11,7 @@
 
 ## Thai civil-registration personal identification number
 
-**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `getCategoryCode(): string` and the following four via `getRegistryOfficeCode(): string`. These are raw codes, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
+**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `categoryCode(): string` and the following four via `registryOfficeCode(): string`. These are raw codes, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
 
 `th.pin` · `Stdnum\TH\Pin`
 
@@ -37,9 +37,9 @@ Thai citizen category 1 and registry-office spelling 1001, five and two variable
 
 `th.moa` · `Stdnum\TH\Moa`
 
-**Encoded fields.** `getProvinceCode(): string` reads the two digits after the leading zero in both DBD notices. This does not establish a current address. `getVariant(): ?Stdnum\TH\MoaVariant` distinguishes the `Historical` (2004–2005) and `Modern` (from 2006) layouts when the **canonical** digits identify one. `getRegistrationOfficeCode(): ?string` is available only in the historical layout. `getRegistrationYearDigits(): ?string` preserves the final two or three Buddhist year digits and `getSequenceNumber(): ?string` the four or five sequence digits respectively.
+**Encoded fields.** `provinceCode(): string` reads the two digits after the leading zero in both DBD notices. This does not establish a current address. `variant(): ?Stdnum\TH\MoaVariant` distinguishes the `Historical` (2004–2005) and `Modern` (from 2006) layouts when the **canonical** digits identify one. `registrationOfficeCode(): ?string` is available only in the historical layout. `registrationYearDigits(): ?string` preserves the final two or three Buddhist year digits and `sequenceNumber(): ?string` the four or five sequence digits respectively.
 
-The [2003 notice, §2](https://lawplayer.com/th/act/pythainlp_9767df3043359b3b) and [2005 notice, §2][source-3] both assign memorandum classes 4 and 6. If positions four and six both qualify, the variant, office, year and sequence are `null`. `getClassCode(): ?string` returns the single applicable code or a code shared by both readings. It returns `null` if the readings disagree. Grouping can constrain input validation but canonical storage discards spaces. The same compact value always gives the same readings after restoration.
+The [2003 notice, §2](https://lawplayer.com/th/act/pythainlp_9767df3043359b3b) and [2005 notice, §2][source-3] both assign memorandum classes 4 and 6. If positions four and six both qualify, the variant, office, year and sequence are `null`. `classCode(): ?string` returns the single applicable code or a code shared by both readings. It returns `null` if the readings disagree. Grouping can constrain input validation but canonical storage discards spaces. The same compact value always gives the same readings after restoration.
 
 Thirteen digits starting with zero, with memorandum class 4 or 6 in the position specified for the registration period.
 

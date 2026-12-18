@@ -21,13 +21,13 @@ it('reads the five NRS Tax ID fields without reconstructing a source identity', 
         ['9999999999992', '99', '9', '99', '9999999', '2'],
     ] as [$text, $year, $source, $state, $hash, $check]) {
         $number = unserialize(serialize(TaxId::parse($text)));
-        expect($number->getIssueYearSuffix())->toBe($year)
+        expect($number->issueYearSuffix())->toBe($year)
             ->and($number)->toBeInstanceOf(SemanticExtractor::class)
             ->and($number)->not->toBeInstanceOf(Fakeable::class)
-            ->and($number->getSourceCode())->toBe($source)
-            ->and($number->getStateCode())->toBe($state)
-            ->and($number->getHashFragment())->toBe($hash)
-            ->and($number->getCheckDigit())->toBe($check)
+            ->and($number->sourceCode())->toBe($source)
+            ->and($number->stateCode())->toBe($state)
+            ->and($number->hashFragment())->toBe($hash)
+            ->and($number->checkDigit())->toBe($check)
             ->and($number->__debugInfo())->toBe([])
             ->and(json_encode($number))->toBe('"'.$text.'"');
     }

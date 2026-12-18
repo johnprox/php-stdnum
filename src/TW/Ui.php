@@ -101,12 +101,12 @@ final readonly class Ui implements EncodesSex, Detectable, SensitiveIdentifier, 
         return new static('A90'.$serial.((10 - $sum % 10) % 10));
     }
 
-    public function getRegionCode(): string
+    public function regionCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return match ($this->value()[1]) {
             'A', 'C', '8' => EncodedSex::Male,
@@ -115,14 +115,14 @@ final readonly class Ui implements EncodesSex, Detectable, SensitiveIdentifier, 
         };
     }
 
-    public function getCategoryCode(): ?string
+    public function categoryCode(): ?string
     {
         return ctype_digit($this->value()[1]) ? $this->value()[2] : null;
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
-        return substr($this->value(), $this->getCategoryCode() === null ? 2 : 3, -1);
+        return substr($this->value(), $this->categoryCode() === null ? 2 : 3, -1);
     }
 
     public function value(): string

@@ -111,7 +111,7 @@ final readonly class Bsb implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** Branch within the BSB routing field. The institution code has variable length. */
-    public function getBranchCode(): string
+    public function branchCode(): string
     {
         return substr($this->value(), 3, 3);
     }

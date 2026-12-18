@@ -32,8 +32,8 @@ it('reports the Bitcoin address profile and native witness version across the pu
         $parsed = Bitcoin::parse($rows[$index]['input']);
         foreach ([$parsed, unserialize(serialize($parsed))] as $address) {
             expect($address)->toBeInstanceOf(SemanticExtractor::class)
-                ->and($address->getAddressProfile())->toBe($profile)
-                ->and($address->getWitnessVersion())->toBe($version)
+                ->and($address->addressProfile())->toBe($profile)
+                ->and($address->witnessVersion())->toBe($version)
                 ->and($address->__debugInfo())->toBe([])
                 ->and(json_encode($address))->toBe(json_encode($parsed->compact()));
         }

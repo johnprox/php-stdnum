@@ -124,22 +124,22 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
         return new static($body.self::checkDigit($body));
     }
 
-    public function getRegisterCode(): string
+    public function registerCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getCountyCode(): string
+    public function countyCode(): string
     {
         return $this->registrationParts()[0];
     }
 
-    public function getSequenceNumber(): string
+    public function sequenceNumber(): string
     {
         return $this->registrationParts()[1];
     }
 
-    public function getRegistrationYearDigits(): string
+    public function registrationYearDigits(): string
     {
         return $this->registrationParts()[2];
     }

@@ -12,9 +12,9 @@
 
 `sn.ninea` · `Stdnum\SN\Ninea`
 
-**Layout and key.** `hasModernLayout(): bool` identifies the nine-digit
+**Layout and key.** `usesModernLayout(): bool` identifies the nine-digit
 2012 layout. It returns false for the seven-digit 1995 layout. Each
-decree's article 8 places the key at the right edge. `getCheckDigit(): string`
+decree's article 8 places the key at the right edge. `checkDigit(): string`
 returns that digit as supplied. No padding, key verification, establishment
 code, category or actual issuance date follows.
 

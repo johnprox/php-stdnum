@@ -36,7 +36,7 @@
 
 `ai.tin` · `Stdnum\AI\Tin`
 
-**Encoded fields.** `getHolderTypeCode(): string` returns the current IRD prefix. Under the [Anguilla TIN submission, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/anguilla-tin.pdf), “Individual TINs start with prefix 1” and 2 marks a non-individual registration. Earlier customer and enterprise numbers are outside this reading. An encoded category cannot establish an actual holder or legal form.
+**Encoded fields.** `holderTypeCode(): string` returns the current IRD prefix. Under the [Anguilla TIN submission, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/anguilla-tin.pdf), “Individual TINs start with prefix 1” and 2 marks a non-individual registration. Earlier customer and enterprise numbers are outside this reading. An encoded category cannot establish an actual holder or legal form.
 
 Ten contiguous decimal digits starting with 1 for individuals or 2 for non-individuals.
 

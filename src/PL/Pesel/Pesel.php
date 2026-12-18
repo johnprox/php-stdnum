@@ -13,6 +13,7 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -26,6 +27,7 @@ use Stdnum\PL\Pesel\Internal\Checksum;
 use Stdnum\PL\Pesel\Internal\DateParser;
 use Stdnum\PL\Pesel\Internal\Faker;
 use Stdnum\Semantic\CivilAge;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesDatedIdentifier;
@@ -68,7 +70,7 @@ use Stringable;
     // (docs/development/architecture.md#registry-and-detection).
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBirthDate, Fakeable, JsonSerializable, Stringable
+final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBirthDate, EncodesSex, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -234,9 +236,22 @@ final readonly class Pesel implements TemporalDetectable, Formattable, EncodesBi
     }
 
     /** Completed years on a supplied civil day, or null before birth. */
-    public function getAgeInYears(DateTimeImmutable $at): ?int
+    public function ageInYears(DateTimeImmutable $at): ?int
     {
         return CivilAge::years($this, $at);
+    }
+
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        return $this->getBirthDate();
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return match ($this->getSex()) {
+            Sex::Female => EncodedSex::Female,
+            Sex::Male => EncodedSex::Male,
+        };
     }
 
     public function getSex(): Sex

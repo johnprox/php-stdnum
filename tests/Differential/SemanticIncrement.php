@@ -23,7 +23,7 @@ final class SemanticIncrement
             return false;
         }
         foreach (array_diff_key($after, $before) as $name => $method) {
-            if (!preg_match('/^(get|is|has|uses)[A-Z]/', $name) || $method[0] !== ReflectionMethod::IS_PUBLIC || $method[1] === '' || $method[2]) {
+            if (!preg_match('/^[a-z][a-zA-Z0-9]*$/D', $name) || preg_match('/^(get|is|has|can)[A-Z]/', $name) || $method[0] !== ReflectionMethod::IS_PUBLIC || in_array($method[1], ['', 'void', 'never'], true) || $method[2]) {
                 return false;
             }
         }

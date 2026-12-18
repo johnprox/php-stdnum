@@ -107,31 +107,31 @@ final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, Sens
         return $value;
     }
 
-    public function hasModernLayout(): bool
+    public function usesModernLayout(): bool
     {
         return strlen($this->value()) === 13;
     }
 
     /** Field code only. Foreign and onboard births use a local fallback. */
-    public function getBirthProvinceCode(): ?string
+    public function birthProvinceCode(): ?string
     {
-        return $this->hasModernLayout() ? substr($this->value(), 0, 2) : null;
+        return $this->usesModernLayout() ? substr($this->value(), 0, 2) : null;
     }
 
     /** Field code only. Foreign and onboard births use a local fallback. */
-    public function getBirthDistrictCode(): ?string
+    public function birthDistrictCode(): ?string
     {
-        return $this->hasModernLayout() ? substr($this->value(), 2, 2) : null;
+        return $this->usesModernLayout() ? substr($this->value(), 2, 2) : null;
     }
 
-    public function getSequenceNumber(): ?string
+    public function sequenceNumber(): ?string
     {
-        return $this->hasModernLayout() ? substr($this->value(), 4, 8) : null;
+        return $this->usesModernLayout() ? substr($this->value(), 4, 8) : null;
     }
 
-    public function getControlCharacter(): ?string
+    public function controlCharacter(): ?string
     {
-        return $this->hasModernLayout() ? $this->value()[12] : null;
+        return $this->usesModernLayout() ? $this->value()[12] : null;
     }
 
     public function compact(): string

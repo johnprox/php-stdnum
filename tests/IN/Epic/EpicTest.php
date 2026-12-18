@@ -35,9 +35,9 @@ it('preserves canonical Epic text and masks every implicit disclosure surface', 
 it('reads ECI FUSN, running serial and the supplied EPIC control', function (): void {
     // ECI Manual §14.4.1 fixes the 3+6+1 boundaries. No election roll lookup.
     $epic = Epic::parse('aBc0001239');
-    expect($epic->getFusnCode())->toBe('ABC')
-        ->and($epic->getSerialNumber())->toBe('000123')
-        ->and($epic->getCheckDigit())->toBe('9')
-        ->and(Epic::parse('ABC0001230')->getCheckDigit())->toBe('0')
+    expect($epic->fusnCode())->toBe('ABC')
+        ->and($epic->serialNumber())->toBe('000123')
+        ->and($epic->checkDigit())->toBe('9')
+        ->and(Epic::parse('ABC0001230')->checkDigit())->toBe('0')
         ->and($epic->jsonSerialize())->toBe('ABC0001239');
 });

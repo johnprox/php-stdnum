@@ -141,13 +141,13 @@ final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIde
     }
 
     /** Pension carrier area at assignment. */
-    public function getAreaCode(): string
+    public function areaCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
     /** Ordinary DDMMYY or an administrative substitute. */
-    public function getDateCode(): string
+    public function dateCode(): string
     {
         return substr($this->value(), 2, 6);
     }

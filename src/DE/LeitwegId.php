@@ -110,17 +110,17 @@ final readonly class LeitwegId implements Detectable, SemanticExtractor, Sensiti
         return new static(self::EXAMPLES[Fake::rng($seed)->nextInt(0, count(self::EXAMPLES) - 1)]);
     }
 
-    public function getJurisdictionCode(): string
+    public function jurisdictionCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getCoarseAddress(): string
+    public function coarseAddress(): string
     {
         return explode('-', $this->value())[0];
     }
 
-    public function getFineAddress(): ?string
+    public function fineAddress(): ?string
     {
         $parts = explode('-', $this->value());
 

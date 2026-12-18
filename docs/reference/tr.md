@@ -171,9 +171,9 @@ status, expiry or travel eligibility.
 
 **Registration fields.** [The jurisdiction's ten-digit TIN diagram, §II][source-2]
 labels the first three digits “Alpha Group Code” and the next six
-“Sequence Number”. `getAlphaGroupCode(): string` and
-`getSequenceNumber(): string` preserve all zeros. The group relates to
-a name or title and cannot identify one. `getCheckDigit(): string`
+“Sequence Number”. `alphaGroupCode(): string` and
+`sequenceNumber(): string` preserve all zeros. The group relates to
+a name or title and cannot identify one. `checkDigit(): string`
 returns the supplied last digit without validating the control.
 
 Ten-digit Turkish VKN with a nonzero three-digit group and an opaque final check digit.

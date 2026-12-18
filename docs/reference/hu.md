@@ -19,7 +19,7 @@ Native `fake()` also accepts [optional age bounds](../guide/generation.md#option
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.
 
-**Encoded date.** `getBirthDate(): DateTimeImmutable` reads digits 2–6 as
+**Encoded date.** `encodedBirthDate(): DateTimeImmutable` reads digits 2–6 as
 elapsed calendar days. It returns midnight UTC for day zero (1867-01-01)
 through day 99999 (2140-10-15), subject to the parser's reference day.
 [Act XX of 1996, Annex 1, points 1 and 2(b)–(c)][source-1] identifies the

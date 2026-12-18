@@ -107,17 +107,17 @@ final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static($body.Luhn::checkDigit($body));
     }
 
-    public function getTaxOfficeCode(): string
+    public function taxOfficeCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 2, 6);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[8];
     }

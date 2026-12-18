@@ -24,7 +24,7 @@ A locality without an office may use the routing office’s code. For private bo
 
 `tn.mf` · `Stdnum\TN\Mf`
 
-**Encoded fields.** `getRegistrationNumber(): string` returns all seven canonical digits and `getFiscalKey(): string` the following uppercase letter. On the full supplier form, `getVatCode(): ?string`, `getCategoryCode(): ?string` and `getEstablishmentNumber(): ?string` read the [Finance Ministry supplier diagram, p. 8][source-1] fields “Code TVA”, “Code Catégorie” and “N° établissement secondaire”. The last field keeps all three digits, even `000`. The three optional methods return `null` on a registration core. These codes do not prove VAT enrollment or establishment status.
+**Encoded fields.** `registrationNumber(): string` returns all seven canonical digits and `fiscalKey(): string` the following uppercase letter. On the full supplier form, `vatCode(): ?string`, `categoryCode(): ?string` and `establishmentNumber(): ?string` read the [Finance Ministry supplier diagram, p. 8][source-1] fields “Code TVA”, “Code Catégorie” and “N° établissement secondaire”. The last field keeps all three digits, even `000`. The three optional methods return `null` on a registration core. These codes do not prove VAT enrollment or establishment status.
 
 A fiscal registration core or full supplier field. Uppercase the letters, left-pad the registration body to seven and retain the complete suffix when present.
 

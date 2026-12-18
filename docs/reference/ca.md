@@ -620,7 +620,7 @@ retrieved source digests and timing are retained in delivery evidence.
 
 `ca.qst` · `Stdnum\CA\Qst`
 
-`getVariant(): Stdnum\CA\QstVariant` distinguishes the `General` (TQ), `Specified` (NR) and `NineDigit` layouts. The last case alone cannot establish SLFI status. `getAccountSuffix(): ?string` returns all four digits after TQ, including zeros, or `null` on either other layout. Neither method checks the account with Revenu Québec.
+`variant(): Stdnum\CA\QstVariant` distinguishes the `General` (TQ), `Specified` (NR) and `NineDigit` layouts. The last case alone cannot establish SLFI status. `accountSuffix(): ?string` returns all four digits after TQ, including zeros, or `null` on either other layout. Neither method checks the account with Revenu Québec.
 
 **PARTIAL, FORMAT_ONLY.** Revenu Québec identifies the general Québec sales tax (QST/TVQ) registration number, the specified registration system for certain suppliers outside Québec, and a federal administration exception. The primary facet is VAT with a Tax facet. A QST registration is distinct from a federal GST/HST program account, Québec enterprise number and federal Business Number. One limited QST branch uses the same nine digits as another registration. [Revenu Québec, QST number field][source-4], [registration systems](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/special-cases-gsthst-and-qst/suppliers-outside-quebec/qst-registration-for-suppliers-outside-quebec/).
 

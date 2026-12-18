@@ -38,12 +38,12 @@ it('preserves the Moa field under explicit disclosure and redacts diagnostic sur
 it('reads an unambiguous DBD memorandum without expanding the Buddhist year', function (string $input, string $province, ?string $office, string $class, string $year, string $sequence): void {
     // Historical §2 (1/2/2/1/2/4/1) and 2005 notice §2 (1/2/1/3/5/1).
     $record = Moa::parse($input);
-    expect($record->getProvinceCode())->toBe($province)
-        ->and($record->getVariant())->toBe($office === null ? MoaVariant::Modern : MoaVariant::Historical)
-        ->and($record->getRegistrationOfficeCode())->toBe($office)
-        ->and($record->getClassCode())->toBe($class)
-        ->and($record->getRegistrationYearDigits())->toBe($year)
-        ->and($record->getSequenceNumber())->toBe($sequence);
+    expect($record->provinceCode())->toBe($province)
+        ->and($record->variant())->toBe($office === null ? MoaVariant::Modern : MoaVariant::Historical)
+        ->and($record->registrationOfficeCode())->toBe($office)
+        ->and($record->classCode())->toBe($class)
+        ->and($record->registrationYearDigits())->toBe($year)
+        ->and($record->sequenceNumber())->toBe($sequence);
 })->with([
     ['0 10 83 4 47 0001 0', '10', '83', '4', '47', '0001'],
     ['0110164801239', '11', '01', '6', '48', '0123'],
@@ -59,24 +59,24 @@ it('retains the same ambiguous DBD reading after canonicalization and storage', 
     $restored = unserialize(serialize($record));
     expect($restored)->toBeInstanceOf(Moa::class);
     foreach ([$record, $restored] as $copy) {
-        expect($copy->getProvinceCode())->toBe('09')
-            ->and($copy->getVariant())->toBeNull()
-            ->and($copy->getRegistrationOfficeCode())->toBeNull()
-            ->and($copy->getClassCode())->toBeNull()
-            ->and($copy->getRegistrationYearDigits())->toBeNull()
-            ->and($copy->getSequenceNumber())->toBeNull();
+        expect($copy->provinceCode())->toBe('09')
+            ->and($copy->variant())->toBeNull()
+            ->and($copy->registrationOfficeCode())->toBeNull()
+            ->and($copy->classCode())->toBeNull()
+            ->and($copy->registrationYearDigits())->toBeNull()
+            ->and($copy->sequenceNumber())->toBeNull();
     }
 })->with(['0094563000428', '0 09 4 563 00042 8', '0 09 45 6 30 0042 8']);
 
 it('keeps a shared DBD class when both layouts agree and preserves the historical fixture domain', function (): void {
     $record = Moa::parse('0 08 6 561 00012 3');
-    expect($record->getClassCode())->toBe('6')
-        ->and($record->getVariant())->toBeNull()
-        ->and($record->getRegistrationYearDigits())->toBeNull()
-        ->and($record->getSequenceNumber())->toBeNull()
+    expect($record->classCode())->toBe('6')
+        ->and($record->variant())->toBeNull()
+        ->and($record->registrationYearDigits())->toBeNull()
+        ->and($record->sequenceNumber())->toBeNull()
         ->and(Moa::check('0 09 5 563 00042 8'))->toBe(GenericInvalidReason::InvalidComponent);
     $generated = Moa::fake(seed: 42);
-    expect($generated->getVariant())->toBe(MoaVariant::Historical)
-        ->and($generated->getClassCode())->toBe('4')
-        ->and($generated->getRegistrationYearDigits())->toBe('47');
+    expect($generated->variant())->toBe(MoaVariant::Historical)
+        ->and($generated->classCode())->toBe('4')
+        ->and($generated->registrationYearDigits())->toBe('47');
 });

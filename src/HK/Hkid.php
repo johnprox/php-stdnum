@@ -103,16 +103,16 @@ final readonly class Hkid implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('%s%06d', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)], $rng->nextInt(0, 999_999)));
     }
 
-    public function getCivilNumber(): string
+    public function civilNumber(): string
     {
         $value = $this->value();
 
         return substr($value, 0, ctype_alpha($value[1]) ? 8 : 7);
     }
 
-    public function getCheckCharacter(): ?string
+    public function checkCharacter(): ?string
     {
-        return $this->value()[strlen($this->getCivilNumber())] ?? null;
+        return $this->value()[strlen($this->civilNumber())] ?? null;
     }
 
     public function value(): string

@@ -34,7 +34,7 @@ Passport number, application reference, Ghana Card PIN, passport class and MRZ c
 
 `gh.organisational_tin` · `Stdnum\GH\OrganisationalTin`
 
-**TIN series.** `getSeriesCode(): string` returns the initial C, G, Q or V
+**TIN series.** `seriesCode(): string` returns the initial C, G, Q or V
 in uppercase. [Ghana's 2021 examples, §II][source-1] include C00 for
 companies (including unlimited companies) and Q00 for foreign missions
 or their employees. The statistical manual also illustrates V02. Read

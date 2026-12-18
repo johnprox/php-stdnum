@@ -101,7 +101,7 @@ final readonly class Ruc implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('179%d001', Fake::rng($seed)->nextInt(1_000_000, 9_999_999)));
     }
 
-    public function getRegistrationPrefix(): string
+    public function registrationPrefix(): string
     {
         return substr($this->value(), 0, 2);
     }

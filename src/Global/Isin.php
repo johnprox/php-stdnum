@@ -124,13 +124,13 @@ final readonly class Isin implements SemanticExtractor, Detectable, Fakeable, Fo
     }
 
     /** Assignment namespace, including non-national prefixes. */
-    public function getAssignmentPrefix(): string
+    public function assignmentPrefix(): string
     {
         return substr($this->value(), 0, 2);
     }
 
     /** The national securities identifying number, including padding. */
-    public function getNsin(): string
+    public function nsin(): string
     {
         return substr($this->value(), 2, 9);
     }

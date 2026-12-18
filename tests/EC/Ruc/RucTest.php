@@ -34,10 +34,10 @@ it('preserves canonical Ruc text and masks every implicit disclosure surface', f
 
 it('keeps the Ecuadorian RUC registration prefix across class and allocation profiles', function (): void {
     // Executive Decree 2167 art. 3. Vary the third position and the putative control.
-    expect(Ruc::parse('0190123456001')->getRegistrationPrefix())->toBe('01')
-        ->and(Ruc::parse('0260123450001')->getRegistrationPrefix())->toBe('02')
-        ->and(Ruc::parse('3010123456001')->getRegistrationPrefix())->toBe('30')
-        ->and(Ruc::parse('9900000000001')->getRegistrationPrefix())->toBe('99')
-        ->and(Ruc::fake(seed: 42)->getRegistrationPrefix())->toBe('17')
+    expect(Ruc::parse('0190123456001')->registrationPrefix())->toBe('01')
+        ->and(Ruc::parse('0260123450001')->registrationPrefix())->toBe('02')
+        ->and(Ruc::parse('3010123456001')->registrationPrefix())->toBe('30')
+        ->and(Ruc::parse('9900000000001')->registrationPrefix())->toBe('99')
+        ->and(Ruc::fake(seed: 42)->registrationPrefix())->toBe('17')
         ->and(Ruc::check('0190123456002'))->toBe(GenericInvalidReason::InvalidComponent);
 });

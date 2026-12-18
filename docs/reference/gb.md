@@ -341,7 +341,7 @@ invalid ten-digit UTR. No complete thirteen-digit conversion is claimed.
 
 `gb.vat` · `Stdnum\GB\Vat`
 
-**VAT number series.** `getSeries(): Stdnum\GB\VatSeries` distinguishes
+**VAT number series.** `series(): Stdnum\GB\VatSeries` distinguishes
 `Numeric`, `GovernmentDepartment` (GD) and `HealthAuthority` (HA).
 [HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)
 describes the manual records with “a prefix ‘GD’ (for government departments)
@@ -349,12 +349,12 @@ or ‘HA’ (for health authorities)”. These are the number series supported
 by the November 2020 GB construction table below. They do not determine
 an actual holder's status.
 
-For numeric values, `getNumericCore(): ?string` reads nine digits without
-`GB` and `getCheckDigits(): ?string` returns the final two digits of that
-core. `getSuffix(): ?string` returns the three branch or group digits when
+For numeric values, `numericCore(): ?string` reads nine digits without
+`GB` and `checkDigits(): ?string` returns the final two digits of that
+core. `suffix(): ?string` returns the three branch or group digits when
 present. [VAT Notice 700/2 §2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002)
 mentions the “Group VAT number with a 000 suffix”. Accordingly,
-`Vat::parse('GB 300 0000 18 000')->getSuffix()` returns `'000'` and the
+`Vat::parse('GB 300 0000 18 000')->suffix()` returns `'000'` and the
 nine-digit form returns null. All three numeric getters return null for
 GD and HA, including GD000. No XI or EORI value is derived.
 
@@ -489,18 +489,18 @@ The contract covers the six-position field evidenced in HMRC's historical RTI gu
 
 **Allocation fields.** The [DfE guide, Annex A and §6.1][source-1] says
 “The UPN is comprised of 13 characters” and distinguishes a temporary serial
-as “a two-digit serial number plus a letter”. `isTemporary(): bool` describes
+as “a two-digit serial number plus a letter”. `usesTemporarySeries(): bool` describes
 that spelling, without checking whether a replacement exists.
 
 | Method | Encoded field |
 | --- | --- |
-| `getControlLetter(): string` | Initial control letter |
-| `getLocalAuthorityCode(): string` | Three authority digits |
-| `getEstablishmentNumber(): string` | Four digits within that authority |
-| `getAllocationYearDigits(): string` | Last two digits of the calendar year in which the academic year of allocation began |
-| `getSerialNumber(): string` | Three characters, including the letter on a temporary UPN |
+| `controlLetter(): string` | Initial control letter |
+| `localAuthorityCode(): string` | Three authority digits |
+| `establishmentNumber(): string` | Four digits within that authority |
+| `allocationYearDigits(): string` | Last two digits of the calendar year in which the academic year of allocation began |
+| `serialNumber(): string` | Three characters, including the letter on a temporary UPN |
 
-For example, `Upn::parse('G00100090000H')->getSerialNumber()` returns
+For example, `Upn::parse('G00100090000H')->serialNumber()` returns
 `'00H'`. No century, birth year, pupil identity or current school follows.
 
 **PARTIAL.** In England, schools and local authorities assign the UPN on entry to state-funded schooling. DfE calls it a “13-character code that identifies each pupil”. Welsh school UPNs transfer into the English system. The guide gives separate procedures for Scottish and Northern Irish pupils. The UK country scope covers the documented English and Welsh UPN. It does not establish a common UK pupil register. The ULN is a separate learner number. [DfE UPN publication](https://www.gov.uk/government/publications/unique-pupil-numbers), [UPN guide §§1, 6.7 and Annex A][source-1], [DfE data-item definitions](https://www.gov.uk/guidance/alternative-provision-ap-census/data-items).
@@ -523,7 +523,7 @@ DfE requires a blind pupil number with limited educational disclosure and contro
 
 `gb.nino` · `Stdnum\GB\Nino`
 
-**Encoded fields.** `getPrefix(): string`, `getSerialNumber(): string` and `getSuffix(): string` return the two letters, six digits including leading zeros and final A–D in canonical case. [HMRC NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110) describes the suffix’s historical use for contribution cards. It does not establish contribution status. Prefixes such as PY and PZ alone cannot establish the reference’s administrative origin.
+**Encoded fields.** `prefix(): string`, `serialNumber(): string` and `suffix(): string` return the two letters, six digits including leading zeros and final A–D in canonical case. [HMRC NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110) describes the suffix’s historical use for contribution cards. It does not establish contribution status. Prefixes such as PY and PZ alone cannot establish the reference’s administrative origin.
 
 2 permitted prefix letters, 6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.
 

@@ -17,10 +17,10 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-**Encoded fields.** `getBirthDate(): DateTimeImmutable` gives the civil day
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day
 at midnight UTC within the supported width-based interpretation, 1854–1953
 for nine digits and 1954–2053 for ten. The year stays fixed across reference
-changes. `getSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
 These readings include RČ+ offsets 20 and 70 and the admitted historical
 control exception. The separate EČP identifier remains outside scope.
 
@@ -254,10 +254,10 @@ Czech Registr osob open data for 1 October 2026 contains legacy IČOs that fail 
 
 `cz.bank_account` · `Stdnum\CZ\BankAccount`
 
-**Domestic fields.** `getAccountPrefix(): string` returns the six-digit padded prefix and
-`getMainAccountNumber(): string` the ten-digit padded main field.
-`getPaymentSystemCode(): string` returns the four-digit provider code.
-For example, `BankAccount::parse('27/0071')->getAccountPrefix()` returns `'000000'`.
+**Domestic fields.** `accountPrefix(): string` returns the six-digit padded prefix and
+`mainAccountNumber(): string` the ten-digit padded main field.
+`paymentSystemCode(): string` returns the four-digit provider code.
+For example, `BankAccount::parse('27/0071')->accountPrefix()` returns `'000000'`.
 The same value results from an explicit zero prefix. The original printed width
 and presence of that prefix cannot be recovered. The fields follow ČNB Decree
 169/2011 arts. 3, 5 and 6 below, which define the national format and specify

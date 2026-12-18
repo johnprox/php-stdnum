@@ -105,16 +105,16 @@ final readonly class Dni implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('70%06d', Fake::rng($seed)->nextInt(0, 999_999)));
     }
 
-    public function getRegistrationPrefix(): ?string
+    public function registrationPrefix(): ?string
     {
         $first = $this->value()[0];
 
         return $first === 'F' || $first === 'M' ? $first : null;
     }
 
-    public function getRegistrationDigits(): string
+    public function registrationDigits(): string
     {
-        return $this->getRegistrationPrefix() === null ? $this->value() : substr($this->value(), 1);
+        return $this->registrationPrefix() === null ? $this->value() : substr($this->value(), 1);
     }
 
     public function value(): string

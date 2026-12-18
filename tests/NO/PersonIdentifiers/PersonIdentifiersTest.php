@@ -174,8 +174,8 @@ it('uses only the two year digits for a leap day before a nonzero individual fie
 // separate control equations over the original six digits.
 it('reads Norwegian date components without inferring the century or actual birthday', function (string $fnr, string $d, string $code): void {
     foreach ([Fodselsnummer::parse($fnr), DNummer::parse($d)] as $id) {
-        expect($id->getDateCode())->toBe($code)
-            ->and(unserialize(serialize($id))->getDateCode())->toBe($code);
+        expect($id->dateCode())->toBe($code)
+            ->and(unserialize(serialize($id))->dateCode())->toBe($code);
     }
 })->with([
     ['01010000110', '41010000023', '010100'],

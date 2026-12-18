@@ -12,7 +12,7 @@
 
 `hk.brn` · `Stdnum\HK\Brn`
 
-**Encoded fields.** `getConversionPrefix(): ?string` returns the full alphabetic prefix of a converted UBI spelling, or `null` for an entirely numeric BRN. `getRegistrationDigits(): string` retains every digit, including the Companies Registry’s conversion padding. The registers use different prefixes. Removing zeros cannot reliably recover the earlier registration number, and an alphabetic spelling alone does not establish conversion or assignment.
+**Encoded fields.** `conversionPrefix(): ?string` returns the full alphabetic prefix of a converted UBI spelling, or `null` for an entirely numeric BRN. `registrationDigits(): string` retains every digit, including the Companies Registry’s conversion padding. The registers use different prefixes. Removing zeros cannot reliably recover the earlier registration number, and an alphabetic spelling alone does not establish conversion or assignment.
 
 **PARTIAL.** `hk.brn` covers ordinary Business Registration Numbers issued by the Inland Revenue Department (IRD) and converted numbers used by the Companies Registry as UBIs. The UBI applied to limited partnership funds from 1 November 2021. The second phase covered companies and other entities under the Registrar on 27 December 2023. Previously issued incorporation certificates can still carry the former CR number. The library registers one Company identity. Converted values can identify entities without an IRD business record. [IRD implementation](https://www.ird.gov.hk/eng/tax/bre_ubi.htm), [Companies Registry transition](https://www.cr.gov.hk/en/electronic/e-servicesportal/e-search/lists_for_the_mapping.htm)
 
@@ -30,7 +30,7 @@ The Faker selects among the IRD's illustrative TAXPAYER A BRN `99999995` and bot
 
 `hk.hkid` · `Stdnum\HK\Hkid`
 
-**Encoded fields.** `getCivilNumber(): string` returns the one or two letters and six digits of DPO field COM000002. `getCheckCharacter(): ?string` returns the optional COM000003 processing character (0–9 or A), or `null` when absent. Eight positions may represent a bare two-letter number or a one-letter number with the extra character. The parser preserves a supplied character in canonical output without verifying its arithmetic.
+**Encoded fields.** `civilNumber(): string` returns the one or two letters and six digits of DPO field COM000002. `checkCharacter(): ?string` returns the optional COM000003 processing character (0–9 or A), or `null` when absent. Eight positions may represent a bare two-letter number or a one-letter number with the extra character. The parser preserves a supplied character in canonical output without verifying its arithmetic.
 
 One or two letter positions and six digits, optionally accompanied by a decimal or A control.
 

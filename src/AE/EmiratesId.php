@@ -113,7 +113,7 @@ final readonly class EmiratesId implements SemanticExtractor, Detectable, Fakeab
     }
 
     /** Four opaque positions on the documented 784 layout. They need not equal a birth year. */
-    public function getYearCode(): ?string
+    public function yearCode(): ?string
     {
         $value = $this->value();
 

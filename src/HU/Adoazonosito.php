@@ -201,7 +201,7 @@ final readonly class Adoazonosito implements TemporalDetectable, Formattable, Fa
     }
 
     /** Civil date encoded by digits 2–6, at midnight UTC. */
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         return self::decodeDate($this->value);
     }

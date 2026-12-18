@@ -300,7 +300,7 @@ The US federal transition to SAM UEI on 4 April 2022 changed the identifier of r
 
 `global.eic` · `Stdnum\Global\Eic`
 
-**Encoded fields.** `getIssuingOfficeCode(): string` and `getObjectTypeCode(): string` read the first two positions and the following character. The [ENTSO-E reference manual 5.5 §5.3][source-1] specifies “The 2-characters identifying the LIO” and “One character identifying the object type that the EIC code represents.” The remainder depends on local rules. A code does not establish a registered energy market participant.
+**Encoded fields.** `issuingOfficeCode(): string` and `objectTypeCode(): string` read the first two positions and the following character. The [ENTSO-E reference manual 5.5 §5.3][source-1] specifies “The 2-characters identifying the LIO” and “One character identifying the object type that the EIC code represents.” The remainder depends on local rules. A code does not establish a registered energy market participant.
 
 Two office digits, one of seven object types, twelve local characters and an alphanumeric modulus-37 control.
 
@@ -346,7 +346,7 @@ The historical examples in SGP.02 Annex J and GSMA's test constants provide inde
 
 `global.air_waybill` · `Stdnum\Global\AirWaybill`
 
-**Encoded fields.** `getCarrierCode(): string` returns the issuing carrier’s three positions. `getSerialNumber(): string` preserves the eight-digit serial including the control. [IATA Resolution 600a, attachment B §2.1][source-5] specifies “Air Waybill Number” and “The issuing carrier’s three-digit IATA airline code number”. Carrier identity and shipping status require separate checks.
+**Encoded fields.** `carrierCode(): string` returns the issuing carrier’s three positions. `serialNumber(): string` preserves the eight-digit serial including the control. [IATA Resolution 600a, attachment B §2.1][source-5] specifies “Air Waybill Number” and “The issuing carrier’s three-digit IATA airline code number”. Carrier identity and shipping status require separate checks.
 
 `global.air_waybill` identifies the airline-issued air waybill (AWB) under IATA Resolution 600a, including the master document for a consolidation. The global Document facet describes the contract of carriage. Resolution 600a, Attachment B, §2.1 names the field “Air Waybill Number” and requires “The issuing carrier’s three-digit IATA airline code number”. The resolution has indefinite expiry. Its 2026 Canadian handbook reproduction took effect on 1 October 2026. Earlier worldwide handbook editions reproduce the same arithmetic and printed field. [IATA Canadian handbook, edition 49][source-5] · [IATA worldwide handbook, edition 47](https://www.iata.org/contentassets/e9cb5a72b88f4f68a5cfc572a50b60c9/cah801-47-en-final.pdf)
 
@@ -410,7 +410,7 @@ GSMA's worked examples exercise shorter, current, padded and 20-digit forms. Loc
 
 `global.imsi` · `Stdnum\Global\Imsi`
 
-**Encoded fields.** `getMobileCountryCode(): string` returns the three MCC digits. [ITU-T E.212 (06/2024) §3.3](https://www.itu.int/rec/T-REC-E.212-202406-I) states “The MCC is the first field of the IMSI, is three digits in length”. Shared and private assignments exist. The field cannot establish location or the boundary between the network and subscriber codes.
+**Encoded fields.** `mobileCountryCode(): string` returns the three MCC digits. [ITU-T E.212 (06/2024) §3.3](https://www.itu.int/rec/T-REC-E.212-202406-I) states “The MCC is the first field of the IMSI, is three digits in length”. Shared and private assignments exist. The field cannot establish location or the boundary between the network and subscriber codes.
 
 Six to fifteen decimal digits. Country-dependent MNC boundaries are not inferred.
 
@@ -434,7 +434,7 @@ Real subscriber data and assignment checks are outside the evidence. The registr
 
 Fourteen hexadecimal positions including the eight-position manufacturer field and six-position serial. Optional printed controls use hexadecimal or decimal Luhn according to the representation. The RFC URN omits the control.
 
-**Encoded fields.** `getManufacturerCode(): string` returns eight uppercase hexadecimal positions. `getSerialNumber(): string` returns the next six with leading zeros intact. Both read the canonical body after conversion from any supported spelling. [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html#section-4.1) describes the “MEID format” and specifies “Manufacturer-Code = 8HEX” and “Serial-Number = 6HEX”. These fields disclose device information. They do not establish assignment or manufacturer identity.
+**Encoded fields.** `manufacturerCode(): string` returns eight uppercase hexadecimal positions. `serialNumber(): string` returns the next six with leading zeros intact. Both read the canonical body after conversion from any supported spelling. [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html#section-4.1) describes the “MEID format” and specifies “Manufacturer-Code = 8HEX” and “Serial-Number = 6HEX”. These fields disclose device information. They do not establish assignment or manufacturer identity.
 
 **Validation only.** Even the TIA test/prototype blocks require assignment. No public synthetic serial domain was established.
 
@@ -460,7 +460,7 @@ Retain the assigned-block safeguard and validator-only support. GHA §§10.4.3 a
 
 `global.vin` · `Stdnum\Global\Vin`
 
-**Encoded fields.** `getWmi(): string`, `getVds(): string` and `getVis(): string` return the 3, 6 and 8 characters of the world manufacturer identifier, vehicle descriptor and vehicle indicator sections. [ISO 3779:2009 §§4.2–4.4][source-9] states “The WMI shall be the first section of the VIN”. Low-volume identification can also require VIS characters. No maker, model year or assembly plant is inferred.
+**Encoded fields.** `wmi(): string`, `vds(): string` and `vis(): string` return the 3, 6 and 8 characters of the world manufacturer identifier, vehicle descriptor and vehicle indicator sections. [ISO 3779:2009 §§4.2–4.4][source-9] states “The WMI shall be the first section of the VIN”. Low-volume identification can also require VIS characters. No maker, model year or assembly plant is inferred.
 
 **PARTIAL.** ISO 3779 defines the VIN as a “structured combination of characters assigned to a vehicle by the manufacturer for identification purposes”. ISO 3780 covers the world manufacturer identifier (WMI) within that number. The global Object contract checks the documentary representation for road vehicles. ISO confirmed its 2009 edition in 2024. [ISO 3779:2009](https://www.iso.org/standard/52200.html), [ISO 3779, §§3–4 and Annex A][source-9], [National Standards Authority of Ireland, WMI](https://www.nsai.ie/certification/automotive/transport-schemes/world-manufacturer-identifier/)
 

@@ -44,7 +44,7 @@ it('includes the first civil day of the synthetic JMB month and caps the encoded
     $fields = Outcome::of(function () use ($start): array {
         $number = Jmbg::fake(seed: 42, now: $start);
 
-        return [$number->getBirthDay(), $number->getBirthMonth(), $number->getBirthYearSuffix(), $number->getRegisterCode()];
+        return [$number->birthDay(), $number->birthMonth(), $number->birthYearSuffix(), $number->registerCode()];
     });
 
     expect($fields)->toBe([1, 2, '016', '11']);

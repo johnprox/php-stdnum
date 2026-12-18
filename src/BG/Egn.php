@@ -191,13 +191,13 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     }
 
     /** The +20 month offset establishes only an upper year bound. */
-    public function isPre1900(): bool
+    public function usesPre1900Code(): bool
     {
         return BulgarianEgn::century((int) substr($this->value, 2, 2)) < 1900;
     }
 
     /** Midnight UTC for 1900–2099. Withhold the validator's historical projection. */
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
         $month = (int) substr($this->value, 2, 2);
         $century = BulgarianEgn::century($month);
@@ -212,7 +212,7 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
         );
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value[8] % 2 === 0 ? EncodedSex::Male : EncodedSex::Female;
     }

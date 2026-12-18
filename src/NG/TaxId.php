@@ -101,27 +101,27 @@ final readonly class TaxId implements SemanticExtractor, Detectable, SensitiveId
         return $value;
     }
 
-    public function getIssueYearSuffix(): string
+    public function issueYearSuffix(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getSourceCode(): string
+    public function sourceCode(): string
     {
         return $this->value()[2];
     }
 
-    public function getStateCode(): string
+    public function stateCode(): string
     {
         return substr($this->value(), 3, 2);
     }
 
-    public function getHashFragment(): string
+    public function hashFragment(): string
     {
         return substr($this->value(), 5, 7);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[12];
     }

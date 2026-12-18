@@ -56,7 +56,7 @@ it('preserves all eleven Norwegian personal digits with explicit masks and canon
             expect(method_exists($object, $method))->toBeFalse();
         }
         expect($object)->toBeInstanceOf(SemanticExtractor::class)
-            ->and($object->getDateCode())->toHaveLength(6)
+            ->and($object->dateCode())->toHaveLength(6)
             ->and($presenter->nullable(null))->toBeNull();
     }
 });

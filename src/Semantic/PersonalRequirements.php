@@ -13,12 +13,6 @@ use InvalidArgumentException;
 use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Validator;
-use Stdnum\IT\CodiceFiscale\CodiceFiscale;
-use Stdnum\IT\CodiceFiscale\Enum\Sex as ItalianSex;
-use Stdnum\PL\Pesel\Enum\Sex as PolishSex;
-use Stdnum\PL\Pesel\Pesel;
-use Stdnum\RO\Cnp\Cnp;
-use Stdnum\RO\Cnp\Enum\Gender;
 
 /** Optional comparisons on decoded fields. A known mismatch takes precedence over missing data. */
 final readonly class PersonalRequirements
@@ -48,17 +42,17 @@ final readonly class PersonalRequirements
     {
         $unavailable = false;
         if ($this->sex !== null) {
-            $actual = self::sex($identifier);
+            $actual = $identifier instanceof EncodesSex ? $identifier->encodedSex() : null;
             if ($actual !== null && $actual !== $this->sex) {
                 return RequirementFailure::Mismatch;
             }
             $unavailable = $actual === null;
         }
         if ($this->birthDate !== null || $this->minAge !== null || $this->maxAge !== null) {
-            if (!$identifier instanceof EncodesBirthDate && !$identifier instanceof Cnp) {
+            if (!$identifier instanceof EncodesBirthDate) {
                 return RequirementFailure::Unavailable;
             }
-            $birth = CivilAge::birthDate($identifier);
+            $birth = $identifier->encodedBirthDate();
             if ($birth === null) {
                 return RequirementFailure::Unavailable;
             }
@@ -77,21 +71,6 @@ final readonly class PersonalRequirements
         }
 
         return $unavailable ? RequirementFailure::Unavailable : null;
-    }
-
-    private static function sex(#[\SensitiveParameter] Validator $identifier): ?EncodedSex
-    {
-        $sex = match (true) {
-            $identifier instanceof EncodesSex, $identifier instanceof Pesel, $identifier instanceof CodiceFiscale => $identifier->getSex(),
-            $identifier instanceof Cnp => $identifier->getGender(),
-            default => null,
-        };
-
-        return match ($sex) {
-            PolishSex::Male, ItalianSex::Male, Gender::Male => EncodedSex::Male,
-            PolishSex::Female, ItalianSex::Female, Gender::Female => EncodedSex::Female,
-            default => $sex,
-        };
     }
 
     /** @return array{} */

@@ -143,22 +143,22 @@ final readonly class BankAccount implements SemanticExtractor, BranchCorroborate
         return $value;
     }
 
-    public function getBankCode(): string
+    public function bankCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getBranchCode(): string
+    public function branchCode(): string
     {
         return substr($this->value(), 2, 4);
     }
 
-    public function getAccountBase(): string
+    public function accountBase(): string
     {
         return substr($this->value(), 6, 8);
     }
 
-    public function getAccountSuffix(): string
+    public function accountSuffix(): string
     {
         return substr($this->value(), 14, 4);
     }

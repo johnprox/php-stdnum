@@ -116,17 +116,17 @@ final readonly class Cpf implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('1%04d%04d', $rng->nextInt(1, 9999), $rng->nextInt(1, 9999)));
     }
 
-    public function getRegisterCode(): string
+    public function registerCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getVolumeNumber(): string
+    public function volumeNumber(): string
     {
         return substr($this->value(), 1, 4);
     }
 
-    public function getEntryNumber(): string
+    public function entryNumber(): string
     {
         return substr($this->value(), 5, 4);
     }

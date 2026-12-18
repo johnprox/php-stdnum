@@ -11,9 +11,9 @@ use Stdnum\GenericInvalidReason;
 
 it('separates the HMRC NIM39110 prefix, six digits and card suffix', function (string $input, string $prefix, string $serial, string $suffix): void {
     $nino = Nino::parse($input);
-    expect($nino->getPrefix())->toBe($prefix)
-        ->and($nino->getSerialNumber())->toBe($serial)
-        ->and($nino->getSuffix())->toBe($suffix)
+    expect($nino->prefix())->toBe($prefix)
+        ->and($nino->serialNumber())->toBe($serial)
+        ->and($nino->suffix())->toBe($suffix)
         ->and($nino->jsonSerialize())->toBe($prefix.$serial.$suffix);
 })->with([
     ['ab 00 01 23 d', 'AB', '000123', 'D'],

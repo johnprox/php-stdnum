@@ -109,13 +109,13 @@ final readonly class AirWaybill implements SemanticExtractor, Detectable, Fakeab
         return $value;
     }
 
-    public function getCarrierCode(): string
+    public function carrierCode(): string
     {
         return substr($this->value(), 0, 3);
     }
 
     /** Eight digits, including the final control. */
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 3, 8);
     }

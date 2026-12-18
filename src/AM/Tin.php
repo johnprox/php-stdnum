@@ -94,12 +94,12 @@ final readonly class Tin implements SemanticExtractor, Detectable, Fakeable, Sen
         return new static(sprintf('%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 0, 7);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[7];
     }

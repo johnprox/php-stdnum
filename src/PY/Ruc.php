@@ -134,14 +134,14 @@ final readonly class Ruc implements SemanticExtractor, Detectable, Fakeable, Bra
         return $value;
     }
 
-    public function getNumericPart(): string
+    public function numericPart(): string
     {
         $body = $this->value();
 
         return ctype_digit($body[-1]) ? $body : substr($body, 0, -1);
     }
 
-    public function getSuffixLetter(): ?string
+    public function suffixLetter(): ?string
     {
         $last = $this->value()[-1];
 
@@ -149,7 +149,7 @@ final readonly class Ruc implements SemanticExtractor, Detectable, Fakeable, Bra
     }
 
     /** Only the separately supplied and validated DV. */
-    public function getCheckDigit(): ?string
+    public function checkDigit(): ?string
     {
         return $this->verified ? self::verifier($this->value()) : null;
     }

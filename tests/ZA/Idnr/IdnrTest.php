@@ -71,10 +71,10 @@ it('narrows only the second ZA draw to the selected SARS sex band', function ():
     ] as [$seed, $date, $female, $male]) {
         foreach ([[EncodedSex::Female, $female], [EncodedSex::Male, $male]] as [$sex, $tail]) {
             $number = Idnr::fake(seed: $seed, now: $at, sex: $sex);
-            expect($number->getSex())->toBe($sex)
+            expect($number->encodedSex())->toBe($sex)
                 ->and($number->compact())->toBe($date.$tail)
                 ->and($number->__debugInfo())->toBe([])
-                ->and(unserialize(serialize($number))->getSex())->toBe($sex);
+                ->and(unserialize(serialize($number))->encodedSex())->toBe($sex);
         }
     }
 

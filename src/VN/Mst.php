@@ -111,17 +111,17 @@ final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIden
         return new static('01'.$serial.'0'.(10 - $remainder));
     }
 
-    public function getAllocationRangeCode(): ?string
+    public function allocationRangeCode(): ?string
     {
         return strlen($this->value()) === 12 ? null : substr($this->value(), 0, 2);
     }
 
-    public function getSerialNumber(): ?string
+    public function serialNumber(): ?string
     {
         return strlen($this->value()) === 12 ? null : substr($this->value(), 2, 7);
     }
 
-    public function getSuffix(): ?string
+    public function suffix(): ?string
     {
         return strlen($this->value()) === 13 ? substr($this->value(), 10) : null;
     }

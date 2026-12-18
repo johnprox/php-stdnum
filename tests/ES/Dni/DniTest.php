@@ -104,9 +104,9 @@ it('classifies an out-of-alphabet DNI character before checking width', function
 it('keeps the NIE letter separate from its seven digits and the DNI eight', function (string $input, ?string $prefix, string $digits, string $control): void {
     // Spain §II. The X series and leading DNI zero share the same control calculation.
     $number = Dni::parse($input);
-    expect($number->getNiePrefix())->toBe($prefix)
-        ->and($number->getRegistrationDigits())->toBe($digits)
-        ->and($number->getControlLetter())->toBe($control)
+    expect($number->niePrefix())->toBe($prefix)
+        ->and($number->registrationDigits())->toBe($digits)
+        ->and($number->controlLetter())->toBe($control)
         ->and($number->jsonSerialize())->toBe($prefix.$digits.$control);
 })->with([
     ['00000001-R', null, '00000001', 'R'],

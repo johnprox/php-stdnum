@@ -31,6 +31,6 @@ it('reproduces synthetic federal tax identifiers across every generated EIN seri
 it('preserves both neighboring SSN areas when skipping the excluded area', function (): void {
     // Independent first mulberry32 words 3178506431 and 3182388578
     // select positions 665 and 666 in the 898-entry SSA area domain.
-    expect(Outcome::of(fn () => Ssn::fake(seed: 1279)->getAreaNumber()))->toBe('665')
-        ->and(Outcome::of(fn () => Ssn::fake(seed: 498)->getAreaNumber()))->toBe('667');
+    expect(Outcome::of(fn () => Ssn::fake(seed: 1279)->areaNumber()))->toBe('665')
+        ->and(Outcome::of(fn () => Ssn::fake(seed: 498)->areaNumber()))->toBe('667');
 });

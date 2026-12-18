@@ -161,8 +161,8 @@ String conversion and JSON return canonical text. Select the masked format for d
 
 `lv.personas_kods` · `Stdnum\LV\PersonasKods`
 
-**Encoded fields.** `isLegacy(): bool` identifies the dated layout.
-`getBirthDate(): ?DateTimeImmutable` returns the decoded day at midnight
+**Encoded fields.** `usesLegacyLayout(): bool` identifies the dated layout.
+`encodedBirthDate(): ?DateTimeImmutable` returns the decoded day at midnight
 UTC or null for a modern code or a date after 2017-06-30. This last limit
 applies only to extraction. A later day cannot describe a birth preceding
 assignment under the dated scheme. The [Register of Natural Persons Law,

@@ -170,7 +170,7 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
         return $this->value;
     }
 
-    public function getSeries(): VatSeries
+    public function series(): VatSeries
     {
         return match ($this->value[2]) {
             'G' => VatSeries::GovernmentDepartment,
@@ -180,18 +180,18 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
     }
 
     /** Nine digits without the country prefix or optional suffix. */
-    public function getNumericCore(): ?string
+    public function numericCore(): ?string
     {
-        return $this->getSeries() === VatSeries::Numeric ? substr($this->value, 2, 9) : null;
+        return $this->series() === VatSeries::Numeric ? substr($this->value, 2, 9) : null;
     }
 
-    public function getCheckDigits(): ?string
+    public function checkDigits(): ?string
     {
-        return $this->getSeries() === VatSeries::Numeric ? substr($this->value, 9, 2) : null;
+        return $this->series() === VatSeries::Numeric ? substr($this->value, 9, 2) : null;
     }
 
     /** The supplied branch or group suffix, including 000. */
-    public function getSuffix(): ?string
+    public function suffix(): ?string
     {
         return strlen($this->value) === 14 ? substr($this->value, 11) : null;
     }

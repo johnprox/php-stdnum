@@ -95,14 +95,14 @@ final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('12%07d072000', Fake::rng($seed)->nextInt(0, 9_999_999)));
     }
 
-    public function getTaxpayerCode(): ?string
+    public function taxpayerCode(): ?string
     {
         $value = $this->value();
 
         return strlen($value) === 15 ? substr($value, 0, 9) : null;
     }
 
-    public function getTaxAdministrationCode(): ?string
+    public function taxAdministrationCode(): ?string
     {
         $value = $this->value();
 

@@ -91,12 +91,12 @@ final readonly class Fin implements SemanticExtractor, Detectable, SensitiveIden
         return [];
     }
 
-    public function getSeriesCode(): string
+    public function seriesCode(): string
     {
         return $this->value()[0];
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 1, 7);
     }

@@ -37,9 +37,9 @@ it('preserves the Rnc field under explicit disclosure and redacts diagnostic sur
 it('reads the DGII RNC class, sequence and verifier across all accepted spellings', function (string $input, string $class): void {
     // DGII CA3762, synthetic examples including a class outside the listed three.
     $number = Rnc::parse($input);
-    expect($number->getHolderTypeCode())->toBe($class)
-        ->and($number->getSequenceNumber())->toBe('0000123')
-        ->and($number->getCheckDigit())->toBe('4');
+    expect($number->holderTypeCode())->toBe($class)
+        ->and($number->sequenceNumber())->toBe('0000123')
+        ->and($number->checkDigit())->toBe('4');
 })->with([
     ['100001234', '1'],
     ['400-001234', '4'],
@@ -48,6 +48,6 @@ it('reads the DGII RNC class, sequence and verifier across all accepted spelling
 ]);
 
 it('keeps the Dominican RNC generator scope and rejects cédula width', function (): void {
-    expect(Rnc::fake(seed: 42)->getHolderTypeCode())->toBe('1')
+    expect(Rnc::fake(seed: 42)->holderTypeCode())->toBe('1')
         ->and(Rnc::check('10000000001'))->toBe(GenericInvalidReason::InvalidLength);
 });

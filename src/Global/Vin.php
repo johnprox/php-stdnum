@@ -106,19 +106,19 @@ final readonly class Vin implements SemanticExtractor, Detectable, SensitiveIden
     }
 
     /** World manufacturer identifier section. */
-    public function getWmi(): string
+    public function wmi(): string
     {
         return substr($this->value(), 0, 3);
     }
 
     /** Vehicle descriptor section. */
-    public function getVds(): string
+    public function vds(): string
     {
         return substr($this->value(), 3, 6);
     }
 
     /** Vehicle indicator section. */
-    public function getVis(): string
+    public function vis(): string
     {
         return substr($this->value(), 9, 8);
     }

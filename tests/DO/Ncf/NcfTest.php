@@ -46,12 +46,12 @@ it('preserves NCF explicitly and protects its implicit disclosure', function ():
 it('reads the DGII receipt series, type and sequence after fiscal-printer normalization', function (string $input, string $series, string $type, string $sequence): void {
     // Guía 5 (B, E) and DGII invoice format for fiscal devices. Synthetic sequences.
     $receipt = Ncf::parse($input);
-    expect($receipt->getSeriesCode())->toBe($series)
-        ->and($receipt->getReceiptTypeCode())->toBe($type)
-        ->and($receipt->getSequenceNumber())->toBe($sequence)
-        ->and($receipt->getDivisionCode())->toBeNull()
-        ->and($receipt->getIssuePointCode())->toBeNull()
-        ->and($receipt->getPrintAreaCode())->toBeNull()
+    expect($receipt->seriesCode())->toBe($series)
+        ->and($receipt->receiptTypeCode())->toBe($type)
+        ->and($receipt->sequenceNumber())->toBe($sequence)
+        ->and($receipt->divisionCode())->toBeNull()
+        ->and($receipt->issuePointCode())->toBeNull()
+        ->and($receipt->printAreaCode())->toBeNull()
         ->and($receipt->compact())->toBe($series.$type.$sequence);
 })->with([
     ['b1200000015', 'B', '12', '00000015'],
@@ -63,17 +63,17 @@ it('reads the DGII receipt series, type and sequence after fiscal-printer normal
 it('uses all nineteen NCF positions even on historical B and E series', function (string $series): void {
     // DGII Cuaderno Práctico, March 2013, p. 6. Distinct 1/2/3/3/2/8 fields.
     $receipt = Ncf::parse($series.'070230451400001234');
-    expect($receipt->getSeriesCode())->toBe($series)
-        ->and($receipt->getDivisionCode())->toBe('07')
-        ->and($receipt->getIssuePointCode())->toBe('023')
-        ->and($receipt->getPrintAreaCode())->toBe('045')
-        ->and($receipt->getReceiptTypeCode())->toBe('14')
-        ->and($receipt->getSequenceNumber())->toBe('00001234');
+    expect($receipt->seriesCode())->toBe($series)
+        ->and($receipt->divisionCode())->toBe('07')
+        ->and($receipt->issuePointCode())->toBe('023')
+        ->and($receipt->printAreaCode())->toBe('045')
+        ->and($receipt->receiptTypeCode())->toBe('14')
+        ->and($receipt->sequenceNumber())->toBe('00001234');
 })->with(['A', 'B', 'E', 'P', 'U']);
 
 it('preserves the DGII B01 generator and rejects an unsupported E42 receipt', function (): void {
     $receipt = Ncf::fake(seed: 42);
-    expect($receipt->getSeriesCode())->toBe('B')
-        ->and($receipt->getReceiptTypeCode())->toBe('01')
+    expect($receipt->seriesCode())->toBe('B')
+        ->and($receipt->receiptTypeCode())->toBe('01')
         ->and(Ncf::check('E420000000001'))->toBe(GenericInvalidReason::InvalidComponent);
 });

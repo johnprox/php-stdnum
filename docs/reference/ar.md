@@ -255,7 +255,7 @@ regulatory PDF, customer data or external implementation is bundled.
 
 `ar.cuit` · `Stdnum\AR\Cuit`
 
-**Encoded fields.** `getTypeCode(): string`, `getIdentificationComponent(): string` and `getCheckDigit(): string` return the two, eight and one digit fields in the [Argentine CUIT description, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/tin_argentina.pdf). The middle field can represent a document number or a tax-authority assignment. Keep it as digits. These methods neither establish a DNI or holder class nor validate the verifier. In particular, the prefix cannot establish sex or gender.
+**Encoded fields.** `typeCode(): string`, `identificationComponent(): string` and `checkDigit(): string` return the two, eight and one digit fields in the [Argentine CUIT description, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/tin_argentina.pdf). The middle field can represent a document number or a tax-authority assignment. Keep it as digits. These methods neither establish a DNI or holder class nor validate the verifier. In particular, the prefix cannot establish sex or gender.
 
 Eleven decimal digits, compact or exact 2-8-1 presentation.
 
@@ -291,7 +291,7 @@ Argentine legal-person CUIT with prefix 30, eight entity positions and an opaque
 
 `ar.dni` · `Stdnum\AR\Dni`
 
-**Encoded fields.** `getRegistrationPrefix(): ?string` returns the supplied `F` or `M` in the historical matrícula spelling, or `null` when absent. [RENAPER Annex I, field 10](https://www.electoral.gob.ar/nuevo_legislacion/pdf/Disp%201255-2023.pdf) describes the prefix for “matrículas menores a 10.000.000”. `getRegistrationDigits(): string` returns the digits without punctuation, preserving zeros. The same digits can occur with either prefix. Keep the full identifier and do not infer a missing prefix or the holder’s sex.
+**Encoded fields.** `registrationPrefix(): ?string` returns the supplied `F` or `M` in the historical matrícula spelling, or `null` when absent. [RENAPER Annex I, field 10](https://www.electoral.gob.ar/nuevo_legislacion/pdf/Disp%201255-2023.pdf) describes the prefix for “matrículas menores a 10.000.000”. `registrationDigits(): string` returns the digits without punctuation, preserving zeros. The same digits can occur with either prefix. Keep the full identifier and do not infer a missing prefix or the holder’s sex.
 
 One to eight registration digits with optional historical F or M below ten million and optional thousands points.
 

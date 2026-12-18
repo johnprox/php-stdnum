@@ -102,12 +102,12 @@ final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('%08d', $rng->nextInt(0, 99_999_999)));
     }
 
-    public function getBaseNumber(): string
+    public function baseNumber(): string
     {
         return substr($this->value(), 0, 8);
     }
 
-    public function getUnitReference(): ?string
+    public function unitReference(): ?string
     {
         $value = $this->value();
 

@@ -109,18 +109,18 @@ final readonly class Isrc implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
-    public function getPrefixCode(): string
+    public function prefixCode(): string
     {
         return substr($this->value(), 0, 5);
     }
 
     /** Two-digit assignment year, independent of recording date. */
-    public function getReferenceYearCode(): string
+    public function referenceYearCode(): string
     {
         return substr($this->value(), 5, 2);
     }
 
-    public function getDesignationCode(): string
+    public function designationCode(): string
     {
         return substr($this->value(), 7, 5);
     }

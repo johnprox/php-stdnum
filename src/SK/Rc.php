@@ -201,12 +201,12 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
         return RcFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
-    public function getBirthDate(): DateTimeImmutable
+    public function encodedBirthDate(): DateTimeImmutable
     {
         return CzechoslovakBirthNumber::birthDate($this->value, (int) substr($this->value, 2, 2) % 50);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return $this->value[2] >= '5' ? EncodedSex::Female : EncodedSex::Male;
     }

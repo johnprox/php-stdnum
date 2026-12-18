@@ -63,8 +63,8 @@ it('protects both company and natural-person entrepreneur IČOs', function (): v
 it('preserves both parts of the Slovak unit layout without recovering original width', function (string $input, ?string $unit): void {
     // Finance Ministry form MF/015696/2016-721 p. 20 and Financial Administration 2/PO/2026/IM p. 1.
     $number = Ico::parse($input);
-    expect($number->getBaseNumber())->toBe('00000123')
-        ->and($number->getUnitReference())->toBe($unit)
+    expect($number->baseNumber())->toBe('00000123')
+        ->and($number->unitReference())->toBe($unit)
         ->and($number->compact())->toBe('00000123'.$unit)
         ->and($number->__serialize())->toBe(['value' => '00000123'.$unit]);
 })->with([
@@ -76,6 +76,6 @@ it('preserves both parts of the Slovak unit layout without recovering original w
 ]);
 
 it('keeps eight-digit Slovak IČO generation distinct from a twelve-digit unit reference', function (): void {
-    expect(Ico::fake(seed: 42)->getUnitReference())->toBeNull()
+    expect(Ico::fake(seed: 42)->unitReference())->toBeNull()
         ->and(Ico::check('00000123041'))->toBe(GenericInvalidReason::InvalidLength);
 });

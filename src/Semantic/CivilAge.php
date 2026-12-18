@@ -10,14 +10,13 @@ namespace Stdnum\Semantic;
 
 use DateTimeImmutable;
 use Stdnum\Contract\EncodesBirthDate;
-use Stdnum\RO\Cnp\Cnp;
 
 final class CivilAge
 {
     /** Completed years on the reference's local day. A 29 February birthday passes on 1 March in common years. */
-    public static function years(#[\SensitiveParameter] EncodesBirthDate|Cnp $identifier, DateTimeImmutable $at): ?int
+    public static function years(#[\SensitiveParameter] EncodesBirthDate $identifier, DateTimeImmutable $at): ?int
     {
-        return self::fromDate(self::birthDate($identifier), $at);
+        return self::fromDate($identifier->encodedBirthDate(), $at);
     }
 
     /** @internal Reuse an already decoded complete date when comparing several requirements. */
@@ -33,11 +32,5 @@ final class CivilAge
         }
 
         return $years < 0 ? null : $years;
-    }
-
-    /** @internal CNP's compatibility getter also returns inferred dates. */
-    public static function birthDate(#[\SensitiveParameter] EncodesBirthDate|Cnp $identifier): ?DateTimeImmutable
-    {
-        return $identifier instanceof Cnp && $identifier->centuryIsInferred ? null : $identifier->getBirthDate();
     }
 }

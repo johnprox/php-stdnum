@@ -97,17 +97,17 @@ final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, Se
         return new static(sprintf('30%08d%d', $rng->nextInt(0, 99_999_999), $rng->nextInt(0, 9)));
     }
 
-    public function getTypeCode(): string
+    public function typeCode(): string
     {
         return substr($this->value(), 0, 2);
     }
 
-    public function getIdentificationComponent(): string
+    public function identificationComponent(): string
     {
         return substr($this->value(), 2, 8);
     }
 
-    public function getCheckDigit(): string
+    public function checkDigit(): string
     {
         return $this->value()[10];
     }

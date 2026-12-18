@@ -125,32 +125,32 @@ final readonly class Upn implements SemanticExtractor, Detectable, Fakeable, Sen
     }
 
     /** Temporary UPNs have a letter in the last serial position. */
-    public function isTemporary(): bool
+    public function usesTemporarySeries(): bool
     {
         return ! ctype_digit($this->value()[12]);
     }
 
-    public function getControlLetter(): string
+    public function controlLetter(): string
     {
         return $this->value()[0];
     }
 
-    public function getLocalAuthorityCode(): string
+    public function localAuthorityCode(): string
     {
         return substr($this->value(), 1, 3);
     }
 
-    public function getEstablishmentNumber(): string
+    public function establishmentNumber(): string
     {
         return substr($this->value(), 4, 4);
     }
 
-    public function getAllocationYearDigits(): string
+    public function allocationYearDigits(): string
     {
         return substr($this->value(), 8, 2);
     }
 
-    public function getSerialNumber(): string
+    public function serialNumber(): string
     {
         return substr($this->value(), 10, 3);
     }

@@ -116,12 +116,12 @@ final readonly class Ifsc implements SemanticExtractor, Detectable, Fakeable, Fo
         return $this->value;
     }
 
-    public function getBankCode(): string
+    public function bankCode(): string
     {
         return substr($this->value(), 0, 4);
     }
 
-    public function getBranchCode(): string
+    public function branchCode(): string
     {
         return substr($this->value(), 5, 6);
     }

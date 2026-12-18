@@ -97,7 +97,7 @@ final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, Sen
         return new static(sprintf('2%09d', $rng->nextInt(0, 999_999_999)));
     }
 
-    public function getHolderTypeCode(): string
+    public function holderTypeCode(): string
     {
         return $this->value()[0];
     }

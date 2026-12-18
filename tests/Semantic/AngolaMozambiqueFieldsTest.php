@@ -21,12 +21,12 @@ it('separates the Angolan BI version from its preceding alphanumeric pair', func
         ['11111111111A09', '111111111', 'A0', '9'],
     ] as [$text, $sequence, $version, $check]) {
         $number = AngolanBi::parse($text);
-        expect($number->getSequenceNumber())->toBe($sequence)
-            ->and($number->getVersionCode())->toBe($version)
-            ->and($number->getCheckDigit())->toBe($check);
+        expect($number->sequenceNumber())->toBe($sequence)
+            ->and($number->versionCode())->toBe($version)
+            ->and($number->checkDigit())->toBe($check);
     }
     expect(AngolanBi::check('000000123zz024'))->toBe(GenericInvalidReason::InvalidFormat)
-        ->and(AngolanBi::fake(seed: 42)->getVersionCode())->toMatch('/^[0-9]{2}$/D');
+        ->and(AngolanBi::fake(seed: 42)->versionCode())->toMatch('/^[0-9]{2}$/D');
 });
 
 it('reads modern Mozambican BI codes without imposing an assignment table', function (): void {
@@ -37,14 +37,14 @@ it('reads modern Mozambican BI codes without imposing an assignment table', func
         ['790400000007Z', '79', '04', '00000007', 'Z'],
     ] as [$text, $province, $district, $sequence, $control]) {
         $number = MozambicanBi::parse($text);
-        expect($number->hasModernLayout())->toBeTrue()
-            ->and($number->getBirthProvinceCode())->toBe($province)
-            ->and($number->getBirthDistrictCode())->toBe($district)
-            ->and($number->getSequenceNumber())->toBe($sequence)
-            ->and($number->getControlCharacter())->toBe($control);
+        expect($number->usesModernLayout())->toBeTrue()
+            ->and($number->birthProvinceCode())->toBe($province)
+            ->and($number->birthDistrictCode())->toBe($district)
+            ->and($number->sequenceNumber())->toBe($sequence)
+            ->and($number->controlCharacter())->toBe($control);
     }
     expect(MozambicanBi::check('110100000078a'))->toBe(GenericInvalidReason::InvalidFormat)
-        ->and(MozambicanBi::fake(seed: 42)->getBirthDistrictCode())->toBe('01');
+        ->and(MozambicanBi::fake(seed: 42)->birthDistrictCode())->toBe('01');
 });
 
 it('leaves both historical Mozambican BI layouts uninterpreted after restoration', function (): void {
@@ -52,11 +52,11 @@ it('leaves both historical Mozambican BI layouts uninterpreted after restoration
     foreach (['1101000', '110100000A'] as $text) {
         $number = unserialize(serialize(MozambicanBi::parse($text)));
         expect($number->compact())->toBe($text)
-            ->and($number->hasModernLayout())->toBeFalse()
-            ->and($number->getBirthProvinceCode())->toBeNull()
-            ->and($number->getBirthDistrictCode())->toBeNull()
-            ->and($number->getSequenceNumber())->toBeNull()
-            ->and($number->getControlCharacter())->toBeNull();
+            ->and($number->usesModernLayout())->toBeFalse()
+            ->and($number->birthProvinceCode())->toBeNull()
+            ->and($number->birthDistrictCode())->toBeNull()
+            ->and($number->sequenceNumber())->toBeNull()
+            ->and($number->controlCharacter())->toBeNull();
     }
 });
 
@@ -69,12 +69,12 @@ it('separates Mozambican tax components independently of the printed three-digit
         ['900000009', '9', '0000000', '9'],
     ] as [$text, $code, $sequence, $check]) {
         $number = Nuit::parse($text);
-        expect($number->getEntityTypeCode())->toBe($code)
-            ->and($number->getSequenceNumber())->toBe($sequence)
-            ->and($number->getCheckDigit())->toBe($check);
+        expect($number->entityTypeCode())->toBe($code)
+            ->and($number->sequenceNumber())->toBe($sequence)
+            ->and($number->checkDigit())->toBe($check);
     }
     expect(Nuit::check('4 0000001 3'))->toBe(GenericInvalidReason::InvalidFormat)
-        ->and(Nuit::fake(seed: 42)->getEntityTypeCode())->toBe('4');
+        ->and(Nuit::fake(seed: 42)->entityTypeCode())->toBe('4');
 });
 
 it('keeps Angolan and Mozambican fields opt-in on restored values', function (): void {
@@ -82,7 +82,7 @@ it('keeps Angolan and Mozambican fields opt-in on restored values', function ():
         $number = $class::fake(seed: 42);
         $copy = unserialize(serialize($number));
         expect($copy)->toBeInstanceOf(SemanticExtractor::class)
-            ->and($copy->getSequenceNumber())->toBe($number->getSequenceNumber())
+            ->and($copy->sequenceNumber())->toBe($number->sequenceNumber())
             ->and($copy->__debugInfo())->toBe([])
             ->and(json_encode($copy))->toBe('"'.$number->compact().'"');
     }

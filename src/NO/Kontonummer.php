@@ -70,7 +70,7 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         return substr($value, 4, 2) !== '00';
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): int
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): int
     {
         return (11 - Weighted::sum($body.'0', self::WEIGHTS) % 11) % 11;
     }
@@ -125,12 +125,12 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         $prefix = sprintf('1234%02d', $rng->nextInt(1, 89));
         $individual = $rng->nextInt(0, 9_999);
         $body = $prefix.sprintf('%04d', $individual);
-        $control = self::checkDigit($body);
+        $control = self::computeCheckDigit($body);
         if ($control === 10) {
             // The final body digit has weight two. One step within 0..9 makes the control representable.
             $individual += $individual % 10 === 9 ? -1 : 1;
             $body = $prefix.sprintf('%04d', $individual);
-            $control = self::checkDigit($body);
+            $control = self::computeCheckDigit($body);
         }
 
         return new static($body.$control);
@@ -146,20 +146,20 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         return $value;
     }
 
-    public function getBankRegisterNumber(): string
+    public function bankRegisterNumber(): string
     {
         return substr($this->value(), 0, 4);
     }
 
-    public function getAccountSeries(): string
+    public function accountSeries(): string
     {
         return substr($this->value(), 4, 2);
     }
 
     /** Series reservation in the published BBAN layout. */
-    public function getSeriesType(): AccountSeries
+    public function seriesType(): AccountSeries
     {
-        $series = $this->getAccountSeries();
+        $series = $this->accountSeries();
 
         return match (true) {
             $series === '00' => AccountSeries::Settlement,
@@ -168,13 +168,13 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         };
     }
 
-    public function getIndividualNumber(): string
+    public function individualNumber(): string
     {
         return substr($this->value(), 6, 4);
     }
 
     /** The ordinary check is inapplicable to the settlement series. */
-    public function getCheckDigit(): ?string
+    public function checkDigit(): ?string
     {
         $value = $this->value();
 

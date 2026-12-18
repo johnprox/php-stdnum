@@ -13,7 +13,7 @@
 
 `co.nuip` · `Stdnum\CO\Nuip`
 
-**Encoded fields.** `getRegistrationOfficeCode(): ?string` and `getSequenceNumber(): ?string` return the three office characters and seven sequence digits in the historical registration layout. [RNEC Circular Única v9, §2.2.2][source-2] identifies the first three as the code for the “oficina de inscripción del nacimiento”. Letters normalize to uppercase. A ten-digit value starting with zero can also fit only the historical grammar, although an actual office assignment remains unverified.
+**Encoded fields.** `registrationOfficeCode(): ?string` and `sequenceNumber(): ?string` return the three office characters and seven sequence digits in the historical registration layout. [RNEC Circular Única v9, §2.2.2][source-2] identifies the first three as the code for the “oficina de inscripción del nacimiento”. Letters normalize to uppercase. A ten-digit value starting with zero can also fit only the historical grammar, although an actual office assignment remains unverified.
 
 Both methods return `null` for a short cédula or a ten-digit value from one billion upward. A modern numeric NUIP can resemble the old layout, and canonicalization discards thousands separators. These readings cannot establish a numeric equivalent or the place of birth.
 

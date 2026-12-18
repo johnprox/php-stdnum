@@ -273,26 +273,26 @@ final readonly class Rrn implements EncodesBirthDate, EncodesSex, BranchCorrobor
         return RrnFaker::build($birthDate, $sex, $seed, $now, $minAge, $maxAge);
     }
 
-    public function getSex(): EncodedSex
+    public function encodedSex(): EncodedSex
     {
         return (int) $this->value[8] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     /** YY, withheld when a zero year and month could denote an unknown year. */
-    public function getBirthYearSuffix(): ?string
+    public function birthYearSuffix(): ?string
     {
         return str_starts_with($this->value, '0000') ? null : substr($this->value, 0, 2);
     }
 
-    public function getBirthDate(): ?DateTimeImmutable
+    public function encodedBirthDate(): ?DateTimeImmutable
     {
-        $dates = $this->getBirthDateCandidates();
+        $dates = $this->birthDateCandidates();
 
         return count($dates) === 1 ? $dates[0] : null;
     }
 
     /** @return list<DateTimeImmutable> Complete readings, newest first. */
-    public function getBirthDateCandidates(): array
+    public function birthDateCandidates(): array
     {
         if (substr($this->value, 2, 2) === '00' || substr($this->value, 4, 2) === '00') {
             return [];
