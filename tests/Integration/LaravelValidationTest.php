@@ -504,11 +504,13 @@ it('translates personal requirements through the Laravel catalogue', function (s
     $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
     $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
     $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    $rtl = in_array($locale, ['ar', 'dv', 'fa', 'he', 'ps', 'ur'], true);
+    $format = static fn (string $field, string $text): string => $rtl ? "$text ($field)" : "$field — $text";
     foreach ([[$rule, '00222901536', 'plain_requirement_mismatch'], [$optional, '131052-900W', 'plain_requirement_unavailable']] as [$check, $value, $key]) {
         $data = ['rows' => [':input' => $value]];
         $rules = ['rows.*' => [$check]];
-        expect($factory->make($data, $rules)->errors()->first('rows.:input'))->toBe($catalogue['resource_label'].' — '.$catalogue[$key])
-            ->and($factory->make($data, $rules, [], ['rows.*' => 'Field A'])->errors()->first('rows.:input'))->toBe('Field A — '.$catalogue[$key]);
+        expect($factory->make($data, $rules)->errors()->first('rows.:input'))->toBe($format($catalogue['resource_label'], $catalogue[$key]))
+            ->and($factory->make($data, $rules, [], ['rows.*' => 'Field A'])->errors()->first('rows.:input'))->toBe($format('Field A', $catalogue[$key]));
     }
 })->with(fn (): array => array_keys(BundledLocales::FILES));
 
@@ -516,7 +518,8 @@ it('separates Laravel field labels from the plain contextual messages', function
     foreach (BundledLocales::FILES as $locale => $file) {
         $messages = require $file;
         foreach (['requirement_mismatch', 'requirement_unavailable'] as $key) {
-            expect($messages[$key])->toBe(':attribute — '.$messages['plain_'.$key], $locale);
+            expect(substr_count($messages[$key], ':attribute'))->toBe(1, $locale)
+                ->and($messages[$key])->toContain($messages['plain_'.$key]);
         }
     }
 });

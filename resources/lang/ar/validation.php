@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'يجب ألّا يزيد العمر المحسوب من رمز CNP (بالسنوات) على {{ max_age }}.',
     'plain_requirement_mismatch' => 'لا يستوفي المعرّف الشرط المطلوب.',
     'plain_requirement_unavailable' => 'لا يتضمن المعرّف معلومات كافية للتحقق من استيفاء الشرط المطلوب.',
-    'requirement_mismatch' => ':attribute — لا يستوفي المعرّف الشرط المطلوب.',
-    'requirement_unavailable' => ':attribute — لا يتضمن المعرّف معلومات كافية للتحقق من استيفاء الشرط المطلوب.',
+    'requirement_mismatch' => 'لا يستوفي المعرّف الشرط المطلوب. (:attribute)',
+    'requirement_unavailable' => 'لا يتضمن المعرّف معلومات كافية للتحقق من استيفاء الشرط المطلوب. (:attribute)',
 ];

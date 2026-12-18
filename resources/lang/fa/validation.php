@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'سن محاسبه‌شده بر اساس کد CNP باید حداکثر {{ max_age }} سال باشد.',
     'plain_requirement_mismatch' => 'شناسه شرط تعیین‌شده را برآورده نمی‌کند.',
     'plain_requirement_unavailable' => 'شناسه اطلاعات کافی برای بررسی اینکه آیا شرط تعیین‌شده برآورده شده است یا نه، ندارد.',
-    'requirement_mismatch' => ':attribute — شناسه شرط تعیین‌شده را برآورده نمی‌کند.',
-    'requirement_unavailable' => ':attribute — شناسه اطلاعات کافی برای بررسی اینکه آیا شرط تعیین‌شده برآورده شده است یا نه، ندارد.',
+    'requirement_mismatch' => 'شناسه شرط تعیین‌شده را برآورده نمی‌کند. (:attribute)',
+    'requirement_unavailable' => 'شناسه اطلاعات کافی برای بررسی اینکه آیا شرط تعیین‌شده برآورده شده است یا نه، ندارد. (:attribute)',
 ];

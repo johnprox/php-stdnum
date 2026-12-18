@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'הגיל המחושב לפי קוד ה־CNP חייב להיות {{ max_age }} לכל היותר.',
     'plain_requirement_mismatch' => 'המזהה אינו עומד בדרישה.',
     'plain_requirement_unavailable' => 'המזהה אינו מכיל מספיק מידע כדי לבדוק אם הדרישה מתקיימת.',
-    'requirement_mismatch' => ':attribute — המזהה אינו עומד בדרישה.',
-    'requirement_unavailable' => ':attribute — המזהה אינו מכיל מספיק מידע כדי לבדוק אם הדרישה מתקיימת.',
+    'requirement_mismatch' => 'המזהה אינו עומד בדרישה. (:attribute)',
+    'requirement_unavailable' => 'המזהה אינו מכיל מספיק מידע כדי לבדוק אם הדרישה מתקיימת. (:attribute)',
 ];

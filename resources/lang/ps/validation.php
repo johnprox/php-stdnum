@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'د CNP له مخې محاسبه شوی عمر (په کلونو کې) باید تر {{ max_age }} زیات نه وي.',
     'plain_requirement_mismatch' => 'پېژندکوډ ټاکلی شرط پوره نه کوي.',
     'plain_requirement_unavailable' => 'په پېژندکوډ کې دومره معلومات نشته چې وکتل شي ټاکلی شرط پوره شوی که نه.',
-    'requirement_mismatch' => ':attribute — پېژندکوډ ټاکلی شرط پوره نه کوي.',
-    'requirement_unavailable' => ':attribute — په پېژندکوډ کې دومره معلومات نشته چې وکتل شي ټاکلی شرط پوره شوی که نه.',
+    'requirement_mismatch' => 'پېژندکوډ ټاکلی شرط پوره نه کوي. (:attribute)',
+    'requirement_unavailable' => 'په پېژندکوډ کې دومره معلومات نشته چې وکتل شي ټاکلی شرط پوره شوی که نه. (:attribute)',
 ];

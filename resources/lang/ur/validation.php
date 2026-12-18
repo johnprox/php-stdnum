@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP سے نکالی گئی عمر زیادہ سے زیادہ {{ max_age }} سال ہونی چاہیے۔',
     'plain_requirement_mismatch' => 'شناختی کوڈ مطلوبہ شرط پوری نہیں کرتا۔',
     'plain_requirement_unavailable' => 'شناختی کوڈ میں اتنی معلومات نہیں ہیں کہ یہ جانچا جا سکے کہ مطلوبہ شرط پوری ہوتی ہے یا نہیں۔',
-    'requirement_mismatch' => ':attribute — شناختی کوڈ مطلوبہ شرط پوری نہیں کرتا۔',
-    'requirement_unavailable' => ':attribute — شناختی کوڈ میں اتنی معلومات نہیں ہیں کہ یہ جانچا جا سکے کہ مطلوبہ شرط پوری ہوتی ہے یا نہیں۔',
+    'requirement_mismatch' => 'شناختی کوڈ مطلوبہ شرط پوری نہیں کرتا۔ (:attribute)',
+    'requirement_unavailable' => 'شناختی کوڈ میں اتنی معلومات نہیں ہیں کہ یہ جانچا جا سکے کہ مطلوبہ شرط پوری ہوتی ہے یا نہیں۔ (:attribute)',
 ];
