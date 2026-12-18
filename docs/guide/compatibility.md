@@ -1,7 +1,7 @@
 # Installation and compatibility
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.3.0"
+composer require "php-stdnum/php-stdnum:^0.4.0"
 ```
 
 ## Core requirements
@@ -14,9 +14,18 @@ composer require "php-stdnum/php-stdnum:^0.3.0"
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## Upgrading from v0.3.0
+
+Composer keeps `^0.3` below 0.4.0. Use the command above to change the constraint, check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated application lock file. For a rollback, restore the previous manifest and lock together.
+
+- **Existing calls.** Selectors, native validation reasons and canonical representations stay the same. The new [component methods](../reference/api.md#discover-encoded-components) are opt-in. Preserve existing positional or named calls to `fake()`. The [new generator options](generation.md#dates-and-type-specific-options) are trailing and optional. A fixed seed also needs the same options and reference day to reproduce a date-dependent fixture.
+- **Personal requirements.** Configure [comparisons](../reference/api.md#comparing-personal-fields) separately from parsing. Decide how to handle insufficient evidence, such as a date with no definitive century. Both a mismatch and an unavailable reading fail a requested framework check. Review [message overrides](localization.md#display-a-contextual-comparison) for the two new outcomes.
+- **Stored values.** Canonical text, JSON and database columns carry no extra fields. Check custom serializers that enumerate methods and keep expected personal details out of diagnostics. Native PHP restoration revalidates the object. An older [CURP](../reference/mx.md#mx-curp-provenance) from an implicit detection scan can retain the original scan day. A fresh implicit scan supplies no bound for date extraction.
+- **Symfony deployments.** On upgrade and rollback, [isolate or rebuild validator metadata](../integrations/symfony.md#cached-constraints) with the destination release. Include shared pools and compiled mappings. Restart workers and check a known policy failure before serving traffic. Stale metadata can silently skip a newly configured requirement.
+
 ## Upgrading validation messages from v0.2.1
 
-Composer keeps `^0.2` below 0.3.0. Run the install command above to change the constraint and update the package. Check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated lock file in your application.
+Composer keeps `^0.2` below 0.3.0. To move specifically to v0.3.x, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. For a direct upgrade to v0.4.0, also follow the steps above.
 
 Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
 

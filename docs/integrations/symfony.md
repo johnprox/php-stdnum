@@ -9,7 +9,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.3.0" symfony/validator
+composer require "php-stdnum/php-stdnum:^0.4.0" symfony/validator
 ```
 
 ```php
@@ -295,6 +295,8 @@ Treat validator metadata as sensitive. It can include an expected birth date, se
 On Symfony 6.4 and 7.4, **any compiled `Identifier`** from this version can call `__wakeup()` on rollback. The previous version lacks that method, even for constraints without personal requirements. Ordinary PHP serialization is different. A serialized policy carries an option marker that the older validator rejects. A plain constraint can still load.
 
 A cache hit can also bypass a new requirement silently. If the cached mapping predates the policy, Symfony can reuse the plain constraint without loading the new mapping. This can happen even between deployments using the same library version. The option marker cannot protect a policy absent from the cached metadata.
+
+The same stale mapping can hide changes to built-in Symfony constraints. Running `cache:warmup` alone does not refresh existing metadata. A shared system pool outside the kernel cache directory can survive `cache:clear`. Use a separate namespace for each release, or drain workers and clear the affected pool before rebuilding it. For the standard validator pool, run `php bin/console cache:pool:clear cache.validator` in the destination environment. Check the configured pool name and backend for custom setups. During a rolling deployment, keep old workers from repopulating a pool used by new ones.
 
 A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
 
