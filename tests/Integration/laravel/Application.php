@@ -32,7 +32,7 @@ final class IdentifierFixtureRequest extends FormRequest
     }
 }
 
-function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null): Application
+function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative', string $presence = 'required', bool $optOut = false, bool $manual = false, ?array $providers = null, ?string $languageRoot = null): Application
 {
     Facade::clearResolvedInstances();
     \Illuminate\Foundation\Bootstrap\RegisterProviders::flushState();
@@ -51,6 +51,9 @@ function identifierTestApp(string $type = 'ro.cnp', string $mode = 'declarative'
             return ['valid' => true];
         });
     })->withMiddleware()->withExceptions()->create();
+    if ($languageRoot !== null) {
+        $app->useLangPath($base.'/'.$languageRoot);
+    }
     symlink(getenv('STDNUM_APP_VENDOR') ?: __DIR__.'/vendor', $base.'/vendor');
     $app->instance('identifier.fixture.type', $type);
     $app->instance('identifier.fixture.mode', $mode);

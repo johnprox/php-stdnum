@@ -51,8 +51,8 @@ def graphs():
     def add(name, kind, php, *arguments):
         rows.append({'name': name, 'kind': kind, 'php': php, 'arguments': list(arguments)})
 
-    for major, version, runtimes in [('12', '12.75.0', ['8.3', '8.4', '8.5']),
-                                     ('13', '13.45.0', ['8.3', '8.4', '8.5'])]:
+    for major, version, runtimes in [('12', '12.77.0', ['8.3', '8.4', '8.5']),
+                                     ('13', '13.46.0', ['8.3', '8.4', '8.5'])]:
         for php in runtimes:
             add(f'laravel{major}-php{php}-current', 'laravel', php,
                 '--framework='+major, '--framework-version='+version)

@@ -4,6 +4,25 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+Display validation failures in the reader’s language in plain PHP, Laravel or Symfony. To upgrade from v0.2.1, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. Composer keeps `^0.2` below 0.3.0. Review custom messages and text snapshots. Continue to use typed reasons and violation codes for application logic.
+
+### Added
+
+- Present typed validation failures in plain PHP with the optional, immutable [ValidationMessages API](https://github.com/php-stdnum/php-stdnum/blob/v0.3.0/docs/guide/localization.md). Supply partial overrides or your own locales without adding runtime dependencies.
+- Use 76 bundled locales across 73 primary language codes, including all 24 official EU languages, in plain PHP, Laravel and Symfony. Dedicated Romanian CNP integrations can load translations independently. The 74 additional translations were AI-drafted and independently AI-reviewed. Fluent human review remains outstanding, and [corrections are welcome](https://github.com/php-stdnum/php-stdnum/blob/v0.3.0/docs/development/translations.md#review-and-corrections).
+
+### Changed
+
+- English CNP messages now describe required sex and calculated age. Laravel localizes `:requirement` even in custom messages. `CnpServiceProvider::MESSAGE` keeps its original value while the provider uses a private default marker. Direct `CnpRule::failureMessage()` calls retain legacy English except for size refusals.
+- Symfony's bundled CNP messages in the `validators` domain omit `{{ reason }}` and `{{ expected_gender }}` from display. Both parameters remain available to application translations. Set the same domain on standalone Validator builders. Without a usable catalogue the injected validator falls back to legacy English and Serializer reads the generated English XLIFF. [Upgrade notes and fallback behavior](https://github.com/php-stdnum/php-stdnum/blob/v0.3.0/docs/guide/compatibility.md#upgrading-validation-messages-from-v021)
+
+### Fixed
+
+- Clarify validation refusals, Resource input errors and Romanian checksum wording. Applications can continue to override the original Symfony phrases. Without a catalogue, literal Form and CNP paths retain the original English text.
+- Laravel validation defaults now use a neutral field label when framework interpolation could expose submitted data. Keep Laravel patched and review custom messages and application logging.
+
 ## [0.2.1] - 2026-12-08
 
 ### Fixed
@@ -48,7 +67,8 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...main
+[0.3.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/php-stdnum/php-stdnum/releases/tag/v0.1.0

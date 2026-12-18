@@ -9,7 +9,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional.
 
 ```sh
-composer require php-stdnum/php-stdnum symfony/validator
+composer require "php-stdnum/php-stdnum:^0.3.0" symfony/validator
 ```
 
 ```php
@@ -192,6 +192,55 @@ Only exact registered classes use this scalar representation. Other objects proc
 
 ## Messages and privacy
 
-The English and Romanian catalogues use the `validators` domain. Application overrides are checked first for a type and reason such as `stdnum.types.ro.cnp.invalid_checksum`, then `stdnum.invalid_checksum`, then `stdnum.invalid_identifier`. In standalone Validator, injecting a translator into `IdentifierValidator` through the constraint-validator factory enables type-specific overrides. A builder translator alone translates the provided English aliases.
+### Translation discovery and application overrides
 
-Violation codes preserve native reasons, including `input_too_large` and `unsupported_identifier_class`. The generic constraint reports `invalid_type` for an unsupported PHP type and `wrong_identifier_type` for a different registered object. The dedicated `CnpConstraint` accepts strings and skips null and the empty string. Other PHP types receive `invalid_type` and a message that names the expected string type. The dedicated constraint supplies `{{ reason }}` to its `message` property on parse failure, `{{ expected_gender }}` to `genderMessage` on a gender mismatch, and `{{ min_age }}` or `{{ max_age }}` to the corresponding age message. Both constraints set their violations’ invalid value to null. Their message parameters omit submitted identifiers. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors.
+With Symfony Translation installed and enabled, FrameworkBundle discovers [76 bundled catalogues](../development/translations.md#bundled-locales) under `src/Symfony/translations`. Use the `validators` domain. Configure the application's locale and translator fallbacks in Symfony. Host locale parents and fallbacks apply to each key. The [standalone PHP resolver](../guide/localization.md#locale-lookup-order) plays no part here.
+
+Register `Stdnum\Symfony\StdnumBundle` as [shown above](#bundle-registration) for generic integration. For dedicated CNP validation alone, register `Stdnum\RO\Cnp\Symfony\StdnumRoCnpBundle::class => ['all' => true]` instead. With both bundles, the generic bundle owns discovery. With only the dedicated bundle, it points its own conventional `kernel.bundles_metadata` path at `src/Symfony` when FrameworkBundle supplies matching metadata. This preserves its position in native discovery order. Later bundles, configured translation paths and the application translation directory retain their native precedence. Future conventional resource directories under that shared path can also be discovered for the dedicated bundle. Neither bundle forces Translation on.
+
+Use `translations/validators.ro.yaml` to override entries in a Romanian application. The two keys below address different validation paths.
+
+```yaml
+stdnum.types.ro.cnp.invalid_checksum: 'Verificați cifra de control.'
+'The value is not a valid CNP: {{ reason }}.': 'Verificați CNP-ul.'
+```
+
+- **Generic validator with an injected translator.** For package defaults, try `stdnum.types.ro.cnp.invalid_checksum`, `stdnum.invalid_checksum`, then `stdnum.invalid_identifier`. The resolved text is used once. If lookup fails, the validator uses its legacy English message. A custom constraint `message` uses Symfony's own translation path.
+- **Builder only.** A translator on the Validator builder translates the original English phrase keys, such as `The identifier has an invalid checksum.`. For named type-specific lookups, inject the translator into `IdentifierValidator` through the constraint-validator factory.
+- **Form.** The default transformation failure uses `The value is not a valid identifier.` as a key. The bundled translation expresses a neutral refusal. Supply `invalid_message` and `invalid_message_parameters` for application text.
+- **Serializer.** The normalizer uses the named key order above, omitting the type key if the type is unknown. Without a translator or matching entry it reads the generated English XLIFF directly.
+- **Dedicated CNP.** The four existing English constraint messages remain literal keys. Match punctuation and placeholders exactly. Without a usable catalogue the legacy Form, builder and CNP paths can show English, including an invalidity statement or an interpolated reason even when inspection was refused.
+
+### Standalone Validator with Translation
+
+Install compatible `symfony/translation` and `symfony/config` components for XLIFF loading alongside Validator. From the project root, after loading Composer's autoloader, register the package file first, then any application resources for the same locale and domain. Set the builder's domain to `validators` so the dedicated CNP messages use it too.
+
+```php
+use Stdnum\RO\Cnp\Symfony\CnpConstraint;
+use Symfony\Component\Translation\Loader\XliffFileLoader;
+use Symfony\Component\Translation\Translator;
+use Symfony\Component\Validator\Validation;
+
+$translator = new Translator('ro');
+$translator->addLoader('xlf', new XliffFileLoader());
+$translator->addResource(
+    'xlf',
+    'vendor/php-stdnum/php-stdnum/src/Symfony/translations/validators.ro.xlf',
+    'ro',
+    'validators',
+);
+$validator = Validation::createValidatorBuilder()
+    ->setTranslator($translator)
+    ->setTranslationDomain('validators')
+    ->getValidator();
+echo $validator->validate('synthetic-canary', new CnpConstraint())[0]->getMessage();
+// CNP-ul nu a putut fi validat.
+```
+
+### CNP parameters and privacy
+
+Violation codes preserve native reasons, including `input_too_large` and `unsupported_identifier_class`. The generic constraint reports `invalid_type` for an unsupported PHP type and `wrong_identifier_type` for a different registered object. The dedicated `CnpConstraint` accepts strings and skips null and the empty string. Other PHP types receive `invalid_type` with Symfony's own type message.
+
+The bundled CNP translations omit the reason token and the expected gender from display, including in English. Application translations can still use `{{ reason }}` for `message` on parse failure and `{{ expected_gender }}` for `genderMessage` on mismatch. The latter is the lowercase configured value (`male` or `female`). The age messages receive `{{ min_age }}` or `{{ max_age }}` for inclusive bounds. Translate the original keys or set the corresponding public message properties on a constraint instance.
+
+Both constraints set the violation's invalid value to null and omit submitted identifiers from their parameters. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)

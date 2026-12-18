@@ -28,6 +28,7 @@ Edit the declaration or reviewed input, regenerate its output and inspect the di
 
 | Change | Regenerate | Check |
 | --- | --- | --- |
+| [Validation translations](translations.md) | `composer generate-translations` | `composer check-translations` and `python3 tests/Integration/test_translations.py` |
 | Registry declaration or Doctrine type | `composer generate-manifest` | Inspect the registry manifest diff and run `composer check-doctrine-types`. |
 | Registry capabilities or coverage gaps | `composer generate-inventory` | `composer check-inventory` |
 | Native generation policy | `composer generate-faker-quality` | `composer check-faker-quality` |

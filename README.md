@@ -10,11 +10,13 @@ Optional integrations are available for Laravel, Symfony, Doctrine and FakerPHP.
 
 ## Installation
 
-Requires 64-bit PHP 8.3 or later with the ctype and json extensions. Tested on PHP 8.3–8.6.
+Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
 ```sh
-composer require php-stdnum/php-stdnum
+composer require "php-stdnum/php-stdnum:^0.3.0"
 ```
+
+Upgrading from `^0.2` requires changing the constraint. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
 ## Quick start
 
@@ -82,6 +84,20 @@ echo $faker->stdnumIdentifier('global.isbn10', seed: 42)->compact(), PHP_EOL; //
 ```
 
 Generated values can repeat or coincide with real identifiers. Each type documents whether its generator constructs a pattern, satisfies a control calculation or draws from published specimens. [Native generation](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/generation.md) · [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md)
+
+## Localized validation messages
+
+Version 0.3.0 includes 76 locales across 73 primary language codes, covering all 24 official EU languages. [Plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md) needs no additional dependencies. Laravel and Symfony use their native translators.
+
+```php
+$reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
+if ($reason !== null) {
+    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason);
+    // Suma de control a identificatorului este incorectă.
+}
+```
+
+The additional translations were AI-drafted and independently AI-reviewed. Fluent human review remains outstanding, and [corrections are welcome](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md).
 
 ## Framework integrations
 

@@ -17,6 +17,6 @@ final class IdentifierResourceException extends UnexpectedValueException
     public function __construct(public readonly string $reason, public readonly ?string $type = null)
     {
         $messageKey = $reason === 'invalid_type' && $type === null ? 'identifier_object_required' : $reason;
-        parent::__construct(str_replace(':attribute', 'identifier', Messages::text($type ?? '', $messageKey)));
+        parent::__construct(Messages::resource($type ?? '', $messageKey));
     }
 }

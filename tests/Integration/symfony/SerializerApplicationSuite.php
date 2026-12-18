@@ -885,7 +885,7 @@ final class SerializerApplicationSuite extends TestCase
 
     public function testKernelTranslatorLocalesOverridesAndUnknownCatalogueFallback(): void
     {
-        foreach (['en' => 'The identifier has an invalid checksum.', 'ro' => 'Identificatorul are o cifră de control invalidă.'] as $locale => $message) {
+        foreach (['en' => 'The identifier has an invalid checksum.', 'ro' => 'Suma de control a identificatorului este incorectă.'] as $locale => $message) {
             foreach ([false, true] as $overrides) {
                 $kernel = new Kernel(translation: true, locale: $locale, overrides: $overrides, serializer: true);
                 try {
@@ -899,8 +899,8 @@ final class SerializerApplicationSuite extends TestCase
                         self::assertSame('invalid_checksum', $exception->reason);
                     }
                     $configurationMessages = $locale === 'en'
-                        ? ['unsupported_representation' => 'The identifier presentation format is not supported.', 'invalid_target' => 'The identifier target must be an exact registered class.']
-                        : ['unsupported_representation' => 'Formatul de prezentare al identificatorului nu este acceptat.', 'invalid_target' => 'Tipul țintă al identificatorului trebuie să fie o clasă înregistrată exactă.'];
+                        ? ['unsupported_representation' => 'The identifier presentation format is not supported.', 'invalid_target' => 'The target must match the registered identifier class exactly.']
+                        : ['unsupported_representation' => 'Formatul de prezentare al identificatorului nu este acceptat.', 'invalid_target' => 'Clasa țintă trebuie să coincidă cu clasa înregistrată pentru identificator.'];
                     foreach ([['stdnum_representation' => 'unknown'], ['stdnum_type' => 'pl.pesel']] as $context) {
                         try {
                             $serializer->deserialize('"11111110"', \Stdnum\RO\Vat::class, 'json', $context);
@@ -912,14 +912,14 @@ final class SerializerApplicationSuite extends TestCase
                     }
                     $translator = $kernel->getContainer()->get('stdnum_test.translator');
                     self::assertSame(
-                        $locale === 'en' ? 'The value is not a valid identifier.' : 'Valoarea nu este un identificator valid.',
+                        $locale === 'en' ? 'The identifier could not be validated.' : 'Identificatorul nu a putut fi validat.',
                         \Stdnum\Symfony\Serializer\Messages::text('ro.vat', 'unknown_marker_reason', $translator),
                     );
                     $wrong = new Cnp(IdentifierSamples::all()[Cnp::class]['valid'], IdentifierSamples::now());
                     foreach ([['input' => false, 'reason' => 'invalid_type'], ['input' => $wrong, 'reason' => 'wrong_identifier_type']] as $case) {
                         $expected = $locale === 'en'
-                            ? ['invalid_type' => 'The value must be a string or a matching identifier object.', 'wrong_identifier_type' => 'The identifier object has the wrong registered type.']
-                            : ['invalid_type' => 'Valoarea trebuie să fie un șir de caractere sau un obiect identificator de tipul cerut.', 'wrong_identifier_type' => 'Obiectul identificator are un alt tip înregistrat.'];
+                            ? ['invalid_type' => 'The value must be a string or a matching identifier object.', 'wrong_identifier_type' => 'The identifier is of a different type.']
+                            : ['invalid_type' => 'Valoarea trebuie să fie un șir de caractere sau un obiect identificator de tipul cerut.', 'wrong_identifier_type' => 'Identificatorul este de alt tip.'];
                         try {
                             $serializer->denormalize($case['input'], \Stdnum\RO\Vat::class, 'json');
                             self::fail('A wrong PHP or registered object type must be rejected.');

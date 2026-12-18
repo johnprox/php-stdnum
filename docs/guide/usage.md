@@ -29,6 +29,8 @@ var_dump(Isbn10::check($input) === GenericInvalidReason::InvalidChecksum); // bo
 
 `parse()` and the constructor throw a type-specific `Stdnum\InvalidNumberException` subclass on invalid input. Its `$reason` identifies the first failing check. Prefer `check()` when an import or form needs that reason without an exception. Some types distinguish failures such as an impossible date or a defunct administrative code. A missing required data file is an installation error and propagates through the nullable and boolean APIs too. [API contracts](../reference/api.md)
 
+For a localized error, assign `$reason = Isbn10::check($input)`. If the result is non-null, pass it to `(new Stdnum\Localization\ValidationMessages('ro'))->message($reason)`. See [localized validation messages](localization.md) for a complete example and application overrides.
+
 ## Import identifiers from a CSV
 
 A publisher supplies a headerless `titles.csv` with two fields per record, the catalogue key and an ISBN-10. That schema selects `global.isbn10` even if another identifier could accept the same digits. Keep both columns as text from the first read through the database insert. The first ISBN below is the worked example in RFC 3187. The second changes its check digit. [ISBN example in RFC 3187](https://www.rfc-editor.org/rfc/rfc3187.html)

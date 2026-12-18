@@ -1,7 +1,7 @@
 # Installation and compatibility
 
 ```sh
-composer require php-stdnum/php-stdnum
+composer require "php-stdnum/php-stdnum:^0.3.0"
 ```
 
 ## Core requirements
@@ -14,18 +14,30 @@ composer require php-stdnum/php-stdnum
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## Upgrading validation messages from v0.2.1
+
+Composer keeps `^0.2` below 0.3.0. Run the install command above to change the constraint and update the package. Check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated lock file in your application.
+
+Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
+
+- **[Laravel](../integrations/laravel.md#messages-and-reasons)** now uses a neutral field label in default validation messages when framework interpolation could expose submitted data. Keep Laravel patched and review custom messages and application logging.
+- **[Laravel CNP validation](../integrations/laravel.md#dedicated-cnp-messages)** now describes the required sex and calculated age in English CNP errors. A custom string-rule message containing `:requirement` receives the localized phrase. Override the wrapper, phrases and label together where necessary. The public `CnpServiceProvider::MESSAGE` is unchanged. The provider uses a private marker for its own default. Use validation for localized errors. Direct `CnpRule::failureMessage()` calls still give legacy English for ordinary failures and localize size refusals.
+- **[Symfony](../integrations/symfony.md#translation-discovery-and-application-overrides)** keeps the original English phrase keys for builder-only, Form and CNP errors. Check the `validators` domain, including on a standalone Validator builder. The dedicated CNP bundle discovers shared resources when used alone. Bundled CNP targets omit `{{ reason }}` and `{{ expected_gender }}` from display. Custom translations may still interpolate them.
+
+Without a usable Symfony catalogue, literal keys may surface as English messages, including the original CNP reason. The injected generic validator falls back to legacy English. Serializer reads the generated English XLIFF. Test native fallback settings independently of the plain PHP locale resolver.
+
 ## Application profiles
 
 Install the framework components your application uses. The table records the combinations exercised by php-stdnum. Upstream projects publish their own support policies.
 
 | Integration | Locally tested combinations | PHP 8.6.0 coverage |
 | --- | --- | --- |
-| [Laravel](../integrations/laravel.md) | Framework 12 and 13 on PHP 8.3–8.5 | Laravel 13.44.1 |
-| [Symfony](../integrations/symfony.md) | Symfony 6.4 and 7.4 on PHP 8.3–8.5, Symfony 8.1 on PHP 8.4–8.5 and Symfony 8.2 on PHP 8.4 | FrameworkBundle 8.1.12 with Form and Serializer 8.1.13 |
-| [Doctrine](../integrations/doctrine.md) | DBAL 3.10 and 4.5 on PHP 8.3–8.5, plus DBAL 4.6.0 with ORM 3.8.0, DoctrineBundle 3.4.2 and FrameworkBundle 8.1.12 | DBAL 4.5.1 and ORM 3.8.0 on SQLite |
+| [Laravel](../integrations/laravel.md) | Framework 12 and 13 on PHP 8.3–8.5 | Laravel 13.46.0 |
+| [Symfony](../integrations/symfony.md) | Symfony 6.4 and 7.4 on PHP 8.3–8.5, Symfony 8.1 on PHP 8.4–8.5 and Symfony 8.2 on PHP 8.4 | FrameworkBundle, Form and Serializer 8.1.15 |
+| [Doctrine](../integrations/doctrine.md) | DBAL 3.10 and 4.5 on PHP 8.3–8.5, plus DBAL 4.6.0 with ORM 3.8.0, DoctrineBundle 3.4.2 and FrameworkBundle 8.1.15 on PHP 8.4 | DBAL 4.5.1 and ORM 3.8.0 on SQLite |
 | [FakerPHP](../integrations/fakerphp.md) | FakerPHP 1.24.0 and 1.24.1 | Both versions |
 
-Laravel's official support table lists PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.5 for Laravel 13. The Laravel 13 result on PHP 8.6 is a local compatibility result. Laravel 11 retains legacy code compatibility outside the supported matrix. The Composer conflict floor admits Laravel 10, which has no qualified release profile. [Laravel support policy](https://laravel.com/framework/docs/13.x/releases#support-policy)
+Laravel's official support table lists PHP 8.2–8.5 for Laravel 12 and PHP 8.3–8.6 for Laravel 13. The Laravel 13 result on PHP 8.6 is a local compatibility result. Laravel 11 retains legacy code compatibility outside the supported matrix. The Composer conflict floor admits Laravel 10, which has no qualified release profile. [Laravel support policy](https://laravel.com/framework/docs/13.x/releases#support-policy)
 
 The supported Symfony component families are 6.4, 7 and 8. Symfony 8 requires PHP 8.4 or newer. Choose matching component versions for the application. Forms, Serializer and Doctrine each have their own activation settings.
 

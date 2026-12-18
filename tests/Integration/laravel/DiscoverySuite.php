@@ -125,11 +125,15 @@ final class DiscoverySuite extends TestCase
                 self::assertSame($providers, require $app->basePath('bootstrap/providers.php'));
                 $factory = $app->make('validator');
                 $extensions = (new ReflectionProperty($factory, 'extensions'))->getValue($factory);
+                $app->setLocale('ro');
+                self::assertSame('identificator', $app['translator']->get('stdnum::validation.resource_label'));
+                self::assertSame('Câmpul id nu conține un CNP valid.', $factory->make(['id' => '?'], ['id' => [new \Stdnum\RO\Cnp\Laravel\CnpRule()]])->errors()->first());
                 foreach (['stdnum' => StdnumServiceProvider::class, 'cnp' => CnpServiceProvider::class] as $rule => $provider) {
                     $expected = in_array($provider, $providers, true);
                     self::assertSame($expected, $app->getProvider($provider) !== null);
                     self::assertSame($expected, array_key_exists($rule, $extensions));
                     if ($expected) {
+                        self::assertSame('Valoarea din câmpul id este prea lungă pentru a fi verificată.', $factory->make(['id' => str_repeat('x', 129)], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->errors()->first());
                         self::assertTrue($factory->make(['id' => IdentifierSamples::all()[\Stdnum\RO\Cnp\Cnp::class]['valid']], ['id' => [$rule === 'stdnum' ? 'stdnum:ro.cnp' : 'cnp']])->passes());
                     }
                 }

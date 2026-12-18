@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\ReasonCode;
+use Stdnum\Localization\BundledLocales;
 use Stdnum\Registry\Registry;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
@@ -23,6 +24,7 @@ use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
+use Symfony\Component\Process\Process;
 use Symfony\Component\Translation\Translator;
 use Symfony\Component\Validator\Validation;
 
@@ -298,7 +300,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -337,7 +339,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -380,7 +382,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $violations[0]->getCode());
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.']
-                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.'];
+                            : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.'];
                         self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                         self::assertNull($violations[0]->getInvalidValue());
                         self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -420,7 +422,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -451,7 +453,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                     self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -487,7 +489,7 @@ final class ApplicationSuite extends TestCase
                         self::assertSame($reason, $violations[0]->getCode());
                         $messages = $locale === 'en'
                             ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_component' => 'The identifier has an invalid component.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                            : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_component' => 'Identificatorul conține o componentă invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                            : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_component' => 'Identificatorul conține o componentă incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                         self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                         self::assertNull($violations[0]->getInvalidValue());
                         self::assertStringNotContainsString($input, (string) $violations[0]->getMessage());
@@ -519,7 +521,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $messages = $locale === 'en'
                         ? ['invalid_format' => 'The identifier has an invalid format.', 'invalid_length' => 'The identifier has an invalid length.', 'invalid_checksum' => 'The identifier has an invalid checksum.']
-                        : ['invalid_format' => 'Identificatorul are un format invalid.', 'invalid_length' => 'Identificatorul are o lungime invalidă.', 'invalid_checksum' => 'Identificatorul are o cifră de control invalidă.'];
+                        : ['invalid_format' => 'Identificatorul are un format incorect.', 'invalid_length' => 'Identificatorul are o lungime incorectă.', 'invalid_checksum' => 'Suma de control a identificatorului este incorectă.'];
                     self::assertSame($messages[$reason], (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                 }
@@ -548,7 +550,7 @@ final class ApplicationSuite extends TestCase
                     self::assertSame($reason, $violations[0]->getCode());
                     $expected = $locale === 'en'
                         ? ($reason === 'invalid_format' ? 'The identifier has an invalid format.' : 'The identifier has an invalid length.')
-                        : ($reason === 'invalid_format' ? 'Identificatorul are un format invalid.' : 'Identificatorul are o lungime invalidă.');
+                        : ($reason === 'invalid_format' ? 'Identificatorul are un format incorect.' : 'Identificatorul are o lungime incorectă.');
                     self::assertSame($expected, (string) $violations[0]->getMessage());
                     self::assertNull($violations[0]->getInvalidValue());
                 }
@@ -697,6 +699,128 @@ final class ApplicationSuite extends TestCase
         self::assertStringStartsNotWith($project, $cache);
     }
 
+    #[DataProvider('bundleModes')]
+    public function testNativeTranslationResourceOrder(string $mode): void
+    {
+        $translated = class_exists(Translator::class);
+        $sample = IdentifierSamples::all()[Cnp::class];
+        foreach ([false, true] as $appFirst) {
+            $kernel = new Kernel($mode, translation: $translated, locale: 'ro', overrides: $translated, overrideBundleFirst: $appFirst);
+            try {
+                $kernel->boot();
+                $validator = $kernel->getContainer()->get('stdnum_test.validator');
+                $constraint = new CnpConstraint(maxAge: 1, now: IdentifierSamples::now());
+                $age = $validator->validate($sample['valid'], $constraint)[0];
+                if (! $translated) {
+                    self::assertSame('The CNP must encode an age of at most 1.', (string) $age->getMessage());
+
+                    continue;
+                }
+                self::assertSame($appFirst ? 'Vârsta maximă admisă (în ani) este 1.' : 'Bundle age 1.', (string) $age->getMessage());
+                // Configured paths outrank both bundles, regardless of registration order.
+                $invalid = $validator->validate($sample['invalid'], $constraint)[0];
+                self::assertSame('Configured path invalid_checksum.', (string) $invalid->getMessage());
+            } finally {
+                $kernel->shutdown();
+            }
+        }
+    }
+
+    #[DataProvider('bundleModes')]
+    public function testFrameworkOwnsDefaultAndDisabledTranslation(string $mode): void
+    {
+        foreach ([null, false] as $section) {
+            $kernel = new Kernel($mode, translation: $section, locale: 'ro');
+            try {
+                $kernel->boot();
+                $container = $kernel->getContainer();
+                $active = $section === null && class_exists(Translator::class);
+                $files = $container->getParameter('stdnum_test.translation_files');
+                $shared = dirname((new ReflectionClass(Identifier::class))->getFileName(), 2).'/translations/validators.ro.xlf';
+                self::assertSame($active ? 1 : 0, count(array_keys($files['ro'] ?? [], $shared, true)));
+                self::assertSame('ro', $container->getParameter('kernel.default_locale'));
+                $validator = $container->get('stdnum_test.validator');
+                $violation = $validator->validate('malformed', new CnpConstraint())[0];
+                self::assertSame($active ? 'CNP-ul nu a putut fi validat.' : 'The value is not a valid CNP: invalid_format.', (string) $violation->getMessage());
+            } finally {
+                $kernel->shutdown();
+            }
+        }
+    }
+
+    public static function packageScenarios(): iterable
+    {
+        foreach (['translation-dev', 'both-dev', 'full-stack', 'symfony-root'] as $scenario) {
+            yield $scenario => [$scenario];
+        }
+    }
+
+    #[DataProvider('packageScenarios')]
+    public function testTranslationAvailabilityFollowsTheInstalledFramework(string $scenario): void
+    {
+        $process = new Process([PHP_BINARY, __DIR__.'/translation-availability.php', $scenario]);
+        $messages = json_decode($process->mustRun()->getOutput(), true, 512, JSON_THROW_ON_ERROR);
+        // The generic bundle is the native reference, including on 8.2
+        // where the component's TranslationBundle owns activation.
+        self::assertContains($messages['new'], ['CNP-ul nu a putut fi validat.', 'The value is not a valid CNP: invalid_format.']);
+        self::assertSame($messages['new'], $messages['old'], $scenario);
+    }
+
+    #[DataProvider('bundleModes')]
+    public function testDedicatedTranslationsAndNativeApplicationPrecedence(string $mode): void
+    {
+        $translated = class_exists(Translator::class);
+        $kernel = new Kernel($mode, translation: $translated, locale: 'ro_RO', overrides: $translated);
+        $large = str_repeat('x', 129);
+        $sample = IdentifierSamples::all()[Cnp::class];
+        $constraint = new CnpConstraint(minAge: 42, now: IdentifierSamples::now());
+        $app = [
+            'ro' => "'The value is not a valid CNP: {{ reason }}.': 'Application {{ reason }}.'\n",
+            'zz' => "'stdnum.invalid_checksum': 'Application checksum.'\n'The value is not a valid CNP: {{ reason }}.': 'Local CNP.'\n",
+        ];
+        $translations = $kernel->getProjectDir().'/translations';
+        if ($translated) {
+            (new \Symfony\Component\Filesystem\Filesystem())->mkdir($translations);
+            foreach ($app as $locale => $contents) {
+                file_put_contents($translations.'/validators.'.$locale.'.yaml', $contents);
+            }
+        }
+        try {
+            $kernel->boot();
+            $validator = $kernel->getContainer()->get('stdnum_test.validator');
+            $refusal = $validator->validate($large, $constraint)[0];
+            self::assertSame('input_too_large', $refusal->getCode());
+            self::assertNull($refusal->getInvalidValue());
+            if (! $translated) {
+                self::assertSame('The value is not a valid CNP: input_too_large.', (string) $refusal->getMessage());
+
+                return;
+            }
+            $translator = $kernel->getContainer()->get('stdnum_test.translator');
+            self::assertSame('ro_RO', $translator->getLocale());
+            self::assertSame('Application input_too_large.', (string) $refusal->getMessage());
+            self::assertSame('Vârsta minimă admisă (în ani) este 42.', (string) $validator->validate($sample['valid'], $constraint)[0]->getMessage());
+            $stock = $validator->validate(false, $constraint)[0];
+            self::assertSame($translator->trans('This value should be of type {{ type }}.', ['{{ type }}' => 'string'], 'validators'), (string) $stock->getMessage());
+            $translator->setLocale('zz');
+            self::assertSame('Local CNP.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            if ($mode !== 'old') {
+                self::assertSame('Application checksum.', (string) $validator->validate($sample['invalid'], new Identifier(type: 'ro.cnp'))[0]->getMessage());
+                // The English type override wins over the active locale's reason override.
+                self::assertSame('Application override.', (string) $validator->validate('11111111', new Identifier(type: 'ro.vat'))[0]->getMessage());
+            }
+            $translator->setLocale('xx');
+            self::assertSame('The CNP could not be validated.', (string) $validator->validate($large, $constraint)[0]->getMessage());
+            $translator->setLocale('ro_RO');
+            self::assertSame('Application invalid_checksum.', (string) $validator->validate($sample['invalid'], $constraint)[0]->getMessage());
+            foreach ($app as $locale => $contents) {
+                self::assertSame($contents, file_get_contents($translations.'/validators.'.$locale.'.yaml'));
+            }
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
     public function testTranslationsUseActualKernelLocaleAndPreserveMachineCode(): void
     {
         $installed = class_exists(Translator::class);
@@ -716,7 +840,24 @@ final class ApplicationSuite extends TestCase
             return;
         }
 
-        $messages = ['en' => 'The identifier has an invalid checksum.', 'ro' => 'Identificatorul are o cifră de control invalidă.'];
+        $kernel = new Kernel(translation: true);
+        try {
+            $kernel->boot();
+            $validator = $kernel->getContainer()->get('stdnum_test.validator');
+            $translator = $kernel->getContainer()->get('stdnum_test.translator');
+            foreach (BundledLocales::FILES as $locale => $path) {
+                $translator->setLocale($locale);
+                $catalogue = require $path;
+                $generic = $validator->validate('synthetic-canary', new Identifier(type: 'ro.cnp'))[0];
+                $dedicated = $validator->validate('synthetic-canary', new CnpConstraint())[0];
+                self::assertSame($catalogue['plain_invalid_format'], (string) $generic->getMessage(), $locale);
+                self::assertSame($catalogue['plain_cnp_invalid'], (string) $dedicated->getMessage(), $locale);
+            }
+        } finally {
+            $kernel->shutdown();
+        }
+
+        $messages = ['en' => 'The identifier has an invalid checksum.', 'ro' => 'Suma de control a identificatorului este incorectă.'];
         foreach ($messages as $locale => $message) {
             $kernel = new Kernel(translation: true, locale: $locale);
             try {
@@ -766,7 +907,7 @@ final class ApplicationSuite extends TestCase
         $violations = $validator->validate($dto);
         self::assertCount(1, $violations);
         self::assertSame('invalid_checksum', $violations[0]->getCode());
-        self::assertSame(class_exists(Translator::class) ? 'Identificatorul are o cifră de control invalidă.' : 'The identifier has an invalid checksum.', (string) $violations[0]->getMessage());
+        self::assertSame(class_exists(Translator::class) ? 'Suma de control a identificatorului este incorectă.' : 'The identifier has an invalid checksum.', (string) $violations[0]->getMessage());
     }
 
     public function testActualAutoloadUsesOnlyThePhysicallyInstalledPackageSources(): void

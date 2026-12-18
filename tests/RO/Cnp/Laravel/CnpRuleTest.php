@@ -97,7 +97,7 @@ it('distinguishes an oversized input from an invalid CNP within the byte limit',
     $limit = \Stdnum\Support\InputBound::MAX_INPUT_LENGTH;
 
     expect($rule->failureMessage(str_repeat('x', $limit + 1)))
-        ->toBe('The :attribute exceeds the input size this library will inspect.')
+        ->toBe('The value in :attribute is too long to check.')
         ->and($rule->failureMessage(str_repeat('x', $limit)))->toBe('The :attribute is not a valid CNP.');
 });
 

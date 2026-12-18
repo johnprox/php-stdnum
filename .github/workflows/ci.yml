@@ -65,6 +65,11 @@ jobs:
       - name: Doctrine generated types are up to date
         run: composer check-doctrine-types
 
+      - name: Check translation catalogues and corruption probes
+        run: |
+          composer check-translations
+          python3 tests/Integration/test_translations.py
+
       - name: Identifier inventory is up to date
         run: composer check-inventory
 
@@ -208,7 +213,7 @@ jobs:
             runner: doctrine
             arguments: >-
               --dbal=4.6 --bundle=3 --bundle-version=3.4.2 --orm-version=3.8.0
-              --symfony=8.1 --with-package=doctrine/dbal:4.6.0 --with-package=symfony/framework-bundle:8.1.12
+              --symfony=8.1 --with-package=doctrine/dbal:4.6.0 --with-package=symfony/framework-bundle:8.1.15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

@@ -21,6 +21,8 @@ Scalar validation examines at most 128 bytes of the original input, including se
 
 Catch `Stdnum\InvalidNumberException` to handle a failure across types. Its `$reason` carries the same failure classification as `check()`. The generic reasons cover format, length, checksum, date, component and a recognized identifier class outside the selected validator’s scope. Some types distinguish more cases. For example, Romanian CNP returns `DefunctCounty` when county 48 has no birth-date reading within its legacy boundary. A reason describes the first failed check in the scheme’s documented order. [Romanian CNP](ro.md#ro-cnp-provenance)
 
+The optional [plain PHP presenter](../guide/localization.md) `Stdnum\Localization\ValidationMessages` takes a locale string and an optional `overrides` array. Call `message(InvalidReason|string $reason, array $parameters = []): string` on the instance after a failed check. The [public message IDs](../guide/localization.md#display-a-typed-reason) are independent of framework keys.
+
 ## Reading a value
 
 | Operation | Contract |
