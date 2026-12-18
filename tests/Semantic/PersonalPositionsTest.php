@@ -47,7 +47,7 @@ it('reads personal number positions including significant zeroes', function (str
     'lu.matricule' => ['lu.matricule', ['sequenceNumber' => [9, 11], 'checkDigits' => [12, 13]]],
     'no.d_nummer' => ['no.d_nummer', ['individualNumber' => [7, 9], 'checkDigits' => [10, 11]]],
     'no.fodselsnummer' => ['no.fodselsnummer', ['individualNumber' => [7, 9], 'checkDigits' => [10, 11]]],
-    'pk.cnic' => ['pk.cnic', ['localityCode' => [1, 5], 'familyNumber' => [6, 12]]],
+    'pk.cnic' => ['pk.cnic', ['localityCode' => [1, 5]]],
     // IRAS, NPB4-12 Annex 5, BORA, NVİ, Order 822 and Identification Act §7.
     'sg.fin' => ['sg.fin', ['controlLetter' => [9, 9]]],
     'sg.nric' => ['sg.nric', ['controlLetter' => [9, 9]]],

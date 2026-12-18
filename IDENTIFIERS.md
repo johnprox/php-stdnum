@@ -344,7 +344,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lc.postcode` | `Stdnum\LC\Postcode` | Saint Lucia postcode · Postcode | postal_routing | Faker |
 | `li.passport` | `Stdnum\LI\Passport` | Liechtenstein passport number (qualified historical receiving representation) · Passport | document, person | Faker |
 | `li.peid` | `Stdnum\LI\Peid` | Liechtenstein central register identification number · Persönliche Identifikationsnummer · PEID | person, company, tax | Faker |
-| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker, Semantics, Encoded sex |
+| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker, Semantics |
 | `lk.passport` | `Stdnum\LK\Passport` | Sri Lankan ordinary passport number · Passport | document, person | Faker |
 | `lk.postcode` | `Stdnum\LK\Postcode` | Sri Lankan postcode · Postcode | postal_routing | Faker |
 | `lr.postcode` | `Stdnum\LR\Postcode` | Liberian postcode · Postcode | postal_routing | Faker |
@@ -442,7 +442,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ph.pcn` | `Stdnum\PH\Pcn` | PhilSys Card Number · PCN | document, person | Faker |
 | `ph.tin` | `Stdnum\PH\Tin` | Philippine taxpayer identification number proper · TIN | tax, person, company | Faker |
 | `ph.zip_code` | `Stdnum\PH\ZipCode` | Philippine four-digit ZIP Code · ZIP Code | postal_routing | Faker |
-| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker, Semantics, Encoded sex |
+| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker, Semantics |
 | `pk.ntn` | `Stdnum\PK\Ntn` | Pakistani FBR-issued national tax number · National Tax Number · NTN | tax, person, company | Faker |
 | `pk.passport` | `Stdnum\PK\Passport` | Pakistani passport number (qualified ordinary lexical representation) · Passport | document, person | Faker |
 | `pk.postcode` | `Stdnum\PK\Postcode` | Pakistani postcode · Post code | postal_routing | Faker |

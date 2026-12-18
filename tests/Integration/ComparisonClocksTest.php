@@ -70,3 +70,27 @@ it('revalidates CURP objects against the native day alone', function (): void {
             ->and((new IdentifierCodec('mx.curp', now: new DateTimeImmutable('2005-03-14'), requirements: $policy))->failureCode($input))->toBe('invalid_date');
     }
 });
+
+it('reports unsupported sex comparisons and preserves an independent mismatch', function (): void {
+    $day = new DateTimeImmutable('2026-03-15 UTC');
+    $policy = new PersonalRequirements($day, sex: EncodedSex::Female);
+    $joint = new PersonalRequirements($day, minAge: 18, sex: EncodedSex::Female);
+    $validator = Validation::createValidator();
+    foreach ([
+        ['pk.cnic', '0000100000021', $policy, 'requirement_unavailable'],
+        ['lk.nic', '015010058X', $policy, 'requirement_unavailable'],
+        ['lk.nic', '200150100058', $policy, 'requirement_unavailable'],
+        ['mx.curp', 'VERL050315HDFLCNA9', $joint, 'requirement_mismatch'],
+    ] as [$type, $text, $requirements, $expected]) {
+        $codec = new IdentifierCodec($type, requirements: $requirements);
+        $rule = IdentifierRule::for($type, requirements: $requirements);
+        $constraint = new Identifier($type, requirements: $requirements);
+        foreach ([$text, $codec->parse($text)] as $input) {
+            $errors = $validator->validate($input, $constraint);
+            expect($codec->failureCode($input))->toBe($expected)
+                ->and($rule->failureCode($input))->toBe($expected)
+                ->and(count($errors))->toBe(1)
+                ->and($errors[0]->getCode())->toBe($expected);
+        }
+    }
+});

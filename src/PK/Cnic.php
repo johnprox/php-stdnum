@@ -15,14 +15,13 @@ use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
-use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
-use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -31,7 +30,7 @@ use Stringable;
 
 /** Adult NADRA citizen number (docs/reference/pk.md#pk-cnic-provenance). Structurally matching digits do not establish issuance. */
 #[NumberType(iso: Iso::PK, kind: Kind::Person, name: 'Pakistani CNIC citizen number', localName: 'Computerised National Identity Card', abbreviation: 'CNIC', additionalKinds: [Kind::Tax], id: 'pk.cnic')]
-final readonly class Cnic implements EncodesSex, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cnic implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -111,22 +110,6 @@ final readonly class Cnic implements EncodesSex, Detectable, Fakeable, Sensitive
     public function localityCode(): string
     {
         return substr($this->value(), 0, 5);
-    }
-
-    /** Supplied family field only. It cannot prove a relationship. */
-    public function familyNumber(): string
-    {
-        return substr($this->value(), 5, 7);
-    }
-
-    /** FBR describes only markers 1 to 9. */
-    public function encodedSex(): ?EncodedSex
-    {
-        return match ($this->value()[12]) {
-            '0' => null,
-            '2', '4', '6', '8' => EncodedSex::Female,
-            default => EncodedSex::Male,
-        };
     }
 
     public function compact(): string

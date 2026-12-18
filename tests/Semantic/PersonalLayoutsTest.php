@@ -36,39 +36,32 @@ it('reads the kennitala check only in the entity day band', function (): void {
     }
 });
 
-it('reads only the documented days in the ICTA ten-place card layout', function (): void {
-    expect(method_exists(Nic::class, 'encodedSex'))->toBeTrue();
-    // The discussion paper distinguishes today's NICN from two proposals.
-    foreach ([0, 1, 366, 367, 500, 501, 866, 867, 999] as $day) {
-        $number = Nic::parse(sprintf('01%03d0058x', $day));
-        $expected = match ($day) {
-            1, 366 => EncodedSex::Male,
-            501, 866 => EncodedSex::Female,
-            default => null,
-        };
-        expect($number instanceof Stdnum\Contract\EncodesSex)->toBeTrue()
-            ->and($number->encodedSex() === $expected)->toBeTrue();
+it('reads the ten-place ICTA fields without deriving sex on either NIC layout', function (): void {
+    $policy = new PersonalRequirements(new DateTimeImmutable('2026-03-14'), sex: EncodedSex::Female);
+    foreach (['000', '001', '366', '367', '500', '501', '866', '867', '999'] as $day) {
+        $number = Nic::parse('01'.$day.'0058x');
+        expect($number instanceof Stdnum\Contract\EncodesSex)->toBeFalse()
+            ->and(method_exists($number, 'encodedSex'))->toBeFalse()
+            ->and($number->dayCode() === $day)->toBeTrue()
+            ->and($policy->failure($number))->toBe(RequirementFailure::Unavailable);
     }
     $smart = Nic::parse('200150100058');
-    $policy = new PersonalRequirements(new DateTimeImmutable('2026-03-14'), sex: EncodedSex::Female);
     expect($policy->failure($smart))->toBe(RequirementFailure::Unavailable)
-        ->and($smart->encodedSex())->toBeNull()->and($smart->birthYearDigits())->toBeNull()
+        ->and($smart->birthYearDigits())->toBeNull()
         ->and($smart->dayCode())->toBeNull()->and($smart->serialNumber())->toBeNull()
         ->and($smart->checkDigit())->toBeNull()->and($smart->voterCode())->toBeNull();
 });
 
-it('limits the CNIC terminal marker to the FBR list and preserves zero', function (): void {
-    expect(method_exists(Cnic::class, 'encodedSex'))->toBeTrue();
+it('limits the CNIC reading to the supplied locality field across all endings', function (): void {
+    expect(method_exists(Cnic::class, 'familyNumber'))->toBeFalse()
+        ->and(method_exists(Cnic::class, 'encodedSex'))->toBeFalse();
     $policy = new PersonalRequirements(new DateTimeImmutable('2026-03-14'), sex: EncodedSex::Male);
     foreach (range(0, 9) as $last) {
-        $number = Cnic::parse('000010000002'.$last);
-        expect($number->localityCode() === '00001')->toBeTrue()
-            ->and($number->familyNumber() === '0000002')->toBeTrue()
-            ->and($policy->failure($number))->toBe(match ($last) {
-                0 => RequirementFailure::Unavailable,
-                2, 4, 6, 8 => RequirementFailure::Mismatch,
-                default => null,
-            });
+        $number = Cnic::parse('00001-0000002-'.$last);
+        expect($number instanceof Stdnum\Contract\EncodesSex)->toBeFalse()
+            ->and($number->compact() === '000010000002'.$last)->toBeTrue()
+            ->and($number->localityCode() === '00001')->toBeTrue()
+            ->and($policy->failure($number))->toBe(RequirementFailure::Unavailable);
     }
 });
 

@@ -23,8 +23,8 @@ it('offers each personal route directly and compares its result after restoratio
     $sex = [
         'ar.dni', 'ba.jmbg', 'be.bis', 'be.rrn', 'bg.egn', 'cn.ric', 'cz.rc', 'dk.cpr',
         'ee.isikukood', 'fi.hetu', 'fr.nir', 'it.codice_fiscale', 'kr.rrn',
-        'lk.nic', 'lt.asmens_kodas', 'me.jmbg', 'mk.jmbg', 'mx.curp',
-        'pk.cnic', 'pl.pesel', 'ro.cnp', 'rs.jmbg', 'se.personnummer',
+        'lt.asmens_kodas', 'me.jmbg', 'mk.jmbg', 'mx.curp',
+        'pl.pesel', 'ro.cnp', 'rs.jmbg', 'se.personnummer',
         'se.samordningsnummer', 'si.emso', 'sk.rc', 'tw.natid', 'tw.ui', 'za.idnr',
     ];
     $date = [

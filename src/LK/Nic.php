@@ -15,14 +15,13 @@ use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
-use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
-use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -31,7 +30,7 @@ use Stringable;
 
 /** Sri Lankan legacy and smart-card National Identity Card numbers (docs/reference/lk.md#lk-nic-provenance). */
 #[NumberType(iso: Iso::LK, kind: Kind::Person, name: 'Sri Lankan National Identity Card number', abbreviation: 'NIC', id: 'lk.nic')]
-final readonly class Nic implements EncodesSex, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nic implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -120,7 +119,7 @@ final readonly class Nic implements EncodesSex, Detectable, Fakeable, SensitiveI
         return $this->legacyField(0, 2);
     }
 
-    /** Day of year including the female offset, even outside the ordinary bands. */
+    /** Three supplied positions, without interpreting a day offset. */
     public function dayCode(): ?string
     {
         return $this->legacyField(2, 3);
@@ -140,17 +139,6 @@ final readonly class Nic implements EncodesSex, Detectable, Fakeable, SensitiveI
     public function voterCode(): ?string
     {
         return $this->legacyField(9, 1);
-    }
-
-    public function encodedSex(): ?EncodedSex
-    {
-        $day = (int) $this->dayCode();
-
-        return match (true) {
-            $day >= 1 && $day <= 366 => EncodedSex::Male,
-            $day >= 501 && $day <= 866 => EncodedSex::Female,
-            default => null,
-        };
     }
 
     public function compact(): string
