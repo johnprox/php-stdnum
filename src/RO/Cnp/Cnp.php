@@ -22,6 +22,7 @@ use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
+use Stdnum\Detection\ImplicitReference;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\RO\Cnp\Enum\CnpFormat;
@@ -188,7 +189,9 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
             $this->isForeignResident = $parsed->isForeignResident;
             $this->isHistorical = $parsed->isHistorical;
             $this->centuryIsInferred = $parsed->isForeignResident;
-            $this->reference = $reference;
+            $this->reference = $reference instanceof ImplicitReference
+                ? DateTimeImmutable::createFromInterface($reference)
+                : $reference;
         } catch (InvalidCnpException $e) {
             throw $e->forInput($input);
         }

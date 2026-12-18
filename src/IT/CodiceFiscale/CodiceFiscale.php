@@ -20,6 +20,7 @@ use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
+use Stdnum\Detection\ImplicitReference;
 use Stdnum\Iso;
 use Stdnum\IT\CodiceFiscale\Enum\CodiceFiscaleFormat;
 use Stdnum\IT\CodiceFiscale\Enum\Sex;
@@ -192,7 +193,9 @@ final readonly class CodiceFiscale implements EncodesSex, BranchCorroborated, Te
             $this->value = $normalized;
             $this->birthDate = $date;
             $this->centuryIsInferred = true;
-            $this->reference = $reference;
+            $this->reference = $reference instanceof ImplicitReference
+                ? DateTimeImmutable::createFromInterface($reference)
+                : $reference;
             $this->sex = $decoded->sex;
             $this->placeOfBirthCode = $placeCode;
             $this->placeOfBirth = $placeName;
