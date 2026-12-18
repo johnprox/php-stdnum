@@ -12,9 +12,9 @@ use Stdnum\GB\Vat;
 use Stdnum\GB\VatSeries;
 use Stdnum\GenericInvalidReason;
 
-it('retains the GB VAT numeric core with and without a branch or group suffix', function (): void {
+it('retains the GB VAT numeric core with and without a supplied suffix', function (): void {
     // BMF November 2020 pp. 8–9. Synthetic sparse body 3000000 contributes
-    // 24, giving controls 73 (MOD97) or 18 (MOD9755). HMRC 700/2 §2.7 covers 000.
+    // 24, giving controls 73 (MOD97) or 18 (MOD9755). 000 is a compatibility case.
     foreach ([
         ['300000073', '73', null],
         ['gb 300 0000 18 000', '18', '000'],
@@ -39,7 +39,7 @@ it('retains the GB VAT numeric core with and without a branch or group suffix', 
         ->and(Vat::check('XI300000073'))->toBe(GenericInvalidReason::UnsupportedIdentifierClass);
 });
 
-it('does not interpret the last three GD or HA digits as a VAT group suffix', function (): void {
+it('does not interpret the last three GD or HA digits as a VAT suffix', function (): void {
     // HMRC VATREG12450 and BMF November 2020 GB Format 1 boundaries.
     foreach ([
         ['gd000', VatSeries::GovernmentDepartment],

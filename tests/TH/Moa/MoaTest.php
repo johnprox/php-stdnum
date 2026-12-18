@@ -54,8 +54,8 @@ it('reads an unambiguous DBD memorandum without expanding the Buddhist year', fu
 it('retains the same ambiguous DBD reading after canonicalization and storage', function (string $input): void {
     // Positions 4 and 6 both denote eligible but different memorandum classes.
     $record = Moa::parse($input);
-    expect($record->compact())->toBe('0094563000428')
-        ->and($record->__serialize())->toBe(['value' => '0094563000428']);
+    expect($record->compact())->toBe('0094564700428')
+        ->and($record->__serialize())->toBe(['value' => '0094564700428']);
     $restored = unserialize(serialize($record));
     expect($restored)->toBeInstanceOf(Moa::class);
     foreach ([$record, $restored] as $copy) {
@@ -66,10 +66,10 @@ it('retains the same ambiguous DBD reading after canonicalization and storage', 
             ->and($copy->registrationYearDigits())->toBeNull()
             ->and($copy->sequenceNumber())->toBeNull();
     }
-})->with(['0094563000428', '0 09 4 563 00042 8', '0 09 45 6 30 0042 8']);
+})->with(['0094564700428', '0 09 4 564 70042 8', '0 09 45 6 47 0042 8']);
 
 it('keeps a shared DBD class when both layouts agree and preserves the historical fixture domain', function (): void {
-    $record = Moa::parse('0 08 6 561 00012 3');
+    $record = Moa::parse('0 08 6 564 80012 3');
     expect($record->classCode())->toBe('6')
         ->and($record->variant())->toBeNull()
         ->and($record->registrationYearDigits())->toBeNull()

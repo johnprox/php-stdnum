@@ -48,7 +48,6 @@ use Stringable;
  * @link https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg03700 Current nine-digit VAT identity
  * @link https://www.gov.uk/hmrc-internal-manuals/enquiry-manual/em3058 Structure versus registration and holder identity
  * @link https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450 GD/HA manual record identity
- * @link https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002 Group representative suffix000, paragraph2.7
  * @link https://www.gov.uk/guidance/vat-on-movements-of-goods-between-northern-ireland-and-the-eu Separate XI context
  */
 #[NumberType(
@@ -190,7 +189,7 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
         return $this->series() === VatSeries::Numeric ? substr($this->value, 9, 2) : null;
     }
 
-    /** The supplied branch or group suffix, including 000. */
+    /** The supplied three digits, including 000. Their presence does not establish a branch. */
     public function suffix(): ?string
     {
         return strlen($this->value) === 14 ? substr($this->value, 11) : null;

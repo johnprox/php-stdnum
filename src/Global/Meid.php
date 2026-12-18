@@ -160,14 +160,14 @@ final readonly class Meid implements BranchCorroborated, Detectable, SensitiveId
         return $this->value();
     }
 
-    /** Eight uppercase hexadecimal positions, including the regional allocation code. */
-    public function manufacturerCode(): string
+    /** Eight hexadecimal digits in the URN field, regardless of the allocation scheme. */
+    public function urnManufacturerCode(): string
     {
         return substr($this->value(), 0, 8);
     }
 
-    /** Six uppercase hexadecimal positions within the manufacturer code. */
-    public function serialNumber(): string
+    /** Six digits in the URN serial field. Segmented allocations use only the last five. */
+    public function urnSerialNumber(): string
     {
         return substr($this->value(), 8);
     }

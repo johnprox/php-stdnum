@@ -113,15 +113,9 @@ lookup was used.
 
 `al.nipt` · `Stdnum\AL\Nipt`
 
-**Issue codes.** `issueYearCode(): string` returns the first two characters.
-`issueYear(): ?int` decodes J0–J9 as 1990–99 and K0–K9 as 2000–09.
-Other letters yield `null` because [§II][source-1] illustrates only those
-two decade mappings. `monthCode(): string`, `dayCode(): string` and
-`orderCode(): string` preserve the next two, two and three digits. The
-month and order depend on the district. Even the official illustration
-carries day code 45. No calendar date, district or actual registration
-follows. `controlLetter(): string` reads the supplied final letter
-without verifying it.
+**Shared positions.** `yearCode()`, `monthCode()`, `dayCode()`, `orderCode()` and `controlLetter()` return strings of widths 2, 2, 2, 3 and 1. The supplied letter is unverified. [The jurisdiction sheet, §II][source-1] describes both “The TIN for taxpayers” and “The TIN for individuals (National ID number NID)”. In a registration the district affects the month and order. The personal layout can instead carry birth and sex codes. The same bytes can fit both. A Person facet describes a possible use of the class. It cannot select the meaning of an input.
+
+Keep the first two characters unchanged for every letter. The taxpayer passage gives J and K decades and later examples. Even a documented decade would require knowing which layout applies. These methods establish no issue date, birth date, district or holder type.
 
 An uppercase Latin letter, eight decimal digits and a terminal uppercase Latin letter.
 

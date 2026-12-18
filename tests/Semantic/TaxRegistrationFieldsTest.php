@@ -13,27 +13,26 @@ use Stdnum\GH\OrganisationalTin;
 use Stdnum\SN\Ninea;
 use Stdnum\TR\Vkn;
 
-it('keeps NIPT issue codes without inventing a district or calendar date', function (): void {
+it('keeps shared Albanian codes without inventing a district or calendar date', function (): void {
     // Albania's jurisdiction TIN sheet, §II. The first is its structural
     // illustration with a day field of 45. Others are synthetic boundaries.
     foreach ([
-        ['J12345678N', 'J1', 1991, '23', '45', '678', 'N'],
-        ['J01301009A', 'J0', 1990, '13', '01', '009', 'A'],
-        ['J92602108Z', 'J9', 1999, '26', '02', '108', 'Z'],
-        ['K00000000B', 'K0', 2000, '00', '00', '000', 'B'],
-        ['K92530010R', 'K9', 2009, '25', '30', '010', 'R'],
-        ['L11301001C', 'L1', null, '13', '01', '001', 'C'],
-        ['A99999999D', 'A9', null, '99', '99', '999', 'D'],
-    ] as [$input, $code, $year, $month, $day, $order, $letter]) {
+        ['J12345678N', 'J1', '23', '45', '678', 'N'],
+        ['J01301009A', 'J0', '13', '01', '009', 'A'],
+        ['J92602108Z', 'J9', '26', '02', '108', 'Z'],
+        ['K00000000B', 'K0', '00', '00', '000', 'B'],
+        ['K92530010R', 'K9', '25', '30', '010', 'R'],
+        ['L11301001C', 'L1', '13', '01', '001', 'C'],
+        ['A99999999D', 'A9', '99', '99', '999', 'D'],
+    ] as [$input, $code, $month, $day, $order, $letter]) {
         $number = Nipt::parse($input);
-        expect($number->issueYearCode())->toBe($code)
-            ->and($number->issueYear())->toBe($year)
+        expect($number->yearCode())->toBe($code)
             ->and($number->monthCode())->toBe($month)
             ->and($number->dayCode())->toBe($day)
             ->and($number->orderCode())->toBe($order)
             ->and($number->controlLetter())->toBe($letter);
     }
-    expect(Nipt::fake(seed: 42)->issueYear())->toBe(2001)
+    expect(Nipt::fake(seed: 42)->yearCode())->toBe('K1')
         ->and(Nipt::check('j12345678N'))->toBe(GenericInvalidReason::InvalidFormat);
 });
 

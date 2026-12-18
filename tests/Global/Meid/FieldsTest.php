@@ -24,8 +24,8 @@ it('preserves both MEID fields across hexadecimal decimal and URN renderings', f
     ] as [$text, $manufacturer, $serial, $checked]) {
         $parsed = Meid::parse($text);
         foreach ([$parsed, unserialize(serialize($parsed))] as $meid) {
-            expect($meid->manufacturerCode())->toBe($manufacturer)
-                ->and($meid->serialNumber())->toBe($serial)
+            expect($meid->urnManufacturerCode())->toBe($manufacturer)
+                ->and($meid->urnSerialNumber())->toBe($serial)
                 ->and($meid)->toBeInstanceOf(SemanticExtractor::class)
                 ->and($meid->corroborations())->toBe($checked ? [Corroboration::Checksum] : [])
                 ->and($meid->__debugInfo())->toBe([])

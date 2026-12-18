@@ -351,11 +351,9 @@ an actual holder's status.
 
 For numeric values, `numericCore(): ?string` reads nine digits without
 `GB` and `checkDigits(): ?string` returns the final two digits of that
-core. `suffix(): ?string` returns the three branch or group digits when
-present. [VAT Notice 700/2 §2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002)
-mentions the “Group VAT number with a 000 suffix”. Accordingly,
+core. `suffix(): ?string` returns the three extra digits when supplied.
 `Vat::parse('GB 300 0000 18 000')->suffix()` returns `'000'` and the
-nine-digit form returns null. All three numeric getters return null for
+nine-digit form returns null. All three numeric readings return null for
 GD and HA, including GD000. No XI or EORI value is derived.
 
 | Rule / facet | Source and identifier / period | Grade and limit |
@@ -364,7 +362,7 @@ GD and HA, including GD000. No XI or EORI value is derived.
 | MOD97 weights 8..2, decimal control orientation, +55 alternative and first-nine branch core | BMF November 2020 printed 8–9, exact GB VAT table and worked example | SOURCED for that historical formation; universal all-period applicability is not certified. |
 | GD000–499, HA500–999 and nonzero numeric core | Same exact GB table; current VATREG12450 names GD/HA identity | SOURCED supported historical forms; completeness/current range continuity remains limited. |
 | Accept either congruence without historical allocation exclusions | Structural parsing policy; exclusions accurately recorded above | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
-| Retain suffix 000 | HMRC VAT Notice 700/2 paragraph 2.7 names Group VAT suffix 000 | SOURCED representative context; no EORI or holder inference. |
+| Retain suffix 000 | BMF format 2 requires a positive branch suffix. | UNSOURCED as a VAT allocation. Preserving a supplied 000 can admit an unassigned suffix. |
 | GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15/16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |
 | ASCII grammar, canonicalGB, reason order, masking and separated presentation | Explicit bounded library interface choices above | Library policy, not administrative allocation or universal invoice syntax. |
@@ -372,7 +370,7 @@ GD and HA, including GD000. No XI or EORI value is derived.
 
 Remaining limitations include complete pre-2020 formation, future/current issuance
 exceptions, special-series reality coverage, broader historical allocation,
-AFRS/non-VAT lexical collisions, branch/group assignment and holder/status
+AFRS/non-VAT lexical collisions, branch assignment and holder/status
 association. A bounded issued corpus cannot prove population-wide absence of
 false negatives or qualify every rejecting special branch. No new issuer
 correspondence, open-ended search, standard purchase or synthetic submission is
@@ -406,12 +404,12 @@ supports arithmetic context but does not establish VAT issuance. The page says
 the 96x series also serves non-VAT purposes and should not be found on VIES.
 No AFRS certificate is used as an issued VAT witness or generated deliberately.
 
-The BMF requires a positive branch suffix. Later [HMRC VAT Notice 700/2,
-paragraph 2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002)
-(published 8 August 2014, updated 22 July 2026) specifically describes the
-representative's Group VAT number with suffix 000 in an EORI discussion.
-Accordingly 000 is accepted as a supplied national branch/group representation.
-This does not implement EORI or infer which holder a suffix identifies.
+The November 2020 BMF GB VAT table describes format 2 “for Branches”
+with “[C10 C11 C12] >000”. The statement covers positive suffixes only.
+The same table associates the 000–009 range at positions 1–3 with the
+Isle of Man. That historical allocation cannot locate a holder. The
+parser continues to retain a supplied 000 suffix for compatibility.
+An EORI instruction supplies no rule for issuing VAT numbers.
 
 GD000–GD499 and HA500–HA999 are exactly the historical BMF supported series.
 [HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)

@@ -117,7 +117,15 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
             return MoaVariant::Historical;
         }
 
-        return str_contains(self::MEMORANDUM_CLASSES, $value[5]) ? null : MoaVariant::Modern;
+        // The earlier notice applied to memoranda only in BE 2547 and 2548.
+        // Its four-place sequence starts at 0001. No office table is assumed.
+        if (str_contains(self::MEMORANDUM_CLASSES, $value[5])
+            && in_array(substr($value, 6, 2), ['47', '48'], true)
+            && substr($value, 8, 4) !== '0000') {
+            return null;
+        }
+
+        return MoaVariant::Modern;
     }
 
     public function provinceCode(): string
@@ -158,6 +166,12 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
             MoaVariant::Modern => substr($this->value(), 7, 5),
             null => null,
         };
+    }
+
+    /** Supplied position, including the earlier provisional zero. */
+    public function checkDigit(): string
+    {
+        return $this->value()[12];
     }
 
     public function value(): string

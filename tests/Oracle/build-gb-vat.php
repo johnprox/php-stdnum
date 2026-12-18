@@ -16,7 +16,7 @@ $rows = [];
 foreach (TestVectors::VALID as $name => [$input]) {
     $note = $name === 'BMF-published-format-illustration'
         ? 'BMF November 2020, printed pages8–9: published GB VAT arithmetic/format illustration434031494; not evidence of issued or current registration.'
-        : 'Independent arithmetic or grammar specimen from the frozen pre-code vectors; broader historical-domain policy and current group suffix000 are explicit. Synthetic/supplied arithmetic anchors, not issued-registration evidence or measured external-oracle verdicts.';
+        : 'Independent arithmetic or grammar specimen from the frozen pre-code vectors; broader historical-domain policy and retained suffix 000 are explicit. Synthetic/supplied arithmetic anchors, not issued-registration evidence or measured external-oracle verdicts.';
     $rows[] = ['input' => $input, 'valid' => true, 'note' => $note];
 }
 foreach (TestVectors::invalid() as [$input, $reason]) {

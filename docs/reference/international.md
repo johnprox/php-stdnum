@@ -432,9 +432,9 @@ Real subscriber data and assignment checks are outside the evidence. The registr
 
 `global.meid` · `Stdnum\Global\Meid`
 
-Fourteen hexadecimal positions including the eight-position manufacturer field and six-position serial. Optional printed controls use hexadecimal or decimal Luhn according to the representation. The RFC URN omits the control.
+Fourteen hexadecimal positions with an 8/6 representation in the URN. Optional printed controls use hexadecimal or decimal Luhn according to the representation. The RFC URN omits the control.
 
-**Encoded fields.** `manufacturerCode(): string` returns eight uppercase hexadecimal positions. `serialNumber(): string` returns the next six with leading zeros intact. Both read the canonical body after conversion from any supported spelling. [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html#section-4.1) describes the “MEID format” and specifies “Manufacturer-Code = 8HEX” and “Serial-Number = 6HEX”. These fields disclose device information. They do not establish assignment or manufacturer identity.
+**Encoded fields.** `urnManufacturerCode(): string` returns eight uppercase hexadecimal positions. `urnSerialNumber(): string` returns the next six with leading zeros intact. Both read the canonical body after conversion from any supported spelling. [RFC 8464 §§3–4](https://www.rfc-editor.org/rfc/rfc8464.html#section-4.1) describes the “MEID format” and specifies “Manufacturer-Code = 8HEX” and “Serial-Number = 6HEX”. These fields disclose device information. [GHA SC.R4002-0 v12.0, p. 5][source-7] also defines a “Segmented MFR Code”. One position moves from the serial to the manufacturer allocation, giving a 9/5 split. The URN methods always preserve the 8/6 spelling. No offline discriminator, manufacturer assignment or actual serial boundary is implied.
 
 **Validation only.** Even the TIA test/prototype blocks require assignment. No public synthetic serial domain was established.
 

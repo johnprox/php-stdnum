@@ -111,21 +111,9 @@ final readonly class Nipt implements SemanticExtractor, Detectable, Fakeable, Se
         return $value;
     }
 
-    public function issueYearCode(): string
+    public function yearCode(): string
     {
         return substr($this->value(), 0, 2);
-    }
-
-    /** Only the explicitly documented decades have an absolute reading. */
-    public function issueYear(): ?int
-    {
-        $code = $this->issueYearCode();
-
-        return match ($code[0]) {
-            'J' => 1990 + (int) $code[1],
-            'K' => 2000 + (int) $code[1],
-            default => null,
-        };
     }
 
     public function monthCode(): string
