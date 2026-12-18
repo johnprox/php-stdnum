@@ -132,13 +132,15 @@ Attribution 4.0 International. [Version 2.1 text](https://github.com/EthicalSour
 
 ## Test data (not in the distribution)
 
-`tests/` is excluded from the distributed package. Its reality corpora
-(`tests/Reality/corpora/*.json`) are lists of identifiers that issuing authorities
-publish or confirm — company VAT numbers confirmed by EU VIES, numbers from national
-registers (for example the Latvian State Revenue Service's VAT-payer register, published
-under CC0 on data.gov.lv), and authority test data such as Skatteverket's published test
-coordination numbers. Each file's `source` block names where its values come from and
-when they were retrieved. Skatteverket’s published test numbers, the Latvian State Revenue Service VAT register and the Luxembourg CTIE e-invoicing roster are supplied under CC0 1.0. Individual record URLs, observation dates and publication terms appear in the [corpus inventory](https://github.com/php-stdnum/php-stdnum/blob/main/tests/Reality/corpora/README.md).
+The distributed package excludes `tests/`. The reality corpora
+(`tests/Reality/corpora/*.json`) include company VAT numbers confirmed by EU
+VIES, national register extracts, public statements by registered organisations,
+official test numbers and a small set of malformed Belgian numbers.
+Each file's `source` block identifies the publication or service and the
+retrieval date. Skatteverket’s published test numbers, the Latvian State Revenue
+Service VAT register and the Luxembourg CTIE e-invoicing roster are supplied
+under CC0 1.0. See the [corpus guide](https://github.com/php-stdnum/php-stdnum/blob/main/tests/Reality/corpora/README.md)
+and the individual files for attribution, observation dates and source terms.
 
 The French VAT fixture selects three registration facts from *DGFiP, Numéros de TVA intracommunautaires français*, export of 21 July 2026. [Dataset](https://data.economie.gouv.fr/explore/dataset/numeros-de-tva-intracommunautaires-francais/), [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
 

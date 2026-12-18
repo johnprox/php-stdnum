@@ -1,36 +1,38 @@
 # Reality corpora — origin and redistribution basis
 
-Each corpus is a list of identifiers that an issuing authority publishes or confirms, replayed
-offline by `CorpusReplayTest` and `bin/reality-check`. Each file's own `source` block
-names its authority, endpoint, retrieval date and method; this page adds on what ground the
-values may be published here. `REUSE.toml` carries the same attribution.
+`CorpusReplayTest` and `bin/reality-check` replay these files offline. The
+`expectation` field distinguishes issued examples from official test numbers
+and deliberately malformed numbers. Issued examples can come from an issuing
+authority, an official register or a publication by the registered organisation.
+Each file's `source` block records the source, retrieval date and selection
+or processing details. See also [NOTICE.md](../../../NOTICE.md) and
+[REUSE.toml](../../../REUSE.toml).
 
-Three grounds apply:
-
-- **An open licence on the source dataset** — Skatteverket's test numbers, the Latvian VAT
-  register and the Luxembourg e-invoicing roster are CC0 1.0, which also waives the database
-  right; DGFiP's dataset is under the Licence Ouverte 2.0, which requires attribution (given
-  below).
-- **Facts, gathered one by one.** A registration number of an organisation is a fact, not a
-  work. The VIES corpora were gathered value by value from the organisations' own
-  publications, official notices and register look-ups, each confirmed by a live query, so no
-  substantial part of any database is extracted or re-used (Directive 96/9/EC, arts. 7–8).
-  The selection and the metadata are this project's (MIT).
-- **No personal data.** The Swedish files hold Skatteverket's *test* numbers, which the agency
-  states are never assigned to real people; every other file holds organisations only, and
-  says how natural persons and sole traders were kept out.
+- **Open data.** Skatteverket's test numbers, the Latvian VAT register and
+  the Luxembourg e-invoicing roster use CC0 1.0. The DGFiP VAT dataset uses
+  Licence Ouverte 2.0. The table and sections below give attribution and
+  source-specific terms.
+- **Individual registration facts.** Some samples use public statements or
+  individual register observations. MIT covers the project's own selection and
+  metadata. Where an external dataset supplies the values, its terms still
+  apply. The files distinguish historical VIES confirmations from observations
+  drawn from a national dataset. Eligibility for a live check says nothing
+  about whether one was performed.
+- **Privacy.** Skatteverket reserves its test numbers against assignment to
+  real people. Other samples cover organisations, instruments and malformed
+  numbers. The `personal_data` entries explain the selection limits.
 
 | Corpus | Values | Origin | Retrieved | Basis |
 |---|---|---|---|---|
-| `se-personnummer-issued.json` | 42,614 | Skatteverket, open dataset of test personnummer (RowStore `b4de7df7-…`) | 2026-07-21 | CC0 1.0 (`dcterms:license` of the dataset's distributions); the whole dataset less its 325 future-dated rows. Re-checked 2026-10-27: every value is in the complete current dataset (43,895 rows, 42,939 distinct). «Testpersonnummer får användas av alla» — «det kommer aldrig att användas till riktiga personer» |
-| `se-samordningsnummer-issued.json` | 3,762 | Skatteverket, open dataset of test samordningsnummer (RowStore `9f29fe09-…`) | 2026-07-21 | CC0 1.0, as above; every value is in the complete current dataset (4,088 rows) |
+| `se-personnummer-issued.json` | 42,614 | Skatteverket, open dataset of test personnummer (RowStore `b4de7df7-…`) | 2026-07-21 | CC0 1.0 (`dcterms:license` of the dataset's distributions); 43,895 rows yield 42,939 distinct values. Excluding 325 future-dated values leaves 42,614. Membership rechecked on 2026-10-27. «Testpersonnummer får användas av alla» — «det kommer aldrig att användas till riktiga personer» |
+| `se-samordningsnummer-issued.json` | 3,762 | Skatteverket, open dataset of test samordningsnummer (RowStore `9f29fe09-…`) | 2026-07-21 | CC0 1.0, as above. The dataset contains 4,088 distinct values, of which 326 future-dated values were excluded |
 | `lv-vat-register-issued.json` | 253 | Valsts ieņēmumu dienests, VAT-payer register «PVN maksātāji», data.gov.lv | 2026-10-25 | CC0 1.0 (dataset `license_id`); organisations only (fiscal representatives, foreign establishments, VAT groups) |
 | `lu-legal-matricule-issued.json` | 8 | CTIE, e-invoicing Peppol roster (`LU_MD_eFacturation_liste_OSP-Peppol_ID.json`) | 2026-07-21 | the roster is listed on data.public.lu under CC0 by the Ministère de la Digitalisation; legal persons only |
 | `fr-vat-issued.json` | 3 | DGFiP, «Numéros de TVA intracommunautaires français», data.economie.gouv.fr | 2026-07-21 | three rows of a Licence Ouverte 2.0 dataset — attribution: *DGFiP, numéros de TVA intracommunautaires français, data.economie.gouv.fr, export of 2026-07-21*; organisations only |
 | `ie-vat-issued.json` | 1,458 | TED notices (793), CORDIS organisation records (517), the EU Financial Transparency System (143) and Wikidata (5), confirmed by VIES | 2026-10-23 | Legal entities and public bodies, with one dated source link and VIES result per number. European Union, TED procurement notices (free commercial and non-commercial reuse), European Union, CORDIS organisation records (CC BY 4.0), European Commission, DG Budget, Financial Transparency System (CC BY 4.0), Wikidata contributors (CC0). Selected and normalized registration facts. See `NOTICE.md`. |
 | `dk-vat-se-numbers-issued.json` | 12 | Skattestyrelsen's VAT-number look-up («Tjek danske momsnumre»); each confirmed by VIES | 2026-10-25 | facts (twelve look-ups); public hospitals and foreign companies only |
 | `be-vat-structurally-invalid.json` | 3 | KBO/BCE's answer that each number is malformed | 2026-07-20 | facts about three numbers allocated to no one; no register data about any enterprise. FPS Economy prohibits re-use of data made available via KBO Public Search; these files hold none |
-| `at-`, `be-`, `bg-`, `cy-`, `cz-`, `de-`, `dk-`, `ee-`, `es-`, `fi-`, `gr-`, `hr-`, `hu-`, `it-`, `lt-`, `lu-`, `lv-`, `mt-`, `nl-`, `pl-`, `pt-`, `ro-`, `se-`, `si-`, `sk-vat-issued.json` | 2–21 each | company VAT numbers published by the companies themselves, each confirmed by VIES | 2026-07-20 | facts; large corporate registrations only |
+| `at-`, `be-`, `bg-`, `cy-`, `cz-`, `de-`, `dk-`, `ee-`, `es-`, `fi-`, `gr-`, `hr-`, `hu-`, `it-`, `lt-`, `lu-`, `lv-`, `mt-`, `nl-`, `pl-`, `pt-`, `ro-`, `se-`, `si-`, `sk-vat-issued.json` | 2–21 each | company VAT numbers from corporate publications, register listings and, in Lithuania, directories using Registrų centras or VMI data. Each was confirmed by VIES | 2026-07-20 | facts; large corporate registrations only |
 
 ## Australian, Norwegian and US corporate identifiers
 
@@ -122,7 +124,7 @@ acquisition is restricted to the twelve fixed overview URLs and new output paths
 preserving earlier dated evidence. `../builders/test_gb_company_number.py` supplies
 offline positive/negative controls. Ordinary tests make no network requests.
 
-This company register establishes incorporation. VAT registration has separate evidence.
+These observations support the recorded number formats. VAT registration has separate evidence.
 
 ## National GB VAT corporate evidence
 
