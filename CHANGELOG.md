@@ -6,7 +6,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [0.3.0] - 2026-12-16
 
-To upgrade from v0.2.1, allow `^0.3.0` in Composer. Review custom messages and text snapshots. Continue to use typed reasons and violation codes for application logic.
+Display validation failures in the reader’s language in plain PHP, Laravel or Symfony. To upgrade from v0.2.1, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. Composer keeps `^0.2` below 0.3.0. Review custom messages and text snapshots. Continue to use typed reasons and violation codes for application logic.
 
 ### Added
 

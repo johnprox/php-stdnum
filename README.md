@@ -10,11 +10,13 @@ Optional integrations are available for Laravel, Symfony, Doctrine and FakerPHP.
 
 ## Installation
 
-Requires 64-bit PHP 8.3 or later with the ctype and json extensions. Tested on PHP 8.3–8.6.
+Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
 ```sh
-composer require php-stdnum/php-stdnum
+composer require "php-stdnum/php-stdnum:^0.3.0"
 ```
+
+Upgrading from `^0.2` requires changing the constraint. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
 ## Quick start
 

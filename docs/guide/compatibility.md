@@ -1,7 +1,7 @@
 # Installation and compatibility
 
 ```sh
-composer require php-stdnum/php-stdnum
+composer require "php-stdnum/php-stdnum:^0.3.0"
 ```
 
 ## Core requirements
@@ -15,6 +15,8 @@ composer require php-stdnum/php-stdnum
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
 ## Upgrading validation messages from v0.2.1
+
+Composer keeps `^0.2` below 0.3.0. Run the install command above to change the constraint and update the package. Check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated lock file in your application.
 
 Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
 
