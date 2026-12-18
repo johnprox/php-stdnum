@@ -71,7 +71,7 @@ A ten-digit personal identifier or an unissued serial can pass. Other genuine or
 
 `ec.ruc` · `Stdnum\EC\Ruc`
 
-**Encoded fields.** `registrationPrefix(): string` reads the initial two digits across the cédula-based and SRI-assigned branches. Article 3 refers to where the cédula was obtained or the taxpayer registered. Read the digits as supplied, including unfamiliar series. They do not prove a province or current location. The third position alone cannot select a holder or an applicable serial and control layout.
+**Encoded fields.** `registrationPrefix(): string` reads the initial two digits across the cédula-based and SRI-assigned branches. Under article 3 these digits record the province where the cédula was obtained or the nonresident foreigner or company registered. Preserve exceptional series such as 30 without assigning a province. The prefix cannot establish residence or current location. The third position alone cannot select a holder or an applicable serial and control layout.
 
 **PARTIAL.** The Servicio de Rentas Internas (SRI) administers the Registro Único de Contribuyentes. Article 3 of Executive Decree 2167 specifies its register number. It says “El número de registro estará compuesto por trece dígitos” and fixes the last three at “cero cero uno (001) para todos los contribuyentes”. The jurisdiction sheet illustrates the individual, private-organisation and public-entity layouts. The maximal purposes are Tax, Person and Company. [SRI regulation, arts. 1–4, consolidated February 2024](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/cc9751bf-9123-4219-bf2c-79daba57116a/Reglamento_Ley_RUC_ultmodificacion_09022024.pdf), [Ecuador jurisdiction sheet, § II][source-1]
 

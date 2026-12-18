@@ -163,6 +163,8 @@ British passport category.
 
 `gb.company_number` · `Stdnum\GB\CompanyNumber`
 
+**Encoded prefix.** `registerPrefix(): ?string` returns `null` for numeric input, including a short number padded to eight digits. For [Companies House prefixed numbers](https://assets.publishing.service.gov.uk/media/5d08c0f340f0b6094a379078/uniformResourceIdentifiersCustomerGuide.pdf) it reads the first two letters in uppercase, including unfamiliar pairs. Two historical spellings have their own prefix lengths. [HMRC COM100](https://www.gov.uk/hmrc-internal-manuals/cotax-manual/com100) documents `R` followed by seven digits and [WebFiling help](https://ewf-legacy.companieshouse.gov.uk/help/en/stdwf/NILLP.html) illustrates `NILLP` followed by three digits. The method reports spelling alone. It makes no allocation, status, legal-form or register conversion claim.
+
 | Rule / facet | Source, identity and period | Grade / boundary |
 | --- | --- | --- |
 | Registrar registration-number identity; Company context | Companies Act 2006 s1066, current consolidated section read 2026-11-08; the naming sentence is quoted above | SOURCED. Identity does not prove a particular legal form, active status or tax role. |

@@ -118,6 +118,12 @@ final readonly class Banknote implements SemanticExtractor, Detectable, Fakeable
         return ctype_digit($this->value[1]) ? null : $this->value[0];
     }
 
+    /** Supplied terminal digit of either series. The parser does not verify its arithmetic. */
+    public function checkDigit(): string
+    {
+        return $this->value[11];
+    }
+
     public function compact(): string
     {
         return $this->value;

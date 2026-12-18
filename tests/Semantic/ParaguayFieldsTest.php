@@ -51,7 +51,7 @@ it('keeps the RUC letter inside the identifier and its supplied DV separate', fu
             $number = unserialize(serialize(Ruc::parse($input)));
             expect($number->numericPart())->toBe($digits)
                 ->and($number->suffixLetter())->toBe($letter)
-                ->and($number->checkDigit())->toBe($input === $body ? null : $check)
+                ->and($number->suppliedCheckDigit())->toBe($input === $body ? null : $check)
                 ->and($number->corroborations())->toBe($input === $body ? [] : [Corroboration::Checksum])
                 ->and($number->format(RucFormat::Separated))->toBe($printed)
                 ->and($number)->toBeInstanceOf(SemanticExtractor::class)
@@ -64,5 +64,5 @@ it('keeps the RUC letter inside the identifier and its supplied DV separate', fu
         ->and(Ruc::check('12D-9'))->toBe(GenericInvalidReason::InvalidChecksum)
         ->and($generated->numericPart())->toBe($generated->compact())
         ->and($generated->suffixLetter())->toBeNull()
-        ->and($generated->checkDigit())->toBe($generated->format(RucFormat::Separated)[-1]);
+        ->and($generated->suppliedCheckDigit())->toBe($generated->format(RucFormat::Separated)[-1]);
 });

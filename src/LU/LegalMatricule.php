@@ -76,8 +76,8 @@ use Stringable;
  * {@see Kind::Company} and {@see Kind::Tax} (impotsdirects.public.lu: *"ce
  * « matricule » peut également servir de numéro d'identification fiscale (NIF)"*; the
  * OECD LU TIN sheet: *"The tax file number corresponds to the national
- * identifier."*). It carries **no birth date** (the year is a constitution year, not
- * a person's birth), so there is no date/future-date rule and no `SemanticExtractor`.
+ * identifier."*). `encodedYear()` and `legalFormCode()` describe the legal entity.
+ * A constitution year carries no birth date, so no future-birth rule applies.
  * Input may carry whitespace and `-` separators; both are stripped. Provenance:
  * lu.legal_matricule, Legal-entity matricule check series. Accepting a matricule whose check digit matches no published series is [UNSOURCED:lu-legalmatricule-unverified-series]: Art. 1(3) allows alternative criteria that need not be published (only the 2022 order's have been), and the government roster proves the class is live, but nothing decides membership offline.
  *

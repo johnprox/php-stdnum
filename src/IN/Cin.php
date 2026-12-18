@@ -111,7 +111,8 @@ final readonly class Cin implements Detectable, SemanticExtractor, SensitiveIden
         return substr($this->value(), 1, 5);
     }
 
-    public function stateCode(): string
+    /** Registrar jurisdiction, including office codes such as PN and TZ. */
+    public function registrarCode(): string
     {
         return substr($this->value(), 6, 2);
     }

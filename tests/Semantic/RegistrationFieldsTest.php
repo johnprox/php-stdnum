@@ -22,11 +22,11 @@ it('reads the GB 32100 Annex B USCC including the embedded organisation check', 
 });
 
 it('preserves all six MoSPI CIN fields without interpreting allocations', function (): void {
-    // Synthetic fields with deliberately unassigned state and year.
+    // Synthetic fields with deliberately unassigned jurisdiction and year.
     $company = Cin::parse('U00123ZZ0000XYZ000004');
     expect($company->listingCode())->toBe('U')
         ->and($company->industryCode())->toBe('00123')
-        ->and($company->stateCode())->toBe('ZZ')
+        ->and($company->registrarCode())->toBe('ZZ')
         ->and($company->incorporationYearDigits())->toBe('0000')
         ->and($company->ownershipCode())->toBe('XYZ')
         ->and($company->registrationNumber())->toBe('000004')
@@ -50,6 +50,7 @@ it('preserves ONRC year precision and county spelling across registration layout
         ->and($record->countyCode())->toBe($county)
         ->and($record->sequenceNumber())->toBe($sequence)
         ->and($record->registrationYearDigits())->toBe($year)
+        ->and($record->checkDigit())->toBe(str_contains($input, '/') ? null : '4')
         ->and($record->__debugInfo())->toBe([])
         ->and(json_encode($record))->toBe(json_encode($record->value()));
 })->with([

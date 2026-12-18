@@ -136,6 +136,17 @@ Ordinary modern Personalausweis with the four-character LZ63 authority field fro
 
 For KoSIT v2, `jurisdictionCode(): string` returns the two Land or Bund digits and `coarseAddress(): string` the entire Grobadressierung including those digits. `fineAddress(): ?string` preserves the case of the optional Feinadressierung or returns `null` when absent. The recipient’s internal routing remains opaque.
 
+[KoSIT v2.0.2, table 1 and §§2.2.2–4](https://xeinkauf.de/app/uploads/2022/11/Leitweg-ID-Formatspezifikation-v2-0-2-1.pdf) defines the optional parts of the coarse address. Each method returns `null` when the address omits that part.
+
+| Method | Coarse widths | Supplied positions |
+| --- | --- | --- |
+| `regionOrFederalCode(): ?string` | 3, 5, 8, 9, 12 | 3, the Regierungsbezirk or the federal order code for Bund (`99`) |
+| `districtCode(): ?string` | 5, 8, 9, 12 | 4–5, Landkreis |
+| `municipalAssociationCode(): ?string` | 9, 12 | 6–9, Gemeindeverband |
+| `municipalityCode(): ?string` | 8, 12 | Last three, Gemeindekennzahl |
+
+`checkDigits(): string` returns the two digits after the final hyphen. The checksum covers the address, including any fine component. No lookup confirms an allocation.
+
 **PARTIAL, version 2.** The federal interior ministry identifies the field as “Die Leitweg-ID ist eine Identifikationsnummer zur eindeutigen Adressierung des Auftraggebers.” Federal and Land authorities allocate these addresses to route electronic invoices to the responsible public-sector receiving unit. The Registry Object facet denotes that routing destination. A recipient can use several destinations. XRechnung carries the business address in buyer reference BT-10. A Peppol receiver ID using scheme 0204 adds a scheme prefix and colon. Ordinary German B2B XRechnung permits other buyer references. A Leitweg-ID identifies neither a company register entry, a tax registration nor an individual invoice. [Federal interior ministry, Appendix 3](https://www.parlament-berlin.de/ados/18/IIIPlen/vorgang/d18-1569.pdf), [KoSIT XRechnung FAQ](https://xeinkauf.de/xrechnung/faq/), [federal portal FAQ](https://e-rechnung-bund.de/en/faq/)
 
 - **Mandatory address and delimiters.** **SOURCED.** KoSIT states “Die Grobadressierung und Prüfziffer sind Pflichtbestandteile”. Section 2.1 table 1 specifies one U+002D before the two decimal check positions. An optional fine address adds a second delimiting U+002D. The resulting length is 5–46 ASCII characters. The digits, separators and recipient's letter case survive canonical disclosure. Stripping a hyphen would lose the boundary between variable-length fields. [KoSIT format 2.0.2, §§2.1–2.5][source-5].

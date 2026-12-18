@@ -58,7 +58,7 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
             if ($national[2] === '000000' || ($year < 2024 && $nationalOffice) || ($year > 2024 && ! $nationalOffice)) {
                 throw InvalidOnrcException::invalidComponent($value);
             }
-            if (self::checkDigit(substr($canonical, 0, -1)) !== (int) $national[4]) {
+            if (self::computeCheckDigit(substr($canonical, 0, -1)) !== (int) $national[4]) {
                 throw InvalidOnrcException::invalidChecksum($value);
             }
         } else {
@@ -68,7 +68,7 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
         $this->number = new SensitiveParameterValue($canonical);
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): int
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): int
     {
         return (ord($body[0]) + array_sum(str_split(substr($body, 1)))) % 10;
     }
@@ -121,7 +121,15 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
     ): static {
         $body = sprintf('J2025%06d00', Fake::rng($seed)->nextInt(1, 999_999));
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::computeCheckDigit($body));
+    }
+
+    /** Only the national layout carries a control. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return str_contains($value, '/') ? null : $value[-1];
     }
 
     public function registerCode(): string

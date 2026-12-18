@@ -116,7 +116,7 @@ Poșta Moldovei’s e-commerce API demonstrates both representations. The order�
 
 `md.idno` · `Stdnum\MD\Idno`
 
-**Encoded fields.** `allocationYearDigits(): string` preserves the three-digit suffix, `registrationOfficeCode(): string` the following three digits and `sequenceNumber(): string` the five-digit order within that office and year. The [State Tax Service, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/moldova-tin.pdf) describes the year as when “the identification number was granted”. No millennium, incorporation date or office name is supplied. The separate IDNP has its own structure.
+**Encoded fields.** `allocationYearDigits(): string` preserves the three-digit suffix, `registrationOfficeCode(): string` the following three digits and `sequenceNumber(): string` the five-digit order within that office and year. `checkDigit(): string` returns the terminal K digit as supplied. The parser does not verify its arithmetic. The [State Tax Service, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/moldova-tin.pdf) describes the year as when “the identification number was granted”. No millennium, incorporation date or office name is supplied. The separate IDNP has its own structure.
 
 Thirteen contiguous digits beginning with the legal-unit register index 1.
 

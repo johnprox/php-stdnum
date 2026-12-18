@@ -136,6 +136,7 @@ final readonly class Steuernummer implements SemanticExtractor, Detectable, Sens
         return $value;
     }
 
+    /** Four supplied digits, possibly an unknown office under the structural policy. */
     public function taxOfficeNumber(): string
     {
         return substr($this->value(), 0, 4);

@@ -61,7 +61,7 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
         if (strlen($canonical) !== 10) {
             throw InvalidBrnException::invalidLength($value);
         }
-        if (self::checkDigit($canonical) !== $canonical[9]) {
+        if (self::computeCheckDigit($canonical) !== $canonical[9]) {
             throw InvalidBrnException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($canonical);
@@ -111,14 +111,20 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
         $serial = Fake::rng($seed)->nextInt(1, 9999);
         $body = '10181'.str_pad((string) $serial, 4, '0', STR_PAD_LEFT);
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::computeCheckDigit($body));
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): string
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): string
     {
         $sum = Weighted::sum($body, [1, 3, 7, 1, 3, 7, 1, 3, 5]) + intdiv((int) $body[8] * 5, 10);
 
         return (string) ((10 - $sum % 10) % 10);
+    }
+
+    /** Three supplied digits. No tax office is inferred. */
+    public function prefix(): string
+    {
+        return substr($this->value(), 0, 3);
     }
 
     public function categoryCode(): string
@@ -129,6 +135,11 @@ final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIden
     public function serialNumber(): string
     {
         return substr($this->value(), 5, 4);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function value(): string

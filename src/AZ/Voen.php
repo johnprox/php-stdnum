@@ -115,6 +115,14 @@ final readonly class Voen implements Detectable, Fakeable, SemanticExtractor, Se
         return strlen($value) === 10 ? substr($value, 2, 6) : null;
     }
 
+    /** Supplied ninth digit of the modern layout, without algorithmic verification. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? $value[8] : null;
+    }
+
     public function holderTypeCode(): ?string
     {
         $value = $this->value();

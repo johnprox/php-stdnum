@@ -48,7 +48,7 @@ final readonly class CorporateNumber implements SemanticExtractor, Detectable, S
         if (strlen($value) !== 13) {
             throw InvalidCorporateNumberException::invalidLength($value);
         }
-        if ($value[0] !== self::checkDigit(substr($value, 1))) {
+        if ($value[0] !== self::computeCheckDigit(substr($value, 1))) {
             throw InvalidCorporateNumberException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($value);
@@ -98,14 +98,19 @@ final readonly class CorporateNumber implements SemanticExtractor, Detectable, S
         $serial = str_pad((string) Fake::rng($seed)->nextInt(0, 999_999), 6, '0', STR_PAD_LEFT);
         $base = '700000'.$serial;
 
-        return new static(self::checkDigit($base).$base);
+        return new static(self::computeCheckDigit($base).$base);
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $base): string
+    private static function computeCheckDigit(#[\SensitiveParameter] string $base): string
     {
         $sum = Weighted::sum($base, [2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1]);
 
         return (string) (9 - $sum % 9);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[0];
     }
 
     /** Twelve digits after the leading control. */

@@ -136,7 +136,7 @@ eligibility guarantee follows. Complete EU national generators are unqualified.
 
 `eu.oss` · `Stdnum\EU\Oss`
 
-**Encoded fields.** `schemeCode(): string` distinguishes EU, IM and IN. `jurisdictionCode(): string` preserves the three decimal positions, including historical or special codes. [Regulation 2020/194 Annex I][source-1] names “EUxxxyyyyyz” and “the 3-digit ISO numeric code of the Member State of identification”. See the 826 and 900 qualifications below. A scheme prefix does not confirm registration or an intermediary relationship.
+**Encoded fields.** `schemeCode(): string` distinguishes EU, IM and IN. `jurisdictionCode(): string` preserves the three decimal positions, including historical or special codes. [Regulation 2020/194 Annex I][source-1] names “EUxxxyyyyyz” and “the 3-digit ISO numeric code of the Member State of identification”. See the 826 and 900 qualifications below. `serialNumber(): string` reads the assigned field of five digits for EU or six for IM and IN, including any leading zeros. `checkDigit(): string` returns the final digit as supplied. The parser does not verify the arithmetic. A scheme prefix does not confirm registration or an intermediary relationship.
 
 EU, IM or IN followed by a three-digit jurisdiction code, five (EU) or six (IM and IN) serial digits and one check digit.
 
@@ -282,7 +282,7 @@ Further source material: [*UID construction rules*, November 2020, p. 3](https:/
 
 `eu.banknote` · `Stdnum\EU\Banknote`
 
-**Encoded fields.** `commissioningBankCode(): ?string` returns the first-series letter. `printingWorksCode(): ?string` returns the Europa series’ first letter. Each returns null on the other series. The [ECB design guide](https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html) distinguishes “The central bank that commissioned the printing” and “Serial numbers on the Europa series of banknotes”, where “The first letter identifies the printing works”. Neither authenticates the note.
+**Encoded fields.** `commissioningBankCode(): ?string` returns the first-series letter. `printingWorksCode(): ?string` returns the Europa series’ first letter. Each returns null on the other series. The [ECB design guide](https://www.ecb.europa.eu/euro/banknotes/current/design/html/index.en.html) distinguishes “The central bank that commissioned the printing” and “Serial numbers on the Europa series of banknotes”, where “The first letter identifies the printing works”. Neither authenticates the note. `checkDigit(): string` returns the final digit in either series. The parser does not verify the arithmetic.
 
 First series uses one uppercase national code and eleven digits. Europa uses an uppercase printing-works code, a second letter and ten digits.
 

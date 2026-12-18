@@ -79,7 +79,7 @@ The LEXICAL_ONLY Faker draws a digit at either end and draws each of the three i
 
 ## United States Employer Identification Number
 
-**Encoded prefix.** `prefix(): string` returns the first two digits, preserving leading zeros. The IRS identifies “The first two digits (the EIN Prefix)” in [IRM 21.7.13.2.4](https://www.irs.gov/irm/part21/irm_21-007-013r). The same manual distinguishes online assignments and historical prefixes. The code cannot establish an office, current allocation, residence or entity type.
+**Encoded fields.** `prefix(): string` preserves the first two digits. `serialNumber(): string` returns the following seven digits, including any leading zeros. `usesSixOrSevenMillionSeries(): bool` tests whether the first serial digit is 6 or 7. The IRS identifies “The first two digits (the EIN Prefix)” in [IRM 21.7.13.2.4](https://www.irs.gov/irm/part21/irm_21-007-013r). The same manual distinguishes online assignments and historical prefixes. The code cannot establish an office, current allocation, residence or entity type.
 
 `us.ein` · `Stdnum\US\Ein`
 
@@ -109,12 +109,12 @@ Closing it requires competent, complete current-and-historical allocation rules,
 including exceptions. No “all prefixes were issued” assertion is made.
 
 **Holder possibility residual `us-ein-holder-possibility`: UNSOURCED per-value
-classification.** Registry and detection requires the sourced maximal facets
-`[Tax, Company, Person]`. A parsed value carries no source-qualified discriminator
-between a sole proprietor, corporation, trust or another entity. Each of the
-Company/Person scopes can therefore surface a value belonging to a different
-holder class. The metadata states possibilities, not facts about this holder;
-no `BranchFaceted` classifier is invented.
+classification.** [IRM 21.7.13.2.4 and 21.7.13.5.6.5](https://www.irs.gov/irm/part21/irm_21-007-013r)
+identifies a reserved 6/7 million series for trust and estate processing and
+describes TEFRA accounts. This rule distinguishes series. It cannot determine
+the holder of a particular nine-digit input across all issuance periods.
+Registry and detection retain the maximal facets `[Tax, Company, Person]`.
+A hit in the Company or Person scope can belong to a different holder class.
 
 **issued-example limits:** bounded IRS EO-BMF records can establish that issued corporate
 EINs satisfy the digit/width gate, including leading-zero values. That evidence

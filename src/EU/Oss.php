@@ -134,6 +134,17 @@ final readonly class Oss implements SemanticExtractor, BranchFaceted, Detectable
         return substr($this->value(), 2, 3);
     }
 
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 5, -1);
+    }
+
+    /** Supplied control without arithmetic verification. */
+    public function checkDigit(): string
+    {
+        return $this->value()[-1];
+    }
+
     public function compact(): string
     {
         return $this->value();

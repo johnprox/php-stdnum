@@ -42,6 +42,8 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
 
     private const string CONTROL_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
 
+    private const string ELECTRICITY_EXTENSION = '/[0-9][FPRCXYZ]\z/D';
+
     private SensitiveParameterValue $number;
 
     public function __construct(#[\SensitiveParameter] string $value, #[\SensitiveParameter] CupsProfile $profile = CupsProfile::General)
@@ -63,7 +65,7 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
             throw InvalidCupsException::invalidFormat($value);
         }
         if ($profile === CupsProfile::Electricity) {
-            if (strlen($canonical) === 22 && preg_match('/[0-9][FPRCXYZ]\z/D', $canonical) !== 1) {
+            if (strlen($canonical) === 22 && preg_match(self::ELECTRICITY_EXTENSION, $canonical) !== 1) {
                 throw InvalidCupsException::invalidComponent($value);
             }
             if (substr($canonical, 18, 2) !== self::computeControlLetters(substr($canonical, 2, 16))) {
@@ -157,6 +159,25 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         $value = $this->value();
 
         return strlen($value) === 22 ? substr($value, 20) : null;
+    }
+
+    /** N position when the extension fits the electricity syntax. */
+    public function pointIndex(): ?string
+    {
+        return $this->electricityExtension()[0] ?? null;
+    }
+
+    /** T position when the extension fits the electricity syntax. */
+    public function roleCode(): ?string
+    {
+        return $this->electricityExtension()[1] ?? null;
+    }
+
+    private function electricityExtension(): ?string
+    {
+        $extension = $this->extension();
+
+        return $extension !== null && preg_match(self::ELECTRICITY_EXTENSION, $extension) === 1 ? $extension : null;
     }
 
     public function compact(): string

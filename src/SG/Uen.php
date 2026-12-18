@@ -114,8 +114,8 @@ final readonly class Uen implements Detectable, Fakeable, SemanticExtractor, Sen
         return ctype_digit($value[0]) ? UenVariant::LocalCompany : UenVariant::OtherEntity;
     }
 
-    /** Four issue-year digits, including the century expansion from VRL/02/2020 note 3. */
-    public function issueYearDigits(): ?string
+    /** Four year digits, including the century expansion from VRL/02/2020 note 3. */
+    public function yearDigits(): ?string
     {
         $value = $this->value();
 

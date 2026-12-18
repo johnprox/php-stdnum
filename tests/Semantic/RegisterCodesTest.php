@@ -14,13 +14,13 @@ use Stdnum\SV\Nit;
 use Stdnum\UA\Rntrc;
 use Stdnum\ZA\EnterpriseRegistrationNumber;
 
-it('preserves the year width and sequence in both CIPC layouts without converting archives', function (): void {
-    // Notice 1762 schedules 2 and 4, synthetic sequences including leading zeroes.
+it('preserves supported year widths and sequences in both CIPC layouts without converting archives', function (): void {
+    // Notice 1762, Schedule §§2–4, synthetic sequences including leading zeroes.
     foreach ([
         ['2005-000042-06', '2005', '000042', '06'],
         ['000000000099', '0000', '000000', '99'],
         ['99/00042/07', '99', '00042', '07'],
-        ['ck01/12345/23', '01', '12345', '23'],
+        ['ck01/12345/23', null, '12345', '23'],
     ] as [$value, $year, $sequence, $type]) {
         $number = EnterpriseRegistrationNumber::parse($value);
         expect($number->registrationYearDigits())->toBe($year)

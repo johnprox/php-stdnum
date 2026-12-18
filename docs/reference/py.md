@@ -43,12 +43,13 @@ The Police and Comptroller material supplies the reality checks for short, dotte
 **RUC fields.** `numericPart(): string` preserves all digits of the
 body. `suffixLetter(): ?string` returns its optional A–D or `null`.
 Keep the letter in the identifier. Under [RG 79/2021, art. 7][source-1],
-the DV is separate. `checkDigit(): ?string` returns that verified
+the DV is separate. `suppliedCheckDigit(): ?string` returns that verified
 digit only when supplied, including after PHP serialization.
 `Ruc::parse('12C-0')` yields `'12'`, `'C'` and `'0'`.
 Parsing just `'12C'` yields a `null` check even though
-`format(RucFormat::Separated)` can calculate one. Persisting the canonical
-body alone loses evidence of a supplied DV. The digits and suffix cannot
+`format(RucFormat::Separated)` can calculate one. String conversion and JSON
+preserve only the canonical body. Parsing that body again returns `null`
+for the supplied DV. The digits and suffix cannot
 establish holder category or a matching civil document.
 
 **PARTIAL.** DNIT administers the RUC formerly administered by SET. RG 79/2021, articles 6–7, says “El Identificador RUC será numérico” and “El DV no forma parte del Identificador”. The taxpayer identity and its separately assigned verifier have different field boundaries. A Paraguayan civil identity number supplies the RUC for certain natural persons. The RUC also identifies legal persons and other entities. A fiscal document's 44-character CDC embeds the RUC and has its own verifier. [RG 79/2021][source-1], [SIFEN manual v150, §§10.1–10.2 and fields D101–D102](https://www.dnit.gov.py/documents/20123/420592/Manual%2BT%C3%A9cnico%2BVersi%C3%B3n%2B150.pdf/e706f7c7-6d93-21d4-b45b-5d22d07b2d22?t=1687362295907)

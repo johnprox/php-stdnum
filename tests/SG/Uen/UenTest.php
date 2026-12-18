@@ -38,14 +38,14 @@ it('distinguishes existing ACRA business and local-company UENs without inventin
     $business = Uen::parse('19990001A');
     $company = Uen::parse('199900001B');
     expect($business->variant())->toBe(UenVariant::Business)
-        ->and($business->issueYearDigits())->toBeNull()
+        ->and($business->yearDigits())->toBeNull()
         ->and($business->entityTypeCode())->toBeNull()
         ->and($business->controlLetter())->toBe('A')
         ->and($company->variant())->toBe(UenVariant::LocalCompany)
-        ->and($company->issueYearDigits())->toBe('1999')
+        ->and($company->yearDigits())->toBe('1999')
         ->and($company->entityTypeCode())->toBeNull()
         ->and($company->controlLetter())->toBe('B')
-        ->and(Uen::parse('000000009Z')->issueYearDigits())->toBe('0000')
+        ->and(Uen::parse('000000009Z')->yearDigits())->toBe('0000')
         ->and(Uen::fake(seed: 42)->variant())->toBe(UenVariant::Business);
 });
 
@@ -53,7 +53,7 @@ it('applies the LTA UEN year table only to the other-entity branch', function (s
     // VRL/02/2020 type C and note 3, including the numeric Q position.
     $number = Uen::parse($input);
     expect($number->variant())->toBe(UenVariant::OtherEntity)
-        ->and($number->issueYearDigits())->toBe($year)
+        ->and($number->yearDigits())->toBe($year)
         ->and($number->entityTypeCode())->toBe($type)
         ->and($number->controlLetter())->toBe('X')
         ->and(Uen::check('U09LL0001X'))->toBe(GenericInvalidReason::InvalidFormat);

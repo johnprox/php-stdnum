@@ -45,7 +45,7 @@ $main = $account->mainAccountNumber(); // '0000000027'
 
 $entity = Uen::parse($submittedUen);
 $layout = $entity->variant();
-$issueYear = $entity->issueYearDigits(); // null on the business layout
+$year = $entity->yearDigits(); // null on the business layout
 $typeCode = $entity->entityTypeCode();  // only on the other-entity layout
 ```
 

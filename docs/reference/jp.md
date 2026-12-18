@@ -36,8 +36,8 @@ No individual registration was queried. An invoice date, actual approval, curren
 
 `jp.corporate_number` · `Stdnum\JP\CorporateNumber`
 
-**Encoded fields.** `baseNumber(): string` returns the twelve digits
-following the control. `category(): ?Stdnum\JP\CorporateNumberCategory`
+**Encoded fields.** `checkDigit(): string` reads the leading control (検査用数字).
+`baseNumber(): string` returns the twelve digits that follow. `category(): ?Stdnum\JP\CorporateNumberCategory`
 reads the [NTA composition chart](https://www.houjin-bangou.nta.go.jp/documents/houjinbangounokousei.pdf)
 (“法人番号の構成”, column “法人等の区分”) under [Ordinance 70,
 art. 3](https://www.houjin-bangou.nta.go.jp/documents/bangouhou_syorei.pdf).

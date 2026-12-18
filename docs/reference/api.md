@@ -46,9 +46,9 @@ The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtrac
 | `resolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
 | `birthDay()`, `birthMonth()`, `encodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
 | `birthYearSuffix()`, `registrationYearDigits()`, `allocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
-| `issueYearSuffix()`, `issueYearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |
+| `issueYearSuffix()`, `yearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |
 | `yearCode()` | A scheme-specific field without a guaranteed calendar interpretation. |
-| `countryCode()`, `jurisdictionCode()` | The documented country or jurisdiction field, which may identify an authority instead of a place of residence. |
+| `countryCode()`, `jurisdictionCode()` | Use the code system of the specific register. For EU excise and EORI the jurisdiction is a two-letter prefix such as EL or XI. For OSS it consists of three digits, including 900 in the Northern Ireland import scheme. Do not treat every jurisdiction as an ISO country code. |
 
 ## Comparing personal fields
 

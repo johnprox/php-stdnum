@@ -121,6 +121,12 @@ final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIden
         return strlen($this->value()) === 12 ? null : substr($this->value(), 2, 7);
     }
 
+    /** N10 of the tax code, unverified. The twelve-digit personal layout has no such field. */
+    public function checkDigit(): ?string
+    {
+        return strlen($this->value()) === 12 ? null : $this->value()[9];
+    }
+
     public function suffix(): ?string
     {
         return strlen($this->value()) === 13 ? substr($this->value(), 10) : null;

@@ -116,6 +116,12 @@ final readonly class Idno implements Detectable, Fakeable, SemanticExtractor, Se
         return substr($this->value(), 7, 5);
     }
 
+    /** Supplied K field without arithmetic verification. */
+    public function checkDigit(): string
+    {
+        return $this->value()[12];
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

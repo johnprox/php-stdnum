@@ -160,6 +160,11 @@ final readonly class Uscc implements Detectable, SemanticExtractor, SensitiveIde
         return substr($this->value(), 8, 9);
     }
 
+    public function checkCharacter(): string
+    {
+        return $this->value()[17];
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

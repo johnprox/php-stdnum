@@ -238,7 +238,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `fr.siren` | `Stdnum\FR\Siren` | French legal-unit identifier · numéro Siren · SIREN | company | Faker |
 | `fr.siret` | `Stdnum\FR\Siret` | French establishment identifier · numéro Siret · SIRET | company | Faker |
 | `fr.vat` | `Stdnum\FR\Vat` | French VAT · numéro de TVA intracommunautaire · n° TVA | vat, company | Faker |
-| `gb.company_number` | `Stdnum\GB\CompanyNumber` | Companies House registration number (structure only) · CRN | company | Faker |
+| `gb.company_number` | `Stdnum\GB\CompanyNumber` | Companies House registration number (structure only) · CRN | company | Faker, Semantics |
 | `gb.nhs` | `Stdnum\GB\Nhs` | NHS Number · NHS | person | Faker |
 | `gb.nino` | `Stdnum\GB\Nino` | National Insurance number · NINO | person, tax | Faker, Semantics |
 | `gb.passport` | `Stdnum\GB\Passport` | British passport number (documented nine-digit generations) · Passport | document, person | Faker |
@@ -436,7 +436,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `pe.cpn` | `Stdnum\PE\Cpn` | Peruvian national postal code · Código Postal Nacional · CPN | postal_routing | Faker |
 | `pe.cui` | `Stdnum\PE\Cui` | Peruvian personal identification code · Código Único de Identificación · CUI | person | Faker |
 | `pe.passport` | `Stdnum\PE\Passport` | Peruvian ordinary electronic passport number (domestic nine-digit family) · Passport | document, person | Faker |
-| `pe.ruc` | `Stdnum\PE\Ruc` | Peruvian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker |
+| `pe.ruc` | `Stdnum\PE\Ruc` | Peruvian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker, Semantics |
 | `pg.postal_code` | `Stdnum\PG\PostalCode` | Papua New Guinean postal code · Postal Code | postal_routing | Faker |
 | `ph.passport` | `Stdnum\PH\Passport` | Philippine passport number (qualified ordinary ePassport models) · Passport | document, person | Faker |
 | `ph.pcn` | `Stdnum\PH\Pcn` | PhilSys Card Number · PCN | document, person | Faker |
@@ -473,7 +473,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker, Semantics, Encoded sex |
 | `rs.pak` | `Stdnum\RS\Pak` | Serbian postal address code · Poštanski adresni kod · PAK | postal_routing | Faker |
 | `rs.passport` | `Stdnum\RS\Passport` | Serbian passport number (qualified ordinary representation) · Passport | document, person | Faker |
-| `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
+| `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker, Semantics |
 | `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker, Semantics |
 | `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker, Semantics |
 | `ru.passport` | `Stdnum\RU\Passport` | Russian international passport number (qualified international numeric representation) · Passport | document, person | Faker |

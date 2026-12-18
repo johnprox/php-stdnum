@@ -27,6 +27,13 @@ in [P.O. 10.8 §4.2][source-1] is “LL DDDD CCCC CCCC CCCC EE NT”.
 The [CNMC guide, p. 2](https://www.cnmc.es/sites/default/files/editor_contenidos/Energia/Consumidores/3.1.%20El%20CUPS.pdf)
 covers both electricity and gas.
 
+Under [P.O. 10.8 §4.2][source-1], `pointIndex(): ?string` reads the N digit
+and `roleCode(): ?string` reads T. Both require a decimal digit followed
+by F, P, R, C, X, Y or Z. They return `null` for any other extension or
+none. This is a syntax check. The electricity meanings (boundary point,
+principal, redundant or check meter, and X/Y/Z recorders) apply only if
+the caller independently knows the supply is electrical.
+
 For example, `Cups::parse('es 0023 0001 2347 0010 mf 9 z')->extension()`
 returns `'9Z'`. Neither field access nor the presence of an extension
 determines the sector or the current distributor. Select the electricity

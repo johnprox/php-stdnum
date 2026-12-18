@@ -13,6 +13,8 @@
 
 `rs.pib` · `Stdnum\RS\Pib`
 
+**Encoded fields.** `serialNumber(): string` reads the eight-digit registration sequence defined by [article 2 of the PIB rulebook][source-1]. `checkDigit(): string` returns the verified ninth digit. The sequence alone cannot identify the taxpayer category.
+
 **PASS for the nine-digit PIB.** The Serbian Tax Administration's published rulebook names the field “пореског идентификационог броја (у даљем тексту: ПИБ)”. Article 2 assigns it centrally to legal persons, entrepreneurs, permanent establishments of nonresident entities and nonresident natural persons. A separate procedure covers registration through the Business Registers Agency (APR). The Tax Administration assigns the PIB and sends it to APR. The company registration number (matični broj), VAT registration status, tax payment reference and thirteen-digit civil JMBG remain distinct. [General PIB rulebook, Arts. 1–3][source-1], [APR procedure, Arts. 1–3](https://www.purs.gov.rs/upload/media/2025/2/4/382544/Pravilnikododeliporeskogidentifikacionogbroja.pdf).
 
 - **Width, class and presentation.** **SOURCED.** Article 2 specifies nine numeric digits for the enumerated classes, eight for the registration sequence and one for the control. Bare ASCII digits are the supported interchange spelling. Article 2 separately uses the thirteen-digit Interior Ministry JMBG as the tax identifier for resident non-entrepreneur natural persons and certain agricultural/forestry taxpayers. That legal route belongs outside the nine-digit contract. No tax classification is derived from the digits. [General PIB rulebook, Art. 2][source-1].

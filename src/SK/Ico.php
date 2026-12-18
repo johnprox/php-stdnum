@@ -107,6 +107,18 @@ final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, Sen
         return substr($this->value(), 0, 8);
     }
 
+    /** First seven digits of the normalized eight-digit base, including any padding. */
+    public function sequenceNumber(): string
+    {
+        return substr($this->baseNumber(), 0, 7);
+    }
+
+    /** Position eight of the normalized base. No control arithmetic is applied. */
+    public function checkDigit(): string
+    {
+        return $this->baseNumber()[7];
+    }
+
     public function unitReference(): ?string
     {
         $value = $this->value();

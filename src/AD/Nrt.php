@@ -104,6 +104,11 @@ final readonly class Nrt implements Detectable, Fakeable, SemanticExtractor, Sen
         return $this->value()[0];
     }
 
+    public function body(): string
+    {
+        return substr($this->value(), 1, 6);
+    }
+
     public function controlLetter(): string
     {
         return $this->value()[7];

@@ -103,7 +103,7 @@ identity, current status, expiry or travel eligibility.
 
 ## Vietnamese taxpayer identification number (mã số thuế)
 
-**Tax assignment fields.** Circular 90/2026, article 5, pp. 5–6, names “Cấu trúc mã số thuế” and defines the first two positions as “số phân khoảng của mã số thuế”. `allocationRangeCode(): ?string` reads that range on the ten- and thirteen-digit layouts. `serialNumber(): ?string` returns the next seven digits, retaining zeros. `suffix(): ?string` reads the three-digit ordinal only when present. Its presence alone cannot establish a branch relationship. The historical groupings below preserve the same positions. All three return null for the twelve-digit personal number. No conversion or demographic interpretation is attempted.
+**Tax assignment fields.** Circular 90/2026, article 5, pp. 5–6, names “Cấu trúc mã số thuế” and defines the first two positions as “số phân khoảng của mã số thuế”. `allocationRangeCode(): ?string` reads that range on the ten- and thirteen-digit layouts. `serialNumber(): ?string` returns the next seven digits, retaining zeros. `checkDigit(): ?string` returns N10 as supplied, without arithmetic verification. `suffix(): ?string` reads the three-digit ordinal only when present. Its presence alone cannot establish a branch relationship. The historical groupings below preserve the same positions. All four return null for the twelve-digit personal number. No conversion or demographic interpretation is attempted.
 
 `vn.mst` · `Stdnum\VN\Mst`
 

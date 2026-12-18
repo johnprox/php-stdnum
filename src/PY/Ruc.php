@@ -149,7 +149,7 @@ final readonly class Ruc implements SemanticExtractor, Detectable, Fakeable, Bra
     }
 
     /** Only the separately supplied and validated DV. */
-    public function checkDigit(): ?string
+    public function suppliedCheckDigit(): ?string
     {
         return $this->verified ? self::verifier($this->value()) : null;
     }

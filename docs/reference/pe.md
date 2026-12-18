@@ -140,6 +140,8 @@ The issuer's print illustrations and chip fields provide the reality check for s
 
 `pe.ruc` · `Stdnum\PE\Ruc`
 
+**Encoded fields.** `prefix(): string` preserves the first two digits and `checkDigit(): string` returns the verified eleventh digit. The [SUNAT guide](https://cultura.sunat.gob.pe/sites/default/files/Guia-Tributaria-Aduanera_NAF.pdf) illustrates prefixes 10, 15 and 20. [Payroll field 23](https://www.sunat.gob.pe/orientacion/pvs/registro/manual/mu-0441-pvs-T-Registro-baja-73-77.pdf) also permits 17. These examples cannot classify every holder. No civil identifier is reconstructed.
+
 **PASS for the current eleven-digit structure.** SUNAT administers the RUC for natural persons and legal entities. Its taxpayer guide calls the number “único, consta de once dígitos”. Legislative Decree 943, article 3, establishes its permanence. The RUC has Tax, Person and Company facets. A DNI or foreigner's document can identify an applicant. Neither document number alone is an eleven-digit RUC. Company incorporation is a separate registration. [SUNAT taxpayer guide, RUC section](https://cultura.sunat.gob.pe/sites/default/files/Guia-Tributaria-Aduanera_NAF.pdf), [Legislative Decree 943](https://www.sunat.gob.pe/legislacion/ruc/fdetalle.htm).
 
 - **Alphabet, width and presentation.** **SOURCED.** SUNAT's electronic-receipt screen labels the field “Número de RUC del Emisor” and passes it to its eleven-digit validator. Accept eleven compact ASCII decimal digits, retaining all zeros. Spaces, grouping and signs fall outside this spelling. [SUNAT receipt form](https://ww1.sunat.gob.pe/ol-ti-itreciboelectronico/consultavalidez1.jsp), [associated validation code](https://ww1.sunat.gob.pe/a/js/js.js).

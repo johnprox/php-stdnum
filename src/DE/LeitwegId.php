@@ -120,11 +120,49 @@ final readonly class LeitwegId implements Detectable, SemanticExtractor, Sensiti
         return explode('-', $this->value())[0];
     }
 
+    /** Regierungsbezirk or federal order code, where element 2 is present. */
+    public function regionOrFederalCode(): ?string
+    {
+        return $this->coarseAddress()[2] ?? null;
+    }
+
+    public function districtCode(): ?string
+    {
+        $coarse = $this->coarseAddress();
+
+        return strlen($coarse) >= 5 ? substr($coarse, 3, 2) : null;
+    }
+
+    public function municipalAssociationCode(): ?string
+    {
+        $coarse = $this->coarseAddress();
+
+        return match (strlen($coarse)) {
+            9, 12 => substr($coarse, 5, 4),
+            default => null,
+        };
+    }
+
+    public function municipalityCode(): ?string
+    {
+        $coarse = $this->coarseAddress();
+
+        return match (strlen($coarse)) {
+            8, 12 => substr($coarse, -3),
+            default => null,
+        };
+    }
+
     public function fineAddress(): ?string
     {
         $parts = explode('-', $this->value());
 
         return count($parts) === 3 ? $parts[1] : null;
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), -2);
     }
 
     public function value(): string

@@ -106,12 +106,16 @@ final readonly class EnterpriseRegistrationNumber implements SemanticExtractor, 
         return $value;
     }
 
-    /** YYYY or historical YY, independent of any CK marker. */
-    public function registrationYearDigits(): string
+    /** YYYY or a supported historical pair (51–99), independent of any CK marker. */
+    public function registrationYearDigits(): ?string
     {
         $value = $this->value();
+        if (strlen($value) === 12) {
+            return substr($value, 0, 4);
+        }
+        $pair = substr($value, -9, 2);
 
-        return strlen($value) === 12 ? substr($value, 0, 4) : substr($value, -9, 2);
+        return (int) $pair >= 51 ? $pair : null;
     }
 
     public function sequenceNumber(): string

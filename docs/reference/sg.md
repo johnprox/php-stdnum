@@ -146,7 +146,7 @@ or travel eligibility. An MRZ control belongs to the separate TD3 contract.
 
 **Encoded fields.** `variant(): Stdnum\SG\UenVariant` distinguishes the `Business`, `LocalCompany` and `OtherEntity` layouts in [LTA circular VRL/02/2020, p. 1](https://onemotoring.lta.gov.sg/content/dam/onemotoring/pdf/Circulars%20to%20ESAs/2020/VRL_02_2020.pdf). The circular identifies the “Unique Entity Number (UEN)” and specifies “PQ = Entity-type”. `entityTypeCode(): ?string` returns the two PQ characters only for `OtherEntity`. `controlLetter(): string` returns the final letter without checking its calculation.
 
-`issueYearDigits(): ?string` is `null` for `Business`. For `LocalCompany` it preserves all four digits, even `0000`. For `OtherEntity` it expands R, S and T to 18, 19 and 20 respectively under LTA note 3, then appends the two year digits. For example, S99 yields `1999`. This reading describes the encoding only. It cannot establish a plausible year, actual allocation or date of incorporation.
+`yearDigits(): ?string` is `null` for `Business`. For `LocalCompany` it preserves all four digits, even `0000`. The [IRAS jurisdiction sheet, §II][source-1] describes YYYY as a year. The LTA circular calls it the year of issuance. For `OtherEntity` it expands R, S and T to 18, 19 and 20 respectively under LTA note 3, then appends the two year digits. For example, S99 yields `1999`. This reading describes the encoding only. It cannot establish a plausible year, actual allocation or date of incorporation.
 
 ACRA and other issuing-agency UEN formats with an opaque check letter.
 
@@ -154,7 +154,7 @@ ACRA and other issuing-agency UEN formats with an opaque check letter.
 
 - **Eight digits and A–Z.** **SOURCED** ACRA business representation. MOF Annex E specifies “nnnnnnnnX” and illustrates `12345678A`.
 
-- **Nine digits and A–Z.** **SOURCED** local company representation. The first four digits represent the issuance year. MOF specifies “yyyynnnnnX” and illustrates `199012345X`. No complete historical year or serial allocation is enforced.
+- **Nine digits and A–Z.** **SOURCED** local company representation. The first four digits preserve the year field. The LTA receiving circular gives the more specific issuance-year reading. MOF specifies “yyyynnnnnX” and illustrates `199012345X`. No complete historical year or serial allocation is enforced.
 
 - **R, S or T, two digits, a letter, a letter or digit, four digits, and a letter.** **SOURCED** other-entity field widths, year and check-letter roles. MOF gives “TyyPQnnnnX” and `T08LL1234A`. The jurisdiction sheet confirms S and T. **CORROBORATED `sg-uen-other-layout`** for the full positional alphabet. LTA's table explicitly allows a digit for Q and explains R/S/T as the 18/19/20 century markers. BCA repeats that definition. They describe the same government format and do not constitute independent issuance corpora. LTA supplies the illustration `T09LL0001B`.
 
