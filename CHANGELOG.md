@@ -4,17 +4,21 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.4.0] - Date pending
+
+Read fields encoded in an identifier and check personal requirements after parsing. The core still works offline with 606 registered types, 594 native generators and no third-party runtime packages.
+
 ### Added
 
-- Call the new [component methods](docs/reference/api.md#discover-encoded-components) explicitly. Ordinary Symfony ObjectNormalizer discovery keeps its previous keys. Review custom field discovery and [serializer ordering](docs/guide/serialization.md).
-- Read encoded dates, sex, registration fields and routing codes on supported identifiers. Individual guides explain partial dates, historical ranges and artificial numbers. See the [inventory](IDENTIFIERS.md).
-- Read account components on Czech, Spanish, Norwegian and New Zealand accounts, distinguish address profiles on Bitcoin and access scheme-specific fields on tax and document identifiers.
-- Compare birth dates, inclusive ages and encoded sex in [plain PHP](docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. Applications can distinguish a mismatch from an unavailable reading in all 76 locales. Fluent review of the two new messages remains open.
-- Constrain eleven more [native generators](docs/guide/generation.md) by age. Chinese RIC and Estonian isikukood also accept an explicit birth date and encoded sex. South African identity numbers accept an encoded sex option.
+- Read [components](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#discover-encoded-components) on 159 types with new methods. Examples include bank and branch codes in IBANs, company registration fields, document controls and partial dates. Availability depends on layout and period. The [inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md) marks all 189 types with semantic access.
+- Compare a birth date, inclusive age bounds or encoded sex in [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. A known mismatch and an unavailable reading have distinct outcomes and messages in all [76 locales](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales). Fluent review of the new translations is pending.
+- Constrain eleven more [native generators](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/generation.md#optional-age-bounds) by age. Chinese RIC and Estonian isikukood also accept an explicit birth date and encoded sex. South African identity numbers accept an encoded sex option.
 
 ### Upgrade notes
 
-- Isolate [Symfony validator caches](docs/integrations/symfony.md#cached-constraints) per release or clear and rebuild them with the destination version on upgrade and rollback. Restart workers before taking requests. On Symfony 6.4 and 7.4 this applies even to compiled `Identifier` constraints without requirements. Stale metadata can skip new checks. Serialized policies can contain sensitive expected values.
+- Composer keeps `^0.3` below 0.4.0. Run `composer require "php-stdnum/php-stdnum:^0.4.0"` and review the [upgrade guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030). The new generator arguments are optional and follow the existing ones.
+- Call component methods explicitly. Canonical strings and JSON stay unchanged. Review [serializer ordering and custom field discovery](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-the-normalizer-deliberately). A restored [CURP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/mx.md#mx-curp-provenance) from an older implicit detection scan can retain the original scan day.
+- Isolate [Symfony validator metadata](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#cached-constraints) per release or clear and rebuild it on upgrade and rollback. Restart workers before traffic. This includes compiled plain constraints on Symfony 6.4 and 7.4. Stale mappings can skip a new policy. Protect cached requirements as personal data.
 
 ## [0.3.0] - 2026-12-18
 
@@ -80,6 +84,7 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
 [Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...main
+[0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...main
 [0.3.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0
