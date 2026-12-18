@@ -55,12 +55,6 @@ final readonly class IdentifierCodec
         ?DateTimeImmutable $now = null,
         #[\SensitiveParameter] private ?PersonalRequirements $requirements = null,
     ) {
-        if ($requirements !== null) {
-            if ($now !== null) {
-                throw new InvalidArgumentException('Use the personal requirements reference as the only clock.');
-            }
-            $now = $requirements->reference();
-        }
         $entry = Registry::resolve($type);
         $class = $entry['class'];
         if (! is_a($class, Validator::class, true)) {

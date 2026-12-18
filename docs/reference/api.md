@@ -82,7 +82,7 @@ A known difference gives `RequirementFailure::Mismatch`. A missing, artificial o
 `EncodesBirthDateCandidates::birthDateCandidates()` lists every supported complete reading, or an empty list when the set cannot be established. For Belgian RRN and BIS the comparison evaluates the entire requested date and age condition on each date. All must pass for success. If all fail definitively the result is `Mismatch`. An empty set, unresolved outcome or disagreement gives `Unavailable`. For example, two possible years may both place the holder over an age threshold even though their ages differ. `CivilAge::years()` still requires one definitive date.
 For example, the Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 These results leave structural validity unchanged. They establish neither issuance nor identity or legal eligibility.
-Laravel and Symfony use the requirement's reference day when parsing, including when revalidating an object. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
+The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
 Keep rules containing expected personal data private to the application.
 
 ## Registry and detection

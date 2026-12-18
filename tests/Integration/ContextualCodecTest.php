@@ -26,7 +26,7 @@ it('keeps contextual failure codes separate from parsing, checking and revalidat
     $other = new IdentifierCodec('ro.vat', requirements: new PersonalRequirements($day, maxAge: 0));
     expect($other->failureCode($object))->toBe('wrong_identifier_type')
         ->and($other->failureCode('11111110'))->toBe('requirement_unavailable')
-        ->and(fn () => new IdentifierCodec('pl.pesel', now: $day, requirements: new PersonalRequirements($day, maxAge: 0)))
+        ->and(fn () => new IdentifierCodec('pl.pesel', options: ['now' => $day], now: $day, requirements: new PersonalRequirements($day, maxAge: 0)))
         ->toThrow(InvalidArgumentException::class);
 });
 

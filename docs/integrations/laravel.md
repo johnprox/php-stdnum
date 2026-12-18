@@ -210,7 +210,7 @@ return [
 ];
 ```
 
-The policy supplies the parser clock. Omit both `now:` and the `now` parser option. Use `nullable` for an optional field.
+The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. Laravel can pass null to the rule and report `invalid_type`. Use `nullable` for optional nulls and `required` for presence. Empty strings can skip a non-implicit rule. Request middleware may convert them to null.
 After parsing, `failureCode()` can return `requirement_mismatch` or `requirement_unavailable`. Both fail the field.
 Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
 The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.

@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-License-Identifier: MIT
+ */
+
+use Stdnum\Integration\IdentifierCodec;
+use Stdnum\Laravel\Rules\IdentifierRule;
+use Stdnum\PL\Pesel\Pesel;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Symfony\Validator\Identifier;
+use Stdnum\Tests\PL\Pesel\TestVectors;
+use Symfony\Component\Validator\Validation;
+
+it('keeps native validation independent of the comparison clock', function (string $scenario): void {
+    $early = new DateTimeImmutable('1999-12-31');
+    $later = new DateTimeImmutable('2201-01-01');
+    $past = TestVectors::LEAP_2000_FEB29;
+    // PESEL month 61 encodes the 2200 century, with an odd serial.
+    $prefix = '0061010011';
+    $sum = 0;
+    foreach ([1, 3, 7, 9, 1, 3, 7, 9, 1, 3] as $i => $weight) {
+        $sum += (int) $prefix[$i] * $weight;
+    }
+    $future = $prefix.((10 - $sum % 10) % 10);
+    [$value, $clock, $at, $expected] = match ($scenario) {
+        'historical comparison' => [$past, null, $early, null],
+        'future comparison' => [$future, null, $later, 'invalid_date'],
+        'earlier native day' => [$past, $early, $later, 'invalid_date'],
+        'later native day' => [$future, $later, $early, null],
+        'same clocks' => [$future, $later, $later, null],
+    };
+    $policy = new PersonalRequirements($at, sex: EncodedSex::Male);
+    $validator = Validation::createValidator();
+    $object = new Pesel($value, $later);
+    foreach ([$value, $object] as $input) {
+        $codec = new IdentifierCodec('pl.pesel', now: $clock, requirements: $policy);
+        $rule = IdentifierRule::for('pl.pesel', now: $clock, requirements: $policy);
+        $constraint = new Identifier('pl.pesel', now: $clock, requirements: $policy);
+        $failures = $validator->validate($input, unserialize(serialize($constraint)));
+        expect($codec->failureCode($input))->toBe($expected)
+            ->and($rule->failureCode($input))->toBe($expected)
+            ->and(count($failures))->toBe($expected === null ? 0 : 1)
+            ->and(count($failures) ? $failures[0]->getCode() : null)->toBe($expected);
+    }
+    expect($codec->failureCode([]))->toBe('invalid_type');
+})->with(['historical comparison', 'future comparison', 'earlier native day', 'later native day', 'same clocks']);
+
+it('accepts a native parser option with a policy and still rejects duplicate native clocks', function (): void {
+    $day = new DateTimeImmutable('2000-02-28');
+    $rule = new PersonalRequirements(new DateTimeImmutable('2023-02-28'), maxAge: 21);
+    $options = ['now' => $day];
+    $codec = new IdentifierCodec('pl.pesel', $options, requirements: $rule);
+    expect($codec->failureCode(TestVectors::LEAP_2000_FEB29))->toBe('invalid_date')
+        ->and(fn () => new IdentifierCodec('pl.pesel', $options, $day, $rule))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => IdentifierRule::for('pl.pesel', $options, $day, $rule))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => new Identifier('pl.pesel', $options, $day, requirements: $rule))->toThrow(InvalidArgumentException::class);
+});

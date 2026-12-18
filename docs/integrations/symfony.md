@@ -279,7 +279,7 @@ $rule = new Identifier(
 $violations = Validation::createValidator()->validate($submittedCode, $rule, ['review']);
 ```
 
-The requirements supply the only parser reference. Leave `now` out of the constraint and parser options.
+The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ.
 A native failure keeps its existing code. A known mismatch uses `requirement_mismatch`. Insufficient information, including an artificial HETU in this example, gives `requirement_unavailable`.
 Both yield a violation with a suppressed invalid value. Null and the empty string still skip validation. Use `NotBlank` for presence.
 Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validators domain or supply `message:`.

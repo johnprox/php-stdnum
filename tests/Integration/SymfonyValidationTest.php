@@ -256,7 +256,7 @@ it('preserves Symfony groups, optional fields and safe reasons with personal req
     $rule = new Identifier('pl.pesel', groups: ['review'], requirements: $requirements);
     $raw = '00222901536';
     expect($validator->validate($raw, $rule))->toHaveCount(0)
-        ->and(fn () => new Identifier('pl.pesel', options: ['now' => $at], requirements: $requirements))->toThrow(InvalidArgumentException::class);
+        ->and(fn () => new Identifier('pl.pesel', options: ['now' => $at], now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
     foreach ([null, '', '55030148659'] as $allowed) {
         expect($validator->validate($allowed, $rule, ['review']))->toHaveCount(0);
     }

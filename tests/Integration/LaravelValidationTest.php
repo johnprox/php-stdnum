@@ -493,7 +493,7 @@ it('separates native reasons from optional personal requirements on the Laravel 
         ->and($factory->make(['id' => null], ['id' => ['nullable', $rule]])->passes())->toBeTrue()
         ->and($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))
         ->toBe('Identificatorul nu îndeplinește cerința.')
-        ->and(fn () => IdentifierRule::for('pl.pesel', now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
+        ->and(fn () => IdentifierRule::for('pl.pesel', options: ['now' => $at], now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
     $factory->getTranslator()->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'ro', 'stdnum');
     expect($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))->toBe('Review id.');
 });
