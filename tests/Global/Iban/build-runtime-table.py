@@ -16,9 +16,20 @@ def quoted(value):
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
+def slice_for(positions, bban_length):
+    """SWIFT uses one-based inclusive BBAN positions. PHP needs an offset and a length."""
+    match = re.fullmatch(r'([1-9][0-9]*)-([1-9][0-9]*)', positions)
+    if not match:
+        raise ValueError('Malformed SWIFT identifier range.')
+    start, end = map(int, match.groups())
+    if not 1 <= start <= end <= bban_length:
+        raise ValueError('SWIFT identifier range falls outside the BBAN.')
+    return f'[{start - 1}, {end - start + 1}]'
+
+
 def build(root):
     raw = (root / 'tests/Global/Iban/registry-103.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest() != 'dadacaf60f0434c7018be1fe35391925f76a4c703b094886b6185dfbed92c174':
+    if hashlib.sha256(raw).hexdigest() != '0965c66448d8f759225aff339850990ac02354433fc331d15e508842902a9f52':
         raise ValueError('The reviewed SWIFT 103 factual inventory is missing, corrupt or changed.')
     source = json.loads(raw)
     if source['source']['release'] != 103 or source['source']['published'] != '2026-09-17' or len(source['profiles']) != 89:
@@ -33,6 +44,10 @@ def build(root):
         lines.append('        ' + quoted(profile['country']) + ' => [')
         lines.append("            'length' => " + str(profile['length']) + ",")
         lines.append("            'pattern' => " + quoted(pattern) + ",")
+        bank = slice_for(profile['bank'], profile['length'] - 4)
+        branch = 'null' if profile['branch'] in (None, 'N/A') else slice_for(profile['branch'], profile['length'] - 4)
+        lines.append(f"            'bank' => {bank},")
+        lines.append(f"            'branch' => {branch},")
         lines.append('        ],')
     lines += ["    ],", "];", ""]
     return '\n'.join(lines).encode()

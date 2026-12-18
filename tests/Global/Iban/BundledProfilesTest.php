@@ -30,18 +30,20 @@ function exampleIbanTable(): array
     return [
         'release' => 103,
         'published' => '2026-09-17',
-        'profiles' => array_fill_keys($countries, ['length' => 17, 'pattern' => '/example/', 'extra' => 'private']),
+        'profiles' => array_fill_keys($countries, ['length' => 17, 'pattern' => '/example/', 'bank' => [0, 3], 'branch' => [3, 10], 'extra' => 'private']),
     ];
 }
 
 it('retains only the public fields in the ordered IBAN table and reuses it for future lookups', function (): void {
     $table = exampleIbanTable();
-    $expected = array_fill_keys(array_keys($table['profiles']), ['length' => 17, 'pattern' => '/example/']);
+    $expected = array_fill_keys(array_keys($table['profiles']), ['length' => 17, 'pattern' => '/example/', 'bank' => [0, 3], 'branch' => [3, 10]]);
     expect(readIbanProfileFixture($table, 'DE'))->toBe(['rows' => $expected])
         ->and((new ReflectionProperty(IbanProfiles::class, 'profiles'))->getValue())->toBe($expected);
     $result = IbanProfiles::forCountry('DE');
     expect($result)->toBe($expected['DE']);
     $result['length'] = 1;
+    $result['bank'][0] = 2;
+    $result['branch'][1] = 0;
     expect(IbanProfiles::forCountry('DE'))->toBe($expected['DE'])
         ->and(IbanProfiles::forCountry('ZZ'))->toBeNull();
 });
@@ -67,9 +69,12 @@ it('rejects a damaged IBAN table header and allows another load', function (arra
 
 it('preserves the requested IBAN row failure and retries incomplete tables', function (mixed $damaged): void {
     $table = exampleIbanTable();
+    if (is_array($damaged)) {
+        $damaged += ['bank' => [0, 3], 'branch' => null];
+    }
     $table['profiles']['DE'] = $damaged;
     $cache = new ReflectionProperty(IbanProfiles::class, 'profiles');
-    $expected = array_fill_keys(array_keys($table['profiles']), ['length' => 17, 'pattern' => '/example/']);
+    $expected = array_fill_keys(array_keys($table['profiles']), ['length' => 17, 'pattern' => '/example/', 'bank' => [0, 3], 'branch' => [3, 10]]);
     unset($expected['DE']);
     expect(readIbanProfileFixture($table, 'AT'))->toBe(['rows' => $expected])
         ->and($cache->getValue())->toBeNull();
@@ -83,6 +88,31 @@ it('preserves the requested IBAN row failure and retries incomplete tables', fun
     'wrong length type' => [['length' => '17', 'pattern' => '/example/']],
     'missing pattern' => [['length' => 17]],
     'wrong pattern type' => [['length' => 17, 'pattern' => 123]],
+]);
+
+it('refuses damaged IBAN positions without caching partial profiles', function (string $field, mixed $value): void {
+    $table = exampleIbanTable();
+    if ($value === 'absent') {
+        unset($table['profiles']['DE'][$field]);
+    } else {
+        $table['profiles']['DE'][$field] = $value;
+    }
+    expect(readIbanProfileFixture($table, 'DE'))->toBe(['error' => MissingResourceException::class, 'names_file' => true])
+        ->and((new ReflectionProperty(IbanProfiles::class, 'profiles'))->getValue())->toBeNull();
+})->with([
+    ['bank', 'absent'],
+    ['bank', null],
+    ['branch', 'absent'],
+    ['branch', [0]],
+    ['bank', [0, 1, 2]],
+    ['bank', ['0', 1]],
+    ['branch', [0, '1']],
+    ['bank', [1 => 0, 2 => 1]],
+    ['branch', '1-3'],
+    ['bank', [-1, 2]],
+    ['bank', [1, 0]],
+    ['branch', [1, -1]],
+    ['branch', [1, 13]],
 ]);
 
 it('treats a malformed numeric-string lookup like its integer array key in damaged data', function (): void {

@@ -10,6 +10,7 @@ namespace Stdnum\Global;
 
 use DateTimeImmutable;
 use JsonSerializable;
+use LogicException;
 use Stdnum\Algorithm\Iso7064Mod97_10;
 use Stdnum\Attribute\GlobalNumberType;
 use Stdnum\Contract\Corroboration;
@@ -17,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\IbanFaker;
 use Stdnum\Global\Internal\IbanProfiles;
 use Stdnum\Kind;
@@ -30,11 +32,13 @@ use Stringable;
  * Domestic banking controls, assignment, account existence and reachability are
  * outside this local contract. See docs/reference/banking-and-securities.md#global-iban-provenance.
  *
+ * @phpstan-import-type IbanProfile from IbanProfiles
+ *
  * @link https://www.iso.org/standard/81090.html ISO 13616-1:2020, reviewed 2026
  * @link https://www.swift.com/standards/standards-resources SWIFT Registry 103, 2026-09-17
  */
 #[GlobalNumberType(kind: Kind::Bank, name: 'International Bank Account Number', abbreviation: 'IBAN', id: 'global.iban')]
-final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSerializable, SemanticExtractor, Stringable
 {
     use SerializesIdentifier;
 
@@ -133,6 +137,26 @@ final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSeri
     public function bban(): string
     {
         return substr($this->value, 4);
+    }
+
+    /** The SWIFT bank positions in the BBAN. This does not identify a serving institution. */
+    public function bankIdentifier(): string
+    {
+        return substr($this->bban(), ...$this->profile()['bank']);
+    }
+
+    /** The supplied branch field, or null when the national profile specifies no range. */
+    public function branchIdentifier(): ?string
+    {
+        $branch = $this->profile()['branch'];
+
+        return $branch === null ? null : substr($this->bban(), ...$branch);
+    }
+
+    /** @return IbanProfile */
+    private function profile(): array
+    {
+        return IbanProfiles::forCountry($this->countryCode()) ?? throw new LogicException('A validated IBAN has no country profile.');
     }
 
     public function value(): string

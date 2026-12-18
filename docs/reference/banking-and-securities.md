@@ -709,7 +709,9 @@ the corresponding `XXX` form, that does not require a parser to rewrite input.
 
 `global.iban` · `Stdnum\Global\Iban`
 
-Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
+Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. Use `bankIdentifier(): string` to read the bank field in any of the 89 profiles. `branchIdentifier(): ?string` reads the branch field in the 32 profiles that give a separate range. It returns `null` in the other 57, including the Falkland Islands (`FK`) where the range is marked `N/A`. A missing range tells you nothing about whether an account has a branch. Both methods preserve significant zeros and letters. Neither performs a directory lookup.
+
+The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
 
 ```php
 use Stdnum\Global\Iban;
@@ -719,6 +721,8 @@ use Stdnum\Global\IbanFormat;
 $iban = Iban::parse('RO82 PLWR 6I9M VH8V QB7I OL0G');
 assert($iban->countryCode() === 'RO');
 assert($iban->bban() === 'PLWR6I9MVH8VQB7IOL0G');
+assert($iban->bankIdentifier() === 'PLWR');
+assert($iban->branchIdentifier() === null);
 assert($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G');
 assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G');
 ```
@@ -732,8 +736,11 @@ assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G')
 | IBAN identity, account purpose | ISO §3.4 names “international bank account number (IBAN)”; SWIFT §1.1 identifies the same scheme. | SOURCED |
 | Two letters, two check digits, ASCII BBAN | ISO §§4–5; SWIFT conventions and §1.2, about the IBAN itself. | SOURCED |
 | 89 registrations, fixed lengths and BBAN patterns | SWIFT Release 103, country pages 8–96; e.g. DE `8!n10!n`, RO `4!a16!c`, BR `8!c5!n10!n1!c1!c`. | SOURCED |
+| Bank and branch fields | [SWIFT Release 103, §§1.1–1.2](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=7) states “IBAN stands for International Bank Account Number.” The country profiles specify “Bank identifier position within the BBAN” and “Branch identifier position within the BBAN”. | SOURCED for the supplied fields only |
 | International MOD97 validation and check construction | ISO §§6.2–6.3; SWIFT §1.2 identifies MOD97-10. No domestic control is inferred. | SOURCED |
 | DE/RO local Faker dimensions and outer controls | The same qualified format facts and ISO construction procedure; subset/distribution and default are library policy. | SOURCED |
+
+Positions start at one within the BBAN and include both endpoints. In Italy and San Marino the bank occupies positions 2–6 and the branch 7–11. The PDF and TXT agree on all ranges and widths. The registry gives separate illustrations that can use different values. Poland has no bank example. The Swedish bank example and the Monaco and Russian branch examples differ from the corresponding slices of the BBAN examples. Extraction follows the named ranges.
 
 The fixture builder verifies a format illustration for each of the 89 profiles against the original registry downloads. Public test vectors independently construct the BBAN and check digits for each profile. The 2,008 Faker seed rows use independent Python arithmetic. These controls cover format and checksum behavior. No bank or account existence service is consulted.
 
@@ -760,7 +767,7 @@ has no internal version header. All 89 profiles' dimensions, component positions
 and specimens were compared with that PDF. The older `iban_registry.pdf` URL
 still serves Release 102 and is not the source of this inventory.
 
-The ISO 13616 Registration Procedures identify the country code, IBAN length and BBAN structure as information supplied by each national authority (§3.3). SWIFT undertakes to make the registry available for use (§3.2) and to provide its records freely online (§5.1). Each authority retains any rights it holds and licenses third parties to use its published information without royalties (§5.2). This supports distributing a validator that implements the national formats. The source fixture records the BBAN notation with project-generated examples. The runtime uses the length and an equivalent regular expression keyed by country. [Registration Procedures, §§3.2–3.3](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=2) · [§§5.1–5.2](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=4)
+The ISO 13616 Registration Procedures identify the country code, IBAN length and BBAN structure as information supplied by each national authority (§3.3). SWIFT undertakes to make the registry available for use (§3.2) and to provide its records freely online (§5.1). Each authority retains any rights it holds and licenses third parties to use its published information without royalties (§5.2). This supports distributing a validator that implements the national formats. The source fixture records BBAN notation and identifier positions with project-generated examples. The runtime uses the length, equivalent regular expression and field offsets and widths keyed by country. [Registration Procedures, §§3.2–3.3](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=2) · [§§5.1–5.2](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=4)
 
 SWIFT's general website terms permit sharing unaltered site materials within the user's organisation. Release 103 reserves rights in the publication. The registrants' licence addresses their contributions. [SWIFT website terms](https://www.swift.com/about-us/legal/online-services/swift-website-terms-use) · [Release 103 legal notices, p. 97](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=97)
 

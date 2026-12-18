@@ -611,7 +611,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `global.gtin13` | `Stdnum\Global\Gtin13` | Global Trade Item Number (GTIN-13) · GTIN-13 | product | Faker |
 | `global.gtin14` | `Stdnum\Global\Gtin14` | Global Trade Item Number (GTIN-14) · GTIN-14 | product | Faker |
 | `global.gtin8` | `Stdnum\Global\Gtin8` | Global Trade Item Number (GTIN-8) · GTIN-8 | product | Faker |
-| `global.iban` | `Stdnum\Global\Iban` | International Bank Account Number · IBAN | bank | Faker |
+| `global.iban` | `Stdnum\Global\Iban` | International Bank Account Number · IBAN | bank | Faker, Semantics |
 | `global.iccid` | `Stdnum\Global\Iccid` | Integrated Circuit Card Identifier (complete SIM or profile number) · ICCID | object | Faker |
 | `global.imei` | `Stdnum\Global\Imei` | International Mobile station Equipment Identity · IMEI | object | Faker, Semantics |
 | `global.imeisv` | `Stdnum\Global\Imeisv` | International Mobile station Equipment Identity and Software Version Number · IMEISV | object | Faker, Semantics |
