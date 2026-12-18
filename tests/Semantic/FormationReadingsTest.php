@@ -119,3 +119,34 @@ it('bounds CURP candidates by the recorded civil reference without assuming a pe
         ->and(Curp::parse($leap, new DateTimeImmutable('2400-02-29'))->encodedBirthDate())->toBeNull()
         ->and(Curp::parse('XAXX010203HDFXXXJ0', new DateTimeImmutable('2101-02-02'))->encodedBirthDate()?->format('Y'))->toBe('2001');
 });
+
+it('withholds edition fields when neither Thai memorandum layout qualifies', function (): void {
+    // DBD 2003 §§2, 7.2 and 2005 §§1, 2, 5. Out-of-period pairs, then zero ordinals.
+    foreach (['0108344600180', '0108344900180', '0108344700000', '0104565000000', '0104544000007'] as $input) {
+        $number = Moa::parse($input);
+        foreach ([$number, unserialize(serialize($number))] as $copy) {
+            expect($copy->compact())->toBe($input)
+                ->and($copy->provinceCode())->toBe('10')
+                ->and($copy->checkDigit())->toBe($input[12])
+                ->and($copy->variant())->toBeNull()
+                ->and($copy->classCode())->toBeNull()
+                ->and($copy->registrationOfficeCode())->toBeNull()
+                ->and($copy->registrationYearDigits())->toBeNull()
+                ->and($copy->sequenceNumber())->toBeNull();
+        }
+    }
+});
+
+it('retains the first Thai ordinals and a class shared across two credible layouts', function (): void {
+    foreach (['47', '48'] as $year) {
+        $id = Moa::parse("0 10 83 6 $year 0001 3");
+        expect($id->variant())->toBe(MoaVariant::Historical)
+            ->and($id->registrationOfficeCode())->toBe('83')
+            ->and($id->classCode())->toBe('6')
+            ->and($id->registrationYearDigits())->toBe($year)
+            ->and($id->sequenceNumber())->toBe('0001');
+    }
+    $both = Moa::parse('0 10 6 564 70001 9');
+    expect($both->variant())->toBeNull()->and($both->classCode())->toBe('6')
+        ->and(Moa::parse('0104565000010')->variant())->toBe(MoaVariant::Modern);
+});

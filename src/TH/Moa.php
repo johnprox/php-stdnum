@@ -112,20 +112,30 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
     /** Canonical text loses any grouping used to select the parser branch. */
     public function variant(): ?MoaVariant
     {
-        $value = $this->value();
-        if (! str_contains(self::MEMORANDUM_CLASSES, $value[3])) {
-            return MoaVariant::Historical;
-        }
-
-        // The earlier notice applied to memoranda only in BE 2547 and 2548.
-        // Its four-place sequence starts at 0001. No office table is assumed.
-        if (str_contains(self::MEMORANDUM_CLASSES, $value[5])
-            && in_array(substr($value, 6, 2), ['47', '48'], true)
-            && substr($value, 8, 4) !== '0000') {
+        $modern = $this->fitsModernLayout();
+        $historical = $this->fitsHistoricalLayout();
+        if ($modern === $historical) {
             return null;
         }
 
-        return MoaVariant::Modern;
+        return $modern ? MoaVariant::Modern : MoaVariant::Historical;
+    }
+
+    private function fitsModernLayout(): bool
+    {
+        $value = $this->value();
+
+        return str_contains(self::MEMORANDUM_CLASSES, $value[3]) && substr($value, 7, 5) !== '00000';
+    }
+
+    private function fitsHistoricalLayout(): bool
+    {
+        $value = $this->value();
+
+        // The earlier notice applied to memoranda only in BE 2547 and 2548.
+        return str_contains(self::MEMORANDUM_CLASSES, $value[5])
+            && in_array(substr($value, 6, 2), ['47', '48'], true)
+            && substr($value, 8, 4) !== '0000';
     }
 
     public function provinceCode(): string
@@ -145,7 +155,7 @@ final readonly class Moa implements Fakeable, Detectable, SemanticExtractor, Sen
         return match ($this->variant()) {
             MoaVariant::Historical => $value[5],
             MoaVariant::Modern => $value[3],
-            null => $value[3] === $value[5] ? $value[3] : null,
+            null => $value[3] === $value[5] && $this->fitsModernLayout() ? $value[3] : null,
         };
     }
 
