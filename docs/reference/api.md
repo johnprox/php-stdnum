@@ -83,7 +83,7 @@ A known difference gives `RequirementFailure::Mismatch`. A missing, artificial o
 For example, the Italian codice fiscale supports the sex comparison but its inferred century cannot satisfy an exact date or age comparison.
 These results leave structural validity unchanged. They establish neither issuance nor identity or legal eligibility.
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. A temporal parser may return its native future-date failure first. Applying an age bound directly to an already parsed value before its birth date gives `Unavailable`.
-Keep rules containing expected personal data private to the application.
+Keep rules containing expected personal data private to the application. `PersonalRequirements` suppresses its debug display. Native serialization, `var_export()`, reflection and framework metadata caches can contain the expected details. Protect them like the original submission. Use a request-local policy for moving references and [clear cached constraints when changing versions](../integrations/symfony.md#cached-constraints).
 
 ## Registry and detection
 

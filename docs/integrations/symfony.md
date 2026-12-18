@@ -286,7 +286,13 @@ Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validato
 When only the Validator builder has a translator, use the exact English phrases as override keys, including punctuation. The keys are `The identifier does not meet the requirement.` and `The identifier does not provide enough information to determine whether the requirement is met.` Avoid putting expected personal data into cached attribute metadata or messages.
 The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.
 
-An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
+For a policy failure, an injected translator checks the type-specific key and then the generic policy key. If both are missing it uses the English policy phrase. The fallback `stdnum.invalid_identifier` is reserved for ordinary failures.
+
+### Cached constraints
+
+Treat cached constraints as sensitive. They may include an expected birth date, sex and a fixed reference day. Clear and rebuild validator metadata on **upgrade and rollback**, including compiled PHP exports. Restart long-running workers before accepting requests. Earlier metadata with no policy can still load. A serialized policy carries an option marker so that an older validator rejects it instead of silently omitting the requirement. A compiled cache can also reference classes absent after rollback.
+
+A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
 
 ```php
 $policy = new PersonalRequirements($clock->now(), minAge: 18);

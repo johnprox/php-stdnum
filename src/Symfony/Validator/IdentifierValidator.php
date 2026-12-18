@@ -82,7 +82,11 @@ final class IdentifierValidator extends ConstraintValidator
     {
         $token = ReasonCode::messageKey($code);
         if ($this->translator !== null) {
-            foreach (['stdnum.types.'.$type.'.'.$token, 'stdnum.'.$token, 'stdnum.invalid_identifier'] as $key) {
+            $keys = ['stdnum.types.'.$type.'.'.$token, 'stdnum.'.$token];
+            if (! str_starts_with($token, 'requirement_')) {
+                $keys[] = 'stdnum.invalid_identifier';
+            }
+            foreach ($keys as $key) {
                 $message = $this->translator->trans($key, [], 'validators');
                 if ($message !== $key) {
                     return $message;
