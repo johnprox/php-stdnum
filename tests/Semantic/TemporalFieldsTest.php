@@ -105,3 +105,29 @@ it('keeps complete leap days at UTC midnight when read in another process timezo
         date_default_timezone_set($zone);
     }
 });
+
+it('uses the scan clock for admission without assigning an implicit CURP century', function (): void {
+    // RENAPO Reglas p. 14, character 17. The last position is opaque to the parser.
+    $text = 'VERL050315HDFLCNA9';
+    $scope = Stdnum\Detection\Scope::country(Stdnum\Iso::MX);
+    $day = new DateTimeImmutable('2026-03-15 UTC');
+    $policy = new Stdnum\Semantic\PersonalRequirements($day, minAge: 18);
+    $implicit = Stdnum\Stdnum::detect($text, $scope)->best();
+    $explicit = Stdnum\Stdnum::detect($text, $scope, $day)->best();
+    expect($implicit->id)->toBe(Curp::class)
+        ->and($implicit->corroborations)->toBe($explicit->corroborations)
+        ->and(Stdnum\Stdnum::detect($text, $scope, new DateTimeImmutable('2005-03-14'))->isEmpty())->toBeTrue();
+    foreach ([Curp::parse($text), $implicit->parsed, unserialize(serialize($implicit->parsed))] as $id) {
+        expect($id->encodedBirthDate())->toBeNull()
+            ->and($policy->failure($id))->toBe(Stdnum\Semantic\RequirementFailure::Unavailable);
+    }
+    foreach ([Curp::parse($text, $day), $explicit->parsed, unserialize(serialize($explicit->parsed))] as $id) {
+        expect($id->encodedBirthDate()?->format('Y-m-d'))->toBe('2005-03-15')
+            ->and($policy->failure($id))->toBeNull()
+            ->and(Curp::parse($id->compact())->encodedBirthDate())->toBeNull();
+    }
+    foreach (['2105-03-14' => true, '2105-03-15' => false] as $at => $unique) {
+        $id = Stdnum\Stdnum::detect($text, $scope, new DateTimeImmutable($at))->best()->parsed;
+        expect($id->encodedBirthDate() !== null)->toBe($unique);
+    }
+});

@@ -59,3 +59,14 @@ it('accepts a native parser option with a policy and still rejects duplicate nat
         ->and(fn () => IdentifierRule::for('pl.pesel', $options, $day, $rule))->toThrow(InvalidArgumentException::class)
         ->and(fn () => new Identifier('pl.pesel', $options, $day, requirements: $rule))->toThrow(InvalidArgumentException::class);
 });
+
+it('revalidates CURP objects against the native day alone', function (): void {
+    $day = new DateTimeImmutable('2026-03-15 UTC');
+    $policy = new PersonalRequirements($day, minAge: 18);
+    $value = Stdnum\MX\Curp::parse('VERL050315HDFLCNA9', $day);
+    foreach ([$value, $value->compact()] as $input) {
+        expect((new IdentifierCodec('mx.curp', requirements: $policy))->failureCode($input))->toBe('requirement_unavailable')
+            ->and((new IdentifierCodec('mx.curp', now: $day, requirements: $policy))->failureCode($input))->toBeNull()
+            ->and((new IdentifierCodec('mx.curp', now: new DateTimeImmutable('2005-03-14'), requirements: $policy))->failureCode($input))->toBe('invalid_date');
+    }
+});

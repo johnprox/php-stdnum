@@ -22,6 +22,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Contract\TemporalDetectable;
+use Stdnum\Detection\ImplicitReference;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Semantic\EncodedSex;
@@ -72,7 +73,7 @@ final readonly class Curp implements EncodesBirthDate, EncodesSex, TemporalDetec
         if (! $validDate) {
             throw InvalidCurpException::invalidDate($value);
         }
-        $this->validationDay = $now === null ? null : date_format($now, 'X-m-d');
+        $this->validationDay = $now === null || $now instanceof ImplicitReference ? null : date_format($now, 'X-m-d');
         $this->number = new SensitiveParameterValue($value);
     }
 
