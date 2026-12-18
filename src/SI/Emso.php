@@ -13,6 +13,7 @@ use JsonSerializable;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -23,6 +24,7 @@ use Stdnum\SI\Internal\EmsoFaker;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\PersonalRegisterFields;
 use Stdnum\Support\SerializesDatedIdentifier;
 use Stringable;
 
@@ -74,8 +76,9 @@ use Stringable;
     localName: 'enotna matična številka občana',
     abbreviation: 'EMŠO',
 )]
-final readonly class Emso implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Emso implements EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
+    use PersonalRegisterFields;
     use SerializesDatedIdentifier;
 
     /** Check-digit weights over the first twelve digits (7…2 twice). */

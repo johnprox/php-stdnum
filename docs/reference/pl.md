@@ -17,6 +17,12 @@
 
 11 digits with encoded 1800..2299 month bands,nonfuture calendar,sex parity field and weighted control.
 
+`getBirthDate(): DateTimeImmutable` reads the encoded day at midnight UTC. `getSex(): Sex` retains the PESEL enum.
+`encodedSex()` maps the Polish enum to `EncodedSex`. `encodedBirthDate()` returns the same day as `getBirthDate()`.
+`ageInYears(DateTimeImmutable $at): ?int` returns completed years using the local calendar day of `$at`.
+Before birth it returns null. A 29 February birthday advances on 1 March in common years.
+This calculation is a library convention. It establishes no legal status.
+
 **Generation.** Complete dates 1800..2299 clipped at now,month-offset centuries,sex parity,serial 000..999;ages default 0..100.
 
 ### Validation rules

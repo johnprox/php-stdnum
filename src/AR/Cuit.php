@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Argentine taxpayer identification key, historical and current lexical scope (docs/reference/ar.md#ar-cuit-provenance). */
 #[NumberType(iso: Iso::AR, kind: Kind::Tax, name: 'Argentine taxpayer identification key', localName: 'Clave Única de Identificación Tributaria', abbreviation: 'CUIT', id: 'ar.cuit')]
-final readonly class Cuit implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,21 @@ final readonly class Cuit implements Detectable, Fakeable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
 
         return new static(sprintf('30%08d%d', $rng->nextInt(0, 99_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function typeCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function identificationComponent(): string
+    {
+        return substr($this->value(), 2, 8);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[10];
     }
 
     public function value(): string

@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/eg.md#eg-national-id-provenance
  */
 #[NumberType(iso: Iso::EG, kind: Kind::Person, name: 'Egyptian National Identification Number', abbreviation: 'National ID', id: 'eg.national_id')]
-final readonly class NationalId implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class NationalId implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -112,6 +113,32 @@ final readonly class NationalId implements Detectable, Fakeable, SensitiveIdenti
         }
 
         return $value;
+    }
+
+    public function centuryCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    /** Six opaque birth-date digits. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 1, 6);
+    }
+
+    public function governorateCode(): string
+    {
+        return substr($this->value(), 7, 2);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 9, 4);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[13];
     }
 
     public function compact(): string

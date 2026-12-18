@@ -34,3 +34,16 @@ it('preserves the Tin field under explicit disclosure and redacts diagnostic sur
     $properties = array_values((array) Tin::parse('269135729'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads PSA office, serial and control across Steuernummer spellings', function (string $input, string $office, string $serial, string $control): void {
+    // PSA EBICS §3.1 worked example, synthetic 01 and zero boundaries.
+    $tin = Tin::parse($input);
+    expect($tin->taxOfficeCode())->toBe($office)
+        ->and($tin->serialNumber())->toBe($serial)
+        ->and($tin->checkDigit())->toBe($control)
+        ->and($tin->jsonSerialize())->toBe($office.$serial.$control);
+})->with([
+    ['26-913/5729', '26', '913572', '9'],
+    ['01 000/0230', '01', '000023', '0'],
+    ['000000000', '00', '000000', '0'],
+]);

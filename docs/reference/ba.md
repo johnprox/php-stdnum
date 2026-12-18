@@ -101,6 +101,14 @@ lookup was used.
 
 `ba.jmbg` · `Stdnum\BA\Jmbg`
 
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[Article 4][source-1] names “JMB” and specifies “muškarci 000-499” and “žene 500-999”.
+
 Thirteen digits with DDMMYYY containing a possible Gregorian birth date. All regional, individual and control digits are retained.
 
 **PARTIAL.** The national law names the *jedinstveni matični broj* (JMB, also JMBG). Cantonal interior ministries, the RS Interior Ministry and the competent Brčko body handle citizen assignments. Article 4 defines the personal identifier as “13 cifara svrstanih u 6 grupa”. A citizen's JMB can also identify the individual for taxation. The separately issued taxpayer number has its own contract. [Parliamentary consolidation, arts. 1–4][source-1] · [RS tax regulation, art. 13][source-2]
@@ -123,11 +131,50 @@ Domestic Bosnian JMB for a February 2016 birth, region 11, lower 000–499 seque
 
 `ba.jib` · `Stdnum\BA\Jib`
 
+**Registration fields.** `registrationSeries(): ?string` reads a
+documented two- or three-digit series when the layout matches, including
+any required zeros. These are structural readings. They cannot establish
+the issuer or the actual taxpayer category.
+
+| Series | `unitCode(): ?string` | `sequenceNumber(): ?string` | `countryCode(): ?string` |
+| --- | --- | --- | --- |
+| 42, 43, 44, 48 | 10–12 | — | — |
+| 45 | 10–12 | 3–8 | — |
+| 46 | — | — | — |
+| 494 | 10–12 | 4–9 | — |
+| 495–497, with 000 at 10–12 | — | 4–9 | — |
+| Historical 498 | 10–12 | 4–8 | — |
+| 500–504, with 0 at 12 | — | — | 4–6 |
+| 61–63, with 0000 at 9–12 | — | — | 6–8 |
+
+Positions count from one. A dash means `null`. `checkDigit(): ?string`
+returns the supplied last digit for these layouts except 46. Other layouts,
+including possible civil numbers or nonresident individuals' NJIBs, yield
+`null` for all five methods. These limits leave ordinary validity unchanged.
+For example, `Jib::parse('4200123450078')->unitCode()` returns `'007'`.
+
+- [FBiH 39/02, arts. 11 and 14](https://www.pufbih.ba/v1/public/upload/zakoni/86ce7-5b381-pravilnik_o_dodjeljivanju_idrojeva_i_poreznoj_registraciji_39_02.pdf)
+  specifies “naredne tri cifre određuju podružnice i poslovne jedinice”
+  for legal persons. The earlier rules leave seven internal digits opaque.
+  [FBiH through 36/26, arts. 7–11](https://pufbih.ba/v1/public/upload/zakoni/15052026PRAVILNIK%20O%20DODJELJIVANJU%20ID.pdf)
+  distinguishes canton, unit and control fields by class. No common canton
+  or ninth-digit control follows. The country digits have no presumed
+  ISO mapping.
+- [RS 4/13, arts. 11–18](https://www.poreskaupravars.org/dokumenti/pravilnici/Pravilnik-o-uslovima-nacinu-registracije-identifikacije-obveznika-SLGL-4_13.pdf)
+  includes the historical 498 parent or dependent entity code. [RS 31/21,
+  arts. 14–20][source-2] describes the ordinary JIB's “ААА су додатни кодови
+  за организационе јединице”. On layouts with a unit field, 000 is the
+  base code. The required 000 on 495–497 carries no such reading.
+- [FBiH through 32/20, art. 7(3–5)](https://www.pufbih.ba/v1/public/upload/zakoni/5d870-pravilnik-o-dodjeljivanju-id-brojeva...precisceni-28.05_-002-.pdf)
+  retained certain registrations upon relocation, including 46 from
+  Brčko. That series also covers branches in the entity rules. Without
+  a common District layout only the series is exposed.
+
 Thirteen decimal digits in the Bosnian entity and district tax registration fields.
 
 **PARTIAL.** The entity tax administrations and the Brčko District Tax Administration register taxpayers. Article 20 of the District tax law calls the field “Jedinstveni identifikacioni broj (u daljnjem tekstu: JIB)” and assigns it at registration to legal persons and entrepreneurs. Republika Srpska (RS) uses ЈИБ. In the Federation (FBiH), PJIB and FJIB distinguish legal persons and entrepreneurs. Tax identifies the issuing purpose, Company and Person the possible holders. [Brčko tax law, art. 20](https://df.bdcentral.net/content/DownloadAttachment/?id=c449628f-dba9-477d-8cdc-b7dd12eb62c5&langTag=bs) · [FBiH regulation, arts. 4–11](https://pufbih.ba/v1/public/upload/zakoni/15052026PRAVILNIK%20O%20DODJELJIVANJU%20ID.pdf)
 
-- **Width and spelling.** **SOURCED.** The Indirect Taxation Authority (UIO) identifies the input to its registration procedure as “trinaestocifreni PIB/JIB dodijeljen od strane nadležnih poreznih uprava entiteta ili Brčko Distrikta BiH”. FBiH art. 7 describes a 13-digit PJIB. RS arts. 14–20 specify 13-digit JIBs. The FBiH tax administration prints its own 13 contiguous decimal digits in its tender. Accept exactly thirteen ASCII digits, retaining every zero. Spaces, a country prefix, punctuation and a twelve-digit indirect-tax number fall outside the field. [UIO rule 51/12, art. 20][source-3] · [Republika Srpska registration regulation, 1/21][source-2] · [FBiH's own procurement identification field](https://pufbih.ba/v1/public/upload/files/Poziv%20za%20dostavljanje%20kona%C4%8Dne%20ponude.pdf).
+- **Width and spelling.** **SOURCED.** The Indirect Taxation Authority (UIO) identifies the input to its registration procedure as “trinaestocifreni PIB/JIB dodijeljen od strane nadležnih poreznih uprava entiteta ili Brčko Distrikta BiH”. FBiH art. 7 describes a 13-digit PJIB. RS arts. 14–20 specify 13-digit JIBs. The FBiH tax administration prints its own 13 contiguous decimal digits in its tender. Accept exactly thirteen ASCII digits, retaining every zero. Spaces, a country prefix, punctuation and a twelve-digit indirect-tax number fall outside the field. [UIO rule 51/12, art. 20][source-3] · [Republika Srpska registration regulation, 31/21][source-2] · [FBiH's own procurement identification field](https://pufbih.ba/v1/public/upload/files/Poziv%20za%20dostavljanje%20kona%C4%8Dne%20ponude.pdf).
 
 - **Prefix, branch and generation.** **SOURCED** by category. FBiH arts. 7–10 distinguish resident legal persons, diplomatic representations (61–63), nonresident entities and entrepreneurs (43). An ordinary resident PJIB uses positions 10–12 for headquarters (000) or branches (001–999). The earlier 39/02 instrument also named thirteen digits for registered legal persons and organisations. RS uses 44 for ordinary domestic organisations, 45 for entrepreneurs, 42/46 for specified cross-entity branches and special 494–497 series. Its art. 13 and Brčko art. 20 give citizens' civil number a tax use. A civil number still has its own registration rules. **UNSOURCED** for a single exhaustive prefix, branch or historical table. Date-like, unallocated and deactivated numbers can pass. [Historical FBiH rule, arts. 8–9](https://www.pufbih.ba/v1/public/upload/zakoni/86ce7-5b381-pravilnik_o_dodjeljivanju_idrojeva_i_poreznoj_registraciji_39_02.pdf) · [RS regulation index and effective dates](https://poreskaupravars.org/pravna-lica/propisi-o-registraciji-poreskih-obveznika-podzakonski-akti/).
 

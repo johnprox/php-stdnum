@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Vietnamese tax identification number, including the personal-ID substitution (docs/reference/vn.md#vn-mst-provenance). */
 #[NumberType(iso: Iso::VN, kind: Kind::Tax, name: 'Vietnamese tax identification number', localName: 'Mã số thuế', abbreviation: 'MST', additionalKinds: [Kind::Person, Kind::Company], id: 'vn.mst')]
-final readonly class Mst implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -108,6 +109,27 @@ final readonly class Mst implements Detectable, SensitiveIdentifier, Fakeable, F
         }
 
         return new static('01'.$serial.'0'.(10 - $remainder));
+    }
+
+    public function allocationRangeCode(): ?string
+    {
+        return strlen($this->value()) === 12 ? null : substr($this->value(), 0, 2);
+    }
+
+    public function serialNumber(): ?string
+    {
+        return strlen($this->value()) === 12 ? null : substr($this->value(), 2, 7);
+    }
+
+    /** N10 of the tax code, unverified. The twelve-digit personal layout has no such field. */
+    public function checkDigit(): ?string
+    {
+        return strlen($this->value()) === 12 ? null : $this->value()[9];
+    }
+
+    public function suffix(): ?string
+    {
+        return strlen($this->value()) === 13 ? substr($this->value(), 10) : null;
     }
 
     public function value(): string

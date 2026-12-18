@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP 所表示的性別不符要求。',
     'plain_cnp_min_age' => '依 CNP 計算的年齡至少須為 {{ min_age }} 歲。',
     'plain_cnp_max_age' => '依 CNP 計算的年齡不得超過 {{ max_age }} 歲。',
+    'plain_requirement_mismatch' => '識別碼不符合要求。',
+    'plain_requirement_unavailable' => '識別碼中的資訊不足，無法判斷是否符合要求。',
+    'requirement_mismatch' => ':attribute — 識別碼不符合要求。',
+    'requirement_unavailable' => ':attribute — 識別碼中的資訊不足，無法判斷是否符合要求。',
 ];

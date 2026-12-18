@@ -156,3 +156,9 @@ it('requires a resolved centenarian personnummer to fit the twelve-digit storage
         ->and(Personnummer::check('000101+2384', $firstOutside))->toBe(GenericInvalidReason::InvalidDate)
         ->and(Personnummer::tryParse('000101-2384', $firstOutside)?->value())->toBe('200001012384');
 });
+
+it('classifies a broken alphabet before length and never inserts a second separator', function () use ($now): void {
+    expect(Personnummer::check('1X', $now))->toBe(GenericInvalidReason::InvalidFormat)
+        ->and(Personnummer::check('12345+1234', $now))->toBe(GenericInvalidReason::InvalidLength)
+        ->and(Personnummer::check('1234567-1234', $now))->toBe(GenericInvalidReason::InvalidLength);
+});

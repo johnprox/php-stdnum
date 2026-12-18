@@ -113,6 +113,10 @@ lookup was used.
 
 `al.nipt` · `Stdnum\AL\Nipt`
 
+**Shared positions.** `yearCode()`, `monthCode()`, `dayCode()`, `orderCode()` and `controlLetter()` return strings of widths 2, 2, 2, 3 and 1. The supplied letter is unverified. [The jurisdiction sheet, §II][source-1] describes both “The TIN for taxpayers” and “The TIN for individuals (National ID number NID)”. In a registration the district affects the month and order. The personal layout can instead carry birth and sex codes. The same bytes can fit both. A Person facet describes a possible use of the class. It cannot select the meaning of an input.
+
+Keep the first two characters unchanged for every letter. The taxpayer passage gives J and K decades and later examples. Even a documented decade would require knowing which layout applies. These methods establish no issue date, birth date, district or holder type.
+
 An uppercase Latin letter, eight decimal digits and a terminal uppercase Latin letter.
 
 **PARTIAL, format only.** QKB and the tax administration use NUIS and NIPT for the registered taxable subject. The jurisdiction's TIN profile says “The TIN for taxpayers is issued by the National Business Center (NBC)” and illustrates that field with “J12345678N”. It identifies separate regional tax registration routes for nonprofits, tax representatives and farmers. Albania's civil-register NID can serve as an individual's TIN and has its own formation rules. QKB's 2018 register of answers confirms both names for one field, including on a deregistered sole trader. Tests use the official structure illustration and synthetic cases. [Albania's TIN sheet, §§I–III][source-1], [QKB's 2018 published register of answers](https://qkb.gov.al/wp-content/uploads/2025/04/Regjistri-i-Kerkesave-dhe-pergjigjeve-2018.pdf)

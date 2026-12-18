@@ -15,6 +15,65 @@ echo $book->format(Isbn10Format::Masked), PHP_EOL; // 0********1
 
 Pass a string so leading zeros survive. The scalar byte budget is 128 bytes before any trimming or normalization. Above it, the reason is `input_too_large`. Each type defines its input spelling, permitted separators and formats. An ISBN accepts separators, checks its control digit and preserves the leading zero. The mask is for display. Keep the original value or authorized canonical text when the field must round-trip. [Presentation and serialization](serialization.md)
 
+## Read an encoded field
+
+The [inventory](../../IDENTIFIERS.md) marks types with semantic methods. Check the identifier guide for the applicable period, variants and any missing fields. A code can describe a registration office without identifying its current holder.
+
+```php
+use Stdnum\FI\Hetu;
+use Stdnum\Semantic\CivilAge;
+
+$at = new DateTimeImmutable('2026-06-15 Europe/Helsinki');
+$code = Hetu::fake(seed: 42, now: $at);
+$birthDate = $code->encodedBirthDate();
+$years = CivilAge::years($code, $at);
+```
+
+An artificial HETU requires explicit opt-in when parsing and gives null for both readings. [Compare dates, ages and encoded sex](../reference/api.md#comparing-personal-fields) · [Constrain generated dates](generation.md)
+
+### Account and registration fields
+
+Keep codes as strings when joining on them. In this synthetic Czech account, padding gives a stable value and discards the original display width.
+
+```php
+use Stdnum\CZ\BankAccount;
+use Stdnum\SG\Uen;
+
+$account = BankAccount::parse('27/0071');
+$bank = $account->paymentSystemCode(); // '0071'
+$main = $account->mainAccountNumber(); // '0000000027'
+
+$entity = Uen::parse($submittedUen);
+$layout = $entity->variant();
+$year = $entity->yearDigits(); // null on the business layout
+$typeCode = $entity->entityTypeCode();  // only on the other-entity layout
+```
+
+See [Czech payment accounts](../reference/cz.md#cz-bank-account-provenance) and [Singapore UEN](../reference/sg.md#sg-uen-provenance) for field widths and the limits of classification. No directory lookup runs.
+
+### Handle uncertain readings
+
+Belgian RRN permits more than one historical date interpretation. Retain the candidates as alternatives when no unique date exists. A syntactically valid value can also have no complete candidate.
+
+```php
+use Stdnum\BE\Rrn;
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Semantic\RequirementFailure;
+
+$day = new DateTimeImmutable('2026-03-01 Europe/Brussels');
+$rrn = Rrn::parse($submittedNumber, now: $day);
+$alternatives = $rrn->encodedBirthDate() === null ? $rrn->birthDateCandidates() : [];
+$policy = new PersonalRequirements($day, minAge: 18, maxAge: 30, sex: EncodedSex::Female);
+$outcome = match ($policy->failure($rrn)) {
+    null => 'matches',
+    RequirementFailure::Mismatch => 'different',
+    RequirementFailure::Unavailable => 'insufficient information',
+};
+```
+
+If only the date is uncertain, a known sex mismatch still gives `Mismatch`. Never choose the first candidate to force an age result. Keep raw values and candidate dates out of error messages.
+
 ## Handle invalid input
 
 ```php

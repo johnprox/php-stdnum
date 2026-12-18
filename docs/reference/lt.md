@@ -133,7 +133,19 @@ sensitive-output, historical-allocation or complete behavior parity.
 
 `lt.asmens_kodas` · `Stdnum\LT\AsmensKodas`
 
-11 digits with ordinary 1..6 and existing 7/8-century extrapolation,date/future checks and two-pass control; ILTU separate.
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` gives the civil day at
+midnight UTC and `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the leading
+digit. Both return null on the 7/8 extrapolation, even when a future reference
+allows parsing. The 1–6 readings follow the first page, §§2–2.1, of RST 1185-91, effective
+1991-12-01, [reproduced by Registrų centras, p. 10, fig. 6](https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf#page=10).
+“Asmens kodas – vienuolika dešimtainių skaitmenų” identifies the field and
+“Lyties ir gimimo šimtmečio indeksas” labels its first digit. The six entries
+cover three century pairs. The parser retains its existing 1800–2099
+interpretation for these bands. The reproduced page provides no 7/8 reading. The ordinal century labels leave the boundary year ambiguous. By convention, YY = 00 maps to 1800 for 1–2, 1900 for 3–4 and 2000 for 5–6. No distinguishing issued example independently confirms that century boundary here.
+
+11 digits with ordinary 1..6 and existing 7/8-century extrapolation, date/future checks and two-pass control; ILTU separate.
 
 **Generation.** Complete dates 1800..2099; sex/century leading 1..6; serial 001..999; two-pass control.
 
@@ -143,7 +155,7 @@ sensitive-output, historical-allocation or complete behavior parity.
 - Alphabet: after normalisation the value must be non-empty and all digits, else InvalidFormat. **Sourced**.
 - Length: exactly 11 digits, else InvalidLength. **Sourced**.
 - A leading 9 is refused as a declared different identifier (the ILTU foreigner code) with reason UnsupportedIdentifierClass, before the leading-digit check. **Sourced**.
-- Leading digit 1-6: names the century and sex (1,2 -> 1800s; 3,4 -> 1900s; 5,6 -> 2000s; odd male, even female); a leading 0 -> InvalidComponent. **Sourced**. Not tested against issued numbers (no public existence oracle for personal codes; open risk, issued-example).
+- Leading digit 1-6: names the century and sex (1,2 -> 1800s; 3,4 -> 1900s; 5,6 -> 2000s; odd male, even female); a leading 0 -> InvalidComponent. **Sourced** for the six entries. The YY = 00 boundary follows the convention above. Not tested against issued numbers (no public existence oracle for personal codes; open risk, issued-example).
 - Leading digit 7 or 8: read as the 2100s (7 male, 8 female), so a future birth date (InvalidDate) at any reference date before the date it names (`lt-asmens-century-7-8`). **UNSOURCED**.
 - Birth date: positions 2-7 (YYMMDD) with the century from the leading digit must form a real calendar date, else InvalidDate (checked before the check digit). **Sourced**.
 - future birth date policy: a birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
@@ -154,11 +166,11 @@ sensitive-output, historical-allocation or complete behavior parity.
 - [OECD, Lithuania - Information on Tax Identification Numbers, section on the TIN structure for natural persons][source-1] — OECD (jurisdiction-supplied by Lithuania), retrieved 2026-07-23 (status: current). «The mod-11 remainder-10 double-weight rule quoted by the OECD sheet is stated in Section II 'TIN Structure (NATURAL PERSONS)' for the 11-digit personal code.»
 - Foreigners Register Regulations §34² (ILTU structure: eleven digits, leading 9), as recorded in Registry\UnsupportedIdentifiers and lt.asmens_kodas / ILTU register scope; the OECD Lithuania TIN sheet C1 domain 1 to 6.
 - [OECD, Lithuania - Information on Tax Identification Numbers, Section II, TIN structure for natural persons][source-1] — OECD (jurisdiction-supplied by Lithuania), retrieved 2026-10-25.
-- none: the Law on the Population Register, art. 8(2), gives only the digit's meaning, and the standard LST 1185-91 it defers to was not read.
+- The Law on the Population Register, art. 8(2), gives the digit’s meaning. The Regulations (point 25) refer to LST 1185-91. The historical page reproduced above is headed RST 1185-91. The full standard and subsequent revisions remain unverified.
 
 ### Limits of the evidence
 
-- **UNSOURCED.** A leading 7 or 8 read as the 2100s (7 male, 8 female), continuing the century pairs 1/2, 3/4, 5/6 (`lt-asmens-century-7-8`). The Law on the Population Register (consolidated text from 2025-06-01), art. 8(2): the first digit «atitinka lytį ir gimimo šimtmetį» — the meaning, no values; the Population Register Regulations (Government Resolution No 1495, point 25) set the structure by art. 8 and the standard LST 1185-91, which is in force, paid and was not read. Only secondary sources give values: the OECD TIN sheet and DG TAXUD FS-TIN v7.00, «C1 Can only take the value 1 to 6». Cost: before 2100 a leading 7/8 code is InvalidDate (a future birth date) instead of InvalidComponent — the reason only; with a reference date after 2100 one with a real date and a correct check digit is accepted. **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values.
+- **UNSOURCED.** A leading 7 or 8 read as the 2100s (7 male, 8 female), continuing the century pairs 1/2, 3/4, 5/6 (`lt-asmens-century-7-8`). The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. Cost: before 2100 a leading 7/8 code is InvalidDate (a future birth date) instead of InvalidComponent — the reason only; with a reference date after 2100 one with a real date and a correct check digit is accepted. **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values.
 
 ### Issuance and scope
 

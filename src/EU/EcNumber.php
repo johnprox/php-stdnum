@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -31,7 +32,7 @@ use Stringable;
  * [CORROBORATED:eu-ecnumber-elincs-remainder-ten] Historic ELINCS references can print one at remainder ten.
  */
 #[NumberType(iso: Iso::EU, kind: Kind::Object, name: 'European Community substance inventory number', abbreviation: 'EC Number', id: 'eu.ecnumber')]
-final readonly class EcNumber implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class EcNumber implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -128,6 +129,21 @@ final readonly class EcNumber implements Detectable, Fakeable, Formattable, Json
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function series(): EcNumberSeries
+    {
+        return match ($this->value[0]) {
+            '4' => EcNumberSeries::Elincs,
+            '5' => EcNumberSeries::Nlp,
+            default => EcNumberSeries::Einecs, // Validated leading 2 or 3.
+        };
+    }
+
+    /** As printed, including the historical ELINCS exception. */
+    public function checkDigit(): string
+    {
+        return $this->value[8];
     }
 
     public function compact(): string

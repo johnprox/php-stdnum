@@ -33,3 +33,15 @@ it('preserves the FJ TIN field under explicit disclosure and redacts diagnostic 
     $properties = array_values((array) Tin::parse('010000042'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('distinguishes the FRCS registration systems independently of prefix alone', function (string $input, string $prefix, bool $tpos): void {
+    // FRCS 2025 registration table and the older invoice example using prefix 29.
+    $tin = Tin::parse($input);
+    expect($tin->registrationPrefix())->toBe($prefix)
+        ->and($tin->usesTposFormat())->toBe($tpos);
+})->with([
+    ['01-00002-3-4', '01', false],
+    ['900000123', '90', false],
+    ['29-00000-0-5', '29', false],
+    ['2900000005', '29', true],
+]);

@@ -27,6 +27,15 @@ Skatteverket's Navet XML specification v5.2 (10 September 2025) names both field
 
 `se.personnummer` · `Stdnum\SE\Personnummer`
 
+**Encoded fields.** `dateCode(): string` returns the canonical YYYYMMDD.
+`resolvedDate(): DateTimeImmutable` reads this day at midnight UTC with
+the century fixed when parsing, including inferences from a short spelling.
+Canonical and serialized values retain this resolution without a flag for the original width.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the three-digit serial's parity.
+[Section 18][source-1] specifies “udda för män och jämnt för kvinnor” and
+permits “en närliggande dag i månaden” when serials run out. An application
+cannot rely on the encoded date for birth-date or age requirements.
+
 Canonical 12 digits;accepted short/long,+/- presentation resolves current century/date/serial/Luhn rules.
 
 **Generation.** Twelve digits,complete dates 1800..2099,serial 001..999 with sex parity,Luhn excluding century.
@@ -105,6 +114,18 @@ Canonical 12 digits;accepted short/long,+/- presentation resolves current centur
 ## SE samordningsnummer (coordination number)
 
 `se.samordningsnummer` · `Stdnum\SE\Samordningsnummer`
+
+**Encoded fields.** `dateCode(): string` returns YYYYMMDD with 60 removed
+from the day. The year includes any century inferred during parsing. Zero
+fields and impossible dates survive. `resolvedDate(): ?DateTimeImmutable`
+returns a real calendar day at midnight UTC, otherwise null.
+Canonical and serialized values cannot distinguish an inferred century from an explicit one.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the serial parity. This
+includes 000 as even (female), without confirming allocation.
+[Chapter 2 §8][source-5] specifies
+“udda för män och jämnt för kvinnor” and permits “en närliggande dag i
+månaden” on exhaustion. Even a complete date can reflect a substitute day
+and cannot determine age.
 
 **Complete-date Faker subset.**
 

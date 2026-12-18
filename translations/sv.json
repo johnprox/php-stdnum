@@ -50,6 +50,8 @@
         "cnp.invalid": "Det gick inte att validera CNP-koden.",
         "cnp.gender_mismatch": "CNP-koden anger inte det kön som krävs.",
         "cnp.min_age": "Åldern som beräknas utifrån CNP-koden måste vara minst {{ min_age }} år.",
-        "cnp.max_age": "Åldern som beräknas utifrån CNP-koden får vara högst {{ max_age }} år."
+        "cnp.max_age": "Åldern som beräknas utifrån CNP-koden får vara högst {{ max_age }} år.",
+        "requirement_mismatch": "Identifieraren uppfyller inte kravet.",
+        "requirement_unavailable": "Identifieraren innehåller inte tillräckligt med information för att kontrollera om kravet är uppfyllt."
     }
 }

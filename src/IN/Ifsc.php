@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -31,7 +32,7 @@ use Stringable;
  * @see docs/reference/in.md#in-ifsc-provenance
  */
 #[NumberType(iso: Iso::IN, kind: Kind::Bank, name: 'Indian Financial System Code', abbreviation: 'IFSC', id: 'in.ifsc')]
-final readonly class Ifsc implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Ifsc implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -113,6 +114,16 @@ final readonly class Ifsc implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function bankCode(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function branchCode(): string
+    {
+        return substr($this->value(), 5, 6);
     }
 
     public function compact(): string

@@ -50,6 +50,8 @@
         "cnp.invalid": "Neizdevās pārbaudīt CNP koda pareizību.",
         "cnp.gender_mismatch": "CNP kodā norādītais dzimums neatbilst prasībai.",
         "cnp.min_age": "Vecumam gados, kas aprēķināts pēc CNP koda, jābūt vismaz {{ min_age }}.",
-        "cnp.max_age": "Vecums gados, kas aprēķināts pēc CNP koda, nedrīkst pārsniegt {{ max_age }}."
+        "cnp.max_age": "Vecums gados, kas aprēķināts pēc CNP koda, nedrīkst pārsniegt {{ max_age }}.",
+        "requirement_mismatch": "Identifikators neatbilst prasībai.",
+        "requirement_unavailable": "Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta."
     }
 }

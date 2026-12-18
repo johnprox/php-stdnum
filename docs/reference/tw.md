@@ -13,6 +13,8 @@
 
 ## Taiwan national identification number
 
+**Encoded fields.** The [government data standard](https://schema.gov.tw/lists/167) names “國民身分證統一編號” and specifies “第2碼編碼：1為男性、2為女性”. For this ten-position layout, `regionCode(): string` returns the first letter. `encodedSex(): EncodedSex` reads 1 as male and 2 as female. [Interior Ministry plan, printed p. 3, Table 3](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) labels the third position “身分碼” and positions 4–9 “流水號”. Read these as `categoryCode(): string` and `serialNumber(): string`. The [sex requirement](api.md#comparing-personal-fields) compares the encoded indication only. These fields cannot establish residence, nationality or a person's present status. Generation stays within the B12 profile.
+
 `tw.natid` · `Stdnum\TW\Natid`
 
 **PARTIAL**, with a structural Faker for one standard profile. Stable ID `tw.natid`, facets Person and Tax.
@@ -27,7 +29,7 @@
 
 The Faker fixes the first three positions to B12, the start of the Gazette's arithmetic example. Table 3 gives positions 4–9 as six decimal serial positions. A single seeded draw from 0 through 999999 is padded to six digits. B contributes zero modulo ten, and positions 2–3 contribute 22. The generator applies the standard control to this published structure. A seed of 42 yields `B126011032`. No allocation, nonassignment, uniqueness or personal characteristics are established. There is no personal existence oracle in the tests.
 
-Taiwan's resident Unified ID Number has separately issued old and new forms. The UBN/BAN belongs to businesses. The citizen number has no alias for either. The Personal Data Protection Act, article 2, expressly includes the national identification card number within personal data. The parser exposes no personal semantics. [National Immigration Agency comparison](https://www.immigration.gov.tw/5382/5385/12162/238449/382804/), [Personal Data Protection Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021)
+Taiwan's resident Unified ID Number has separately issued old and new forms. The UBN/BAN belongs to businesses. The citizen number has no alias for either. The Personal Data Protection Act, article 2, expressly includes the national identification card number within personal data. The encoded fields above describe the number and do not verify its holder. [National Immigration Agency comparison](https://www.immigration.gov.tw/5382/5385/12162/238449/382804/), [Personal Data Protection Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021)
 
 <a id="tw-passport-provenance"></a>
 
@@ -133,6 +135,8 @@ FIA's worked positives include `04595257`, `04595252`, `10458574`, `10458575` an
 
 `tw.tax_code` · `Stdnum\TW\TaxCode`
 
+**Encoded fields.** `dateCode(): string` preserves YYMMDD or YYYYMMDD. `encodedBirthDate(): ?DateTimeImmutable` returns the full date at UTC midnight for ten characters. Seven digits, including all generated examples, give null. The [Ministry’s “Tax Code” § II.3](https://www.mof.gov.tw/eng/download/16968) specifies “the last two numbers of the individuals’ birth year” versus “date of birth (yyyymmdd)”. The code does not confirm the claimant's name or qualification for either route.
+
 A leading 9 and six birth-date digits (YYMMDD), or eight birth-date digits (YYYYMMDD) and two passport-name letters. Canonical letters are uppercase.
 
 **PARTIAL.** The Republic of China Ministry of Finance lists “Tax Code (for individuals who do not acquire UI Number)” and explains that qualifying taxpayers “can produce Tax Codes themselves as their TINs”. This fiscal identifier is available to individuals who have neither a National ID Card Number nor a UI Number. Those two separate identifiers also serve as TINs for their holders. Businesses have a separate BAN. The Tax and Person facets reflect the purpose and holder of the Tax Code. [Ministry of Finance jurisdiction sheet, §§ I–III](https://www.mof.gov.tw/eng/download/16968) · [Ministry publication index, updated 29 April 2026](https://www.mof.gov.tw/eng/singlehtml/264?cntId=81940)
@@ -154,6 +158,8 @@ MOF mainland-area self-composed field 9 followed by YYMMDD from 1985. The passpo
 <a id="tw-ui-provenance"></a>
 
 ## Taiwanese UI number for foreign nationals
+
+**Encoded fields.** The [Interior Ministry plan, printed pp. 2–3, Tables 1–2](https://law.fsc.gov.tw/Download.ashx?FileID=18535&id=GL002821&type=LAW) compares the “外來人口統一證號” layouts. Both begin with a region letter (`regionCode(): string`). Under “性別” the old layout pairs A/B and C/D in male/female order. The new rule reads “8為男性，9為女性”. `encodedSex(): EncodedSex` supports [sex comparisons](api.md#comparing-personal-fields) on either form. Before the 2021 change, `categoryCode(): ?string` returns null and `serialNumber(): string` preserves positions 3–9. The new layout has a separate category digit at position 3 and a six-digit serial at 4–9. The fields describe the numbering scheme only. They cannot establish a holder's identity, nationality, residence or immigration status. Generation retains the A90 profile.
 
 `tw.ui` · `Stdnum\TW\Ui`
 

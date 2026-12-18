@@ -4,6 +4,18 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Added
+
+- Call the new [component methods](docs/reference/api.md#discover-encoded-components) explicitly. Ordinary Symfony ObjectNormalizer discovery keeps its previous keys. Review custom field discovery and [serializer ordering](docs/guide/serialization.md).
+- Read encoded dates, sex, registration fields and routing codes on supported identifiers. Individual guides explain partial dates, historical ranges and artificial numbers. See the [inventory](IDENTIFIERS.md).
+- Read account components on Czech, Spanish, Norwegian and New Zealand accounts, distinguish address profiles on Bitcoin and access scheme-specific fields on tax and document identifiers.
+- Compare birth dates, inclusive ages and encoded sex in [plain PHP](docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. Applications can distinguish a mismatch from an unavailable reading in all 76 locales. Fluent review of the two new messages remains open.
+- Constrain eleven more [native generators](docs/guide/generation.md) by age. Chinese RIC and Estonian isikukood also accept an explicit birth date and encoded sex. South African identity numbers accept an encoded sex option.
+
+### Upgrade notes
+
+- Isolate [Symfony validator caches](docs/integrations/symfony.md#cached-constraints) per release or clear and rebuild them with the destination version on upgrade and rollback. Restart workers before taking requests. On Symfony 6.4 and 7.4 this applies even to compiled `Identifier` constraints without requirements. Stale metadata can skip new checks. Serialized policies can contain sensitive expected values.
+
 ## [0.3.0] - 2026-12-18
 
 Display validation failures in the reader’s language in plain PHP, Laravel or Symfony. To upgrade from v0.2.1, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. Composer keeps `^0.2` below 0.3.0. Review custom messages and text snapshots. Continue to use typed reasons and violation codes for application logic.

@@ -50,6 +50,8 @@
         "cnp.invalid": "Kód CNP se nepodařilo ověřit.",
         "cnp.gender_mismatch": "Kód CNP neoznačuje požadované pohlaví.",
         "cnp.min_age": "Věk v letech vypočtený z kódu CNP musí být alespoň {{ min_age }}.",
-        "cnp.max_age": "Věk v letech vypočtený z kódu CNP musí být nejvýše {{ max_age }}."
+        "cnp.max_age": "Věk v letech vypočtený z kódu CNP musí být nejvýše {{ max_age }}.",
+        "requirement_mismatch": "Identifikátor nesplňuje požadavek.",
+        "requirement_unavailable": "Identifikátor neobsahuje dostatek údajů k ověření, zda je požadavek splněn."
     }
 }

@@ -26,7 +26,7 @@
 - Length: 9 digits (legal-entity form) or 10 digits (personal form); any other length is InvalidLength, unless the value is a declared 13-digit branch ЕИК (next row). **No separate grade**.
 - A 13-digit value whose first nine digits pass the 9-digit ЕИК check and whose 13th digit passes the BULSTAT branch check (2,7,3, 5 over digits 9–12 mod 11; on 10, 4,9,5,7; on 10 again, 0) — the ЕИК of a branch or subdivision — is rejected UnsupportedIdentifierClass instead of InvalidLength (declared class bg-eik-13). **Library policy**.
 - 9-digit form (legal entity, ЕИК/БУЛСТАТ): Σ (i+1)·dᵢ mod 11 over the first eight digits; if that is 10, Σ (i+3)·dᵢ mod 11; then mod 10 — must equal digit 9. **Sourced**.
-- 10-digit EGN term — birth date: YYMMDD with a month field above 40 meaning the 2000s (subtract 40), 21-40 the 1800s (subtract 20), otherwise the 1900s; the decoded date must be a real calendar date or the EGN term fails. **Sourced**.
+- The ten-digit EGN reading must encode a real calendar day. See [ЕГН](#bg-egn-provenance) for the sourced month offsets and the pre-1900 projection used in validation.
 - 10-digit EGN term — check digit: Σ wᵢ·dᵢ over the first nine digits with weights 2,4,8,5,10,9,7,3,6, mod 11, then mod 10, equals digit 10. **Sourced**.
 - 10-digit ЛНЧ (PNF, foreigner) term: Σ wᵢ·dᵢ over the first nine digits with weights 21,19,17,13,11,9,7,3,1, mod 10, equals digit 10 (`bg-vat-lnch-checksum`). **Corroborated**.
 - 10-digit "other" NRA-number term: (11 − Σ wᵢ·dᵢ mod 11) mod 11 over the first nine digits with weights 4,3,2,7,6,5,4,3, 2 equals digit 10 (a result of 10 never matches) (`bg-vat-lnch-checksum`). **Corroborated**.
@@ -39,7 +39,7 @@
 
 - Validation and typed failures; shape per ЗРБ чл. 6(2) and the Registry Agency BULSTAT page (Fr-about2.html). «Кодът по БУЛСТАТ на лицата по чл. 3, ал. 1, т. 8 е 13-значен, като първите 9 цифри са кодът на юридическото лице.»
 - [Registry Agency BULSTAT technical page (archived)](https://web.archive.org/web/20150416055434/http://bulstat.registryagency.bg/Fr-about2.html) — Registry Agency (BULSTAT register), archived 2015 (Wayback capture 20150416055434); last verified live 2015/2016. «Контролното число за деветцифровия Единен идентификационен код се изчислява по следния начин: изчислява се сумата: 1*а1+2*а2+3*а3+4*а4+5*а5+6*а6+7*а7+8*а8... остатъкът по модул 11... ако остатъкът е 10, се изчислява сумата…»
-- Наредба № РД-02-20-9 от 21.05.2012 г. за функциониране на Единната система за гражданска регистрация, чл. 104 и сл. — 21.05.2012 (date of the Наредба; bg.vat gives no consolidation date). «…defines the ЕГН as `YYMMDD` + a 3-digit regional/sex component + one control digit, with the **month-offset century encoding** — `+40` to the month for births in the 21st century, `+20` for the 19th, plain for the 20th…» «…control digit `Σ wᵢ·dᵢ mod 11 mod 10` over weights `2 4 8 5 10 9 7 3 6`. This is the officially specified national-number algorithm, corroborated by every implementation.»
+- The [ЕГН rules](#bg-egn-provenance) apply only to that candidate reading of a ten-digit value.
 
 ### Limits of the evidence
 
@@ -91,24 +91,35 @@ Further source material: [Registry Agency BULSTAT formation page](https://web.ar
 
 `bg.egn` · `Stdnum\BG\Egn`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain. Age selection starts in 1900.
+
 The structural and checksum rules are source-qualified. No issued-person corpus or personal-register check establishes their coverage across issued ЕГН values.
 
 10 digits with century/month fields, calendar/nonfuture checks and EGN control.
 
 **Generation.** Complete date 1800..2099; century month offsets; sex-parity serial 000..999.
 
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns midnight
+UTC for the 1900–1999 and 2000–2099 branches. `usesPre1900Code(): bool` identifies
+the +20 month offset. On this branch `encodedBirthDate()` returns `null` because
+the century is uncertain. Validation and synthetic generation still use
+the 1800s projection. `encodedSex(): Stdnum\Semantic\EncodedSex` reads digit
+nine across all three branches. Even means male and odd means female.
+The serial does not support a regional lookup here. These methods belong
+only to the ЕГН field, including when another scheme accepts the same digits.
+
 ### Validation rules
 
 - Whitespace, `.` and `-` are stripped; no other separator (slash, comma, colon) is accepted. **No separate grade**.
 - Alphabet: digits only; an empty value or any non-digit is InvalidFormat. **Sourced**.
 - Length: exactly 10 digits (`YYMMDDSSSC`). **Sourced**.
-- Birth date: positions 1-6 are YYMMDD; a month field above 40 means the 2000s (subtract 40), 21-40 the 1800s (subtract 20), otherwise the 1900s; the decoded date must be a real calendar date, else InvalidDate (checked before the check digit). **Sourced**.
+- Positions 1–6 encode YYMMDD. The month is unchanged for the 1900s, increased by 40 for 2000–2099 and by 20 for births through 1899. **Sourced**. Projecting the last group onto 1800–1899 is a **library policy**. An impossible date raises InvalidDate before the control check.
 - future birth date policy: a decoded birth date later than the reference date (`now`, default the current UTC time) is InvalidDate. **Library policy**.
 - Check digit: Σ wᵢ·dᵢ over the first nine digits with weights 2,4,8,5,10,9,7,3,6, mod 11, then mod 10, must equal digit 10. **Sourced**.
 
 **Rule sources**
 
-- Наредба № РД-02-20-9 от 21.05.2012 г. за функциониране на Единната система за гражданска регистрация, чл. 104 и сл. — 21.05.2012 (date of the Наредба; bg.vat gives no consolidation date). «Ten digits `YYMMDDSSSC`: `YYMMDD` + a 3-digit serial (its last digit's parity gives the sex) + a check digit.» «…defines the ЕГН as `YYMMDD` + a 3-digit regional/sex component + one control digit, with the **month-offset century encoding** — `+40` to the month for births in the 21st century, `+20` for the 19th, plain for the 20th…»
+- [GRAO, Ordinance РД-02-20-9 of 21 May 2012, art. 104(1)–(3)](https://www.grao.bg/normact/NaredbaFunkcESGR.pdf#page=25), consolidated through 21 February 2025, identifies the field (“Единният граждански номер се състои от десет цифри”), the sex position (“деветата цифра обозначава пола на лицето”) and the historical limit (“до 31 декември 1899 г. включително”).
 
 ### Issuance and scope
 
@@ -116,7 +127,7 @@ The structural and checksum rules are source-qualified. No issued-person corpus 
 
 - **Issuing authority:** Ministry of Interior / ESGRAON civil registration (per the OECD sheet: 'The Unified Civil Number and the Personal Number of a Foreigner are assigned by the Ministry of Interior')
 - **English name:** Unified Civil Number (UCN)
-- **Structure as published:** 10 digits (YYMMDD with month offsets for century + region/serial + sex + check digit)
+- **Structure as published:** 10 digits (YYMMDD with month offsets + serial including sex + check digit)
 
 **Uses in the registry**
 

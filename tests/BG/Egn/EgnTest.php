@@ -11,11 +11,14 @@ use Stdnum\BG\EgnFormat;
 use Stdnum\BG\InvalidEgnException;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\Validator;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Tests\BG\Egn\TestVectors;
 
 $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
@@ -143,3 +146,34 @@ it('treats the NSI annex examples dated in the future as future dates', function
     'woman, 01.12.2075' => ['7552011038', '2075-12-01'],
     'woman, 01.01.2081' => ['8141010016', '2081-01-01'],
 ]);
+
+// Synthetic dates, serials and weighted controls from art. 104(2)–(3).
+// The +20 band says only "through 1899", even if a generator chose 18YY.
+it('reads EGN sex independently of the pre-1900 date limitation', function (string $input, ?string $date, bool $male): void {
+    $number = Egn::parse($input, new DateTimeImmutable('2099-12-31 00:01 +14:00'));
+    foreach ([$number, unserialize(serialize($number))] as $copy) {
+        expect($copy->usesPre1900Code())->toBe($date === null)
+            ->and($copy)->toBeInstanceOf(EncodesBirthDate::class)
+            ->and($copy)->toBeInstanceOf(EncodesSex::class)
+            ->and($copy->encodedBirthDate()?->format('Y-m-d H:i:s e'))->toBe($date === null ? null : $date.' 00:00:00 UTC')
+            ->and($copy->encodedSex())->toBe($male ? EncodedSex::Male : EncodedSex::Female);
+    }
+})->with([
+    ['0021019999', null, false],
+    ['9932310006', null, true],
+    ['0001011118', '1900-01-01', false],
+    ['991231-0001', '1999-12-31', true],
+    ['0042290016', '2000-02-29', false],
+    ['0042290021', '2000-02-29', true],
+    ['9941010001', '2099-01-01', true],
+]);
+
+it('keeps the EGN synthetic 1800s convention separate from date disclosure', function () use ($now): void {
+    $early = Egn::fake(birthDate: new DateTimeImmutable('1899-12-31'), sex: 'male', seed: 11, now: $now);
+    $later = Egn::fake(birthDate: new DateTimeImmutable('1900-01-01'), sex: 'female', seed: 11, now: $now);
+    expect(substr($early->compact(), 0, 6))->toBe('993231')
+        ->and($early->encodedBirthDate())->toBeNull()
+        ->and($early->encodedSex())->toBe(EncodedSex::Male)
+        ->and($later->encodedBirthDate()?->format('Y-m-d'))->toBe('1900-01-01')
+        ->and($later->encodedSex())->toBe(EncodedSex::Female);
+});

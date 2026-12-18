@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNPが示す性別が要件と一致しません。',
     'plain_cnp_min_age' => 'CNPから算出した年齢は{{ min_age }}歳以上である必要があります。',
     'plain_cnp_max_age' => 'CNPから算出した年齢は{{ max_age }}歳以下である必要があります。',
+    'plain_requirement_mismatch' => '識別子が要件を満たしていません。',
+    'plain_requirement_unavailable' => '識別子に含まれる情報だけでは、要件を満たしているかどうかを確認できません。',
+    'requirement_mismatch' => ':attribute — 識別子が要件を満たしていません。',
+    'requirement_unavailable' => ':attribute — 識別子に含まれる情報だけでは、要件を満たしているかどうかを確認できません。',
 ];

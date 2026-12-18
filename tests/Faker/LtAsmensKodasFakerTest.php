@@ -72,7 +72,7 @@ it('anchors Lithuanian personal checksum branches separately from the legal enti
 it('declares the ordinary Lithuanian complete date Faker options', function (): void {
     expect(is_subclass_of(AsmensKodas::class, Fakeable::class))->toBeTrue();
     $parameters = (new \ReflectionMethod(AsmensKodas::class, 'fake'))->getParameters();
-    expect(array_map(static fn ($p): string => $p->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($p): string => $p->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
 
     mt_srand(1345);
     try {

@@ -33,3 +33,28 @@ it('preserves the Cpj field under explicit disclosure and redacts diagnostic sur
     $properties = array_values((array) Cpj::parse('3-101-A00001'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('preserves the two CPJ header codes and only an unambiguous consecutive', function (string $input, string $type, string $class, ?string $serial): void {
+    $record = Cpj::parse($input);
+    expect($record->typeCode())->toBe($type)
+        ->and($record->classCode())->toBe($class)
+        ->and($record->serialNumber())->toBe($serial)
+        ->and($record->value())->toBe(str_replace('-', '', $input));
+})->with([
+    // Synthetic widths under 44648-MJP art. 137 and 34691-J art. 3.
+    ['3-002-0aB001', '3', '002', '0aB001'],
+    ['2100000012', '2', '100', '000012'],
+    ['3-101-0000123', '3', '101', '0000123'],
+    ['400000001234', '4', '000', '00001234'],
+    // A 3-series 12-digit number also fits the 15126-H-PLAN art. 3 diagram.
+    ['3-101-00001234', '3', '101', null],
+    ['3101000012345', '3', '101', '000012345'],
+]);
+
+it('retains the Costa Rican numeric generator profile and refuses longer mixed serials', function (): void {
+    $record = Cpj::fake(seed: 42);
+    expect($record->typeCode())->toBe('3')
+        ->and($record->classCode())->toBe('101')
+        ->and($record->serialNumber())->toHaveLength(6)
+        ->and(Cpj::check('3-101-a000001'))->toBe(GenericInvalidReason::InvalidLength);
+});

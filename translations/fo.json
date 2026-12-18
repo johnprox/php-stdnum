@@ -50,6 +50,8 @@
         "cnp.invalid": "Tað bar ikki til at kanna, um CNP-nummarið er gildugt.",
         "cnp.gender_mismatch": "Kynið, sum CNP-nummarið vísir, samsvarar ikki við kravið.",
         "cnp.min_age": "Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í minsta lagi {{ min_age }} ár.",
-        "cnp.max_age": "Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í mesta lagi {{ max_age }} ár."
+        "cnp.max_age": "Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í mesta lagi {{ max_age }} ár.",
+        "requirement_mismatch": "Eyðmerkingarnummarið lýkur ikki kravið.",
+        "requirement_unavailable": "Eyðmerkingarnummarið gevur ikki nóg mikið av upplýsingum til at kanna, um kravið er lokið."
     }
 }

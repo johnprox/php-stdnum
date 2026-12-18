@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>Den Alter, deen aus dem CNP berechent gëtt, däerf maximal {{ max_age }} Joer sinn.</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Den Identifikatiounscode entsprécht net der Ufuerderung.</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Den Identifikatiounscode enthält net genuch Informatioune fir ze iwwerpréiwen, ob d’Ufuerderung erfëllt ass.</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Den Identifikatiounscode entsprécht net der Ufuerderung.</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Den Identifikatiounscode enthält net genuch Informatioune fir ze iwwerpréiwen, ob d’Ufuerderung erfëllt ass.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

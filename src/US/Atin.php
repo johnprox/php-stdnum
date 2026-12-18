@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -23,6 +24,7 @@ use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
 use Stdnum\US\Internal\Separators;
+use Stdnum\US\Internal\TaxNumberFields;
 use Stringable;
 
 /**
@@ -49,9 +51,10 @@ use Stringable;
     additionalKinds: [Kind::Tax],
     id: 'us.atin',
 )]
-final readonly class Atin implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Atin implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
+    use TaxNumberFields;
 
     public string $value;
 

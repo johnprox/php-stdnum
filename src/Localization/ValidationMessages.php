@@ -38,6 +38,8 @@ final readonly class ValidationMessages
         'invalid_sequence' => 'invalid_component',
         'unsupported_identifier_class' => 'unsupported_identifier_class',
         'input_too_large' => 'input_too_large',
+        'requirement_mismatch' => 'requirement_mismatch',
+        'requirement_unavailable' => 'requirement_unavailable',
         'cnp.invalid' => 'cnp.invalid',
         'cnp.gender_mismatch' => 'cnp.gender_mismatch',
         'cnp.min_age' => 'cnp.min_age',

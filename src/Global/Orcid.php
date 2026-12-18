@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\IsniChecksum;
 use Stdnum\Global\Internal\OrcidFaker;
 use Stdnum\Global\Internal\OrcidStructure;
@@ -37,7 +38,7 @@ use Stringable;
  * @link https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/ Authenticated and unauthenticated display
  */
 #[GlobalNumberType(kind: Kind::PublicIdentity, name: 'Open Researcher and Contributor ID', abbreviation: 'ORCID', id: 'global.orcid')]
-final readonly class Orcid implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Orcid implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -106,6 +107,16 @@ final readonly class Orcid implements Detectable, Fakeable, Formattable, JsonSer
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function body(): string
+    {
+        return substr($this->value, 0, 15);
+    }
+
+    public function checkCharacter(): string
+    {
+        return $this->value[15];
     }
 
     public function compact(): string

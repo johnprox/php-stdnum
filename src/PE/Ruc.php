@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Peruvian taxpayer number and SUNAT's eleven-digit receipt control (docs/reference/pe.md#pe-ruc-provenance). */
 #[NumberType(iso: Iso::PE, kind: Kind::Tax, name: 'Peruvian taxpayer registration number', localName: 'Registro Único de Contribuyentes', abbreviation: 'RUC', additionalKinds: [Kind::Person, Kind::Company], id: 'pe.ruc')]
-final readonly class Ruc implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Ruc implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -47,7 +48,7 @@ final readonly class Ruc implements Detectable, SensitiveIdentifier, Fakeable, F
         if (strlen($value) !== 11) {
             throw InvalidRucException::invalidLength($value);
         }
-        if (self::checkDigit($value) !== $value[10]) {
+        if (self::computeCheckDigit($value) !== $value[10]) {
             throw InvalidRucException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($value);
@@ -97,14 +98,25 @@ final readonly class Ruc implements Detectable, SensitiveIdentifier, Fakeable, F
         $serial = Fake::rng($seed)->nextInt(0, 99_999_999);
         $body = '20'.str_pad((string) $serial, 8, '0', STR_PAD_LEFT);
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::computeCheckDigit($body));
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): string
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): string
     {
         $sum = Weighted::sum($body, [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]);
 
         return (string) ((11 - $sum % 11) % 10);
+    }
+
+    /** The supplied series alone cannot establish taxpayer status. */
+    public function prefix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[10];
     }
 
     public function value(): string

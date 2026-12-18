@@ -14,6 +14,8 @@
 
 `do.rnc` · `Stdnum\DO\Rnc`
 
+**Encoded fields.** `holderTypeCode(): string` returns the first digit. [DGII answer CA3762][source-1] says “El primer dígito identifica el tipo de contribuyente”. `sequenceNumber(): string` returns the next seven digits including leading zeros and `checkDigit(): string` the final digit. All documented hyphenations yield the same fields. Unlisted class codes and unchecked verifiers remain available without asserting an assignment or class label.
+
 Nine decimal digits, bare or in the three documented hyphenated layouts.
 
 **PARTIAL.** The Dirección General de Impuestos Internos (DGII) assigns a nine-digit taxpayer identifier to legal persons and foreign natural persons without a cédula. Citizens use their eleven-digit Cédula de Identidad y Electoral for tax identification. The issuing register calls the number “Registro Nacional de Contribuyentes (RNC)” and describes the structure using the illustration “130-99999-1”. This contract covers the nine-digit field. An NCF/e-NCF identifies a fiscal receipt, and a filing or registration application can have its own reference. [DGII registration guide, pp. 2–3](https://dgii.gov.do/publicacionesOficiales/bibliotecaVirtual/contribuyentes/rnc/Documents/Revista%20del%20Registro%20Nacional%20de%20Contribuyentes.pdf), [DGII official answer CA3762][source-1].
@@ -35,6 +37,10 @@ DGII for-profit legal-person RNC with class 1, seven sequence digits and the fin
 ## Dominican Número de Comprobante Fiscal
 
 `do.ncf` · `Stdnum\DO\Ncf`
+
+**Encoded fields.** `seriesCode(): string` returns the uppercase letter. `receiptTypeCode(): string` reads the two type digits and `sequenceNumber(): string` preserves all eight sequence digits, or ten on the thirteen-character electronic layout. The [DGII 2013 manual, p. 6](https://proinnova.promerica.com.do/media/rbfbhgba/10-dgii-comprobantes-fiscales-ncf.pdf) identifies “División de Negocios”, “Punto de Emisión” and “Area de Impresión”. Only the nineteen-character canonical form carries those fields. `divisionCode(): ?string`, `issuePointCode(): ?string` and `printAreaCode(): ?string` return their two, three and three digits respectively, or `null` on the newer layouts.
+
+Read the series together with the canonical layout. B and E also occur in historical records. A padded fiscal-printer B receipt normalizes to eleven characters before extraction. No field proves authorization, issue date or issuer identity.
 
 **PARTIAL.** DGII authorises sequences to issuers. The authority names the identifier “Número de Comprobante Fiscal (NCF)” and describes it as the reference to a fiscal receipt. Its e-CF technical report, note 44, gives the same `NCFModificado` field for A/P, B and E references. One Document contract covers the three profiles. An RNC identifies a taxpayer. Distinct taxpayers can receive the same sequence, so an NCF alone cannot identify an invoice across issuers. [DGII structure and types](https://dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscales/Paginas/tiposComprobantes.aspx), [e-CF technical report v1.0, physical p. 34 n.44](https://dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscalesElectronicosE-CF/Documentacin%20sobre%20eCF/Informe%20y%20Descripci%C3%B3n%20T%C3%A9cnica/Informe%20T%C3%A9cnico%20e-CF%20v1.0.pdf), [DGII CA3827 on sequences by taxpayer](https://ayuda.dgii.gov.do/conversations/facturacin/ca3827-cmo-est-compuesta-la-nueva-estructura-de-los-nmeros-de-comprobantes-fiscales-serie-b/5f3c17a68cd858ce87a430ca)
 

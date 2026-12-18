@@ -50,6 +50,8 @@
         "cnp.invalid": "Nem sikerült ellenőrizni a CNP-kódot.",
         "cnp.gender_mismatch": "A CNP-kód az előírttól eltérő nemet jelöl.",
         "cnp.min_age": "A CNP-kódból számított életkor nem lehet kevesebb {{ min_age }} évnél.",
-        "cnp.max_age": "A CNP-kódból számított életkor nem lehet több {{ max_age }} évnél."
+        "cnp.max_age": "A CNP-kódból számított életkor nem lehet több {{ max_age }} évnél.",
+        "requirement_mismatch": "Az azonosító nem felel meg a követelménynek.",
+        "requirement_unavailable": "Az azonosító nem tartalmaz elegendő adatot annak ellenőrzéséhez, hogy teljesül-e a követelmény."
     }
 }

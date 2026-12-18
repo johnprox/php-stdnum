@@ -16,6 +16,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
  * @see docs/reference/sg.md#sg-fin-provenance
  */
 #[NumberType(iso: Iso::SG, kind: Kind::Person, name: 'Singapore Foreign Identification Number', abbreviation: 'FIN', additionalKinds: [Kind::Tax], id: 'sg.fin')]
-final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Fin implements SemanticExtractor, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -90,6 +91,16 @@ final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable
         return [];
     }
 
+    public function seriesCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 1, 7);
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();
@@ -98,6 +109,12 @@ final readonly class Fin implements Detectable, SensitiveIdentifier, Formattable
         }
 
         return $value;
+    }
+
+    /** Supplied character. The parser does not verify its calculation. */
+    public function controlLetter(): string
+    {
+        return $this->value()[8];
     }
 
     public function compact(): string

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://cnrcinfo.cnrc.dz/numero-didentification-fiscale-nif/
  */
 #[NumberType(iso: Iso::DZ, kind: Kind::Tax, name: 'Algerian fiscal identification number', localName: 'Numéro d’identification fiscale', abbreviation: 'NIF', additionalKinds: [Kind::Company, Kind::Person], id: 'dz.nif')]
-final readonly class Nif implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nif implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -97,6 +98,11 @@ final readonly class Nif implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%08d%07d', $rng->nextInt(0, 99_999_999), $rng->nextInt(0, 9_999_999)));
+    }
+
+    public function usesSubdivisionFormat(): bool
+    {
+        return strlen($this->value()) === 20;
     }
 
     public function value(): string

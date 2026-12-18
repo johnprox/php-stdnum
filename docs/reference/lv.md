@@ -161,6 +161,16 @@ String conversion and JSON return canonical text. Select the masked format for d
 
 `lv.personas_kods` · `Stdnum\LV\PersonasKods`
 
+**Encoded fields.** `usesLegacyLayout(): bool` identifies the dated layout.
+`encodedBirthDate(): ?DateTimeImmutable` returns the decoded day at midnight
+UTC or null for a modern code or a date after 2017-06-30. This last limit
+applies only to extraction. A later day cannot describe a birth preceding
+assignment under the dated scheme. The [Register of Natural Persons Law,
+transitional provision 4](https://likumi.lv/ta/id/296185-fizisko-personu-registra-likums)
+identifies the retained codes (“personas kods tika piešķirts līdz 2017. gada
+30. jūnijam”) and their century marker (“septītais cipars norāda gadsimtu”). The law names centuries by ordinal. At YY = 00 the parser interprets markers 0, 1 and 2 as 1800, 1900 and 2000 respectively. This is a convention. No distinguishing issued example confirms that boundary here.
+The legacy checksum and the modern-only generator retain their existing scope.
+
 The sources describe the historical and current formats. No personal-register check establishes that every issued personal code passes the rejecting rules.
 
 11 digits:legacy date/century/control form or modern 3[2-9] plus 9 digits with no date/control.

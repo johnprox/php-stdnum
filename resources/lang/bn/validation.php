@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP-তে প্রয়োজনীয় লিঙ্গ নির্দেশ করা হয়নি।',
     'plain_cnp_min_age' => 'CNP থেকে হিসাব করা বয়স কমপক্ষে {{ min_age }} বছর হতে হবে।',
     'plain_cnp_max_age' => 'CNP থেকে হিসাব করা বয়স সর্বোচ্চ {{ max_age }} বছর হতে হবে।',
+    'plain_requirement_mismatch' => 'শনাক্তকারীটি নির্ধারিত শর্ত পূরণ করে না।',
+    'plain_requirement_unavailable' => 'নির্ধারিত শর্ত পূরণ হয়েছে কি না তা যাচাই করার জন্য শনাক্তকারীটিতে যথেষ্ট তথ্য নেই।',
+    'requirement_mismatch' => ':attribute — শনাক্তকারীটি নির্ধারিত শর্ত পূরণ করে না।',
+    'requirement_unavailable' => ':attribute — নির্ধারিত শর্ত পূরণ হয়েছে কি না তা যাচাই করার জন্য শনাক্তকারীটিতে যথেষ্ট তথ্য নেই।',
 ];

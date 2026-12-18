@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/in.md#in-cin-provenance
  */
 #[NumberType(iso: Iso::IN, kind: Kind::Company, name: 'Indian corporate identity number', abbreviation: 'CIN', id: 'in.cin')]
-final readonly class Cin implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Cin implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,37 @@ final readonly class Cin implements Detectable, SensitiveIdentifier, Fakeable, F
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static('U01122GJ2022PTC'.Fake::rng($seed)->nextInt(134700, 134799));
+    }
+
+    public function listingCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function industryCode(): string
+    {
+        return substr($this->value(), 1, 5);
+    }
+
+    /** Registrar jurisdiction, including office codes such as PN and TZ. */
+    public function registrarCode(): string
+    {
+        return substr($this->value(), 6, 2);
+    }
+
+    public function incorporationYearDigits(): string
+    {
+        return substr($this->value(), 8, 4);
+    }
+
+    public function ownershipCode(): string
+    {
+        return substr($this->value(), 12, 3);
+    }
+
+    public function registrationNumber(): string
+    {
+        return substr($this->value(), 15, 6);
     }
 
     public function value(): string

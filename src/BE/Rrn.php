@@ -14,12 +14,15 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\BE\Internal\RrnFaker;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDateCandidates;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BelgianNationalNumber;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
@@ -83,7 +86,7 @@ use Stringable;
     abbreviation: 'RRN',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Rrn implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Rrn implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -132,9 +135,8 @@ final readonly class Rrn implements BranchCorroborated, TemporalDetectable, Form
             // nine digits, the 2000s convention prepends a 2. The two differ by a fixed
             // non-zero offset mod 97, so at most one matches — never both (proven:
             // prepending `2` adds 2·10⁹ ≡ 68 (mod 97)). Only 1900/2000 branches exist:
-            // a value satisfying the no-prefix check is resolved as 19xx, so a pre-1900
-            // birth would read as 19xx were a birth-date getter ever added — latent
-            // today, no birth date is exposed.
+            // validation retains its 19xx reading of a no-prefix check. Extraction
+            // preserves both possibilities, including 18xx (TI000 p. 3).
             $century = BelgianNationalNumber::resolveCentury($normalized);
             if ($century === null) {
                 throw InvalidRrnException::invalidChecksum($normalized);
@@ -265,8 +267,43 @@ final readonly class Rrn implements BranchCorroborated, TemporalDetectable, Form
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
     ): static {
-        return RrnFaker::build($birthDate, $sex, $seed, $now);
+        return RrnFaker::build($birthDate, $sex, $seed, $now, $minAge, $maxAge);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return (int) $this->value[8] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    /** YY, withheld when a zero year and month could denote an unknown year. */
+    public function birthYearSuffix(): ?string
+    {
+        return str_starts_with($this->value, '0000') ? null : substr($this->value, 0, 2);
+    }
+
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        $dates = $this->birthDateCandidates();
+
+        return count($dates) === 1 ? $dates[0] : null;
+    }
+
+    /** @return list<DateTimeImmutable> Complete readings, newest first. */
+    public function birthDateCandidates(): array
+    {
+        if (substr($this->value, 2, 2) === '00' || substr($this->value, 4, 2) === '00') {
+            return [];
+        }
+        $code = substr($this->value, 0, 6);
+        if (BelgianNationalNumber::resolveCentury($this->value) === 2000) {
+            return [new DateTimeImmutable('20'.$code.' UTC')];
+        }
+
+        // TI000 p. 3. Both centuries use the same control and leap days.
+        return [new DateTimeImmutable('19'.$code.' UTC'), new DateTimeImmutable('18'.$code.' UTC')];
     }
 
     public function value(): string

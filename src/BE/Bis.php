@@ -15,12 +15,15 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\BE\Internal\BisFaker;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDateCandidates;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BelgianNationalNumber;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\BirthDateViolation;
@@ -128,7 +131,7 @@ use Stringable;
     localName: 'BIS-nummer / Numéro BIS',
     abbreviation: 'BIS',
 )]
-final readonly class Bis implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -276,9 +279,15 @@ final readonly class Bis implements BranchCorroborated, TemporalDetectable, Form
      * Structural only: no allocation, identity or reserved-test-number promise.
      * See be.bis and docs/guide/generation.md for the narrower generation domain.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return BisFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): static {
+        return BisFaker::build($birthDate, $sex, $seed, $now, $minAge, $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null): ?self
@@ -332,6 +341,59 @@ final readonly class Bis implements BranchCorroborated, TemporalDetectable, Form
     public function corroborations(): array
     {
         return $this->branchCorroborations;
+    }
+
+    /** The counter carries sex only in the +40 month band. */
+    public function encodedSex(): ?EncodedSex
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field < 40 || $field > 52) {
+            return null;
+        }
+
+        return (int) $this->value[8] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    public function birthYearSuffix(): ?string
+    {
+        $field = (int) substr($this->value, 2, 2);
+        $year = substr($this->value, 0, 2);
+
+        return $field >= 61 || ($year === '00' && $field % 20 === 0) ? null : $year;
+    }
+
+    /** Only the complete 20xx birth-date branch. */
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        $dates = $this->birthDateCandidates();
+
+        return count($dates) === 1 ? $dates[0] : null;
+    }
+
+    public function birthDateCandidates(): array
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field >= 61 || $field % 20 === 0) {
+            return [];
+        }
+
+        $date = sprintf('%s%02d%s', substr($this->value, 0, 2), $field % 20, substr($this->value, 4, 2));
+        if (BelgianNationalNumber::resolveCentury($this->value) === 2000) {
+            return [new DateTimeImmutable('20'.$date.' UTC')];
+        }
+
+        return [new DateTimeImmutable('19'.$date.' UTC'), new DateTimeImmutable('18'.$date.' UTC')];
+    }
+
+    /** Article 5/1 permits either control convention for this separate date. */
+    public function creationDate(): ?DateTimeImmutable
+    {
+        $field = (int) substr($this->value, 2, 2);
+        if ($field < 61) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate(2000 + (int) substr($this->value, 0, 2), $field - 60, (int) substr($this->value, 4, 2));
     }
 
     public function value(): string

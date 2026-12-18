@@ -50,6 +50,8 @@
         "cnp.invalid": "Não foi possível validar o CNP.",
         "cnp.gender_mismatch": "O CNP não indica o sexo exigido.",
         "cnp.min_age": "A idade em anos calculada a partir do CNP deve ser igual ou superior a {{ min_age }}.",
-        "cnp.max_age": "A idade em anos calculada a partir do CNP deve ser igual ou inferior a {{ max_age }}."
+        "cnp.max_age": "A idade em anos calculada a partir do CNP deve ser igual ou inferior a {{ max_age }}.",
+        "requirement_mismatch": "O identificador não cumpre o requisito.",
+        "requirement_unavailable": "O identificador não contém informação suficiente para verificar se o requisito é cumprido."
     }
 }

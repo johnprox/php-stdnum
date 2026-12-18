@@ -163,6 +163,8 @@ eligibility. String conversion and JSON return canonical text. Select the masked
 
 ## Armenian taxpayer identification number
 
+**Serial and control.** The [Tax Code, article 287(4)](https://arlis.am/en/acts/224990) states “The first seven digits of the TIN shall be the serial number”. `serialNumber(): string` preserves all seven positions. `checkDigit(): string` reads the supplied eighth digit. Reading the control cannot verify its calculation.
+
 `am.tin` · `Stdnum\AM\Tin`
 
 Eight compact decimal digits. Position eight verifies the seven-digit serial.

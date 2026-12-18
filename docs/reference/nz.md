@@ -13,6 +13,16 @@
 
 `nz.bank_account` · `Stdnum\NZ\BankAccount`
 
+**Domestic fields.** `bankCode(): string`, `branchCode(): string`,
+`accountBase(): string` and `accountSuffix(): string` return 2/4/8/4
+digits respectively. [IRD 2026/27 §7, p. 99][source-1] names “Bank account
+number validation” and requires right justification with zero padding for
+its processing fields. For example, `BankAccount::parse('1-10-4-12')->accountSuffix()`
+returns `'0012'`. The same padding applies after parsing any accepted spelling,
+including a 15- or 16-digit domestic number. The original widths are lost.
+Unlisted bank and branch combinations also expose their fields. No routing
+or checksum assurance follows from reading a field.
+
 **PARTIAL.** The Payments NZ API Centre defines its BECS electronic credit identification field as “An identifier used to uniquely identify the account of a customer at a financial institution”. The Bank facet covers the complete domestic identifier with bank, branch, account base and suffix. It requires no IBAN prefix or international check digits. [Payments NZ, Accounts v3.0.3](https://paymentsnz.atlassian.net/wiki/spaces/PaymentsNZAPIStandards/pages/2944794976/Accounts%2Bv3.0.3)
 
 - **Decimal representation and padding.** **SOURCED.** BECS uses 2-4-7-2, and the older Payments NZ MICR standard provides three suffix slots. BNZ describes 15/16-digit domestic numbers. For delimited input IRD §7 specifies numeric components up to 2/4/8/4, right justified and zero-padded independently. The canonical 18 digits use this IRD representation. Compact 15/16 use the seven-digit domestic base, and compact 18 uses the eight-digit base. A compact 17-digit spelling has no qualified field split. No significant field digits are discarded. [Payments NZ MICR §5.3](https://www.paymentsnz.co.nz/documents/1/MICR_Document_Design_Standards_23_November_2015.pdf), [BNZ file guide](https://www.bnz.co.nz/assets/business-banking-help-support/internet-banking/ib4b-file-format-guide.pdf), [IRD bank-account field](https://www.ird.govt.nz/managing-my-tax/updating-my-details/update-my-bank-account-details).

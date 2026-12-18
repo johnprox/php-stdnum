@@ -100,6 +100,8 @@ eligibility.
 
 `my.nric` · `Stdnum\MY\Nric`
 
+**Encoded fields.** `dateCode(): string` and `birthplaceCode(): string` preserve YYMMDD and the two PB digits. [IRBM 2020, §2](https://phl.hasil.gov.my/pdf/pdfam/MALAYSIA_TIN_NUMBER_AND_TIN_REGISTRATION_02122020.pdf) describes the “NRIC Number” as “YYMMDD-PB-###G” with PB “based on the place of birth”. The birth label follows this tax authority description. JPN’s published code lists identify codes and names without independently defining PB. Keep codes opaque across allocation periods. No century, place name or reliable sex determination follows.
+
 Twelve digits with attainable YYMMDD, compact or 6-2-4 spelling.
 
 **PARTIAL.** `my.nric` identifies the 12-digit civil number issued by the National Registration Department (JPN) to citizens and permanent residents. The Inland Revenue Board of Malaysia (IRBM) names the field “National Registration Identity Card Number (NRIC)” and describes “12 digits separated into three block by hyphens”. The identity number can serve as the functional equivalent of a tax number for an individual under the Common Reporting Standard. IRBM separately issues the income tax number. Its current jurisdiction sheet describes the NRIC alternative when the individual cannot supply their TIN. This warrants Person and Tax facets. [IRBM, Malaysia TIN Number and TIN Registration, §2](https://phl.hasil.gov.my/pdf/pdfam/MALAYSIA_TIN_NUMBER_AND_TIN_REGISTRATION_02122020.pdf), [jurisdiction TIN sheet, §§I–III](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/malaysia-tin.pdf)

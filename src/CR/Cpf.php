@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.tse.go.cr/pdf/fasciculos_capacitacion/documentos-de-identificacion.pdf
  */
 #[NumberType(iso: Iso::CR, kind: Kind::Person, name: 'Costa Rican personal cédula', localName: 'Cédula de identidad', additionalKinds: [Kind::Tax], id: 'cr.cpf')]
-final readonly class Cpf implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cpf implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -113,6 +114,21 @@ final readonly class Cpf implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('1%04d%04d', $rng->nextInt(1, 9999), $rng->nextInt(1, 9999)));
+    }
+
+    public function registerCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function volumeNumber(): string
+    {
+        return substr($this->value(), 1, 4);
+    }
+
+    public function entryNumber(): string
+    {
+        return substr($this->value(), 5, 4);
     }
 
     public function value(): string

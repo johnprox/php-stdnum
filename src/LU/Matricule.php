@@ -18,6 +18,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -94,7 +95,7 @@ use Stringable;
     abbreviation: 'matricule',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Matricule implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Matricule implements SemanticExtractor, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -255,9 +256,35 @@ final readonly class Matricule implements BranchCorroborated, TemporalDetectable
         return MatriculeFaker::build($birthDate, $seed, $now);
     }
 
+    /** Birth year or year of entry. The number cannot distinguish them. */
+    public function encodedYear(): int
+    {
+        return (int) substr($this->value, 0, 4);
+    }
+
+    public function birthMonth(): ?int
+    {
+        return (int) substr($this->value, 4, 2) ?: null;
+    }
+
+    public function birthDay(): ?int
+    {
+        return (int) substr($this->value, 6, 2) ?: null;
+    }
+
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 8, 3);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 11, 2);
     }
 
     /**

@@ -30,6 +30,25 @@ use Symfony\Component\Validator\Validation;
 
 final class ApplicationSuite extends TestCase
 {
+    public function testPersonalRequirementsWithBundleValidation(): void
+    {
+        $kernel = new Kernel();
+        try {
+            $kernel->boot();
+            $validator = $kernel->getContainer()->get('stdnum_test.validator');
+            $policy = new \Stdnum\Semantic\PersonalRequirements(new \DateTimeImmutable('2023-02-28'), minAge: 23);
+            $constraint = new Identifier('pl.pesel', requirements: $policy);
+            self::assertCount(0, $validator->validate('55030148659', $constraint));
+            $violation = $validator->validate('00222901536', $constraint)[0];
+            self::assertSame('requirement_mismatch', $violation->getCode());
+            self::assertNull($violation->getInvalidValue());
+            $optional = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $policy);
+            self::assertSame('requirement_unavailable', $validator->validate('131052-900W', $optional)[0]->getCode());
+        } finally {
+            $kernel->shutdown();
+        }
+    }
+
     #[DataProvider('constraintMappingFormats')]
     public function testNativeFileMappingLoadsBothIdentifierConstraints(string $format): void
     {

@@ -17,7 +17,31 @@
 
 `be.bis` · `Stdnum\BE\Bis`
 
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the complete
+20xx birth reading only for the +20 and +40 bands. It withholds ambiguous
+pre-2000 years, unknown month or day, exhaustion tails and creation dates.
+`birthDateCandidates()` lists complete readings newest first, with both 19xx
+and 18xx for the older control convention. The +20 and +40 bands carry
+birth fields. An incomplete field or a +60 creation date gives an empty list.
+The [KSZ manual, pp. 8 and 16–17](https://www.ksz-bcss.fgov.be/sites/default/files/assets/diensten_en_support/cbss_manual_nl.pdf)
+describes the shared numbering structure and century conventions.
+A [comparison](api.md#comparing-personal-fields) can decide a requirement
+when the complete readings agree on its outcome.
+`birthYearSuffix(): ?string` returns YY except on the creation branch or
+where a zero year and unknown month may signal an unknown year.
+`encodedSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
+`creationDate(): ?DateTimeImmutable` reads only the +60 branch under
+either control convention. Both dates use midnight UTC.
+
+The [Royal Decree of 8 February 1991, arts. 1–5/1](https://www.ejustice.just.fgov.be/eli/arrete/1991/02/08/1991022467/justel)
+distinguishes “geboortedatum” from “aanmaakdatum”. Article 5's incomplete
+month markers are 20 or 40 even when the last date digit advances. Readings
+describe the original encoding. A subsequent correction to the register can
+leave that encoding unchanged (art. 9).
+
 11 digits in the BIS month+20/+40 scope, two-digit 97 complement, date/partial-date and century policies.
+
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
 
 **Generation.** Complete dates 1900..2099; known-sex month+40; male odd 001..999/female even 000..998 counter; century-specific97 complement.
 
@@ -93,7 +117,7 @@
 **Generation**
 
 `Bis::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` constructs the
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` constructs the
 complete-date, known-sex form only. Art. 1 names the identifier as the
 «numéro d'identification des personnes physiques qui ne sont pas inscrites au
 Registre national»; art. 11 assigns it to the Banque-carrefour. This is the BIS,
@@ -102,7 +126,7 @@ and the BCSS reproduction are the primary formation sources (**SOURCED**).
 
 - Dates are 1900-01-01..2099-12-31, intersected with the civil reference day of
   `now`; a supplied date is preserved exactly. This finite subset follows the
-  parser's two unambiguous checksum centuries, not a claim about every issued BIS.
+  library's conventional century selection. A pre-2000 control does not uniquely encode the century.
 - Art. 2's known-sex month+40 branch is always selected; art. 3's three-digit order
   number is odd male/even female. Generation covers 000..998 even and 001..999 odd.
   Neither the decree nor the BCSS reproduction states the RRN 000/999 exclusion;
@@ -144,7 +168,27 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 
 `be.rrn` · `Stdnum\BE\Rrn`
 
+**Encoded fields.** `birthDateCandidates(): array` lists complete
+`DateTimeImmutable` readings newest first at midnight UTC. The prefixed
+control yields one 20xx date. The earlier series yields both 19xx and
+18xx. Incomplete dates yield an empty list. `encodedBirthDate(): ?DateTimeImmutable`
+returns only a unique reading. Even a synthetic 19xx input loses its century.
+`birthYearSuffix(): ?string` returns YY, withholding a zero year with
+zero month because the year can be unknown. Never read an overflow digit
+as a day. The [original decree, pp. 5252–53](https://www.ejustice.just.fgov.be/mopdf/1984/04/21_1.pdf)
+uses a zero month for an unknown day or month, with an exhaustion
+increment in the last position. It does not identify a known month with
+day 01 as an incomplete date. `encodedSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
+
+[TI000, pp. 1, 3–4](https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf)
+identifies the Rijksregisternummer and states “Voor de dossiers 18xx en 19xx
+wordt het controlegetal uit dezelfde reeks getrokken.” See also the
+[Royal Decree of 3 April 1984, arts. 1–5](https://www.ejustice.just.fgov.be/eli/arrete/1984/04/03/1984021129/justel)
+for parity, incomplete dates and counter exhaustion.
+
 11 digits in ordinary RRN month 00..12 scope,97 complement, partial-date and century policies.
+
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
 
 **Generation.** Complete dates 1900..2099; male odd 001..997/female even 002..998 counters; century-specific97 complement.
 
@@ -273,6 +317,8 @@ The Royal Decree of 24 June 2003 identifies the enterprise number and its compon
 <a id="be-eid-provenance"></a>
 
 ## Belgian citizen electronic identity card number
+
+**Production and control fields.** [IT195 type 0000][source-4] names “Identiteitsbewijs van Belg” and “nummer van 12 cijfers beginnend met 59x”. `seriesCode(): string` returns this three-digit group as printed. A 595 prefix alone cannot distinguish every card edition. For the citizen eID, INAMI record 52 field 16 identifies the “check digit (les deux derniers chiffres)”. `checkDigits(): string` preserves that supplied pair without asserting arithmetic or authenticity.
 
 `be.eid` · `Stdnum\BE\Eid`
 

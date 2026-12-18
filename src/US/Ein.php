@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -32,7 +33,7 @@ use Stringable;
  * assignment-prefix lists cannot reject historical issues. The maximal Company
  * and Person facets describe possible holders, never a classification of this
  * value. [UNSOURCED:us-ein-allocation-domain] records broad allocation acceptance;
- * [UNSOURCED:us-ein-holder-possibility] records the missing holder discriminator.
+ * [UNSOURCED:us-ein-holder-possibility] records the limits of series-based classification.
  *
  * @link https://www.irs.gov/irm/part21/irm_21-007-013r IRS — EIN assignment and historical prefixes, §§21.7.13.2.4–2.4.1
  * @link https://www.irs.gov/businesses/small-businesses-self-employed/valid-eins IRS — business-entity purpose and current assignment locations
@@ -50,7 +51,7 @@ use Stringable;
     additionalKinds: [Kind::Company, Kind::Person],
     id: 'us.ein',
 )]
-final readonly class Ein implements Detectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Ein implements SemanticExtractor, Detectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -114,7 +115,7 @@ final readonly class Ein implements Detectable, Formattable, Fakeable, JsonSeria
     }
 
     /**
-     * Generate only prefix20 and positive ordinary-series first digits1–5/8–9.
+     * Generate only prefix 20 and positive ordinary-series first digits 1–5 or 8–9.
      *
      * The output can coincide with an issued identifier. It proves no allocation,
      * identity, registration, eligibility or uniqueness. now is accepted for the
@@ -127,6 +128,22 @@ final readonly class Ein implements Detectable, Formattable, Fakeable, JsonSeria
         $first = [1, 2, 3, 4, 5, 8, 9][$rng->nextInt(0, 6)];
 
         return new static('20'.$first.sprintf('%06d', $rng->nextInt(0, 999_999)));
+    }
+
+    public function prefix(): string
+    {
+        return substr($this->value, 0, 2);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value, 2);
+    }
+
+    /** IRM 21.7.13.2.4 series marker alone. No assignment or holder is inferred. */
+    public function usesSixOrSevenMillionSeries(): bool
+    {
+        return $this->value[2] === '6' || $this->value[2] === '7';
     }
 
     public function value(): string

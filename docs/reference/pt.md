@@ -14,6 +14,16 @@
 
 `pt.citizen_card` · `Stdnum\PT\CitizenCard`
 
+**Document fields.** [AMA v1.0 §2.1][source-2] distinguishes “D- Número de
+Identificação Civil”, “A – Versão” and two controls in the printed layout
+below. `civilNumberDigits(): string` returns the eight digits before
+`civilCheckDigit(): string`. `versionCode(): string` returns the
+two uppercase alphanumeric positions and `documentCheckDigit(): string`
+the final digit. For example, `CitizenCard::parse('00123456 9 a18')->versionCode()`
+returns `'A1'`. A successful whole-document check does not independently
+validate the supplied civil control. The version code gives no issuance
+date, current card status or chip specification.
+
 The twelve-position card document number with the AMA whole-document control.
 
 **Generation.** Mirrored eight-digit civil body, civil control 0, version ZZ and AMA whole-document control.

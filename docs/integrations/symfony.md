@@ -37,7 +37,7 @@ final class Customer
 }
 ```
 
-`Identifier` accepts `type`, named native `options`, optional `now`, `message`, `groups` and `payload`. The generic constraint validates its configuration eagerly. It supplies no parameters for custom messages, so `{{ reason }}` and `{{ type }}` remain literal. Null and the empty string are skipped. Add `NotNull` or `NotBlank` for presence. Strings and exact matching registered objects are reparsed under the configured policy. Other PHP types fail without coercion.
+`Identifier` accepts `type`, named native `options`, optional `now`, `message`, `groups`, `payload` and `requirements`. The generic constraint validates its configuration eagerly. It supplies no parameters for custom messages, so `{{ reason }}` and `{{ type }}` remain literal. Null and the empty string are skipped. Add `NotNull` or `NotBlank` for presence. Strings and exact matching registered objects are reparsed under the configured policy. Other PHP types fail without coercion.
 
 Standard YAML and XML Validator mappings support both `Identifier` and `Stdnum\RO\Cnp\Symfony\CnpConstraint`. For example, in `config/validator/validation.yaml`:
 
@@ -186,6 +186,20 @@ $masked = $serializer->serialize($vat, 'json', [
 
 The normalizer uses priority 1000 ahead of ObjectNormalizer and JsonSerializableNormalizer. Higher-priority application normalizers can take precedence. Standalone consumers can register `Stdnum\Symfony\Serializer\IdentifierNormalizer` before their general normalizers. Its constructor accepts an optional presenter, translator and `defaultRepresentation` of `masked` or `canonical`.
 
+The new component methods, such as `encodedBirthDate()` and `addressCode()`, require explicit calls. Ordinary `ObjectNormalizer` discovery skips them. It can still expose existing public properties and getters such as PESEL’s `getBirthDate()`. Handling of nested dates and enums depends on the installed normalizers and context. Compare the output shape as well as the keys before upgrading a custom stack.
+
+For standalone DTO serialization, put the identifier normalizer first. This example opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
+
+```php
+use Stdnum\Symfony\Serializer\IdentifierNormalizer;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
+
+$serializer = new Serializer([new IdentifierNormalizer(), new ObjectNormalizer()], [new JsonEncoder()]);
+$json = $serializer->serialize($identifier, 'json', [IdentifierNormalizer::REPRESENTATION => 'masked']);
+```
+
 Only exact registered classes use this scalar representation. Other objects proceed to the application's other normalizers. Denormalization requires an explicit registered FQCN and reparses strings or matching objects under native policy. Masked output cannot round-trip. Null is preserved in nullable DTO properties. Direct deserialization to a nonnullable identifier rejects null.
 
 `stdnum_representation` requests a supported representation. `stdnum_options` supplies native named options, including `now` when supported. `stdnum_type` can confirm the target. Unknown `stdnum_` context keys and unsupported targets or formats raise `SerializationConfigurationException`. Invalid data raises `IdentifierSerializationException`, a `NotNormalizableValueException` carrying the identifier selector and a safe reason. During deserialization the exception also exposes Symfony’s property path and expected input types, including for nested DTO fields. Use the presenter or an application DTO for explicit metadata. [Disclosure and presentation](../guide/serialization.md)
@@ -244,3 +258,50 @@ Violation codes preserve native reasons, including `input_too_large` and `unsupp
 The bundled CNP translations omit the reason token and the expected gender from display, including in English. Application translations can still use `{{ reason }}` for `message` on parse failure and `{{ expected_gender }}` for `genderMessage` on mismatch. The latter is the lowercase configured value (`male` or `female`). The age messages receive `{{ min_age }}` or `{{ max_age }}` for inclusive bounds. Translate the original keys or set the corresponding public message properties on a constraint instance.
 
 Both constraints set the violation's invalid value to null and omit submitted identifiers from their parameters. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
+
+## Compare encoded fields
+
+The generic constraint accepts [personal requirements](../reference/api.md#comparing-personal-fields) in a standalone validator, a form's `constraints` option or an application using the bundle.
+
+```php
+use Stdnum\Semantic\EncodedSex;
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Symfony\Validator\Identifier;
+use Symfony\Component\Validator\Validation;
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+$rule = new Identifier(
+    type: 'fi.hetu',
+    options: ['allowArtificial' => true],
+    groups: ['review'],
+    requirements: new PersonalRequirements($day, minAge: 18, sex: EncodedSex::Female),
+);
+$violations = Validation::createValidator()->validate($submittedCode, $rule, ['review']);
+```
+
+The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ.
+A native failure keeps its existing code. A known mismatch uses `requirement_mismatch`. Insufficient information, including an artificial HETU in this example, gives `requirement_unavailable`.
+Both yield a violation with a suppressed invalid value. Null and the empty string still skip validation. Use `NotBlank` for presence.
+Override `stdnum.types.fi.hetu.requirement_unavailable` in the bundle's validators domain or supply `message:`.
+When only the Validator builder has a translator, use the exact English phrases as override keys, including punctuation. The keys are `The identifier does not meet the requirement.` and `The identifier does not provide enough information to determine whether the requirement is met.` Avoid putting expected personal data into cached attribute metadata or messages.
+The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.
+
+For a policy failure, an injected translator checks the type-specific key and then the generic policy key. If both are missing it uses the English policy phrase. The fallback `stdnum.invalid_identifier` is reserved for ordinary failures.
+
+### Cached constraints
+
+Treat validator metadata as sensitive. It can include an expected birth date, sex and a fixed reference day. On every upgrade, rollback or mapping change, isolate caches per release or clear and rebuild them using the **destination** code and configuration. Include compiled PHP exports and serialized pools. Restart long-running workers and verify that a known mismatch fails under the destination policy before serving requests.
+
+On Symfony 6.4 and 7.4, **any compiled `Identifier`** from this version can call `__wakeup()` on rollback. The previous version lacks that method, even for constraints without personal requirements. Ordinary PHP serialization is different. A serialized policy carries an option marker that the older validator rejects. A plain constraint can still load.
+
+A cache hit can also bypass a new requirement silently. If the cached mapping predates the policy, Symfony can reuse the plain constraint without loading the new mapping. This can happen even between deployments using the same library version. The option marker cannot protect a policy absent from the cached metadata.
+
+A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
+
+```php
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Symfony\Validator\Identifier;
+
+$policy = new PersonalRequirements($clock->now(), minAge: 18);
+$violations = $validator->validate($submittedCode, new Identifier('pl.pesel', requirements: $policy));
+```

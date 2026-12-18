@@ -2,7 +2,7 @@
 
 Use `Stdnum\Localization\ValidationMessages` to display a failure in plain PHP. It is optional and immutable. No framework, translation service or additional runtime dependency is needed. In a [Laravel](../integrations/laravel.md#messages-and-reasons) or [Symfony](../integrations/symfony.md#messages-and-privacy) application, the native adapters use the host translator and its own fallback rules.
 
-Version 0.3.0 bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country. The 74 additional translations were AI-drafted and independently AI-reviewed. Corrections include technical terminology and age limits. Fluent human review remains outstanding. We welcome corrections, especially for [open wording questions](../development/translations.md#review-and-corrections).
+The package bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country. The 74 additional translations were AI-drafted and independently AI-reviewed. Corrections include technical terminology and age limits. Fluent human review remains outstanding. We welcome corrections, especially for [open wording questions](../development/translations.md#review-and-corrections).
 
 ## Display a typed reason
 
@@ -20,13 +20,14 @@ if ($reason !== null) {
 }
 ```
 
-The presenter maps all 28 current typed reasons to display text. You can also supply one of the following 16 string IDs. Unknown IDs and unrecognized reasons use `invalid_identifier`. Keep the original reason for program logic.
+The presenter maps all 28 current typed reasons to display text. You can also supply one of the following 18 string IDs. Unknown IDs and unrecognized reasons use `invalid_identifier`. Keep the original reason for program logic.
 
 | Failure | Public IDs |
 | --- | --- |
 | General or refused check | `invalid_identifier`, `unsupported_identifier_class`, `input_too_large` |
 | Structure | `invalid_format`, `invalid_length`, `invalid_checksum`, `invalid_date`, `invalid_component` |
 | Specific CNP components | `invalid_gender`, `invalid_county`, `defunct_county`, `invalid_sequence` |
+| Contextual comparison | `requirement_mismatch`, `requirement_unavailable` |
 | Dedicated CNP messages | `cnp.invalid`, `cnp.gender_mismatch`, `cnp.min_age`, `cnp.max_age` |
 
 Only the two age IDs accept parameters. Supply exactly one integer named `min_age` or `max_age` respectively. Use these messages after your application evaluates an inclusive age policy. The presenter never parses a value or applies a policy.
@@ -37,6 +38,25 @@ $messages = new Stdnum\Localization\ValidationMessages('en', [
 ]);
 echo $messages->message('cnp.min_age', ['min_age' => 21]);
 // Minimum age in years is 21.
+```
+
+## Display a contextual comparison
+
+After parsing, `PersonalRequirements::failure()` returns `null` on success
+or a `Stdnum\Semantic\RequirementFailure`. Pass the enum's string value to
+the presenter. A mismatch means the comparison failed. Unavailable means
+the identifier does not provide enough information to decide. Neither
+message reveals the requirement, the identifier or its decoded fields.
+
+```php
+use Stdnum\Localization\ValidationMessages;
+use Stdnum\Semantic\RequirementFailure;
+
+$messages = new ValidationMessages('ro');
+echo $messages->message(RequirementFailure::Mismatch->value);
+// Identificatorul nu îndeplinește cerința.
+echo $messages->message(RequirementFailure::Unavailable->value);
+// Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.
 ```
 
 ## Application overrides

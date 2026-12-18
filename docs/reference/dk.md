@@ -132,11 +132,24 @@ network/existence capability.
 
 `dk.cpr` · `Stdnum\DK\Cpr`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 Structural checks use the documented CPR rules and exceptions. No personal-register check establishes coverage across all issued CPR numbers.
 
 10 digits,official seventh-digit/YY century interpretation,real nonfuture date, nonzero serial; no modulo 11 requirement.
 
 **Generation.** Complete dates 1858..2057, official century-table seventh digit, positive serial, sex parity.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil
+date at midnight UTC. `encodedSex(): Stdnum\Semantic\EncodedSex` reads digit ten.
+The [CPR Office][source-1] specifies “10. position i personnummeret angiver personens køn”.
+Its [1 July 2008 allocation guide, pp. 2–7][source-2] states “ulige ciffer = mænd”
+and “lige ciffer = kvinder”. The same date and sex interpretation applies
+with or without the historical modulus-11 control. The birth year does
+not reveal the allocation date. Use these readings only for an ordinary CPR.
+The recommended raised-day replacement and the health service's eCPR
+are outside this parser. Another organisation's replacement may be
+indistinguishable from an ordinary CPR by shape alone.
 
 ### Validation rules
 

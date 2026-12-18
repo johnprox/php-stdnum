@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP koduny barlap bolmady.",
         "cnp.gender_mismatch": "CNP kodunda görkezilen jyns talaba laýyk gelmeýär.",
         "cnp.min_age": "CNP kody esasynda hasaplanan ýaş azyndan {{ min_age }} bolmaly.",
-        "cnp.max_age": "CNP kody esasynda hasaplanan ýaş iň köp {{ max_age }} bolmaly."
+        "cnp.max_age": "CNP kody esasynda hasaplanan ýaş iň köp {{ max_age }} bolmaly.",
+        "requirement_mismatch": "Identifikator talaba laýyk gelmeýär.",
+        "requirement_unavailable": "Talabyň ýerine ýetirilendigini barlamak üçin identifikatorda ýeterlik maglumat ýok."
     }
 }

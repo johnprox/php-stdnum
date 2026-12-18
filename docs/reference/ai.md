@@ -36,6 +36,8 @@
 
 `ai.tin` · `Stdnum\AI\Tin`
 
+**Encoded fields.** `holderTypeCode(): string` returns the current IRD prefix. Under the [Anguilla TIN submission, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/anguilla-tin.pdf), “Individual TINs start with prefix 1” and 2 marks a non-individual registration. Earlier customer and enterprise numbers are outside this reading. An encoded category cannot establish an actual holder or legal form.
+
 Ten contiguous decimal digits starting with 1 for individuals or 2 for non-individuals.
 
 **PARTIAL.** Anguilla's jurisdiction submission states “TINs are issued to individuals and entities registered with the Inland Revenue Department (IRD).” The TIN identifies a registered taxpayer across tax types. Earlier Customer Identification Numbers and Enterprise Numbers preceded the change of administration system. By May 2022, Customs and IRD were using the new TIN as a common identifier. IRD Form F1 lists TIN, passport, social security and driver's licence in separate fields. Tax is the primary facet with Company and Person facets. [Anguilla's TIN submission, §I](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/anguilla-tin.pdf) · [Customs notice, 25 October 2022](https://ird.gov.ai/Content/documents/Enforcing%20the%20use%20of%20Tax%20Identification%20Numbers%20CC%2025%2010%2022.pdf) · [IRD Form F1, §B](https://ird.gov.ai/Content/documents/F1%20-%20REGISTRATION%20FOR%20AN%20INDIVIDUAL.pdf)

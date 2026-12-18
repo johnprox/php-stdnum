@@ -31,6 +31,7 @@ final class ReasonCode
             'invalid_component', 'unsupported_identifier_class', 'input_too_large',
             'invalid_gender', 'invalid_county', 'defunct_county', 'invalid_sequence',
             'invalid_type', 'identifier_object_required', 'wrong_identifier_type', 'unsupported_representation',
+            'requirement_mismatch', 'requirement_unavailable',
             'invalid_target', 'invalid_context', 'presentation_failed', 'serializer_unavailable' => $code,
             default => 'invalid_identifier',
         };

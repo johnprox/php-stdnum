@@ -14,20 +14,29 @@ For a change in issuer rules, identify the exact register, field, issuance perio
 
 ## Check the archives
 
-From the root of a clean checkout, set `release_dir` to an empty absolute directory outside the checkout. Run Composer in a fresh copy of the tracked files. A linked worktree has a `.git` file that can expose a local path in an archive. Ignored files can also enter a distribution.
+Run these commands from a clean checkout. Set `TMPDIR` to a directory with sufficient space outside the checkout. Use a private index to export the chosen commit with its export rules. Never archive a developer directory directly. Even a clean linked worktree has a plain-text `.git` pointer and may contain ignored local files.
 
 ```sh
 set -eu
-git diff --cached --exit-code HEAD
-source_dir=$(mktemp -d "$release_dir/source.XXXXXXXX")
-git checkout-index --all --prefix="$source_dir/"
-git archive --format=zip -o "$release_dir/php-stdnum.zip" HEAD
-(cd "$source_dir" && COMPOSER_ROOT_VERSION=dev-main composer archive --format=zip --dir="$release_dir" --file=composer-dist)
+state=$(git status --porcelain --untracked-files=all)
+test -z "$state"
+commit=$(git rev-parse --verify HEAD)
+git diff --cached --quiet "$commit" --
+release_dir=$(mktemp -d)
+mkdir "$release_dir/source"
+(
+    export GIT_INDEX_FILE="$release_dir/export.index"
+    git read-tree "$commit"
+    git checkout-index --all --prefix="$release_dir/source/"
+)
+git archive --format=zip -o "$release_dir/php-stdnum.zip" "$commit"
+(cd "$release_dir/source" && COMPOSER_ROOT_VERSION=dev-main composer --no-plugins archive --format=zip --dir="$release_dir" --file=composer-dist)
+python3 tests/Integration/check-distribution.py "$release_dir" "$commit"
 ```
 
-Compare member paths and bytes with Git and the [export rules](../../.gitattributes). Verify archive comments and top-level paths. Runtime resources, inventories, Composer metadata, notices and licences must ship. Check that the docs tree, development tools, tests, fixtures, installed dependencies and local configuration are excluded.
+The [archive checker](../../tests/Integration/check-distribution.py) verifies the tracked paths, modes and bytes in the export against the commit. It checks each ZIP independently, including its comment, the approved member list and every file digest. Matching ZIPs can both contain an unintended file. Review new package resources against the checker and the [export rules](../../.gitattributes). Run `python3 tests/Integration/test_distribution.py` to exercise the negative controls.
 
-Install the exact ZIP into an empty consumer using a local Composer package repository with its checksum and Git reference. Use `--no-dev --prefer-dist`, check platform requirements and verify the installed autoload paths, registry population, validation and generation.
+Install each ZIP in its own empty consumer using a local Composer package repository with its checksum and Git reference. Use `--no-dev --prefer-dist`, check platform requirements and verify the installed autoload paths, registry population, validation and generation.
 
 ## Publish an approved version
 

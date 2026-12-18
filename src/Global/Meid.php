@@ -18,6 +18,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
@@ -27,7 +28,7 @@ use Stringable;
 
 /** Mobile Equipment Identifier (docs/reference/international.md#global-meid-provenance). */
 #[GlobalNumberType(kind: Kind::Object, name: 'Mobile Equipment Identifier', abbreviation: 'MEID', id: 'global.meid')]
-final readonly class Meid implements BranchCorroborated, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Meid implements BranchCorroborated, Detectable, SensitiveIdentifier, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -157,6 +158,18 @@ final readonly class Meid implements BranchCorroborated, Detectable, SensitiveId
     public function compact(): string
     {
         return $this->value();
+    }
+
+    /** Eight hexadecimal digits in the URN field, regardless of the allocation scheme. */
+    public function urnManufacturerCode(): string
+    {
+        return substr($this->value(), 0, 8);
+    }
+
+    /** Six digits in the URN serial field. Segmented allocations use only the last five. */
+    public function urnSerialNumber(): string
+    {
+        return substr($this->value(), 8);
     }
 
     public function format(#[\SensitiveParameter] MeidFormat $format = MeidFormat::Raw): string

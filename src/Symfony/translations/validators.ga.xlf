@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ max_age }} nó níos lú.</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Ní chomhlíonann an t-aitheantóir an riachtanas.</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Níl dóthain eolais san aitheantóir lena sheiceáil an bhfuil an riachtanas á chomhlíonadh.</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Ní chomhlíonann an t-aitheantóir an riachtanas.</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Níl dóthain eolais san aitheantóir lena sheiceáil an bhfuil an riachtanas á chomhlíonadh.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

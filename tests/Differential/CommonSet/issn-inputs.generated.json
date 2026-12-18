@@ -3,7 +3,7 @@
   "historical_count": 14705,
   "historical_sha256": "d0166000e3bc96ac78f8c80e597c75575126f6a9d45a3db008f6cb71f2998ddb",
   "sources": {
-    "tests/Differential/CommonSet/isbn-inputs.generated.json": "5dc75e98131cdea38008024ebab422229d1772d31ce66dc943d93e30d2e89264",
+    "tests/Differential/CommonSet/isbn-inputs.generated.json": "d67effcf89879c124bd5802838b71f682eced603ef19a866ba748a7a75ee7b3a",
     "tests/Global/Issn/native.generated.json": "cc1d3dcf0d0f06ee79cff4f03b6315d0324ac613e121ca190ad21959d61ad549",
     "tests/Global/Issn/faker.generated.json": "1d4f6c33989072b191c8e6961192ed9307d6ff1f6caa63a9d5398d1f3e6e7162",
     "tests/Differential/CommonSet/build-issn-inputs.py": "860e676b37e0074a4600f262f076a72ae8417f099d003ea249e324b9286a2353"

@@ -24,6 +24,8 @@ The P.O. box number preceding the office name is a different field. Post offices
 
 `ke.pin` · `Stdnum\KE\Pin`
 
+**Encoded fields.** `holderTypeCode(): string` returns A for the individual series or P for the entity series described by Kenya’s jurisdiction sheet. A sole proprietor can use an individual PIN. The letter does not verify the holder or registration, and the final letter supplies no independently qualified category.
+
 Current KRA number with A or P, nine decimal digits and a capital letter.
 
 **PARTIAL, format-only.** The Kenya Revenue Authority (KRA) issues one tax identifier across tax heads. Its guidance calls it “a Personal Identification Number used while doing business with Kenya Revenue Authority”. Individuals, including sole proprietors, and legal entities receive it. `ke.pin` has Tax, Person and Company facets. KRA limits use by another person, with written authorisation for tax agents in the circumstances it specifies. [KRA registration guidance](https://www.kra.go.ke/individual/individual-pin-registration/learn-about-pin), [Kenya jurisdiction sheet, §§I–II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/kenya-tin.pdf).

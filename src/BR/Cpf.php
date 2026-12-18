@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -39,7 +40,7 @@ use Stringable;
  * @link https://www.sirc.gov.br/guias/guias-e-tutoriais-complementares-sirc/acompanhamentos-sirc/tutorial-para-a-analise-de-cpfs-irregulares/ Repeated-digit CPF validation
  */
 #[NumberType(iso: Iso::BR, kind: Kind::Person, name: 'Brazilian individual taxpayer register number', localName: 'Cadastro de Pessoas Físicas', abbreviation: 'CPF', additionalKinds: [Kind::Tax], id: 'br.cpf')]
-final readonly class Cpf implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Cpf implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -130,6 +131,12 @@ final readonly class Cpf implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** Fiscal region of the address given at initial registration. No current location is implied. */
+    public function fiscalRegionCode(): string
+    {
+        return $this->value()[8];
     }
 
     public function compact(): string

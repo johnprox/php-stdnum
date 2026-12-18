@@ -12,6 +12,8 @@
 
 `lk.nic` · `Stdnum\LK\Nic`
 
+**Encoded fields.** The [ICT Agency discussion with the Registration of Persons Department](https://life.gov.lk/index.php?Itemid=127&id=13&lang=en&option=com_content&view=article) describes the ten-position “Current National Identity Card Number (NICN)” of that period. This CORROBORATED layout gives `birthYearDigits(): ?string` (two digits), `dayCode(): ?string` (three), `serialNumber(): ?string` (three), `checkDigit(): ?string` (one) and `voterCode(): ?string` (V or X). The paper describes a day offset of 500. The library keeps the supplied code without inferring sex, century, complete date or voter eligibility. All five readings return null on the twelve-digit form. Sex comparisons remain unavailable on both layouts pending DRP confirmation of the bands, exceptional assignments and issue periods for each layout. The paper’s proposed replacement layouts cannot establish the rules for that generation.
+
 Nine digits followed by V or X, or twelve digits in the later DRP series.
 
 **PARTIAL**. Stable ID `lk.nic`, Person.
@@ -22,7 +24,7 @@ Nine digits followed by V or X, or twelve digits in the later DRP series.
 
 - **Conversion, day and check digit.** **UNSOURCED** for a universal, bidirectional transformation, a rejecting date domain and a verifier equation across both generations (`lk-nic-formation`). In its replacement example the English FAQ omits one digit from the newly grouped presentation, while the Tamil version prints the full twelve. The grouping illustrates the transformation. An older ICT Agency discussion with DRP describes year, day/sex, serial, check digit and voter indicator for the legacy scheme. Its SLIN options were proposals for another field. Neither the draft nor the replacement example defines every issued NIC, and DRP describes a citizenship procedure that can result in a different number. [DRP Tamil FAQ](https://drp.gov.lk/ta/faq.php), [ICT Agency discussion paper](https://life.gov.lk/index.php?Itemid=127&id=13&lang=en&option=com_content&view=article).
 
-The parser independently accepts each compact representation. Its canonicalization preserves the generation. Other punctuation, embedded spaces and lookalike characters fail. Unsupported transcriptions may therefore fail for a genuine holder. Implausible day fields and unallocated serials can pass. No date, voter status, sex or citizenship is inferred. The issuer’s allocation and control formation remain open.
+The parser independently accepts each compact representation. Its canonicalization preserves the generation. Other punctuation, embedded spaces and lookalike characters fail. Unsupported transcriptions may therefore fail for a genuine holder. Implausible day fields and unallocated serials can pass. The day field cannot establish the holder’s sex or citizenship. The issuer’s allocation and control formation remain open.
 
 The issuer limits its NIC verification service to registered external institutions with the relevant person's consent. No holder or registry lookup was performed. The assigned-number reality check remains open. [DRP verification service description](https://drp.gov.lk/en/nicverification.php)
 

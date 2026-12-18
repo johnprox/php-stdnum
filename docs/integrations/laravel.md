@@ -191,3 +191,26 @@ fake()->addProvider(new IdentifierProvider());
 fake('ro_RO')->addProvider(new IdentifierProvider());
 $ship = fake('ro_RO')->stdnumIdentifier('global.imo');
 ```
+
+## Personal requirements in a Form Request
+
+Pass an immutable [personal requirements object](../reference/api.md#comparing-personal-fields) to the generic rule. For example, a Form Request can return these rules from `rules()`.
+
+```php
+use Stdnum\Laravel\Rules\IdentifierRule;
+use Stdnum\Semantic\PersonalRequirements;
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+
+return [
+    'personal_code' => [
+        'required',
+        IdentifierRule::for('pl.pesel', requirements: new PersonalRequirements($day, minAge: 18, maxAge: 30)),
+    ],
+];
+```
+
+The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. Laravel can pass null to the rule and report `invalid_type`. Use `nullable` for optional nulls and `required` for presence. Empty strings can skip a non-implicit rule. Request middleware may convert them to null.
+After parsing, `failureCode()` can return `requirement_mismatch` or `requirement_unavailable`. Both fail the field. The default messages put `:attribute` and a dash before the sentence. Arabic, Dhivehi, Persian, Hebrew, Pashto and Urdu put the label in parentheses after the sentence to preserve right-to-left paragraph direction in automatic mode. Set a trusted display name for wildcard fields. The package uses the localized identifier label if a wildcard key could inject `:input`.
+Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
+The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.

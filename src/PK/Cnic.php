@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Adult NADRA citizen number (docs/reference/pk.md#pk-cnic-provenance). Structurally matching digits do not establish issuance. */
 #[NumberType(iso: Iso::PK, kind: Kind::Person, name: 'Pakistani CNIC citizen number', localName: 'Computerised National Identity Card', abbreviation: 'CNIC', additionalKinds: [Kind::Tax], id: 'pk.cnic')]
-final readonly class Cnic implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cnic implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -104,6 +105,11 @@ final readonly class Cnic implements Detectable, Fakeable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    public function localityCode(): string
+    {
+        return substr($this->value(), 0, 5);
     }
 
     public function compact(): string

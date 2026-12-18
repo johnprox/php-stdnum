@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Harmonised excise operator number in SEED/EMCS. See eu.excise for national and historical limits. */
 #[NumberType(iso: Iso::EU, kind: Kind::Tax, name: 'EU excise operator number', abbreviation: 'SEED', id: 'eu.excise')]
-final readonly class Excise implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Excise implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -113,6 +114,16 @@ final readonly class Excise implements Detectable, SensitiveIdentifier, Fakeable
         }
 
         return $value;
+    }
+
+    public function jurisdictionCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function nationalIdentifier(): string
+    {
+        return substr($this->value(), 2);
     }
 
     public function compact(): string

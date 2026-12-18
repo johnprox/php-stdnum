@@ -14,6 +14,14 @@
 
 `si.emso` · `Stdnum\SI\Emso`
 
+**Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
+`birthYearSuffix(): string` retain the day, month and three year digits.
+No millennium or age is inferred. `registerCode(): string` preserves
+both register digits, including a leading zero. The field alone cannot
+establish geographical origin or the issuing period.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
+[The formation regulation][source-1] calls this field “emšo” and gives “000-499 za moške in 500-999 za ženske”. See also [ZCRP, art. 8](https://pisrs.si/pregledPredpisa?id=ZAKO1708) for the updated register field.
+
 ### Validation rules
 
 - Whitespace is stripped from anywhere in the input before any check; no other separator is tolerated (a dot or hyphen fails the digit check). **No separate grade**.
@@ -23,7 +31,7 @@
 - Century of the 3-digit year: YYY < 800 -> 2000 + YYY (2000-2799), otherwise 1000 + YYY (1800-1999) (`si-emso-century`). **Corroborated**.
 - future birth date policy: a birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - NOT enforced: the register code RR (positions 8-9; 50 for Slovenia-native issuance, widened to 50-59 in 2024) is not validated; any two digits are accepted. **Sourced**.
-- Positions 10-12 (SSS): serial whose band encodes sex (000-499 male, 500-999 female); every value 000-999 is accepted and the sex is not decoded. **Sourced**.
+- Positions 10-12 (SSS): serial whose band encodes sex (000-499 male, 500-999 female); every value 000-999 is accepted. **Sourced**.
 - Check digit (position 13): K = 11 − (Σ wᵢ·dᵢ mod 11) over the first twelve digits with weights 7,6,5,4,3,2,7,6,5,4,3,2; remainder 0 gives K = 0; a mismatch -> InvalidChecksum. **Sourced**.
 - Remainder 1 is not assignable: (11 − 1) mod 11 = 10 equals no digit, so every base whose weighted remainder is 1 is rejected (InvalidChecksum); the opposite of the davčna convention. **Sourced**.
 

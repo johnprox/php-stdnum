@@ -14,6 +14,8 @@
 
 `tr.tckimlik` · `Stdnum\TR\TcKimlik`
 
+**Encoded fields.** The [Interior Ministry’s reply to Parliament on the Turkish identity number](https://cdn.tbmm.gov.tr/KKBSPublicFile/D23/Y4/T7/WebOnergeMetni/bc7b4de3-55cf-410b-8eaf-1439c22550a4.pdf) separates the nine-digit base and two controls. `body(): string` and `checkDigits(): string` preserve both fields. Reading the pair supplies no additional control equation or registry check.
+
 Eleven decimal positions with a nonzero first digit, even last digit and terminal decimal sum.
 
 **Generation.** One body in 300000000–399999999, parity-compatible tenth digit and even units-sum terminal digit.
@@ -168,6 +170,13 @@ status, expiry or travel eligibility.
 ## Turkish Vergi Kimlik Numarası
 
 `tr.vkn` · `Stdnum\TR\Vkn`
+
+**Registration fields.** [The jurisdiction's ten-digit TIN diagram, §II][source-2]
+labels the first three digits “Alpha Group Code” and the next six
+“Sequence Number”. `alphaGroupCode(): string` and
+`sequenceNumber(): string` preserve all zeros. The group relates to
+a name or title and cannot identify one. `checkDigit(): string`
+returns the supplied last digit without validating the control.
 
 Ten-digit Turkish VKN with a nonzero three-digit group and an opaque final check digit.
 

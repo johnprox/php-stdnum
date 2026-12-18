@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Stdnum\Support;
 
+use DateTimeImmutable;
+
 /**
  * The **genuinely shared mechanism** of the Czech and Slovak rodné číslo (RČ) —
  * and nothing else. Until the 1993 split Czechoslovakia issued one scheme, so two
@@ -46,6 +48,14 @@ final class CzechoslovakBirthNumber
         }
 
         return $yy > 53 ? 1900 + $yy : 2000 + $yy;
+    }
+
+    /** Already validated RČ with its country-specific month offsets removed. */
+    public static function birthDate(#[\SensitiveParameter] string $digits, #[\SensitiveParameter] int $month): DateTimeImmutable
+    {
+        $year = self::resolveYear((int) substr($digits, 0, 2), strlen($digits));
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate($year, $month, (int) substr($digits, 4, 2));
     }
 
     /**

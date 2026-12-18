@@ -16,6 +16,11 @@
 
 `no.d_nummer` · `Stdnum\NO\DNummer`
 
+**Encoded fields.** `dateCode(): string` reads DDMMYY under both checksum
+policies, removing the day offset (“det første tallet er økt med 4”, UDI).
+An administrative day and month can appear here. No century, actual birth
+date or corresponding fødselsnummer is inferred. [Skatteetaten’s D-number guidance](https://www.skatteetaten.no/person/folkeregister/identitetsnummer-og-elektronisk-id/d-nummer/) calls positions 7–9 “individnummer” and the final two “kontrollsiffer”. `individualNumber(): string` and `checkDigits(): string` return those fields under either policy. The 2032 transition prevents a general century or sex reading.
+
 Issuer rules and synthetic tests qualify the structural checks. No holder-register check establishes their coverage across all issued D-numbers.
 
 | Rule / facet | Exact competent source and period | Grade / limitation |
@@ -89,6 +94,22 @@ keep those concepts distinct.
 
 `no.kontonummer` · `Stdnum\NO\Kontonummer`
 
+**Domestic fields.** `bankRegisterNumber(): string` returns the four bank digits,
+`accountSeries(): string` the two series digits and `individualNumber(): string`
+the next four digits. Each retains leading zeros. `terminalDigit(): string`
+returns position 11 in the [Bits account number layout][source-1], including
+for settlement accounts with bank-specific processing. `checkDigit(): ?string`
+returns the ordinary final digit, including `'0'`, or null for series `00`.
+[SEB Telepay §8.1][source-2] states “The verification described below does not
+apply to account groups 00”.
+
+`seriesType(): Stdnum\NO\AccountSeries` applies the [Bits v1.0][source-1]
+BBAN restrictions of 11 October 2024. The cases are `Settlement` for `00`,
+`Ordinary` for `01`–`89` and `Internal` for `90`–`99`.
+For example, `Kontonummer::parse('0193.90.06253')->seriesType()` returns
+`AccountSeries::Internal`. This describes the reserved series only.
+Neither the series nor the bank digits establish an account's actual use.
+
 **PARTIAL.** Bits AS's *Standard for Account Number in the Norwegian Banking Community*, v1.0, 11 October 2024, defines the domestic BBAN. The Bank facet covers domestic account numbers, including special series. The Norwegian IBAN contains the BBAN after its country and international control positions. [Bits AS, Standard for Account Number][source-1]
 
 - **Eleven decimal positions.** **SOURCED.** SEB's Telepay technical description §8.1.1 states “All account numbers are 11 digits long, including the control digit.” Bits v1.0 identifies a four-digit bank register number, two-digit series, four-digit individual field and one control. The dotted 4.2.5 and compact forms preserve all digits. Other punctuation and an IBAN prefix fail. The present profile leaves earlier non-BBAN payment references outside scope. [SEB Telepay, §8.1.1][source-2], [Bits v1.0][source-1].
@@ -108,6 +129,12 @@ The Faker fixes the bank field to 1234 from SEB’s illustration and constructs 
 ## Norwegian fødselsnummer structural policy and formation
 
 `no.fodselsnummer` · `Stdnum\NO\Fodselsnummer`
+
+**Encoded fields.** `dateCode(): string` reads the DDMMYY field under both
+checksum policies. Skatteetaten explicitly qualifies the ordinary reading
+(“I de fleste tilfellene viser de 6 første sifrene fødselsdatoen din”).
+An administrative day and month may replace the actual ones. Neither the
+century nor the assignment period follows from this field. [Skatteetaten’s fødselsnummer guidance](https://www.skatteetaten.no/person/folkeregister/identitetsnummer-og-elektronisk-id/fodselsnummer/) calls positions 7–9 “individnummer” and the final two “kontrollsiffer”. `individualNumber(): string` and `checkDigits(): string` return those fields under either policy. The 2032 transition prevents a general century or sex reading.
 
 The checks implement the documented formation rules. No personal-register check establishes that every issued fødselsnummer passes them.
 
@@ -168,8 +195,8 @@ committed 2026-11-06 12:15:43 UTC. The exact source versions inspected are:
   2026-11-06 10:52:13 UTC. Blob `8e05cdc82a026e2e82ba2cfebcbe7c15e2da37c1`;
   SHA256 `20f64d8b8fb643b057ce4ec3fdb4d00d0716ff4c6a44a7a2f89a7b610ad2fc24`.
 
-There is no `SemanticExtractor`, birthDate, gender/sex, birthCentury, age,
-residence, nationality, citizenship, assignment-date or status getter. Historical
+No birth date, sex, century, age, residence, nationality, citizenship,
+assignment date or status is returned. Historical
 parity conventions cannot establish gender for a new 2032 assignment. The individual
 part cannot reliably establish century; administrative date substitution also
 prevents unconditional birth-date inference. Detection credits checksum only.

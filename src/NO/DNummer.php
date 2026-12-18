@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\NO\Internal\PersonalNumberChecksum;
@@ -54,7 +55,7 @@ use Stringable;
     additionalKinds: [Kind::Tax],
     id: 'no.d_nummer',
 )]
-final readonly class DNummer implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class DNummer implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -143,9 +144,26 @@ final readonly class DNummer implements Detectable, Fakeable, Formattable, JsonS
         return new static(PersonalNumberFaker::build(Fake::rng($seed), true));
     }
 
+    /** DDMMYY after removing the D-number offset, possibly administrative. */
+    public function dateCode(): string
+    {
+        return sprintf('%02d', (int) substr($this->value, 0, 2) - 40).substr($this->value, 2, 4);
+    }
+
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** The three supplied digits. Assignment rules can change without a change of width. */
+    public function individualNumber(): string
+    {
+        return substr($this->value(), 6, 3);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 9, 2);
     }
 
     public function compact(): string

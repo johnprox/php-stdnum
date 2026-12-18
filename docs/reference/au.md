@@ -16,6 +16,8 @@
 
 `au.bsb` · `Stdnum\AU\Bsb`
 
+**Encoded fields.** `branchCode(): string` returns the three digits after the optional dash. [AusPayNet’s 2017 MICR specification §3.1.4](https://auspaynet.com.au/sites/default/files/2017-10/MICR%20Technical%20Specifications.pdf) identifies the “BSB Field” and “three-digit Branch identifier”. Institution codes vary in length. Keep the whole BSB for routing and directory lookup.
+
 **PASS** for the lexical BSB. ASIC defines it as “A six-digit number that identifies a specific branch of a bank or other financial institution within Australia.” HVCS also covers a system where an account is held. Identifying an individual Australian bank account requires its separate account field. AusPayNet administers BSB allocation. [ASIC MoneySmart glossary](https://moneysmart.gov.au/glossary/bsb), [AusPayNet BECS Regulations v028, §15.2](https://auspaynet.com.au/sites/default/files/2026-10/BECS_Regulations%20Version%20028%20-%20Effective%201%20October%202026_0.pdf)
 
 - **Six decimal positions.** **SOURCED.** AusPayNet's High Value Clearing System procedures require “6 numeric digits i.e. without hyphen” for the BSB in the electronic account field. The illustrated value has a leading zero and a written hyphen between digits three and four. Both spellings compact to six digits. Other spacing and punctuation fall outside these forms. The account field following the BSB is separate. [AusPayNet HVCS Procedures v048, Annex F](https://auspaynet.com.au/sites/default/files/2026-11/HVCS%20Procedures%20-%20Version%20048%20-%20Effective%2016%20November%202026.pdf).

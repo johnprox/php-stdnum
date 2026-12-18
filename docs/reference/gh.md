@@ -34,6 +34,13 @@ Passport number, application reference, Ghana Card PIN, passport class and MRZ c
 
 `gh.organisational_tin` · `Stdnum\GH\OrganisationalTin`
 
+**TIN series.** `seriesCode(): string` returns the initial C, G, Q or V
+in uppercase. [Ghana's 2021 examples, §II][source-1] include C00 for
+companies (including unlimited companies) and Q00 for foreign missions
+or their employees. The statistical manual also illustrates V02. Read
+only the series letter. No particular subseries, legal form or holder
+status can be established from it.
+
 Eleven ASCII alphanumerics beginning with the entity-capable letters C, G, Q or V.
 
 **PARTIAL.** Under the Revenue Administration Act 2016, sections 10–12, the Ghana Revenue Authority (GRA) administers taxpayer identification. Its current organisational guidance says “The GRA would continue to generate and issue TIN to organisations, companies and, all legal persons.” Registration covers both companies registered through the Registrar General and bodies such as agencies, cooperatives, trusts and foreign missions. Tax and Company describe this organisational scope. The business registration certificate, personal Ghana Card and the older individual P-series TIN are distinct from the organisational profile. [GRA issuing guidance](https://gra.gov.gh/tin/), [Ghana jurisdiction sheet, §§ I–II][source-1]

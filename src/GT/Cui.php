@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Guatemalan unique personal identification code (docs/reference/gt.md#gt-cui-provenance). */
 #[NumberType(iso: Iso::GT, kind: Kind::Person, name: 'Guatemalan unique personal identification code', localName: 'Código Único de Identificación', abbreviation: 'CUI', additionalKinds: [Kind::Tax], id: 'gt.cui')]
-final readonly class Cui implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cui implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,26 @@ final readonly class Cui implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%08d%d0101', $rng->nextInt(0, 99_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function assignedDigits(): string
+    {
+        return substr($this->value(), 0, 8);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[8];
+    }
+
+    public function departmentCode(): string
+    {
+        return substr($this->value(), 9, 2);
+    }
+
+    public function municipalityCode(): string
+    {
+        return substr($this->value(), 11, 2);
     }
 
     public function value(): string

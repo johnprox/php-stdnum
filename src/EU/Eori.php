@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
@@ -43,7 +44,7 @@ use Stringable;
  * @link https://www.revenue.ie/en/online-services/support/software-developers/documents/ais/cci/business-rules-conditions.pdf Version 3.09, 21 October 2026, R0928
  */
 #[NumberType(iso: Iso::EU, kind: Kind::Customs, name: 'Economic Operators Registration and Identification number', abbreviation: 'EORI', id: 'eu.eori')]
-final readonly class Eori implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Eori implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -140,6 +141,16 @@ final readonly class Eori implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function jurisdictionCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function nationalIdentifier(): string
+    {
+        return substr($this->value(), 2);
     }
 
     public function compact(): string

@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP اړین جنس نه ښيي.',
     'plain_cnp_min_age' => 'د CNP له مخې محاسبه شوی عمر (په کلونو کې) باید لږ تر لږه {{ min_age }} وي.',
     'plain_cnp_max_age' => 'د CNP له مخې محاسبه شوی عمر (په کلونو کې) باید تر {{ max_age }} زیات نه وي.',
+    'plain_requirement_mismatch' => 'پېژندکوډ ټاکلی شرط پوره نه کوي.',
+    'plain_requirement_unavailable' => 'په پېژندکوډ کې دومره معلومات نشته چې وکتل شي ټاکلی شرط پوره شوی که نه.',
+    'requirement_mismatch' => 'پېژندکوډ ټاکلی شرط پوره نه کوي. (:attribute)',
+    'requirement_unavailable' => 'په پېژندکوډ کې دومره معلومات نشته چې وکتل شي ټاکلی شرط پوره شوی که نه. (:attribute)',
 ];

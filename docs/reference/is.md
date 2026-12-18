@@ -109,6 +109,8 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `A[0-9]{7}`. The mo
 
 `is.kennitala` · `Stdnum\IS\Kennitala`
 
+**Encoded fields.** `dateCode(): string` preserves the six birth or registration positions including any day offset. `usesEntityDayOffset(): bool` identifies the 41–71 band subject to the entity control. A false result does not imply a person. `checkDigit(): ?string` reads the ninth digit only in this band. Outside it the method returns null even if the historical calculation matches. The 2026 transition makes the issue period material for personal numbers. [Iceland’s “Icelandic Identification Number (kennitala)” description, §II][source-1] specifies “the initial registration date” and “the number 4 is added to the first digit”. `centuryCode(): string` reads the tenth position under the [Registers Iceland kennitala layout](https://www.skra.is/folk/eg-i-thjodskra/um-kennitolur/), preserving exceptional digits without resolving a century. The fields cannot verify the date, registration class or issue period.
+
 **PARTIAL, one Person, Company and Tax contract.** Iceland calls the shared identifier the “Icelandic Identification Number (kennitala)”. Registers Iceland issues it for people and Fyrirtækjaskrá for entities. Both use it for taxation. The tax authority separately issues VAT registration numbers. This contract does not resolve the holder, classify an individual or identify a system registration. [Iceland's TIN sheet, §§ I–II][source-1]
 
 - **Representation.** **SOURCED.** The jurisdiction sheet states “The identification number (TIN) is composed of ten digits” and illustrates a hyphen after digit six. Both spellings yield the original ten ASCII digits, including initial zeros. [Jurisdiction sheet, § II][source-1].

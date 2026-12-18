@@ -15,12 +15,14 @@ use Stdnum\Symfony\Form\Type\IdentifierType;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
 use Stdnum\Symfony\Serializer\IdentifierSerializationException;
 use Stdnum\Symfony\Validator\Identifier;
+use Stdnum\Symfony\Validator\IdentifierValidator;
 use Stdnum\Tests\Integration\Fixtures\IdentifierSamples;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
+use Symfony\Component\Validator\ConstraintValidatorFactory;
 use Symfony\Component\Validator\Validation;
 
 function standaloneValidationTranslator(string $locale): Translator
@@ -194,4 +196,42 @@ it('retains the legacy refusal wording on literal paths with no usable catalogue
     $form = $factory->create(IdentifierType::class, options: ['identifier_type' => 'ro.vat']);
     $form->submit($input);
     expect($form->getErrors()[0]->getMessage())->toBe('The value is not a valid identifier.');
+});
+
+it('translates personal requirements through Symfony phrase and named lookups', function (string $locale): void {
+    $translator = standaloneValidationTranslator($locale);
+    $factory = new ConstraintValidatorFactory([IdentifierValidator::class => new IdentifierValidator(translator: $translator)]);
+    $builder = Validation::createValidatorBuilder()->setTranslator($translator)->setTranslationDomain('validators');
+    $standalone = $builder->getValidator();
+    $injected = $builder->setConstraintValidatorFactory($factory)->getValidator();
+    $catalogue = require BundledLocales::FILES[$locale];
+    $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $rule = new Identifier('pl.pesel', requirements: $requirements);
+    $optional = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    foreach ([$standalone, $injected] as $validator) {
+        expect($validator->validate('00222901536', $rule)[0]->getMessage())->toBe($catalogue['plain_requirement_mismatch'])
+            ->and($validator->validate('131052-900W', $optional)[0]->getMessage())->toBe($catalogue['plain_requirement_unavailable']);
+    }
+})->with(fn (): array => array_keys(BundledLocales::FILES));
+
+it('uses English requirement aliases on the builder and named overrides with an injected translator', function (): void {
+    $translator = standaloneValidationTranslator('ro');
+    $translator->addResource('array', [
+        'The identifier does not meet the requirement.' => 'Phrase A.',
+        'The identifier does not provide enough information to determine whether the requirement is met.' => 'Phrase B.',
+        'stdnum.requirement_mismatch' => 'Named A.',
+        'stdnum.requirement_unavailable' => 'Named B.',
+        'stdnum.types.fi.hetu.requirement_unavailable' => 'Specific B.',
+    ], 'ro', 'validators');
+    $factory = new ConstraintValidatorFactory([IdentifierValidator::class => new IdentifierValidator(translator: $translator)]);
+    $builder = Validation::createValidatorBuilder()->setTranslator($translator);
+    $standalone = $builder->getValidator();
+    $injected = $builder->setConstraintValidatorFactory($factory)->getValidator();
+    $policy = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $mismatch = new Identifier('pl.pesel', requirements: $policy);
+    $unavailable = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $policy);
+    expect($standalone->validate('00222901536', $mismatch)[0]->getMessage())->toBe('Phrase A.')
+        ->and($standalone->validate('131052-900W', $unavailable)[0]->getMessage())->toBe('Phrase B.')
+        ->and($injected->validate('00222901536', $mismatch)[0]->getMessage())->toBe('Named A.')
+        ->and($injected->validate('131052-900W', $unavailable)[0]->getMessage())->toBe('Specific B.');
 });

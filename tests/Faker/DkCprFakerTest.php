@@ -87,7 +87,7 @@ it('anchors the independent CPR inverse table at every century transition', func
 it('exposes the optional complete-date CPR Faker API', function (): void {
     expect(is_a(Cpr::class, Fakeable::class, true))->toBeTrue();
     $method = new ReflectionMethod(Cpr::class, 'fake');
-    expect(array_map(static fn ($p): string => $p->getName(), $method->getParameters()))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($p): string => $p->getName(), $method->getParameters()))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
     foreach ($method->getParameters() as $parameter) {
         expect($parameter->isOptional())->toBeTrue()->and($parameter->getDefaultValue())->toBeNull();
     }

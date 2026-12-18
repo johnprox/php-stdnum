@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/ukraine-tin.pdf
  */
 #[NumberType(iso: Iso::UA, kind: Kind::Tax, name: 'Ukrainian taxpayer account card registration number', localName: 'Реєстраційний номер облікової картки платника податків', abbreviation: 'RNOKPP', additionalKinds: [Kind::Person], id: 'ua.rntrc')]
-final readonly class Rntrc implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Rntrc implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -105,6 +106,22 @@ final readonly class Rntrc implements Detectable, Fakeable, SensitiveIdentifier,
         }
 
         return $value;
+    }
+
+    /** A register sequence. One birth day can have multiple codes. */
+    public function birthDayRegistrationCode(): string
+    {
+        return substr($this->value(), 0, 5);
+    }
+
+    public function accountCardSequence(): string
+    {
+        return substr($this->value(), 5, 4);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function compact(): string

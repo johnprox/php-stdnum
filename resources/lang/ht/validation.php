@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP a pa endike sèks nou mande a.',
     'plain_cnp_min_age' => 'Laj nou kalkile dapre CNP a dwe omwen {{ min_age }} ane.',
     'plain_cnp_max_age' => 'Laj nou kalkile dapre CNP a pa dwe depase {{ max_age }} ane.',
+    'plain_requirement_mismatch' => 'Kòd idantifikasyon an pa satisfè kondisyon an.',
+    'plain_requirement_unavailable' => 'Pa gen ase enfòmasyon nan kòd idantifikasyon an pou verifye si li satisfè kondisyon an.',
+    'requirement_mismatch' => ':attribute — Kòd idantifikasyon an pa satisfè kondisyon an.',
+    'requirement_unavailable' => ':attribute — Pa gen ase enfòmasyon nan kòd idantifikasyon an pou verifye si li satisfè kondisyon an.',
 ];

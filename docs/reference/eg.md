@@ -25,6 +25,8 @@ The earlier UPU compilation describes a five-digit field ending in a delivery ar
 
 `eg.national_id` · `Stdnum\EG\NationalId`
 
+**Encoded fields.** `centuryCode(): string`, `dateCode(): string` and `governorateCode(): string` preserve the 1 + 6 + 2 digits specified by [decree 1121/1995, art. 3][source-1] (“قرن الميلاد”, “تاريخ الميلاد”, “ورقمين لمحافظة الميلاد”). The same article identifies “أربعة أرقام لرقم مسلسل” and the final digit. `serialNumber(): string` preserves all four serial digits and `checkDigit(): string` reads the supplied control without verifying it. All are raw codes. No calendar, century mapping, place name or sex is inferred.
+
 Fourteen compact ASCII digits.
 
 **Generation.** February 2004 civil date, Cairo code 01, three decimal sequence positions, parity position 1 and one opaque digit.

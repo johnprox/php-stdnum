@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -28,7 +29,7 @@ use Stringable;
 
 /** ITU-T E.212 subscription identity. See global.imsi. */
 #[GlobalNumberType(kind: Kind::Object, name: 'International Mobile Subscription Identity', abbreviation: 'IMSI', id: 'global.imsi')]
-final readonly class Imsi implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Imsi implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -102,6 +103,12 @@ final readonly class Imsi implements Detectable, SensitiveIdentifier, Fakeable, 
         }
 
         return $value;
+    }
+
+    /** MCC only. Shared and private codes exist. */
+    public function mobileCountryCode(): string
+    {
+        return substr($this->value(), 0, 3);
     }
 
     public function compact(): string

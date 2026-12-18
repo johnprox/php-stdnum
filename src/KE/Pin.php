@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @link https://www.kra.go.ke/services/service/16
  */
 #[NumberType(iso: Iso::KE, kind: Kind::Tax, name: 'Kenyan personal identification number', abbreviation: 'KRA PIN', additionalKinds: [Kind::Person, Kind::Company], id: 'ke.pin')]
-final readonly class Pin implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Pin implements Fakeable, Detectable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -99,6 +100,11 @@ final readonly class Pin implements Fakeable, Detectable, SensitiveIdentifier, F
     public static function corroboration(): array
     {
         return [];
+    }
+
+    public function holderTypeCode(): string
+    {
+        return $this->value()[0];
     }
 
     public function value(): string

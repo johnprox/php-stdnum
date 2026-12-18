@@ -25,48 +25,48 @@ Counts by `Stdnum\Kind` facet overlap because a number can serve several purpose
 
 ## Stable integration IDs
 
-Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them.
+Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).
 
 ### National and EU identifiers
 
 | Stable ID | Registered class | Names | Purpose | Capabilities |
 |---|---|---|---|---|
 | `ad.codi_postal` | `Stdnum\AD\CodiPostal` | Andorran postal code · Codi postal | postal_routing | Faker |
-| `ad.nrt` | `Stdnum\AD\Nrt` | Andorran tax register number · Número de registre tributari · NRT | tax, company, person, vat | Faker |
+| `ad.nrt` | `Stdnum\AD\Nrt` | Andorran tax register number · Número de registre tributari · NRT | tax, company, person, vat | Faker, Semantics |
 | `ad.passport` | `Stdnum\AD\Passport` | Andorran passport number (qualified historical and current ordinary lexical representations) · Passport | document, person | Faker |
-| `ae.emirates_id` | `Stdnum\AE\EmiratesId` | Emirates ID number · EID | person | Faker |
+| `ae.emirates_id` | `Stdnum\AE\EmiratesId` | Emirates ID number · EID | person | Faker, Semantics |
 | `ae.trn` | `Stdnum\AE\Trn` | UAE Tax Registration Number (complete FTA field) · TRN | tax | Faker |
 | `af.passport` | `Stdnum\AF\Passport` | Afghan ordinary passport number · Passport | document, person | Faker |
 | `af.postcode` | `Stdnum\AF\Postcode` | Afghan postcode · Postcode | postal_routing | Faker |
 | `af.tin` | `Stdnum\AF\Tin` | Afghan taxpayer identification number · نمبر تشخیصیه مالیه دهنده · TIN | tax, company, person | Faker |
 | `ag.passport` | `Stdnum\AG\Passport` | Antiguan and Barbudan ordinary passport number · Passport | document, person | Faker |
 | `ai.postcode` | `Stdnum\AI\Postcode` | Anguillan postcode · Postal code | postal_routing | Faker |
-| `ai.tin` | `Stdnum\AI\Tin` | Anguillan tax identification number · Tax Identification Number · TIN | tax, company, person | Faker |
+| `ai.tin` | `Stdnum\AI\Tin` | Anguillan tax identification number · Tax Identification Number · TIN | tax, company, person | Faker, Semantics |
 | `al.kodi_postar` | `Stdnum\AL\KodiPostar` | Albanian postal code · Kodi postar | postal_routing | Faker |
-| `al.nipt` | `Stdnum\AL\Nipt` | Albanian registered taxpayer identification number · Numri i identifikimit të personit të tatueshëm · NIPT | tax, company, person | Faker |
+| `al.nipt` | `Stdnum\AL\Nipt` | Albanian registered taxpayer identification number · Numri i identifikimit të personit të tatueshëm · NIPT | tax, company, person | Faker, Semantics |
 | `al.passport` | `Stdnum\AL\Passport` | Albanian passport number (qualified receiving representation) · Passport | document, person | Faker |
 | `am.passport` | `Stdnum\AM\Passport` | Armenian passport number (qualified historical A/B ordinary families) · Passport | document, person | Faker |
 | `am.postcode` | `Stdnum\AM\Postcode` | Armenian postcode · Փոստային դասիչ | postal_routing | Faker |
-| `am.tin` | `Stdnum\AM\Tin` | Armenian taxpayer identification number · Հարկ վճարողի հաշվառման համար · ՀՎՀՀ | tax, company, person | Faker |
-| `ao.bi` | `Stdnum\AO\Bi` | Angolan citizen identity card number · Bilhete de Identidade de Cidadão Nacional · BI | person, document, tax | Faker |
+| `am.tin` | `Stdnum\AM\Tin` | Armenian taxpayer identification number · Հարկ վճարողի հաշվառման համար · ՀՎՀՀ | tax, company, person | Faker, Semantics |
+| `ao.bi` | `Stdnum\AO\Bi` | Angolan citizen identity card number · Bilhete de Identidade de Cidadão Nacional · BI | person, document, tax | Faker, Semantics |
 | `ao.nif` | `Stdnum\AO\Nif` | Angolan tax identification number (ten-digit registration) · Número de Identificação Fiscal · NIF | tax, company, person | Faker |
 | `ao.passport` | `Stdnum\AO\Passport` | Angolan ordinary passport number · Passport | document, person | Faker |
 | `ar.cbu` | `Stdnum\AR\Cbu` | Argentine CBU · Clave Bancaria Uniforme · CBU | bank | Faker, Semantics |
 | `ar.cpa` | `Stdnum\AR\Cpa` | Argentine postal code · Código Postal Argentino · CPA | postal_routing | Faker |
-| `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker |
+| `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker, Semantics |
 | `ar.cvu` | `Stdnum\AR\Cvu` | Argentine CVU · Clave Virtual Uniforme · CVU | bank | Faker, Semantics |
-| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker |
+| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker, Semantics, Encoded sex |
 | `ar.passport` | `Stdnum\AR\Passport` | Argentine passport number (ordinary electronic lexical representation) · Passport | document, person | Faker |
-| `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker |
+| `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker, Semantics |
 | `at.passport` | `Stdnum\AT\Passport` | Austrian passport number (qualified representation) · Passport | document, person | Faker |
 | `at.postleitzahl` | `Stdnum\AT\Postleitzahl` | Austrian postal code · Postleitzahl · PLZ | postal_routing | Faker |
-| `at.tin` | `Stdnum\AT\Tin` | Austrian tax account number · Steuernummer · StNr | tax, company, person | Faker |
+| `at.tin` | `Stdnum\AT\Tin` | Austrian tax account number · Steuernummer · StNr | tax, company, person | Faker, Semantics |
 | `at.vat` | `Stdnum\AT\Vat` | Austrian VAT · Umsatzsteuer-Identifikationsnummer · UID | vat, company | Faker |
-| `at.vnr` | `Stdnum\AT\Vnr` | Versicherungsnummer · SVNR | person | Faker |
+| `at.vnr` | `Stdnum\AT\Vnr` | Versicherungsnummer · SVNR | person | Faker, Semantics |
 | `au.abn` | `Stdnum\AU\Abn` | Australian Business Number · ABN | tax, company, person | Faker |
 | `au.acn` | `Stdnum\AU\Acn` | Australian Company Number · ACN | company | Faker |
 | `au.arbn` | `Stdnum\AU\Arbn` | Australian Registered Body Number · ARBN | company | Faker |
-| `au.bsb` | `Stdnum\AU\Bsb` | Australian Bank State Branch number · BSB | bank | Faker |
+| `au.bsb` | `Stdnum\AU\Bsb` | Australian Bank State Branch number · BSB | bank | Faker, Semantics |
 | `au.passport` | `Stdnum\AU\Passport` | Australian passport number (qualified envelope) · Passport | document, person | Faker |
 | `au.postcode` | `Stdnum\AU\Postcode` | Australian postcode | postal_routing | Faker |
 | `au.tfn` | `Stdnum\AU\Tfn` | Australian Tax File Number (structure only) · TFN | tax, company, person | Faker |
@@ -74,25 +74,25 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `az.fin` | `Stdnum\AZ\Fin` | Azerbaijani personal identification number · Fərdi İdentifikasiya Nömrəsi · FİN | person | Faker |
 | `az.passport` | `Stdnum\AZ\Passport` | Azerbaijani passport number (qualified biometric ordinary representation) · Passport | document, person | Faker |
 | `az.postcode` | `Stdnum\AZ\Postcode` | Azerbaijani postal index · Poçt indeksi | postal_routing | Faker |
-| `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker |
-| `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker |
-| `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker |
+| `az.voen` | `Stdnum\AZ\Voen` | Azerbaijani taxpayer identification number · Vergi ödəyicisinin eyniləşdirmə nömrəsi · VÖEN | tax, company, person | Faker, Semantics |
+| `ba.jib` | `Stdnum\BA\Jib` | Bosnian and Herzegovinian taxpayer identification number · Jedinstveni identifikacioni broj · JIB | tax, company, person | Faker, Semantics |
+| `ba.jmbg` | `Stdnum\BA\Jmbg` | Bosnian and Herzegovinian personal identification number · Jedinstveni matični broj · JMB | person, tax | Faker, Semantics, Encoded sex |
 | `ba.passport` | `Stdnum\BA\Passport` | Bosnia and Herzegovina passport number (qualified historical W representation) · Passport | document, person | Faker |
 | `ba.postanski_broj` | `Stdnum\BA\PostanskiBroj` | Bosnian and Herzegovinian postcode · Poštanski broj | postal_routing | Faker |
 | `ba.vat` | `Stdnum\BA\Vat` | Bosnian and Herzegovinian indirect-tax registration number · PDV broj · PDV | vat, tax | Faker |
 | `bb.postal_code` | `Stdnum\BB\PostalCode` | Barbadian postal code · Postal Code | postal_routing | Faker |
 | `bb.tin` | `Stdnum\BB\Tin` | Barbadian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker |
-| `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker |
+| `bd.nid` | `Stdnum\BD\Nid` | Bangladeshi National Identity Card number · জাতীয় পরিচয়পত্র নম্বর · NID | person | Faker, Semantics |
 | `bd.postcode` | `Stdnum\BD\Postcode` | Bangladeshi postcode · পোস্ট কোড | postal_routing | Faker |
-| `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker |
-| `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker |
+| `be.bis` | `Stdnum\BE\Bis` | BIS number · BIS-nummer / Numéro BIS · BIS | person | Faker, Semantics, Encoded sex, Birth date, Birth date candidates |
+| `be.eid` | `Stdnum\BE\Eid` | Belgian citizen electronic identity card number · eID | document | Faker, Semantics |
 | `be.ogm_vcs` | `Stdnum\BE\OgmVcs` | OGM/VCS · Gestructureerde mededeling / Communication structuree | bank | Faker, Semantics |
 | `be.passport` | `Stdnum\BE\Passport` | Belgian passport number (qualified representation) · Passport | document, person | Faker |
 | `be.postcode` | `Stdnum\BE\Postcode` | Belgian postcode · Postcode / code postal | postal_routing | Faker |
-| `be.rrn` | `Stdnum\BE\Rrn` | Rijksregisternummer · Rijksregisternummer / Numéro de registre national · RRN | person, tax | Faker |
+| `be.rrn` | `Stdnum\BE\Rrn` | Rijksregisternummer · Rijksregisternummer / Numéro de registre national · RRN | person, tax | Faker, Semantics, Encoded sex, Birth date, Birth date candidates |
 | `be.vat` | `Stdnum\BE\Vat` | Belgian VAT · ondernemingsnummer · BTW | vat, company | Faker |
 | `bf.code_postal` | `Stdnum\BF\CodePostal` | Burkinabè postal code · Code postal | postal_routing | Faker |
-| `bg.egn` | `Stdnum\BG\Egn` | ЕГН · единен граждански номер | person, tax | Faker |
+| `bg.egn` | `Stdnum\BG\Egn` | ЕГН · единен граждански номер | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `bg.passport` | `Stdnum\BG\Passport` | Bulgarian passport number (qualified historical representation) · Passport | document, person | Faker |
 | `bg.pnf` | `Stdnum\BG\Pnf` | Bulgarian personal number of a foreigner · Личен номер на чужденец · ЛНЧ | person, tax | Faker |
 | `bg.postcode` | `Stdnum\BG\Postcode` | Bulgarian national postcode · Пощенски код | postal_routing | Faker |
@@ -101,10 +101,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `bh.vat` | `Stdnum\BH\Vat` | Bahraini VAT account number · رقم حساب القيمة المضافة · VAT | vat, tax | Faker |
 | `bm.postal_code` | `Stdnum\BM\PostalCode` | Bermuda postal code · Postal code | postal_routing | Faker |
 | `bn.poskod` | `Stdnum\BN\Poskod` | Brunei postcode · Poskod | postal_routing | Faker |
-| `bo.ci` | `Stdnum\BO\Ci` | Bolivian civil identity number · Cédula de Identidad · CI | person | Faker |
+| `bo.ci` | `Stdnum\BO\Ci` | Bolivian civil identity number · Cédula de Identidad · CI | person | Faker, Semantics |
 | `br.cep` | `Stdnum\BR\Cep` | Brazilian postal routing code · Código de Endereçamento Postal · CEP | postal_routing | Faker |
 | `br.cnpj` | `Stdnum\BR\Cnpj` | Brazilian legal entity register number · Cadastro Nacional da Pessoa Jurídica · CNPJ | company, tax, person | Faker, Semantics |
-| `br.cpf` | `Stdnum\BR\Cpf` | Brazilian individual taxpayer register number · Cadastro de Pessoas Físicas · CPF | person, tax | Faker |
+| `br.cpf` | `Stdnum\BR\Cpf` | Brazilian individual taxpayer register number · Cadastro de Pessoas Físicas · CPF | person, tax | Faker, Semantics |
 | `br.nis` | `Stdnum\BR\Nis` | Brazilian social registration number · Número de Identificação Social · NIS | person | Faker |
 | `br.passport` | `Stdnum\BR\Passport` | Brazilian passport number (qualified representation) · Passport | document, person | Faker |
 | `bs.passport` | `Stdnum\BS\Passport` | Bahamian ordinary passport number · Passport | document, person | Faker |
@@ -114,15 +114,15 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `by.unp` | `Stdnum\BY\Unp` | Belarusian taxpayer account number · Учетный номер плательщика · УНП | tax, company, person | Faker |
 | `bz.passport` | `Stdnum\BZ\Passport` | Belizean ordinary passport number · Passport | document, person | Faker |
 | `bz.tin` | `Stdnum\BZ\Tin` | Belize tax identification number · Tax Identification Number · TIN | tax, company, person | Faker |
-| `ca.bc_phn` | `Stdnum\CA\BcPhn` | British Columbia Personal Health Number · PHN | person | Faker |
+| `ca.bc_phn` | `Stdnum\CA\BcPhn` | British Columbia Personal Health Number · PHN | person | Faker, Semantics |
 | `ca.bc_pst` | `Stdnum\CA\BcPst` | British Columbia provincial sales tax registration number · PST | tax | Faker |
 | `ca.business_number` | `Stdnum\CA\BusinessNumber` | Canadian Business Number (format only) · BN | tax | Faker |
 | `ca.gst_hst` | `Stdnum\CA\GstHst` | Canadian GST/HST program account (format only) · Compte de programme TPS/TVH · GST/HST | vat, tax | Faker |
 | `ca.itn` | `Stdnum\CA\Itn` | CRA Individual Tax Number (format only) · ITN | person, tax | Faker |
 | `ca.passport` | `Stdnum\CA\Passport` | Canadian passport number (qualified formats) · Passport | document, person | Faker |
 | `ca.postal_code` | `Stdnum\CA\PostalCode` | Canadian postal code · Postal code / Code postal | postal_routing | Faker |
-| `ca.qst` | `Stdnum\CA\Qst` | Québec sales tax registration number · Numéro d’inscription au fichier de la TVQ · QST | vat, tax | Faker |
-| `ca.sin` | `Stdnum\CA\Sin` | Canadian Social Insurance Number (structure only) · SIN | person, tax | Faker |
+| `ca.qst` | `Stdnum\CA\Qst` | Québec sales tax registration number · Numéro d’inscription au fichier de la TVQ · QST | vat, tax | Faker, Semantics |
+| `ca.sin` | `Stdnum\CA\Sin` | Canadian Social Insurance Number (structure only) · SIN | person, tax | Faker, Semantics |
 | `ca.trust_account_number` | `Stdnum\CA\TrustAccountNumber` | CRA trust account number (format only) · TN | tax | Faker |
 | `ca.ttn` | `Stdnum\CA\Ttn` | CRA Temporary Tax Number (format only) · TTN | person, tax | Faker |
 | `cd.code_postal` | `Stdnum\CD\CodePostal` | Congolese postal code (Democratic Republic of the Congo) · Code postal | postal_routing | Faker |
@@ -139,15 +139,15 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cl.rut` | `Stdnum\CL\Rut` | Chilean taxpayer registration number · Rol Único Tributario · RUT | tax, person, company | Faker |
 | `cn.passport` | `Stdnum\CN\Passport` | Mainland Chinese passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `cn.postal_code` | `Stdnum\CN\PostalCode` | Chinese postal code · 邮政编码 | postal_routing | Faker |
-| `cn.ric` | `Stdnum\CN\Ric` | Chinese Resident Identity Card number · 公民身份号码 · RIC | person, tax | Faker |
-| `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker |
+| `cn.ric` | `Stdnum\CN\Ric` | Chinese Resident Identity Card number · 公民身份号码 · RIC | person, tax | Faker, Semantics, Encoded sex, Birth date |
+| `cn.uscc` | `Stdnum\CN\Uscc` | Unified Social Credit Code · 统一社会信用代码 · USCC | company, tax | Faker, Semantics |
 | `co.codigo_postal` | `Stdnum\CO\CodigoPostal` | Colombian postal code · Código postal | postal_routing | Faker |
 | `co.nit` | `Stdnum\CO\Nit` | Colombian tax identification number · Número de Identificación Tributaria · NIT | tax, person, company | Faker |
-| `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker |
+| `co.nuip` | `Stdnum\CO\Nuip` | Colombian personal identification number · Número Único de Identificación Personal · NUIP | person | Faker, Semantics |
 | `co.passport` | `Stdnum\CO\Passport` | Colombian passport number (historical ordinary machine-readable representation) · Passport | document, person | Faker |
 | `cr.codigo_postal` | `Stdnum\CR\CodigoPostal` | Costa Rican postal code · Código postal | postal_routing | Faker |
-| `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker |
-| `cr.cpj` | `Stdnum\CR\Cpj` | Costa Rican legal-person identifier · Cédula de Persona Jurídica · CPJ | company | Faker |
+| `cr.cpf` | `Stdnum\CR\Cpf` | Costa Rican personal cédula · Cédula de identidad | person, tax | Faker, Semantics |
+| `cr.cpj` | `Stdnum\CR\Cpj` | Costa Rican legal-person identifier · Cédula de Persona Jurídica · CPJ | company | Faker, Semantics |
 | `cr.dimex` | `Stdnum\CR\Dimex` | Costa Rican foreign-resident identification number · Documento de Identidad Migratorio para Extranjeros · DIMEX | person, tax | Faker |
 | `cr.passport` | `Stdnum\CR\Passport` | Costa Rican ordinary passport number · Passport | document, person | Faker |
 | `cu.codigo_postal` | `Stdnum\CU\CodigoPostal` | Cuban postcode · Código Postal Cubano | postal_routing | Faker |
@@ -158,170 +158,170 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `cy.passport` | `Stdnum\CY\Passport` | Cypriot passport number (qualified representation) · Passport | document, person | Faker |
 | `cy.postal_code` | `Stdnum\CY\PostalCode` | Cyprus Post postcode · Ταχυδρομικός κώδικας | postal_routing | Faker |
 | `cy.vat` | `Stdnum\CY\Vat` | Cypriot VAT · Αριθμός Εγγραφής Φ.Π.Α. · ΦΠΑ | vat, person | Faker |
-| `cz.bank_account` | `Stdnum\CZ\BankAccount` | Czech domestic bank account number · Číslo účtu | bank | Faker |
+| `cz.bank_account` | `Stdnum\CZ\BankAccount` | Czech domestic bank account number · Číslo účtu | bank | Faker, Semantics |
 | `cz.ico` | `Stdnum\CZ\Ico` | Czech identification number · identifikační číslo osoby · IČO | company | Faker, Semantics |
 | `cz.passport` | `Stdnum\CZ\Passport` | Czech passport number (qualified central/regional representation) · Passport | document, person | Faker |
 | `cz.psc` | `Stdnum\CZ\Psc` | Czech postal routing code · Poštovní směrovací číslo · PSČ | postal_routing | Faker |
-| `cz.rc` | `Stdnum\CZ\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker |
+| `cz.rc` | `Stdnum\CZ\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `cz.vat` | `Stdnum\CZ\Vat` | Czech VAT · Daňové identifikační číslo · DIČ | vat, company, person, tax | Faker |
 | `de.id_nr` | `Stdnum\DE\IdNr` | Steuer-Identifikationsnummer · Steuerliche Identifikationsnummer · IdNr | person, tax | Faker |
-| `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker |
+| `de.leitweg_id` | `Stdnum\DE\LeitwegId` | German public-sector invoice routing identifier (version 2) · Leitweg-ID | object | Faker, Semantics |
 | `de.passport` | `Stdnum\DE\Passport` | German passport serial number (qualified formats) · Passport | document, person | Faker |
-| `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker |
+| `de.personalausweis` | `Stdnum\DE\Personalausweis` | German identity card serial number · Seriennummer des Personalausweises | document | Faker, Semantics |
 | `de.postleitzahl` | `Stdnum\DE\Postleitzahl` | German postal code · Postleitzahl | postal_routing | Faker |
-| `de.steuernummer` | `Stdnum\DE\Steuernummer` | German tax number (ELSTER representation) · Steuernummer | tax | Faker |
-| `de.svnr` | `Stdnum\DE\Svnr` | German pension insurance number · Versicherungsnummer · SVNR | person | Faker |
+| `de.steuernummer` | `Stdnum\DE\Steuernummer` | German tax number (ELSTER representation) · Steuernummer | tax | Faker, Semantics |
+| `de.svnr` | `Stdnum\DE\Svnr` | German pension insurance number · Versicherungsnummer · SVNR | person | Faker, Semantics |
 | `de.vat` | `Stdnum\DE\Vat` | German VAT · Umsatzsteuer-Identifikationsnummer · USt-IdNr. | vat, company | Faker |
-| `de.w_idnr` | `Stdnum\DE\WIdNr` | German business identification number · Wirtschafts-Identifikationsnummer · W-IdNr. | tax | Faker |
+| `de.w_idnr` | `Stdnum\DE\WIdNr` | German business identification number · Wirtschafts-Identifikationsnummer · W-IdNr. | tax | Faker, Semantics |
 | `de.wkn` | `Stdnum\DE\Wkn` | Wertpapierkennnummer · WKN | security | Faker |
 | `dj.code_postal` | `Stdnum\DJ\CodePostal` | Djibouti postcode · Code postal | postal_routing | Faker |
-| `dk.cpr` | `Stdnum\DK\Cpr` | CPR-nummer · personnummer · CPR | person, tax | Faker |
+| `dk.cpr` | `Stdnum\DK\Cpr` | CPR-nummer · personnummer · CPR | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `dk.passport` | `Stdnum\DK\Passport` | Danish passport number (qualified representation) · Passport | document, person | Faker |
 | `dk.postnummer` | `Stdnum\DK\Postnummer` | Danish postcode · Postnummer | postal_routing | Faker |
 | `dk.vat` | `Stdnum\DK\Vat` | Danish VAT · Momsregistreringsnummer · CVR | vat, tax | Faker |
 | `dm.passport` | `Stdnum\DM\Passport` | Dominican (Commonwealth of Dominica) ordinary passport number · Passport | document, person | Faker |
 | `do.cedula` | `Stdnum\DO\Cedula` | Dominican personal identity number · Cédula de Identidad | person, tax | Faker |
 | `do.codigo_postal` | `Stdnum\DO\CodigoPostal` | Dominican postcode · Código postal | postal_routing | Faker |
-| `do.ncf` | `Stdnum\DO\Ncf` | Dominican fiscal receipt number · Número de Comprobante Fiscal · NCF | document | Faker |
+| `do.ncf` | `Stdnum\DO\Ncf` | Dominican fiscal receipt number · Número de Comprobante Fiscal · NCF | document | Faker, Semantics |
 | `do.passport` | `Stdnum\DO\Passport` | Dominican ordinary passport number · Passport | document, person | Faker |
-| `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker |
+| `do.rnc` | `Stdnum\DO\Rnc` | Dominican nine-digit taxpayer registration number · Registro Nacional de Contribuyentes · RNC | tax, company, person | Faker, Semantics |
 | `dz.code_postal` | `Stdnum\DZ\CodePostal` | Algerian postal code · Code postal | postal_routing | Faker |
-| `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker |
+| `dz.nif` | `Stdnum\DZ\Nif` | Algerian fiscal identification number · Numéro d’identification fiscale · NIF | tax, company, person | Faker, Semantics |
 | `dz.passport` | `Stdnum\DZ\Passport` | Algerian ordinary passport number · Passport | document, person | Faker |
-| `ec.ci` | `Stdnum\EC\Ci` | Ecuadorian personal identity number · Número único de identificación · NUI | person | Faker |
+| `ec.ci` | `Stdnum\EC\Ci` | Ecuadorian personal identity number · Número único de identificación · NUI | person | Faker, Semantics |
 | `ec.codigo_postal` | `Stdnum\EC\CodigoPostal` | Ecuadorian postal code · Código postal | postal_routing | Faker |
 | `ec.passport` | `Stdnum\EC\Passport` | Ecuadorian ordinary passport number · Passport | document, person | Faker |
-| `ec.ruc` | `Stdnum\EC\Ruc` | Ecuadorian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker |
-| `ee.isikukood` | `Stdnum\EE\Isikukood` | Isikukood · isikukood · IK | person, tax | Faker |
+| `ec.ruc` | `Stdnum\EC\Ruc` | Ecuadorian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker, Semantics |
+| `ee.isikukood` | `Stdnum\EE\Isikukood` | Isikukood · isikukood · IK | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `ee.passport` | `Stdnum\EE\Passport` | Estonian passport number (qualified representation) · Passport | document, person | Faker |
 | `ee.registrikood` | `Stdnum\EE\Registrikood` | Estonian organisation registration code · registrikood | company | Faker |
 | `ee.sihtnumber` | `Stdnum\EE\Sihtnumber` | Estonian postcode · Sihtnumber | postal_routing | Faker |
 | `ee.vat` | `Stdnum\EE\Vat` | Estonian VAT · Käibemaksukohustuslase number · KMKR | vat | Faker |
-| `eg.national_id` | `Stdnum\EG\NationalId` | Egyptian National Identification Number · National ID | person | Faker |
+| `eg.national_id` | `Stdnum\EG\NationalId` | Egyptian National Identification Number · National ID | person | Faker, Semantics |
 | `eg.passport` | `Stdnum\EG\Passport` | Egyptian ordinary passport number · Passport | document, person | Faker |
 | `eg.postcode` | `Stdnum\EG\Postcode` | Egyptian geographic postcode · الرقم البريدي | postal_routing | Faker |
 | `eg.tn` | `Stdnum\EG\Tn` | Egyptian tax registration number · رقم التسجيل الضريبي · TRN | tax, company, person, vat | Faker |
-| `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker |
-| `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker |
-| `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker |
-| `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker |
-| `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker |
+| `es.cae` | `Stdnum\ES\Cae` | Spanish excise activity and establishment code · Código de actividad y del establecimiento · CAE | tax | Faker, Semantics |
+| `es.ccc` | `Stdnum\ES\Ccc` | Spanish domestic bank account number · Código Cuenta Cliente · CCC | bank | Faker, Semantics |
+| `es.cups` | `Stdnum\ES\Cups` | Spanish universal supply point code · Código Universal del Punto de Suministro · CUPS | object | Faker, Semantics |
+| `es.dni` | `Stdnum\ES\Dni` | DNI / NIE · Documento Nacional de Identidad / Número de Identidad de Extranjero · DNI | person, tax | Faker, Semantics |
+| `es.nss` | `Stdnum\ES\Nss` | Spanish Social Security number · Número de la Seguridad Social · NSS/NAF | person | Faker, Semantics |
 | `es.passport` | `Stdnum\ES\Passport` | Spanish passport number (qualified representation) · Passport | document, person | Faker |
 | `es.postal_code` | `Stdnum\ES\PostalCode` | Spanish postal code · Código postal · CP | postal_routing | Faker |
-| `es.referencia_catastral` | `Stdnum\ES\ReferenciaCatastral` | Spanish cadastral property reference · Referencia catastral · RC | object | Faker |
+| `es.referencia_catastral` | `Stdnum\ES\ReferenciaCatastral` | Spanish cadastral property reference · Referencia catastral · RC | object | Faker, Semantics |
 | `es.vat` | `Stdnum\ES\Vat` | Spanish VAT · Número de Identificación Fiscal · NIF | vat, company, person, tax | Faker |
 | `et.fin` | `Stdnum\ET\Fin` | Ethiopian Fayda Identification Number · FIN | person | — |
 | `et.postcode` | `Stdnum\ET\Postcode` | Ethiopian postcode | postal_routing | Faker |
-| `eu.banknote` | `Stdnum\EU\Banknote` | Euro banknote serial number | object | Faker |
-| `eu.ecnumber` | `Stdnum\EU\EcNumber` | European Community substance inventory number · EC Number | object | Faker |
-| `eu.eori` | `Stdnum\EU\Eori` | Economic Operators Registration and Identification number · EORI | customs | Faker |
-| `eu.excise` | `Stdnum\EU\Excise` | EU excise operator number · SEED | tax | Faker |
+| `eu.banknote` | `Stdnum\EU\Banknote` | Euro banknote serial number | object | Faker, Semantics |
+| `eu.ecnumber` | `Stdnum\EU\EcNumber` | European Community substance inventory number · EC Number | object | Faker, Semantics |
+| `eu.eori` | `Stdnum\EU\Eori` | Economic Operators Registration and Identification number · EORI | customs | Faker, Semantics |
+| `eu.excise` | `Stdnum\EU\Excise` | EU excise operator number · SEED | tax | Faker, Semantics |
 | `eu.nace_rev2` | `Stdnum\EU\NaceRev2` | Statistical classification of economic activities (NACE Rev. 2) · NACE Rev. 2 | economic_activity | Faker, Semantics |
 | `eu.nace_rev2_1` | `Stdnum\EU\NaceRev21` | Statistical classification of economic activities (NACE Rev. 2.1) · NACE Rev. 2.1 | economic_activity | Faker, Semantics |
-| `eu.oss` | `Stdnum\EU\Oss` | EU special-scheme identification number · OSS/IOSS | tax, vat | Faker |
+| `eu.oss` | `Stdnum\EU\Oss` | EU special-scheme identification number · OSS/IOSS | tax, vat | Faker, Semantics |
 | `eu.vat` | `Stdnum\EU\Vat` | EU VAT · VAT identification number · VAT | vat | Faker |
 | `fi.associationid` | `Stdnum\FI\AssociationId` | Historical Finnish Register of Associations registration number | company | Faker |
-| `fi.hetu` | `Stdnum\FI\Hetu` | Henkilötunnus · henkilötunnus · HETU | person, tax | Faker |
+| `fi.hetu` | `Stdnum\FI\Hetu` | Henkilötunnus · henkilötunnus · HETU | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `fi.passport` | `Stdnum\FI\Passport` | Finnish passport number (qualified representation) · Passport | document, person | Faker |
 | `fi.postinumero` | `Stdnum\FI\Postinumero` | Finnish postcode · Postinumero | postal_routing | Faker |
 | `fi.vat` | `Stdnum\FI\Vat` | Finnish VAT · Arvonlisäveronumero · ALV nro | vat, company | Faker |
 | `fi.veronumero` | `Stdnum\FI\Veronumero` | Finnish individual tax number · Veronumero | person, tax | Faker |
 | `fi.ytunnus` | `Stdnum\FI\Ytunnus` | Finnish Business ID · Y-tunnus | company | Faker, Semantics |
 | `fj.passport` | `Stdnum\FJ\Passport` | Fijian ordinary passport number (six- and seven-digit families) · Passport | document, person | Faker |
-| `fj.tin` | `Stdnum\FJ\Tin` | Fijian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker |
+| `fj.tin` | `Stdnum\FJ\Tin` | Fijian taxpayer identification number · Taxpayer Identification Number · TIN | tax, company, person | Faker, Semantics |
 | `fo.postnummar` | `Stdnum\FO\Postnummar` | Faroese postcode · Postnummar | postal_routing | Faker |
 | `fo.vn` | `Stdnum\FO\Vn` | Faroese business registration number · Vinnutal · V-tal | tax, company, person, vat | Faker |
 | `fr.code_postal` | `Stdnum\FR\CodePostal` | French postal code · Code postal | postal_routing | Faker |
 | `fr.nif` | `Stdnum\FR\Nif` | French individual tax identification number · Numéro fiscal · SPI | tax, person | Faker |
-| `fr.nir` | `Stdnum\FR\Nir` | NIR · Numéro d'inscription au répertoire (n° de sécurité sociale) | person | Faker |
+| `fr.nir` | `Stdnum\FR\Nir` | NIR · Numéro d'inscription au répertoire (n° de sécurité sociale) | person | Faker, Semantics, Encoded sex |
 | `fr.passport` | `Stdnum\FR\Passport` | French passport number (qualified representation) · Passport | document, person | Faker |
 | `fr.siren` | `Stdnum\FR\Siren` | French legal-unit identifier · numéro Siren · SIREN | company | Faker |
 | `fr.siret` | `Stdnum\FR\Siret` | French establishment identifier · numéro Siret · SIRET | company | Faker |
 | `fr.vat` | `Stdnum\FR\Vat` | French VAT · numéro de TVA intracommunautaire · n° TVA | vat, company | Faker |
-| `gb.company_number` | `Stdnum\GB\CompanyNumber` | Companies House registration number (structure only) · CRN | company | Faker |
+| `gb.company_number` | `Stdnum\GB\CompanyNumber` | Companies House registration number (structure only) · CRN | company | Faker, Semantics |
 | `gb.nhs` | `Stdnum\GB\Nhs` | NHS Number · NHS | person | Faker |
-| `gb.nino` | `Stdnum\GB\Nino` | National Insurance number · NINO | person, tax | Faker |
+| `gb.nino` | `Stdnum\GB\Nino` | National Insurance number · NINO | person, tax | Faker, Semantics |
 | `gb.passport` | `Stdnum\GB\Passport` | British passport number (documented nine-digit generations) · Passport | document, person | Faker |
 | `gb.postcode` | `Stdnum\GB\Postcode` | United Kingdom postcode · Postcode | postal_routing | Faker |
 | `gb.sort_code` | `Stdnum\GB\SortCode` | UK domestic sort code | bank | Faker |
-| `gb.upn` | `Stdnum\GB\Upn` | Unique pupil number · UPN | person | Faker |
+| `gb.upn` | `Stdnum\GB\Upn` | Unique pupil number · UPN | person | Faker, Semantics |
 | `gb.utr` | `Stdnum\GB\Utr` | Unique Taxpayer Reference (structure only) · UTR | tax | Faker |
-| `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker |
+| `gb.vat` | `Stdnum\GB\Vat` | United Kingdom VAT number (structure only) · VAT | vat | Faker, Semantics |
 | `gd.passport` | `Stdnum\GD\Passport` | Grenadian ordinary passport number · Passport | document, person | Faker |
 | `gd.tin` | `Stdnum\GD\Tin` | Grenadian tax identification number (six-digit profile) · Tax Identification Number · TIN | tax, company, person | Faker |
-| `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker |
+| `ge.nid` | `Stdnum\GE\Nid` | Georgian personal number · პირადი ნომერი | person, tax | Faker, Semantics |
 | `ge.passport` | `Stdnum\GE\Passport` | Georgian passport number (qualified historical and current lexical envelope) · Passport | document, person | Faker |
 | `ge.postcode` | `Stdnum\GE\Postcode` | Georgian postcode · საფოსტო ინდექსი | postal_routing | Faker |
-| `gh.organisational_tin` | `Stdnum\GH\OrganisationalTin` | Ghanaian organisational taxpayer identification number · TIN | tax, company | Faker |
+| `gh.organisational_tin` | `Stdnum\GH\OrganisationalTin` | Ghanaian organisational taxpayer identification number · TIN | tax, company | Faker, Semantics |
 | `gh.passport` | `Stdnum\GH\Passport` | Ghanaian ordinary passport number (historical eight-character family) · Passport | document, person | Faker |
 | `gh.postcode` | `Stdnum\GH\Postcode` | Ghanaian postcode · Postcode | postal_routing | Faker |
 | `gn.nifp` | `Stdnum\GN\Nifp` | Guinean permanent tax identification number · Numéro d’identification fiscale permanent · NIFp | tax, company, person | Faker |
-| `gr.amka` | `Stdnum\GR\Amka` | AMKA · Αριθμός Μητρώου Κοινωνικής Ασφάλισης | person | Faker |
+| `gr.amka` | `Stdnum\GR\Amka` | AMKA · Αριθμός Μητρώου Κοινωνικής Ασφάλισης | person | Faker, Semantics |
 | `gr.passport` | `Stdnum\GR\Passport` | Greek passport number (qualified representation) · Passport | document, person | Faker |
 | `gr.tk` | `Stdnum\GR\Tk` | Greek postal code · Ταχυδρομικός Κώδικας · ΤΚ | postal_routing | Faker |
 | `gr.vat` | `Stdnum\GR\Vat` | Greek VAT · Αριθμός Φορολογικού Μητρώου · ΑΦΜ | vat, company, person, tax | Faker |
 | `gt.codigo_postal` | `Stdnum\GT\CodigoPostal` | Guatemalan postcode · Código postal | postal_routing | Faker |
-| `gt.cui` | `Stdnum\GT\Cui` | Guatemalan unique personal identification code · Código Único de Identificación · CUI | person, tax | Faker |
+| `gt.cui` | `Stdnum\GT\Cui` | Guatemalan unique personal identification code · Código Único de Identificación · CUI | person, tax | Faker, Semantics |
 | `gt.nit` | `Stdnum\GT\Nit` | Guatemalan conventional taxpayer identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker |
 | `gt.passport` | `Stdnum\GT\Passport` | Guatemalan ordinary passport number · Passport | document, person | Faker |
 | `gw.postcode` | `Stdnum\GW\Postcode` | Guinea-Bissau postcode · Código postal | postal_routing | Faker |
 | `gy.passport` | `Stdnum\GY\Passport` | Guyanese ordinary passport number · Passport | document, person | Faker |
 | `gy.postcode` | `Stdnum\GY\Postcode` | Guyanese postcode · Postcode | postal_routing | Faker |
-| `hk.brn` | `Stdnum\HK\Brn` | Hong Kong business registration number or converted unique business identifier · BRN/UBI | company | Faker |
-| `hk.hkid` | `Stdnum\HK\Hkid` | Hong Kong identity card number · 香港身份證號碼 · HKID | person, tax | Faker |
+| `hk.brn` | `Stdnum\HK\Brn` | Hong Kong business registration number or converted unique business identifier · BRN/UBI | company | Faker, Semantics |
+| `hk.hkid` | `Stdnum\HK\Hkid` | Hong Kong identity card number · 香港身份證號碼 · HKID | person, tax | Faker, Semantics |
 | `hn.codigo_postal` | `Stdnum\HN\CodigoPostal` | Honduran five-digit postal code · Código postal | postal_routing | Faker |
 | `hr.passport` | `Stdnum\HR\Passport` | Croatian passport number (qualified representation) · Passport | document, person | Faker |
 | `hr.postanski_broj` | `Stdnum\HR\PostanskiBroj` | Croatian postal code · Poštanski broj | postal_routing | Faker |
 | `hr.vat` | `Stdnum\HR\Vat` | Croatian VAT · Osobni identifikacijski broj · OIB | vat, company, person, tax | Faker |
 | `ht.code_postal` | `Stdnum\HT\CodePostal` | Haitian postal code · Code postal | postal_routing | Faker |
 | `ht.passport` | `Stdnum\HT\Passport` | Haitian ordinary passport number · Passport | document, person | Faker |
-| `hu.adoazonosito` | `Stdnum\HU\Adoazonosito` | Adóazonosító jel · adóazonosító jel · adóazonosító | person, tax | Faker |
+| `hu.adoazonosito` | `Stdnum\HU\Adoazonosito` | Adóazonosító jel · adóazonosító jel · adóazonosító | person, tax | Faker, Semantics, Birth date |
 | `hu.iranyitoszam` | `Stdnum\HU\Iranyitoszam` | Hungarian postcode · Irányítószám | postal_routing | Faker |
 | `hu.passport` | `Stdnum\HU\Passport` | Hungarian passport number (qualified representation) · Passport | document, person | Faker |
 | `hu.vat` | `Stdnum\HU\Vat` | Hungarian VAT · Közösségi adószám · ANUM | vat, company, tax | Faker |
 | `id.kode_pos` | `Stdnum\ID\KodePos` | Indonesian numeric postcode · Kode pos | postal_routing | Faker |
-| `id.nik` | `Stdnum\ID\Nik` | Indonesian population identification number · Nomor Induk Kependudukan · NIK | person, tax | Faker |
-| `id.npwp` | `Stdnum\ID\Npwp` | Indonesian taxpayer identification number · Nomor Pokok Wajib Pajak · NPWP | tax | Faker |
+| `id.nik` | `Stdnum\ID\Nik` | Indonesian population identification number · Nomor Induk Kependudukan · NIK | person, tax | Faker, Semantics |
+| `id.npwp` | `Stdnum\ID\Npwp` | Indonesian taxpayer identification number · Nomor Pokok Wajib Pajak · NPWP | tax | Faker, Semantics |
 | `ie.cro_company_number` | `Stdnum\IE\CroCompanyNumber` | Companies Registration Office company number · CRO | company | Faker |
 | `ie.eircode` | `Stdnum\IE\Eircode` | Irish Eircode · Eircode | postal_routing | Faker |
 | `ie.passport` | `Stdnum\IE\Passport` | Irish passport number (qualified representation) · Passport | document, person | Faker |
-| `ie.pps` | `Stdnum\IE\Pps` | PPS number · Personal Public Service Number · PPSN | person, tax | Faker |
+| `ie.pps` | `Stdnum\IE\Pps` | PPS number · Personal Public Service Number · PPSN | person, tax | Faker, Semantics |
 | `ie.vat` | `Stdnum\IE\Vat` | Irish VAT · Value Added Tax number · VAT | vat, tax, person | Faker |
-| `il.hp` | `Stdnum\IL\Hp` | Israeli company registration number · מספר חברה · ח״פ | company, tax | Faker |
+| `il.hp` | `Stdnum\IL\Hp` | Israeli company registration number · מספר חברה · ח״פ | company, tax | Faker, Semantics |
 | `il.idnr` | `Stdnum\IL\Idnr` | Israeli national identity number · מספר זהות · ID | person, tax | Faker |
 | `il.mikud` | `Stdnum\IL\Mikud` | Israeli postal code · מיקוד | postal_routing | Faker |
 | `in.aadhaar` | `Stdnum\IN\Aadhaar` | Indian Aadhaar number · Aadhaar · UID | person | Faker |
-| `in.cin` | `Stdnum\IN\Cin` | Indian corporate identity number · CIN | company | Faker |
+| `in.cin` | `Stdnum\IN\Cin` | Indian corporate identity number · CIN | company | Faker, Semantics |
 | `in.din` | `Stdnum\IN\Din` | Indian Director Identification Number · DIN | person | Faker |
-| `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker |
+| `in.epic` | `Stdnum\IN\Epic` | Indian Elector Photo Identity Card number (standard FUSN series) · EPIC | person, document | Faker, Semantics |
 | `in.gstin` | `Stdnum\IN\Gstin` | Indian GST identification number (envelope only) · GSTIN | vat, tax, person, company | Faker, Semantics |
-| `in.ifsc` | `Stdnum\IN\Ifsc` | Indian Financial System Code · IFSC | bank | Faker |
+| `in.ifsc` | `Stdnum\IN\Ifsc` | Indian Financial System Code · IFSC | bank | Faker, Semantics |
 | `in.llpin` | `Stdnum\IN\Llpin` | Indian Limited Liability Partnership Identification Number · LLPIN | company | Faker |
 | `in.pan` | `Stdnum\IN\Pan` | Indian Permanent Account Number (structure only) · PAN | tax, person, company | Faker, Semantics |
 | `in.passport` | `Stdnum\IN\Passport` | India passport number (qualified historical lexical representation) · Passport | document, person | Faker |
 | `in.pin` | `Stdnum\IN\Pin` | Indian Postal Index Number · Postal Index Number · PIN | postal_routing | Faker |
-| `in.tan` | `Stdnum\IN\Tan` | Indian Tax Deduction and Collection Account Number · TAN | tax | Faker |
+| `in.tan` | `Stdnum\IN\Tan` | Indian Tax Deduction and Collection Account Number · TAN | tax | Faker, Semantics |
 | `in.udyam` | `Stdnum\IN\Udyam` | Indian Udyam Registration Number (standard Udyam portal) · UDYAM | company | Faker |
 | `iq.postcode` | `Stdnum\IQ\Postcode` | Iraqi post office postcode · الترميز البريدي | postal_routing | Faker |
 | `ir.passport` | `Stdnum\IR\Passport` | Iranian passport number (2014 ordinary C/S-series Latin representation) · Passport | document, person | Faker |
 | `ir.postcode` | `Stdnum\IR\Postcode` | Iranian postcode · کدپستی | postal_routing | Faker |
-| `is.kennitala` | `Stdnum\IS\Kennitala` | Icelandic identification number · Kennitala | person, company, tax | Faker |
+| `is.kennitala` | `Stdnum\IS\Kennitala` | Icelandic identification number · Kennitala | person, company, tax | Faker, Semantics |
 | `is.postnumer` | `Stdnum\IS\Postnumer` | Icelandic postcode · Póstnúmer | postal_routing | Faker |
 | `is.vsk` | `Stdnum\IS\Vsk` | Icelandic VAT registration number · Virðisaukaskattsnúmer · VSK | vat, tax, company, person | Faker |
 | `it.aic` | `Stdnum\IT\Aic` | Italian human-medicine package authorisation code · Codice di autorizzazione all’immissione in commercio · AIC | product | Faker |
 | `it.cap` | `Stdnum\IT\Cap` | Italian postal routing code · Codice di avviamento postale · CAP | postal_routing | Faker |
-| `it.codice_fiscale` | `Stdnum\IT\CodiceFiscale\CodiceFiscale` | Codice Fiscale · CF | person, tax | Faker, Semantics |
+| `it.codice_fiscale` | `Stdnum\IT\CodiceFiscale\CodiceFiscale` | Codice Fiscale · CF | person, tax | Faker, Semantics, Encoded sex |
 | `it.partita_iva` | `Stdnum\IT\PartitaIva\PartitaIva` | Partita IVA · P.IVA | vat | Faker |
 | `it.passport` | `Stdnum\IT\Passport` | Italian passport number (qualified representation) · Passport | document, person | Faker |
 | `jm.passport` | `Stdnum\JM\Passport` | Jamaican ordinary passport number (A series) · Passport | document, person | Faker |
-| `jm.trn` | `Stdnum\JM\Trn` | Jamaican taxpayer registration number · Taxpayer Registration Number · TRN | tax, company, person | Faker |
+| `jm.trn` | `Stdnum\JM\Trn` | Jamaican taxpayer registration number · Taxpayer Registration Number · TRN | tax, company, person | Faker, Semantics |
 | `jo.postcode` | `Stdnum\JO\Postcode` | Jordanian postcode · الرمز البريدي | postal_routing | Faker |
-| `jp.corporate_number` | `Stdnum\JP\CorporateNumber` | Japanese Corporate Number · 法人番号 · JCN | company, tax | Faker |
+| `jp.corporate_number` | `Stdnum\JP\CorporateNumber` | Japanese Corporate Number · 法人番号 · JCN | company, tax | Faker, Semantics |
 | `jp.individual_number` | `Stdnum\JP\IndividualNumber` | Japanese Individual Number · 個人番号 · My Number | person, tax | — |
 | `jp.invoice_registration_number` | `Stdnum\JP\InvoiceRegistrationNumber` | Japanese qualified invoice issuer registration number · 適格請求書発行事業者の登録番号 | vat, tax, person, company | Faker |
 | `jp.passport` | `Stdnum\JP\Passport` | Japanese passport number (qualified representation) · Passport | document, person | Faker |
 | `jp.postcode` | `Stdnum\JP\Postcode` | Japanese postcode · 郵便番号 | postal_routing | Faker |
-| `ke.pin` | `Stdnum\KE\Pin` | Kenyan personal identification number · KRA PIN | tax, person, company | Faker |
+| `ke.pin` | `Stdnum\KE\Pin` | Kenyan personal identification number · KRA PIN | tax, person, company | Faker, Semantics |
 | `ke.postcode` | `Stdnum\KE\Postcode` | Kenyan post office code · Postcode | postal_routing | Faker |
 | `kg.postcode` | `Stdnum\KG\Postcode` | Kyrgyz postcode · Почтовый индекс | postal_routing | Faker |
 | `kh.passport` | `Stdnum\KH\Passport` | Cambodian ordinary passport number · Passport | document, person | Faker |
@@ -329,10 +329,10 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ki.postcode` | `Stdnum\KI\Postcode` | Kiribati postcode · Postcode | postal_routing | Faker |
 | `km.code_postal` | `Stdnum\KM\CodePostal` | Comorian postal code · Code postal | postal_routing | Faker |
 | `kn.postal_code` | `Stdnum\KN\PostalCode` | Saint Kitts and Nevis postal code · Postal code | postal_routing | Faker |
-| `kr.brn` | `Stdnum\KR\Brn` | Korean business registration number · 사업자등록번호 · BRN | tax, company, person | Faker |
+| `kr.brn` | `Stdnum\KR\Brn` | Korean business registration number · 사업자등록번호 · BRN | tax, company, person | Faker, Semantics |
 | `kr.passport` | `Stdnum\KR\Passport` | Korean passport number (qualified ordinary electronic and historical representations) · Passport | document, person | Faker |
 | `kr.postal_code` | `Stdnum\KR\PostalCode` | South Korean postal code · 우편번호 | postal_routing | Faker |
-| `kr.rrn` | `Stdnum\KR\Rrn` | Korean resident registration number · 주민등록번호 · RRN | person, tax | — |
+| `kr.rrn` | `Stdnum\KR\Rrn` | Korean resident registration number · 주민등록번호 · RRN | person, tax | Semantics, Encoded sex, Birth date |
 | `kw.postcode` | `Stdnum\KW\Postcode` | Kuwaiti postcode · الرمز البريدي | postal_routing | Faker |
 | `ky.postcode` | `Stdnum\KY\Postcode` | Cayman Islands postcode · Postcode | postal_routing | Faker |
 | `kz.passport` | `Stdnum\KZ\Passport` | Kazakhstan passport number (qualified ordinary lexical representation) · Passport | document, person | Faker |
@@ -344,36 +344,36 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lc.postcode` | `Stdnum\LC\Postcode` | Saint Lucia postcode · Postcode | postal_routing | Faker |
 | `li.passport` | `Stdnum\LI\Passport` | Liechtenstein passport number (qualified historical receiving representation) · Passport | document, person | Faker |
 | `li.peid` | `Stdnum\LI\Peid` | Liechtenstein central register identification number · Persönliche Identifikationsnummer · PEID | person, company, tax | Faker |
-| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker |
+| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker, Semantics |
 | `lk.passport` | `Stdnum\LK\Passport` | Sri Lankan ordinary passport number · Passport | document, person | Faker |
 | `lk.postcode` | `Stdnum\LK\Postcode` | Sri Lankan postcode · Postcode | postal_routing | Faker |
 | `lr.postcode` | `Stdnum\LR\Postcode` | Liberian postcode · Postcode | postal_routing | Faker |
 | `ls.postcode` | `Stdnum\LS\Postcode` | Lesotho postcode · Postcode | postal_routing | Faker |
-| `lt.asmens_kodas` | `Stdnum\LT\AsmensKodas` | Asmens kodas · asmens kodas · AK | person, tax | Faker |
+| `lt.asmens_kodas` | `Stdnum\LT\AsmensKodas` | Asmens kodas · asmens kodas · AK | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `lt.passport` | `Stdnum\LT\Passport` | Lithuanian passport number (qualified representation) · Passport | document, person | Faker |
 | `lt.pasto_kodas` | `Stdnum\LT\PastoKodas` | Lithuanian postcode · Pašto kodas | postal_routing | Faker |
 | `lt.vat` | `Stdnum\LT\Vat` | Lithuanian VAT · PVM mokėtojo kodas · PVM | vat | Faker |
 | `lu.code_postal` | `Stdnum\LU\CodePostal` | Luxembourg postcode · Code postal | postal_routing | Faker |
-| `lu.legal_matricule` | `Stdnum\LU\LegalMatricule` | legal-person matricule · matricule d'une personne morale · matricule | company, tax | Faker |
-| `lu.matricule` | `Stdnum\LU\Matricule` | matricule · numéro d'identification national | person, tax | Faker |
+| `lu.legal_matricule` | `Stdnum\LU\LegalMatricule` | legal-person matricule · matricule d'une personne morale · matricule | company, tax | Faker, Semantics |
+| `lu.matricule` | `Stdnum\LU\Matricule` | matricule · numéro d'identification national | person, tax | Faker, Semantics |
 | `lu.passport` | `Stdnum\LU\Passport` | Luxembourgish passport number (qualified representation) · Passport | document, person | Faker |
 | `lu.vat` | `Stdnum\LU\Vat` | Luxembourg VAT · Numéro d'identification à la taxe sur la valeur ajoutée · TVA | vat | Faker |
 | `lv.passport` | `Stdnum\LV\Passport` | Latvian passport number (qualified historical citizen representation) · Passport | document, person | Faker |
 | `lv.pasta_indekss` | `Stdnum\LV\PastaIndekss` | Latvian postcode · Pasta indekss | postal_routing | Faker |
-| `lv.personas_kods` | `Stdnum\LV\PersonasKods` | personas kods · PK | person, tax | Faker |
+| `lv.personas_kods` | `Stdnum\LV\PersonasKods` | personas kods · PK | person, tax | Faker, Semantics, Birth date |
 | `lv.vat` | `Stdnum\LV\Vat` | Latvian VAT · Pievienotās vērtības nodoklis · PVN | vat, person | Faker |
 | `ma.code_postal` | `Stdnum\MA\CodePostal` | Moroccan postal code · Code postal | postal_routing | Faker |
 | `ma.ice` | `Stdnum\MA\Ice` | Moroccan common enterprise identifier · Identifiant commun de l’entreprise · ICE | company, person | Faker |
 | `md.cod_postal` | `Stdnum\MD\CodPostal` | Moldovan postal code · Cod poștal | postal_routing | Faker |
-| `md.idno` | `Stdnum\MD\Idno` | Moldovan state identification number of a legal unit · Numărul de identificare de stat al unității de drept · IDNO | company, tax | Faker |
+| `md.idno` | `Stdnum\MD\Idno` | Moldovan state identification number of a legal unit · Numărul de identificare de stat al unității de drept · IDNO | company, tax | Faker, Semantics |
 | `md.passport` | `Stdnum\MD\Passport` | Moldovan passport number (qualified citizen representation) · Passport | document, person | Faker |
-| `me.jmbg` | `Stdnum\ME\Jmbg` | Montenegrin personal master number · Jedinstveni matični broj lica · JMBG | person, tax | Faker |
+| `me.jmbg` | `Stdnum\ME\Jmbg` | Montenegrin personal master number · Jedinstveni matični broj lica · JMBG | person, tax | Faker, Semantics, Encoded sex |
 | `me.passport` | `Stdnum\ME\Passport` | Montenegrin passport number (qualified historical alphanumeric envelope) · Passport | document, person | Faker |
 | `me.pib` | `Stdnum\ME\Pib` | Montenegrin eight-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
 | `me.postanski_broj` | `Stdnum\ME\PostanskiBroj` | Montenegrin postcode · Poštanski broj | postal_routing | Faker |
 | `mg.code_postal` | `Stdnum\MG\CodePostal` | Malagasy postal code · Code postal | postal_routing | Faker |
 | `mk.edb` | `Stdnum\MK\Edb` | North Macedonian unique tax number · Единствен даночен број · ЕДБ | tax, company, person | Faker |
-| `mk.jmbg` | `Stdnum\MK\Jmbg` | North Macedonian citizen identification number · Единствен матичен број на граѓанинот · ЕМБГ | person, tax | Faker |
+| `mk.jmbg` | `Stdnum\MK\Jmbg` | North Macedonian citizen identification number · Единствен матичен број на граѓанинот · ЕМБГ | person, tax | Faker, Semantics, Encoded sex |
 | `mk.postenski_broj` | `Stdnum\MK\PostenskiBroj` | North Macedonian postcode · Поштенски број | postal_routing | Faker |
 | `mm.postcode` | `Stdnum\MM\Postcode` | Myanmar quarter or village tract postcode · Postcode | postal_routing | Faker |
 | `mn.postcode` | `Stdnum\MN\Postcode` | Mongolian postcode · Шуудангийн нэгдсэн код | postal_routing | Faker |
@@ -388,15 +388,15 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `mw.postcode` | `Stdnum\MW\Postcode` | Malawian postcode · Postcode | postal_routing | Faker |
 | `mx.clabe` | `Stdnum\MX\Clabe` | Mexican CLABE · Clave Bancaria Estandarizada · CLABE | bank | Faker, Semantics |
 | `mx.codigo_postal` | `Stdnum\MX\CodigoPostal` | Mexican postal code · Código postal | postal_routing | Faker |
-| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker |
+| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker, Semantics, Encoded sex, Birth date |
 | `mx.passport` | `Stdnum\MX\Passport` | Mexican passport number (qualified modern and historical lexical representations) · Passport | document, person | Faker |
 | `mx.rfc` | `Stdnum\MX\Rfc` | Mexican taxpayer identifier (structure only) · Registro Federal de Contribuyentes · RFC | tax, person, company | Faker, Semantics |
-| `my.nric` | `Stdnum\MY\Nric` | Malaysian National Registration Identity Card number · Nombor Kad Pengenalan · NRIC | person, tax | Faker |
+| `my.nric` | `Stdnum\MY\Nric` | Malaysian National Registration Identity Card number · Nombor Kad Pengenalan · NRIC | person, tax | Faker, Semantics |
 | `my.passport` | `Stdnum\MY\Passport` | Malaysian passport number (nine-character international family) · Passport | document, person | Faker |
 | `my.poskod` | `Stdnum\MY\Poskod` | Malaysian postcode · Poskod | postal_routing | Faker |
-| `mz.bi` | `Stdnum\MZ\Bi` | Mozambican civil identification number · Número do Bilhete de Identidade · BI | person | Faker |
+| `mz.bi` | `Stdnum\MZ\Bi` | Mozambican civil identification number · Número do Bilhete de Identidade · BI | person | Faker, Semantics |
 | `mz.cep` | `Stdnum\MZ\Cep` | Mozambican postal addressing code (2019 six-digit edition) · Código de Endereçamento Postal · CEP | postal_routing | Faker |
-| `mz.nuit` | `Stdnum\MZ\Nuit` | Mozambican unique tax identification number · Número Único de Identificação Tributária · NUIT | tax, company, person | Faker |
+| `mz.nuit` | `Stdnum\MZ\Nuit` | Mozambican unique tax identification number · Número Único de Identificação Tributária · NUIT | tax, company, person | Faker, Semantics |
 | `na.postcode` | `Stdnum\NA\Postcode` | Namibian postcode · Post Code | postal_routing | Faker |
 | `ne.code_postal` | `Stdnum\NE\CodePostal` | Nigerien postal code · Code postal | postal_routing | Faker |
 | `ng.jtb_tin` | `Stdnum\NG\JtbTin` | Nigerian historical Joint Tax Board TIN · Joint Tax Board Taxpayer Identification Number · JTB TIN | tax, company, person | Faker |
@@ -404,7 +404,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ng.passport` | `Stdnum\NG\Passport` | Nigeria passport number (domestic receiving representation) · Passport | document, person | Faker |
 | `ng.postcode` | `Stdnum\NG\Postcode` | Nigerian conventional postcode · Postcode | postal_routing | Faker |
 | `ng.rc` | `Stdnum\NG\Rc` | Corporate Affairs Commission company registration number · RC | company | Faker |
-| `ng.tax_id` | `Stdnum\NG\TaxId` | Nigerian harmonised Tax ID · Tax ID | tax, person, company | — |
+| `ng.tax_id` | `Stdnum\NG\TaxId` | Nigerian harmonised Tax ID · Tax ID | tax, person, company | Semantics |
 | `ni.codigo_postal` | `Stdnum\NI\CodigoPostal` | Nicaraguan postal code · Código postal | postal_routing | Faker |
 | `nl.brin` | `Stdnum\NL\Brin` | Dutch educational institution code · Instellingscode · BRIN | public_identity | Faker |
 | `nl.bsn` | `Stdnum\NL\Bsn` | BSN · Burgerservicenummer | person, tax | Faker |
@@ -414,9 +414,9 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `nl.postcode` | `Stdnum\NL\Postcode` | European Netherlands postal code · Postcode | postal_routing | Faker |
 | `nl.rsin` | `Stdnum\NL\Rsin` | Dutch Legal Entities and Partnerships Information Number · Rechtspersonen en Samenwerkingsverbanden Informatienummer · RSIN | company | Faker |
 | `nl.vat` | `Stdnum\NL\Vat` | Dutch VAT · btw-identificatienummer · btw-id | vat | Faker |
-| `no.d_nummer` | `Stdnum\NO\DNummer` | Norwegian D-number (structure only) · D-nummer | person, tax | Faker |
-| `no.fodselsnummer` | `Stdnum\NO\Fodselsnummer` | Norwegian national identity number (structure only) · fødselsnummer | person, tax | Faker |
-| `no.kontonummer` | `Stdnum\NO\Kontonummer` | Norwegian domestic bank account number · Kontonummer | bank | Faker |
+| `no.d_nummer` | `Stdnum\NO\DNummer` | Norwegian D-number (structure only) · D-nummer | person, tax | Faker, Semantics |
+| `no.fodselsnummer` | `Stdnum\NO\Fodselsnummer` | Norwegian national identity number (structure only) · fødselsnummer | person, tax | Faker, Semantics |
+| `no.kontonummer` | `Stdnum\NO\Kontonummer` | Norwegian domestic bank account number · Kontonummer | bank | Faker, Semantics |
 | `no.organisasjonsnummer` | `Stdnum\NO\Organisasjonsnummer` | Norwegian organisation number · organisasjonsnummer · org.nr. | company | Faker |
 | `no.passport` | `Stdnum\NO\Passport` | Norwegian passport number (qualified 2020 ordinary envelope) · Passport | document, person | Faker |
 | `no.postnummer` | `Stdnum\NO\Postnummer` | Norwegian postcode · Postnummer | postal_routing | Faker |
@@ -425,7 +425,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `np.postal_code` | `Stdnum\NP\PostalCode` | Nepalese postal code · पोष्टल कोड | postal_routing | Faker |
 | `nr.postcode` | `Stdnum\NR\Postcode` | Nauruan ordinary-mail postcode · Postcode | postal_routing | Faker |
 | `nu.postcode` | `Stdnum\NU\Postcode` | Niuean postcode · Postcode | postal_routing | Faker |
-| `nz.bank_account` | `Stdnum\NZ\BankAccount` | New Zealand domestic bank account number | bank | Faker |
+| `nz.bank_account` | `Stdnum\NZ\BankAccount` | New Zealand domestic bank account number | bank | Faker, Semantics |
 | `nz.ird` | `Stdnum\NZ\Ird` | New Zealand Inland Revenue number · IRD | tax, person, company | Faker |
 | `nz.passport` | `Stdnum\NZ\Passport` | New Zealand passport number (two-letter ordinary family) · Passport | document, person | Faker |
 | `nz.postcode` | `Stdnum\NZ\Postcode` | New Zealand postcode · Postcode | postal_routing | Faker |
@@ -436,46 +436,46 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `pe.cpn` | `Stdnum\PE\Cpn` | Peruvian national postal code · Código Postal Nacional · CPN | postal_routing | Faker |
 | `pe.cui` | `Stdnum\PE\Cui` | Peruvian personal identification code · Código Único de Identificación · CUI | person | Faker |
 | `pe.passport` | `Stdnum\PE\Passport` | Peruvian ordinary electronic passport number (domestic nine-digit family) · Passport | document, person | Faker |
-| `pe.ruc` | `Stdnum\PE\Ruc` | Peruvian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker |
+| `pe.ruc` | `Stdnum\PE\Ruc` | Peruvian taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, person, company | Faker, Semantics |
 | `pg.postal_code` | `Stdnum\PG\PostalCode` | Papua New Guinean postal code · Postal Code | postal_routing | Faker |
 | `ph.passport` | `Stdnum\PH\Passport` | Philippine passport number (qualified ordinary ePassport models) · Passport | document, person | Faker |
 | `ph.pcn` | `Stdnum\PH\Pcn` | PhilSys Card Number · PCN | document, person | Faker |
 | `ph.tin` | `Stdnum\PH\Tin` | Philippine taxpayer identification number proper · TIN | tax, person, company | Faker |
 | `ph.zip_code` | `Stdnum\PH\ZipCode` | Philippine four-digit ZIP Code · ZIP Code | postal_routing | Faker |
-| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker |
+| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker, Semantics |
 | `pk.ntn` | `Stdnum\PK\Ntn` | Pakistani FBR-issued national tax number · National Tax Number · NTN | tax, person, company | Faker |
 | `pk.passport` | `Stdnum\PK\Passport` | Pakistani passport number (qualified ordinary lexical representation) · Passport | document, person | Faker |
 | `pk.postcode` | `Stdnum\PK\Postcode` | Pakistani postcode · Post code | postal_routing | Faker |
 | `pl.krs` | `Stdnum\PL\Krs` | Polish National Court Register number · Numer Krajowego Rejestru Sądowego · KRS | company | Faker |
 | `pl.passport` | `Stdnum\PL\Passport` | Polish passport number (qualified representation) · Passport | document, person | Faker |
-| `pl.pesel` | `Stdnum\PL\Pesel\Pesel` | PESEL · Powszechny Elektroniczny System Ewidencji Ludności | person, tax | Faker, Semantics |
+| `pl.pesel` | `Stdnum\PL\Pesel\Pesel` | PESEL · Powszechny Elektroniczny System Ewidencji Ludności | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `pl.pna` | `Stdnum\PL\Pna` | Polish postal routing code · Pocztowy Numer Adresowy · PNA | postal_routing | Faker |
 | `pl.regon` | `Stdnum\PL\Regon` | Polish statistical registration number · numer identyfikacyjny REGON · REGON | company | Faker, Semantics |
 | `pl.vat` | `Stdnum\PL\Vat` | Polish VAT · Numer Identyfikacji Podatkowej · NIP | vat, company, person, tax | Faker |
 | `ps.postcode` | `Stdnum\PS\Postcode` | Palestinian postcode · الرمز البريدي | postal_routing | Faker |
-| `pt.citizen_card` | `Stdnum\PT\CitizenCard` | Portuguese Citizen Card document number · Número de documento do Cartão de Cidadão · CC | document | Faker |
+| `pt.citizen_card` | `Stdnum\PT\CitizenCard` | Portuguese Citizen Card document number · Número de documento do Cartão de Cidadão · CC | document | Faker, Semantics |
 | `pt.codigo_postal` | `Stdnum\PT\CodigoPostal` | Portuguese postal routing code · Código postal | postal_routing | Faker |
 | `pt.passport` | `Stdnum\PT\Passport` | Portuguese passport number (qualified representation) · Passport | document, person | Faker |
 | `pt.vat` | `Stdnum\PT\Vat` | Portuguese VAT · Número de Identificação Fiscal · NIF | vat, company, person, tax | Faker |
-| `py.cedula` | `Stdnum\PY\Cedula` | Paraguayan civil identity number · Cédula de Identidad Civil · CI | person | Faker |
+| `py.cedula` | `Stdnum\PY\Cedula` | Paraguayan civil identity number · Cédula de Identidad Civil · CI | person | Faker, Semantics |
 | `py.codigo_postal` | `Stdnum\PY\CodigoPostal` | Paraguayan postcode · Código postal | postal_routing | Faker |
 | `py.passport` | `Stdnum\PY\Passport` | Paraguayan ordinary passport number · Passport | document, person | Faker |
-| `py.ruc` | `Stdnum\PY\Ruc` | Paraguayan taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, company, person | Faker |
+| `py.ruc` | `Stdnum\PY\Ruc` | Paraguayan taxpayer registration number · Registro Único de Contribuyentes · RUC | tax, company, person | Faker, Semantics |
 | `qa.passport` | `Stdnum\QA\Passport` | Qatari ordinary passport number (eight-digit family) · Passport | document, person | Faker |
 | `ro.caen_rev2` | `Stdnum\RO\CaenRev2` | Romanian classification of economic activities (CAEN Rev. 2) · Clasificarea activităților din economia națională · CAEN Rev. 2 | economic_activity | Faker, Semantics |
 | `ro.caen_rev3` | `Stdnum\RO\CaenRev3` | Romanian classification of economic activities (CAEN Rev. 3) · Clasificarea activităților din economia națională · CAEN Rev. 3 | economic_activity | Faker, Semantics |
-| `ro.cnp` | `Stdnum\RO\Cnp\Cnp` | CNP · Cod Numeric Personal | person, tax | Faker, Semantics |
+| `ro.cnp` | `Stdnum\RO\Cnp\Cnp` | CNP · Cod Numeric Personal | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `ro.cod_postal` | `Stdnum\RO\CodPostal` | Romanian postal code · Cod poștal | postal_routing | Faker |
 | `ro.nif` | `Stdnum\RO\Nif` | NIF · număr de identificare fiscală | tax, person | Faker |
-| `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker |
+| `ro.onrc` | `Stdnum\RO\Onrc` | Romanian trade register number · Număr de ordine în registrul comerțului · ONRC | company, person | Faker, Semantics |
 | `ro.passport` | `Stdnum\RO\Passport` | Romanian passport number (qualified numeric representation) · Passport | document, person | Faker |
 | `ro.vat` | `Stdnum\RO\Vat` | Romanian VAT · Cod de Identificare Fiscală · CIF | vat, person, tax | Faker |
-| `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker |
+| `rs.jmbg` | `Stdnum\RS\Jmbg` | Serbian unique master citizen number · Jedinstveni matični broj građana · JMBG | person, tax | Faker, Semantics, Encoded sex |
 | `rs.pak` | `Stdnum\RS\Pak` | Serbian postal address code · Poštanski adresni kod · PAK | postal_routing | Faker |
 | `rs.passport` | `Stdnum\RS\Passport` | Serbian passport number (qualified ordinary representation) · Passport | document, person | Faker |
-| `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker |
-| `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker |
-| `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker |
+| `rs.pib` | `Stdnum\RS\Pib` | Serbian nine-digit tax identification number · Poreski identifikacioni broj · PIB | tax, company, person | Faker, Semantics |
+| `ru.inn` | `Stdnum\RU\Inn` | Russian taxpayer identification number · Идентификационный номер налогоплательщика · INN | tax, company, person | Faker, Semantics |
+| `ru.ogrn` | `Stdnum\RU\Ogrn` | Russian primary state registration number · Основной государственный регистрационный номер · OGRN | company | Faker, Semantics |
 | `ru.passport` | `Stdnum\RU\Passport` | Russian international passport number (qualified international numeric representation) · Passport | document, person | Faker |
 | `ru.postcode` | `Stdnum\RU\Postcode` | Russian postcode · Почтовый индекс | postal_routing | Faker |
 | `sa.national_id` | `Stdnum\SA\NationalId` | Saudi citizen National Identity Number · National ID | person | Faker |
@@ -485,59 +485,59 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `sd.postcode` | `Stdnum\SD\Postcode` | Sudanese postcode · Postcode | postal_routing | Faker |
 | `se.orgnr` | `Stdnum\SE\Orgnr` | Swedish organisation number · organisationsnummer · org.nr. | company | Faker, Semantics |
 | `se.passport` | `Stdnum\SE\Passport` | Swedish passport number (qualified representation) · Passport | document, person | Faker |
-| `se.personnummer` | `Stdnum\SE\Personnummer` | Personnummer · personnummer · PIN | person, tax | Faker |
+| `se.personnummer` | `Stdnum\SE\Personnummer` | Personnummer · personnummer · PIN | person, tax | Faker, Semantics, Encoded sex |
 | `se.postnummer` | `Stdnum\SE\Postnummer` | Swedish postal code · Postnummer · Postnr | postal_routing | Faker |
-| `se.samordningsnummer` | `Stdnum\SE\Samordningsnummer` | Samordningsnummer · samordningsnummer · coordination number | person, tax | Faker |
+| `se.samordningsnummer` | `Stdnum\SE\Samordningsnummer` | Samordningsnummer · samordningsnummer · coordination number | person, tax | Faker, Semantics, Encoded sex |
 | `se.vat` | `Stdnum\SE\Vat` | Swedish VAT · momsregistreringsnummer · Momsnr | vat | Faker |
-| `sg.fin` | `Stdnum\SG\Fin` | Singapore Foreign Identification Number · FIN | person, tax | — |
-| `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | — |
+| `sg.fin` | `Stdnum\SG\Fin` | Singapore Foreign Identification Number · FIN | person, tax | Semantics |
+| `sg.nric` | `Stdnum\SG\Nric` | Singapore National Registration Identity Card number · NRIC | person, tax | Semantics |
 | `sg.passport` | `Stdnum\SG\Passport` | Singapore passport number (ordinary E and K BioPass series) · Passport | document, person | Faker |
 | `sg.postal_code` | `Stdnum\SG\PostalCode` | Singapore postal code | postal_routing | Faker |
-| `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker |
-| `si.emso` | `Stdnum\SI\Emso` | EMŠO · enotna matična številka občana | person | Faker |
+| `sg.uen` | `Stdnum\SG\Uen` | Singapore Unique Entity Number · Unique Entity Number · UEN | company, tax | Faker, Semantics |
+| `si.emso` | `Stdnum\SI\Emso` | EMŠO · enotna matična številka občana | person | Faker, Semantics, Encoded sex |
 | `si.maticna` | `Stdnum\SI\Maticna` | Slovenian business register number · matična številka · MŠ | company | Faker, Semantics |
 | `si.passport` | `Stdnum\SI\Passport` | Slovenian passport number (qualified representation) · Passport | document, person | Faker |
 | `si.postna_stevilka` | `Stdnum\SI\PostnaStevilka` | Slovenian postcode · Poštna številka | postal_routing | Faker |
 | `si.vat` | `Stdnum\SI\Vat` | Slovenian VAT · Davčna številka · ID za DDV | vat, company, person, tax | Faker |
-| `sk.ico` | `Stdnum\SK\Ico` | Slovak organization identification number · Identifikačné číslo organizácie · IČO | company, person | Faker |
+| `sk.ico` | `Stdnum\SK\Ico` | Slovak organization identification number · Identifikačné číslo organizácie · IČO | company, person | Faker, Semantics |
 | `sk.passport` | `Stdnum\SK\Passport` | Slovak passport number (qualified historical B representation) · Passport | document, person | Faker |
 | `sk.psc` | `Stdnum\SK\Psc` | Slovak postal routing code · Poštové smerovacie číslo · PSČ | postal_routing | Faker |
-| `sk.rc` | `Stdnum\SK\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker |
+| `sk.rc` | `Stdnum\SK\Rc` | Rodné číslo · rodné číslo · RČ | person, tax | Faker, Semantics, Encoded sex, Birth date |
 | `sk.vat` | `Stdnum\SK\Vat` | Slovak VAT · Identifikačné číslo pre daň z pridanej hodnoty · IČ DPH | vat, company, person | Faker |
 | `sm.coe` | `Stdnum\SM\Coe` | San Marino economic operator code · Codice operatore economico · COE | tax, company, person | Faker |
 | `sm.passport` | `Stdnum\SM\Passport` | San Marino passport number (qualified 2014 ordinary lexical representation) · Passport | document, person | Faker |
 | `sn.code_postal` | `Stdnum\SN\CodePostal` | Senegalese postal code · Code postal | postal_routing | Faker |
-| `sn.ninea` | `Stdnum\SN\Ninea` | Senegalese enterprise and association identification number · Numéro d’identification national des entreprises et associations · NINEA | company, tax | Faker |
+| `sn.ninea` | `Stdnum\SN\Ninea` | Senegalese enterprise and association identification number · Numéro d’identification national des entreprises et associations · NINEA | company, tax | Faker, Semantics |
 | `sn.passport` | `Stdnum\SN\Passport` | Senegalese ordinary passport number · Passport | document, person | Faker |
 | `sv.codigo_postal` | `Stdnum\SV\CodigoPostal` | Salvadoran postal code · Código postal | postal_routing | Faker |
-| `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker |
+| `sv.nit` | `Stdnum\SV\Nit` | Salvadoran independently assigned tax identification number · Número de Identificación Tributaria · NIT | tax, company, person | Faker, Semantics |
 | `sv.passport` | `Stdnum\SV\Passport` | Salvadoran ordinary passport number · Passport | document, person | Faker |
 | `sz.postcode` | `Stdnum\SZ\Postcode` | Eswatini postcode · Post Code | postal_routing | Faker |
-| `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker |
+| `th.moa` | `Stdnum\TH\Moa` | Thai memorandum of association registration number · เลขทะเบียนหนังสือบริคณห์สนธิ · MOA | company | Faker, Semantics |
 | `th.passport` | `Stdnum\TH\Passport` | Thai passport number (2012 ordinary model) · Passport | document, person | Faker |
-| `th.pin` | `Stdnum\TH\Pin` | Thai personal identification number · เลขประจำตัวประชาชน · PIN | person, tax | Faker |
+| `th.pin` | `Stdnum\TH\Pin` | Thai personal identification number · เลขประจำตัวประชาชน · PIN | person, tax | Faker, Semantics |
 | `th.postcode` | `Stdnum\TH\Postcode` | Thai postcode · รหัสไปรษณีย์ | postal_routing | Faker |
 | `tj.passport` | `Stdnum\TJ\Passport` | Tajik ordinary passport number · Passport | document, person | Faker |
 | `tj.postcode` | `Stdnum\TJ\Postcode` | Tajik postcode · Почтовый индекс | postal_routing | Faker |
 | `tl.codigo_postal` | `Stdnum\TL\CodigoPostal` | Timor-Leste postal code · Código postal | postal_routing | Faker |
 | `tm.postcode` | `Stdnum\TM\Postcode` | Turkmen postcode · Poçta indeksi | postal_routing | Faker |
 | `tn.code_postal` | `Stdnum\TN\CodePostal` | Tunisian postal code · Code postal | postal_routing | Faker |
-| `tn.mf` | `Stdnum\TN\Mf` | Tunisian fiscal registration number · Matricule fiscal · MF | tax, company, person | Faker |
+| `tn.mf` | `Stdnum\TN\Mf` | Tunisian fiscal registration number · Matricule fiscal · MF | tax, company, person | Faker, Semantics |
 | `tn.passport` | `Stdnum\TN\Passport` | Tunisian ordinary passport number · Passport | document, person | Faker |
 | `tr.mersis` | `Stdnum\TR\Mersis` | Turkish Central Registry Record System number · MERSİS numarası · MERSİS | company | Faker |
 | `tr.passport` | `Stdnum\TR\Passport` | Turkish passport number (qualified historical 2010 ordinary lexical envelope) · Passport | document, person | Faker |
 | `tr.posta_kodu` | `Stdnum\TR\PostaKodu` | Turkish postcode · Posta kodu | postal_routing | Faker |
-| `tr.tckimlik` | `Stdnum\TR\TcKimlik` | Turkish citizen identity number · Türkiye Cumhuriyeti kimlik numarası · TCKN | person, tax | Faker |
-| `tr.vkn` | `Stdnum\TR\Vkn` | Turkish tax identification number · Vergi Kimlik Numarası · VKN | tax, company, person | Faker |
+| `tr.tckimlik` | `Stdnum\TR\TcKimlik` | Turkish citizen identity number · Türkiye Cumhuriyeti kimlik numarası · TCKN | person, tax | Faker, Semantics |
+| `tr.vkn` | `Stdnum\TR\Vkn` | Turkish tax identification number · Vergi Kimlik Numarası · VKN | tax, company, person | Faker, Semantics |
 | `tt.bir` | `Stdnum\TT\Bir` | Trinidad and Tobago Board of Inland Revenue file number · Board of Inland Revenue file number · BIR | tax, company, person | Faker |
 | `tt.passport` | `Stdnum\TT\Passport` | Trinidad and Tobago ordinary passport number · Passport | document, person | Faker |
 | `tt.postal_code` | `Stdnum\TT\PostalCode` | Trinidad and Tobago postal code · Postal Code | postal_routing | Faker |
 | `tv.postcode` | `Stdnum\TV\Postcode` | Tuvaluan postcode · Postcode | postal_routing | Faker |
-| `tw.natid` | `Stdnum\TW\Natid` | Taiwan national identification number · 國民身分證統一編號 · National ID | person, tax | Faker |
+| `tw.natid` | `Stdnum\TW\Natid` | Taiwan national identification number · 國民身分證統一編號 · National ID | person, tax | Faker, Semantics, Encoded sex |
 | `tw.passport` | `Stdnum\TW\Passport` | Taiwan ordinary passport number (3-series) · Passport | document, person | Faker |
-| `tw.tax_code` | `Stdnum\TW\TaxCode` | Taiwanese individual Tax Code · 稅籍編號 | tax, person | Faker |
+| `tw.tax_code` | `Stdnum\TW\TaxCode` | Taiwanese individual Tax Code · 稅籍編號 | tax, person | Faker, Semantics, Birth date |
 | `tw.ubn` | `Stdnum\TW\Ubn` | Taiwan unified business number · 營利事業統一編號 · UBN | company, tax | Faker |
-| `tw.ui` | `Stdnum\TW\Ui` | Taiwan UI number for foreign nationals · 外來人口統一證號 · UI No. | person, tax | Faker |
+| `tw.ui` | `Stdnum\TW\Ui` | Taiwan UI number for foreign nationals · 外來人口統一證號 · UI No. | person, tax | Faker, Semantics, Encoded sex |
 | `tw.zip_code` | `Stdnum\TW\ZipCode` | Taiwan postal code · 郵遞區號 | postal_routing | Faker |
 | `tz.nin` | `Stdnum\TZ\Nin` | Tanzanian national identification number · Namba ya Utambulisho wa Taifa · NIN | person | Faker |
 | `tz.passport` | `Stdnum\TZ\Passport` | Tanzanian ordinary passport number (documented historical and electronic families) · Passport | document, person | Faker |
@@ -545,27 +545,27 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ua.edrpou` | `Stdnum\UA\Edrpou` | Ukrainian enterprise and organisation register code · Ідентифікаційний код за ЄДРПОУ · EDRPOU | company, tax | Faker |
 | `ua.passport` | `Stdnum\UA\Passport` | Ukrainian international passport number (qualified receiving subset) · Passport | document, person | Faker |
 | `ua.postcode` | `Stdnum\UA\Postcode` | Ukrainian postcode · Поштовий індекс | postal_routing | Faker |
-| `ua.rntrc` | `Stdnum\UA\Rntrc` | Ukrainian taxpayer account card registration number · Реєстраційний номер облікової картки платника податків · RNOKPP | tax, person | Faker |
+| `ua.rntrc` | `Stdnum\UA\Rntrc` | Ukrainian taxpayer account card registration number · Реєстраційний номер облікової картки платника податків · RNOKPP | tax, person | Faker, Semantics |
 | `ug.passport` | `Stdnum\UG\Passport` | Ugandan ordinary passport number · Passport | document, person | Faker |
 | `ug.postcode` | `Stdnum\UG\Postcode` | Ugandan postcode · Postcode | postal_routing | Faker |
-| `us.atin` | `Stdnum\US\Atin` | Adoption Taxpayer Identification Number · ATIN | person, tax | Faker |
+| `us.atin` | `Stdnum\US\Atin` | Adoption Taxpayer Identification Number · ATIN | person, tax | Faker, Semantics |
 | `us.cage` | `Stdnum\US\Cage` | US Commercial and Government Entity code · CAGE | company, person | Faker |
-| `us.ein` | `Stdnum\US\Ein` | Employer Identification Number · EIN | tax, company, person | Faker |
-| `us.itin` | `Stdnum\US\Itin` | Individual Taxpayer Identification Number · ITIN | person, tax | Faker |
+| `us.ein` | `Stdnum\US\Ein` | Employer Identification Number · EIN | tax, company, person | Faker, Semantics |
+| `us.itin` | `Stdnum\US\Itin` | Individual Taxpayer Identification Number · ITIN | person, tax | Faker, Semantics |
 | `us.mbi` | `Stdnum\US\Mbi` | Medicare Beneficiary Identifier · MBI | person | Faker |
 | `us.naics_2022` | `Stdnum\US\Naics2022` | North American Industry Classification System, United States 2022 · NAICS US 2022 | economic_activity | Faker, Semantics |
 | `us.npi` | `Stdnum\US\Npi` | National Provider Identifier · NPI | person, company | Faker |
 | `us.passport` | `Stdnum\US\Passport` | United States passport-book number (documented formats) · Passport | document, person | Faker |
 | `us.ptin` | `Stdnum\US\Ptin` | US Preparer Tax Identification Number · PTIN | tax, person | Faker |
 | `us.rtn` | `Stdnum\US\Rtn` | ABA Routing Transit Number · RTN | bank | Faker, Semantics |
-| `us.ssn` | `Stdnum\US\Ssn` | Social Security Number · SSN | person, tax | Faker |
+| `us.ssn` | `Stdnum\US\Ssn` | Social Security Number · SSN | person, tax | Faker, Semantics |
 | `us.uei` | `Stdnum\US\Uei` | US SAM.gov Unique Entity ID · UEI | company, person | Faker |
 | `us.zip_code` | `Stdnum\US\ZipCode` | United States ZIP Code · ZIP Code | postal_routing | Faker |
 | `uy.cedula` | `Stdnum\UY\Cedula` | Uruguayan civil identification number · Cédula de Identidad · CI | person, tax | Faker |
 | `uy.codigo_postal` | `Stdnum\UY\CodigoPostal` | Uruguayan postal code · Código postal | postal_routing | Faker |
 | `uy.nie` | `Stdnum\UY\Nie` | Uruguayan foreign individual taxpayer identification number · Número de Identificación de Extranjero · NIE | tax, person | Faker |
 | `uy.passport` | `Stdnum\UY\Passport` | Uruguayan ordinary passport booklet number · Passport | document, person | Faker |
-| `uy.rut` | `Stdnum\UY\Rut` | Uruguayan taxpayer registration number · Registro Único Tributario · RUT | tax, person, company | Faker |
+| `uy.rut` | `Stdnum\UY\Rut` | Uruguayan taxpayer registration number · Registro Único Tributario · RUT | tax, person, company | Faker, Semantics |
 | `uz.passport` | `Stdnum\UZ\Passport` | Uzbekistan passport number (qualified historical 2011 international lexical representation) · Passport | document, person | Faker |
 | `uz.postcode` | `Stdnum\UZ\Postcode` | Uzbek postal index · Pochta indeksi | postal_routing | Faker |
 | `vc.postcode` | `Stdnum\VC\Postcode` | Saint Vincent and the Grenadines postcode · Postcode | postal_routing | Faker |
@@ -573,7 +573,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ve.rif` | `Stdnum\VE\Rif` | Venezuelan taxpayer registration number · Registro Único de Información Fiscal · RIF | tax, company, person | Faker |
 | `ve.zona_postal` | `Stdnum\VE\ZonaPostal` | Venezuelan postal zone · Zona postal | postal_routing | Faker |
 | `vg.postcode` | `Stdnum\VG\Postcode` | British Virgin Islands postcode · Postcode | postal_routing | Faker |
-| `vn.mst` | `Stdnum\VN\Mst` | Vietnamese tax identification number · Mã số thuế · MST | tax, person, company | Faker |
+| `vn.mst` | `Stdnum\VN\Mst` | Vietnamese tax identification number · Mã số thuế · MST | tax, person, company | Faker, Semantics |
 | `vn.passport` | `Stdnum\VN\Passport` | Vietnam passport number (ordinary non-chip P series) · Passport | document, person | Faker |
 | `vn.postal_code` | `Stdnum\VN\PostalCode` | Vietnamese national postal code · Mã bưu chính quốc gia | postal_routing | Faker |
 | `ws.passport` | `Stdnum\WS\Passport` | Samoan ordinary passport number · Passport | document, person | Faker |
@@ -581,11 +581,11 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `xk.passport` | `Stdnum\XK\Passport` | Kosovo ordinary passport number · Passport | document, person | Faker |
 | `xk.postcode` | `Stdnum\XK\Postcode` | Kosovo postcode · Kodi postar | postal_routing | Faker |
 | `ye.passport` | `Stdnum\YE\Passport` | Yemeni ordinary passport number · Passport | document, person | Faker |
-| `za.enterprise_registration_number` | `Stdnum\ZA\EnterpriseRegistrationNumber` | South African enterprise registration number · CIPC | company | Faker |
-| `za.idnr` | `Stdnum\ZA\Idnr` | South African population-register identity number · Identity number · ID | person | Faker |
+| `za.enterprise_registration_number` | `Stdnum\ZA\EnterpriseRegistrationNumber` | South African enterprise registration number · CIPC | company | Faker, Semantics |
+| `za.idnr` | `Stdnum\ZA\Idnr` | South African population-register identity number · Identity number · ID | person | Faker, Semantics, Encoded sex |
 | `za.passport` | `Stdnum\ZA\Passport` | South African passport number (tourist and historical ordinary forms) · Passport | document, person | Faker |
 | `za.postcode` | `Stdnum\ZA\Postcode` | South African postcode · Postal code | postal_routing | Faker |
-| `za.tin` | `Stdnum\ZA\Tin` | South African income tax reference number · TIN | tax, person, company | Faker |
+| `za.tin` | `Stdnum\ZA\Tin` | South African income tax reference number · TIN | tax, person, company | Faker, Semantics |
 | `za.vat` | `Stdnum\ZA\Vat` | South African VAT registration number · VAT | vat, tax | Faker |
 | `zm.passport` | `Stdnum\ZM\Passport` | Zambian ordinary passport number · Passport | document, person | Faker |
 
@@ -593,54 +593,54 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 
 | Stable ID | Registered class | Names | Purpose | Capabilities |
 |---|---|---|---|---|
-| `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker |
+| `global.air_waybill` | `Stdnum\Global\AirWaybill` | IATA airline air waybill number · AWB | document | Faker, Semantics |
 | `global.bic` | `Stdnum\Global\Bic` | Business Identifier Code · BIC | bank | Faker |
-| `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | — |
-| `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | — |
+| `global.bitcoin` | `Stdnum\Global\Bitcoin` | Bitcoin payment address | object | Semantics |
+| `global.cas_rn` | `Stdnum\Global\CasRn` | CAS Registry Number · CAS RN | object | Semantics |
 | `global.cfi` | `Stdnum\Global\Cfi` | Classification of Financial Instruments · CFI | security | Faker |
 | `global.cusip` | `Stdnum\Global\Cusip` | CUSIP securities identifier · CUSIP | security | Faker, Semantics |
 | `global.doi` | `Stdnum\Global\Doi` | Digital Object Identifier · DOI | object | Faker |
 | `global.duns` | `Stdnum\Global\Duns` | Dun & Bradstreet D-U-N-S Number · D-U-N-S | company | Faker |
-| `global.eic` | `Stdnum\Global\Eic` | Energy Identification Code · EIC | object | — |
+| `global.eic` | `Stdnum\Global\Eic` | Energy Identification Code · EIC | object | Semantics |
 | `global.eid` | `Stdnum\Global\Eid` | eUICC Identifier · EID | object | Faker |
 | `global.eui48` | `Stdnum\Global\Eui48` | IEEE 48-bit Extended Unique Identifier · EUI-48 | object | Faker |
 | `global.figi` | `Stdnum\Global\Figi` | Financial Instrument Global Identifier · FIGI | security | Faker, Semantics |
 | `global.gln` | `Stdnum\Global\Gln` | Global Location Number · GLN | object | Faker |
-| `global.grid` | `Stdnum\Global\Grid` | Global Release Identifier · GRid | object | Faker |
+| `global.grid` | `Stdnum\Global\Grid` | Global Release Identifier · GRid | object | Faker, Semantics |
 | `global.gtin12` | `Stdnum\Global\Gtin12` | Global Trade Item Number (GTIN-12) · GTIN-12 | product | Faker |
 | `global.gtin13` | `Stdnum\Global\Gtin13` | Global Trade Item Number (GTIN-13) · GTIN-13 | product | Faker |
 | `global.gtin14` | `Stdnum\Global\Gtin14` | Global Trade Item Number (GTIN-14) · GTIN-14 | product | Faker |
 | `global.gtin8` | `Stdnum\Global\Gtin8` | Global Trade Item Number (GTIN-8) · GTIN-8 | product | Faker |
-| `global.iban` | `Stdnum\Global\Iban` | International Bank Account Number · IBAN | bank | Faker |
+| `global.iban` | `Stdnum\Global\Iban` | International Bank Account Number · IBAN | bank | Faker, Semantics |
 | `global.iccid` | `Stdnum\Global\Iccid` | Integrated Circuit Card Identifier (complete SIM or profile number) · ICCID | object | Faker |
 | `global.imei` | `Stdnum\Global\Imei` | International Mobile station Equipment Identity · IMEI | object | Faker, Semantics |
 | `global.imeisv` | `Stdnum\Global\Imeisv` | International Mobile station Equipment Identity and Software Version Number · IMEISV | object | Faker, Semantics |
 | `global.imo` | `Stdnum\Global\Imo` | IMO Ship Identification Number · IMO | object | Faker, Semantics |
-| `global.imsi` | `Stdnum\Global\Imsi` | International Mobile Subscription Identity · IMSI | object | Faker |
+| `global.imsi` | `Stdnum\Global\Imsi` | International Mobile Subscription Identity · IMSI | object | Faker, Semantics |
 | `global.isan` | `Stdnum\Global\Isan` | International Standard Audiovisual Number · ISAN | audiovisual_work | Faker, Semantics |
 | `global.isbn10` | `Stdnum\Global\Isbn10` | International Standard Book Number (ISBN-10) · ISBN-10 | product | Faker |
 | `global.isbn13` | `Stdnum\Global\Isbn13` | International Standard Book Number (ISBN-13) · ISBN-13 | product | Faker |
-| `global.isil` | `Stdnum\Global\Isil` | International Standard Identifier for Libraries and Related Organizations · ISIL | public_identity | Faker |
-| `global.isin` | `Stdnum\Global\Isin` | International Securities Identification Number · ISIN | security | Faker |
+| `global.isil` | `Stdnum\Global\Isil` | International Standard Identifier for Libraries and Related Organizations · ISIL | public_identity | Faker, Semantics |
+| `global.isin` | `Stdnum\Global\Isin` | International Securities Identification Number · ISIN | security | Faker, Semantics |
 | `global.ismn` | `Stdnum\Global\Ismn` | International Standard Music Number · ISMN | product | Faker |
 | `global.isni` | `Stdnum\Global\Isni` | International Standard Name Identifier · ISNI | public_identity | Faker |
 | `global.iso6346` | `Stdnum\Global\Iso6346` | ISO 6346 container identification number · ISO 6346 | object | Faker, Semantics |
-| `global.isrc` | `Stdnum\Global\Isrc` | International Standard Recording Code · ISRC | recording | Faker |
+| `global.isrc` | `Stdnum\Global\Isrc` | International Standard Recording Code · ISRC | recording | Faker, Semantics |
 | `global.issn` | `Stdnum\Global\Issn` | International Standard Serial Number · ISSN | product | Faker |
-| `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker |
-| `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker |
-| `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | — |
+| `global.iswc` | `Stdnum\Global\Iswc` | International Standard Musical Work Code · ISWC | musical_work | Faker, Semantics |
+| `global.lei` | `Stdnum\Global\Lei` | Legal Entity Identifier · LEI | company | Faker, Semantics |
+| `global.meid` | `Stdnum\Global\Meid` | Mobile Equipment Identifier · MEID | object | Semantics |
 | `global.mic` | `Stdnum\Global\Mic` | Market Identifier Code · MIC | security | Faker |
-| `global.orcid` | `Stdnum\Global\Orcid` | Open Researcher and Contributor ID · ORCID | public_identity | Faker |
+| `global.orcid` | `Stdnum\Global\Orcid` | Open Researcher and Contributor ID · ORCID | public_identity | Faker, Semantics |
 | `global.payment_card_pan` | `Stdnum\Global\PaymentCardPan` | Payment card primary account number · PAN | bank | Faker |
 | `global.rf_creditor_reference` | `Stdnum\Global\RfCreditorReference` | RF Creditor Reference · RF | bank | Faker, Semantics |
 | `global.ror` | `Stdnum\Global\Ror` | Research Organization Registry identifier · ROR | public_identity | Faker |
 | `global.sedol` | `Stdnum\Global\Sedol` | Stock Exchange Daily Official List number · SEDOL | security | Faker, Semantics |
-| `global.sepa_creditor_identifier` | `Stdnum\Global\SepaCreditorIdentifier` | SEPA Direct Debit Creditor Identifier · SEPA CI | bank | Faker |
-| `global.sscc` | `Stdnum\Global\Sscc` | Serial Shipping Container Code · SSCC | object | Faker |
+| `global.sepa_creditor_identifier` | `Stdnum\Global\SepaCreditorIdentifier` | SEPA Direct Debit Creditor Identifier · SEPA CI | bank | Faker, Semantics |
+| `global.sscc` | `Stdnum\Global\Sscc` | Serial Shipping Container Code · SSCC | object | Faker, Semantics |
 | `global.uetr` | `Stdnum\Global\Uetr` | Swift Unique End-to-end Transaction Reference · UETR | bank | Faker |
 | `global.upi` | `Stdnum\Global\Upi` | Unique Product Identifier · UPI | security | Faker |
-| `global.vin` | `Stdnum\Global\Vin` | Vehicle Identification Number (ISO 3779 documentary profile) · VIN | object | Faker |
+| `global.vin` | `Stdnum\Global\Vin` | Vehicle Identification Number (ISO 3779 documentary profile) · VIN | object | Faker, Semantics |
 | `global.visan` | `Stdnum\Global\Visan` | International Standard Audiovisual Number version identifier · V-ISAN | audiovisual_work | Faker, Semantics |
 
 ### VAT identification numbers

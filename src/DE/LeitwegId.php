@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/de.md#de-leitweg-id-provenance
  */
 #[NumberType(iso: Iso::DE, kind: Kind::Object, name: 'German public-sector invoice routing identifier (version 2)', localName: 'Leitweg-ID', abbreviation: 'Leitweg-ID', id: 'de.leitweg_id')]
-final readonly class LeitwegId implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class LeitwegId implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -107,6 +108,70 @@ final readonly class LeitwegId implements Detectable, SensitiveIdentifier, Fakea
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(self::EXAMPLES[Fake::rng($seed)->nextInt(0, count(self::EXAMPLES) - 1)]);
+    }
+
+    public function jurisdictionCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function coarseAddress(): string
+    {
+        return explode('-', $this->value())[0];
+    }
+
+    /** Regierungsbezirk or federal order code, where element 2 is present. */
+    public function regionOrFederalCode(): ?string
+    {
+        return $this->coarseAddress()[2] ?? null;
+    }
+
+    public function districtCode(): ?string
+    {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
+        $coarse = $this->coarseAddress();
+
+        return strlen($coarse) >= 5 ? substr($coarse, 3, 2) : null;
+    }
+
+    public function municipalAssociationCode(): ?string
+    {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
+        $coarse = $this->coarseAddress();
+
+        return match (strlen($coarse)) {
+            9, 12 => substr($coarse, 5, 4),
+            default => null,
+        };
+    }
+
+    public function municipalityCode(): ?string
+    {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
+        $coarse = $this->coarseAddress();
+
+        return match (strlen($coarse)) {
+            8, 12 => substr($coarse, -3),
+            default => null,
+        };
+    }
+
+    public function fineAddress(): ?string
+    {
+        $parts = explode('-', $this->value());
+
+        return count($parts) === 3 ? $parts[1] : null;
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), -2);
     }
 
     public function value(): string

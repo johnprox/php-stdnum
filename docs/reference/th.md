@@ -11,6 +11,8 @@
 
 ## Thai civil-registration personal identification number
 
+**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `categoryCode(): string` and the following four via `registryOfficeCode(): string`. The same diagram gives `groupCode(): string` at 6–7, `sequenceNumber(): string` at 8–12 and `checkDigit(): string` at 13. These are supplied fields, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
+
 `th.pin` · `Stdnum\TH\Pin`
 
 Thirteen decimal digits, compact or consistently separated into 1-4-5-2-1.
@@ -34,6 +36,10 @@ Thai citizen category 1 and registry-office spelling 1001, five and two variable
 ## Thai memorandum of association registration number, 13-digit editions
 
 `th.moa` · `Stdnum\TH\Moa`
+
+**Encoded fields.** `provinceCode(): string` reads the two digits after the leading zero in both DBD notices. This does not establish a current address. `variant(): ?Stdnum\TH\MoaVariant` distinguishes the `Historical` (2004–2005) and `Modern` (from 2006) layouts when the **canonical** digits identify one. `registrationOfficeCode(): ?string` is available only in the historical layout. `registrationYearDigits(): ?string` preserves the final two or three Buddhist year digits and `sequenceNumber(): ?string` the four or five sequence digits respectively.
+
+The [2003 notice, §2](https://lawplayer.com/th/act/pythainlp_9767df3043359b3b) and [2005 notice, §2][source-3] both assign memorandum classes 4 and 6. The modern reading requires the class at position four and a five-place ordinal starting at 00001. The historical reading requires the class at position six, year pair 47 or 48 and a four-place ordinal starting at 0001. If neither layout qualifies, the parser still accepts a structurally valid number. Only the province and closing digit remain readable among these fields. The predecessor first applied to memoranda in B.E. 2547 and was repealed from B.E. 2549. The 2546 illustration concerns a different class. For example, among modern years 549–569, only 564 with the five-place ordinal starting in 7 or 8 and ending in a nonzero four-place block can overlap. In that overlap variant, office, year and sequence are `null`. The library assumes neither a complete office list nor a particular millennium for three-digit years. `checkDigit()` preserves the closing position, including provisional zero. `classCode(): ?string` returns the single applicable code or a code shared by both readings. It returns `null` if the readings disagree. Grouping can constrain input validation but canonical storage discards spaces. The same compact value always gives the same readings after restoration.
 
 Thirteen digits starting with zero, with memorandum class 4 or 6 in the position specified for the registration period.
 

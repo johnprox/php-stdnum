@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://purs.gov.rs/upload/media/2025/2/4/368701/Pravilnikoporeskomidentifikacionombroju-1.pdf
  */
 #[NumberType(iso: Iso::RS, kind: Kind::Tax, name: 'Serbian nine-digit tax identification number', localName: 'Poreski identifikacioni broj', abbreviation: 'PIB', additionalKinds: [Kind::Company, Kind::Person], id: 'rs.pib')]
-final readonly class Pib implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Pib implements Detectable, SemanticExtractor, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -104,6 +105,16 @@ final readonly class Pib implements Detectable, Fakeable, SensitiveIdentifier, F
         $serial = (string) Fake::rng($seed)->nextInt(10_000_001, 99_999_999);
 
         return new static($serial.Iso7064Mod11_10::checkDigit($serial));
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 0, 8);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[8];
     }
 
     public function value(): string

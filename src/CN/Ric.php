@@ -16,6 +16,8 @@ use SensitiveParameterValue;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -23,6 +25,7 @@ use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -32,24 +35,41 @@ use Stringable;
 
 /** Mainland Chinese citizen identification number in the historical and current spellings (docs/reference/cn.md#cn-ric-provenance). */
 #[NumberType(iso: Iso::CN, kind: Kind::Person, name: 'Chinese Resident Identity Card number', localName: '公民身份号码', abbreviation: 'RIC', additionalKinds: [Kind::Tax], id: 'cn.ric')]
-final readonly class Ric implements Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
     private SensitiveParameterValue $number;
 
-    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
-    {
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $birthDate = null,
+        #[\SensitiveParameter] ?EncodedSex $sex = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
         if ($today < $first) {
             throw new InvalidArgumentException('The synthetic birth-date range starts on 1800-01-01.');
         }
         $last = min($today, new DateTimeImmutable('2099-12-31 UTC'));
+        $date = $birthDate === null ? null : Fake::toUtcMidnight($birthDate);
+        if ($date !== null && ($date < $first || $date > $last)) {
+            throw new InvalidArgumentException('Birth date outside the synthetic RIC range.');
+        }
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
-        $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
-        $date = $first->modify(sprintf('%d days', $offset));
-        $body = sprintf('110105%s%03d', $date->format('Ymd'), $rng->nextInt(1, 999));
+        $date ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
+        $sequence = match ($sex) {
+            EncodedSex::Male => 2 * $rng->nextInt(1, 500) - 1,
+            EncodedSex::Female => 2 * $rng->nextInt(1, 499),
+            null => $rng->nextInt(1, 999),
+        };
+        $body = sprintf('110105%s%03d', $date->format('Ymd'), $sequence);
 
         return new self($body.self::control($body), $today);
     }
@@ -137,6 +157,35 @@ final readonly class Ric implements Fakeable, TemporalDetectable, SensitiveIdent
         }
 
         return $value;
+    }
+
+    public function addressCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    /** YYMMDD for the historical form, YYYYMMDD for GB 11643-1999. */
+    public function dateCode(): string
+    {
+        $value = $this->value();
+
+        return substr($value, 6, strlen($value) === 18 ? 8 : 6);
+    }
+
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        $code = $this->dateCode();
+
+        return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
+    }
+
+    /** Sequence parity is independent of the historical form's missing century. */
+    public function encodedSex(): EncodedSex
+    {
+        $value = $this->value();
+        $last = strlen($value) === 15 ? $value[14] : $value[16];
+
+        return (int) $last % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function compact(): string

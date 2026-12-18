@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/co.md#co-nuip-provenance
  */
 #[NumberType(iso: Iso::CO, kind: Kind::Person, name: 'Colombian personal identification number', localName: 'Número Único de Identificación Personal', abbreviation: 'NUIP', id: 'co.nuip')]
-final readonly class Nuip implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Nuip implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -110,6 +111,24 @@ final readonly class Nuip implements Detectable, SensitiveIdentifier, Fakeable, 
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static('2'.sprintf('%09d', Fake::rng($seed)->nextInt(0, 999_999_999)));
+    }
+
+    public function registrationOfficeCode(): ?string
+    {
+        return $this->hasOfficeFields() ? substr($this->value(), 0, 3) : null;
+    }
+
+    public function sequenceNumber(): ?string
+    {
+        return $this->hasOfficeFields() ? substr($this->value(), 3) : null;
+    }
+
+    private function hasOfficeFields(): bool
+    {
+        $value = $this->value();
+
+        // A decimal prefix alone does not establish a historical office code.
+        return ! ctype_digit($value);
     }
 
     public function value(): string

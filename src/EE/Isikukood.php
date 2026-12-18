@@ -14,12 +14,15 @@ use JsonSerializable;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\EstonianLithuanianCode;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -79,24 +82,41 @@ use Stringable;
     abbreviation: 'IK',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Isikukood implements Fakeable, TemporalDetectable, Formattable, JsonSerializable, Stringable
+final readonly class Isikukood implements EncodesBirthDate, EncodesSex, Fakeable, TemporalDetectable, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
     public string $value;
 
-    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
-    {
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $birthDate = null,
+        #[\SensitiveParameter] ?EncodedSex $sex = null,
+        #[\SensitiveParameter] ?int $minAge = null,
+        #[\SensitiveParameter] ?int $maxAge = null,
+    ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
         if ($today < $first) {
             throw new InvalidArgumentException('The synthetic birth-date range starts on 1800-01-01.');
         }
         $last = min($today, new DateTimeImmutable('2099-12-31 UTC'));
+        $date = $birthDate === null ? null : Fake::toUtcMidnight($birthDate);
+        if ($date !== null && ($date < $first || $date > $last)) {
+            throw new InvalidArgumentException('Birth date outside the synthetic isikukood range.');
+        }
+        if ($minAge !== null || $maxAge !== null) {
+            [$first, $last] = Fake::constrainDates($first, $last, $today, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
-        $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
-        $date = $first->modify('+'.$offset.' days');
-        $leading = 1 + 2 * (intdiv((int) $date->format('Y'), 100) - 18) + $rng->nextInt(0, 1);
+        $date ??= $first->modify('+'.$rng->nextInt(0, (int) $first->diff($last)->days).' days');
+        $sexOffset = match ($sex) {
+            EncodedSex::Male => 0,
+            EncodedSex::Female => 1,
+            null => $rng->nextInt(0, 1),
+        };
+        $leading = 1 + 2 * (intdiv((int) $date->format('Y'), 100) - 18) + $sexOffset;
         $body = $leading.$date->format('ymd').sprintf('%03d', $rng->nextInt(1, 710));
         $control = Weighted::sum($body, [1, 2, 3, 4, 5, 6, 7, 8, 9, 1]) % 11;
         if ($control === 10) {
@@ -188,6 +208,16 @@ final readonly class Isikukood implements Fakeable, TemporalDetectable, Formatta
     public static function corroboration(): array
     {
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    }
+
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        return EstonianLithuanianCode::ordinaryBirthDate($this->value);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return EstonianLithuanianCode::ordinarySex($this->value);
     }
 
     public function value(): string

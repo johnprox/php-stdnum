@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>Aldurin, sum er roknaður út frá CNP-nummarinum, skal vera í mesta lagi {{ max_age }} ár.</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Eyðmerkingarnummarið lýkur ikki kravið.</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Eyðmerkingarnummarið gevur ikki nóg mikið av upplýsingum til at kanna, um kravið er lokið.</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Eyðmerkingarnummarið lýkur ikki kravið.</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Eyðmerkingarnummarið gevur ikki nóg mikið av upplýsingum til at kanna, um kravið er lokið.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

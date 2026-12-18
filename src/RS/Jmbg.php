@@ -16,6 +16,7 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -25,6 +26,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\PersonalRegisterFields;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -34,8 +36,9 @@ use Stringable;
  * @see https://www.parlament.gov.rs/upload/archive/files/lat/pdf/zakoni/2018/2442-17%20lat.pdf
  */
 #[NumberType(iso: Iso::RS, kind: Kind::Person, name: 'Serbian unique master citizen number', localName: 'Jedinstveni matični broj građana', abbreviation: 'JMBG', additionalKinds: [Kind::Tax], id: 'rs.jmbg')]
-final readonly class Jmbg implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Jmbg implements EncodesSex, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use PersonalRegisterFields;
     use SerializesIdentifier;
 
     private SensitiveParameterValue $number;

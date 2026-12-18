@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\DE\Internal\SteuernummerControl;
 use Stdnum\Iso;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Nationwide ELSTER representation of the tax case number, de.steuernummer. */
 #[NumberType(iso: Iso::DE, kind: Kind::Tax, name: 'German tax number (ELSTER representation)', localName: 'Steuernummer', id: 'de.steuernummer')]
-final readonly class Steuernummer implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Steuernummer implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -133,6 +134,45 @@ final readonly class Steuernummer implements Detectable, SensitiveIdentifier, Fa
         }
 
         return $value;
+    }
+
+    /** Four supplied digits, possibly an unknown office under the structural policy. */
+    public function taxOfficeNumber(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function districtNumber(): ?string
+    {
+        $width = $this->districtWidth();
+
+        return $width === null ? null : substr($this->value(), 5, $width);
+    }
+
+    public function distinguishingNumber(): ?string
+    {
+        $width = $this->districtWidth();
+
+        return $width === null ? null : substr($this->value(), 5 + $width, 7 - $width);
+    }
+
+    /** As supplied, including under the structural policy. */
+    public function checkDigit(): string
+    {
+        return $this->value()[12];
+    }
+
+    /** ELSTER Bundesschema. The layout is independent of the control procedure. */
+    private function districtWidth(): ?int
+    {
+        $office = $this->taxOfficeNumber();
+
+        return match ($office[0]) {
+            '5' => 4,
+            '1', '3', '4', '9' => 3,
+            '2' => in_array($office[1], ['1', '2', '3', '4', '6', '7', '8'], true) ? 3 : null,
+            default => null,
+        };
     }
 
     public function compact(): string

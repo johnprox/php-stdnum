@@ -12,12 +12,14 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\FR\Internal\NirFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\Mod97Complement;
@@ -73,7 +75,7 @@ use Stringable;
     localName: "Numéro d'inscription au répertoire (n° de sécurité sociale)",
     abbreviation: 'NIR',
 )]
-final readonly class Nir implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -200,6 +202,23 @@ final readonly class Nir implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** YYMM including administrative month codes. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 1, 4);
+    }
+
+    /** All five place positions, including any Corsican letter. */
+    public function birthplaceCode(): string
+    {
+        return substr($this->value(), 5, 5);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return $this->value()[0] === '1' ? EncodedSex::Male : EncodedSex::Female;
     }
 
     /**

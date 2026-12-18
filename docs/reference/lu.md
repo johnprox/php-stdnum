@@ -34,6 +34,13 @@ The parser accepts a structurally valid number with an unmatched control as `Leg
 
 `lu.legal_matricule` · `Stdnum\LU\LegalMatricule`
 
+**Encoded fields.** `encodedYear(): ?int` reads the constitution year
+or the first entry on the applicable Luxembourg roster for foreign entities.
+It returns null for 0000. `legalFormCode(): string` preserves the two
+digits (“la forme juridique codifiée exprimée par 2 chiffres”, art. 1(2)(b)
+below). These positions remain readable with an unverified control series.
+A code alone cannot establish the entity's present legal form.
+
 **Ordinary-series SARL Faker subset.**
 
 `fake(?int $year = null, ?int $seed = null, ?DateTimeImmutable $now = null)`
@@ -150,6 +157,13 @@ remain unchanged and no new validator rejection is introduced.
 ## Matricule
 
 `lu.matricule` · `Stdnum\LU\Matricule`
+
+**Encoded fields.** `encodedYear(): int` can represent the birth year
+or the year of entry under art. 1 of the 2013 regulation below.
+`birthMonth(): ?int` and `birthDay(): ?int` each return null for 00.
+Even when all three fields are present, combining them can yield an
+impossible date, such as 29 February in a common year. No full birth
+date or age follows from this number alone. [Article 1(d)–(f)](https://data.legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo/fr/xml) defines the three-digit “plage séquentielle” and two controls. `sequenceNumber(): string` preserves positions 9–11 and `checkDigits(): string` returns the Luhn and Verhoeff digits in that order.
 
 ### Validation rules
 

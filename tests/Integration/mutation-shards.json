@@ -259,6 +259,7 @@
       "src/Integration",
       "src/Laravel",
       "src/Localization",
+      "src/Semantic",
       "src/Symfony",
       "src/Doctrine",
       "src/FakerPHP",

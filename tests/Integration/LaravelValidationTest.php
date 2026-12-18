@@ -477,3 +477,49 @@ it('protects a decoded wildcard label when Laravel removes whitespace from its t
             ->and($error)->toContain('identifier');
     }
 });
+
+it('separates native reasons from optional personal requirements on the Laravel field', function (): void {
+    $factory = genericLaravel('ro');
+    $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
+    $requirements = new Stdnum\Semantic\PersonalRequirements($at, minAge: 23);
+    $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
+    $raw = '00222901536';
+    $artificial = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    expect($rule->failureCode('00222901537'))->toBe('invalid_checksum')
+        ->and($rule->failureCode('10410212711'))->toBe('invalid_date')
+        ->and($rule->failureCode('55030148659'))->toBeNull()
+        ->and($rule->failureCode(new Stdnum\PL\Pesel\Pesel($raw)))->toBe('requirement_mismatch')
+        ->and($artificial->failureCode('131052-900W'))->toBe('requirement_unavailable')
+        ->and($factory->make(['id' => null], ['id' => ['nullable', $rule]])->passes())->toBeTrue()
+        ->and($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))
+        ->toBe('id — Identificatorul nu îndeplinește cerința.')
+        ->and(fn () => IdentifierRule::for('pl.pesel', options: ['now' => $at], now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
+    $factory->getTranslator()->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'ro', 'stdnum');
+    expect($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))->toBe('Review id.');
+});
+
+it('translates personal requirements through the Laravel catalogue', function (string $locale): void {
+    $factory = genericLaravel($locale);
+    $catalogue = require BundledLocales::FILES[$locale];
+    $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
+    $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
+    $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    $rtl = in_array($locale, ['ar', 'dv', 'fa', 'he', 'ps', 'ur'], true);
+    $format = static fn (string $field, string $text): string => $rtl ? "$text ($field)" : "$field — $text";
+    foreach ([[$rule, '00222901536', 'plain_requirement_mismatch'], [$optional, '131052-900W', 'plain_requirement_unavailable']] as [$check, $value, $key]) {
+        $data = ['rows' => [':input' => $value]];
+        $rules = ['rows.*' => [$check]];
+        expect($factory->make($data, $rules)->errors()->first('rows.:input'))->toBe($format($catalogue['resource_label'], $catalogue[$key]))
+            ->and($factory->make($data, $rules, [], ['rows.*' => 'Field A'])->errors()->first('rows.:input'))->toBe($format('Field A', $catalogue[$key]));
+    }
+})->with(fn (): array => array_keys(BundledLocales::FILES));
+
+it('separates Laravel field labels from the plain contextual messages', function (): void {
+    foreach (BundledLocales::FILES as $locale => $file) {
+        $messages = require $file;
+        foreach (['requirement_mismatch', 'requirement_unavailable'] as $key) {
+            expect(substr_count($messages[$key], ':attribute'))->toBe(1, $locale)
+                ->and($messages[$key])->toContain($messages['plain_'.$key]);
+        }
+    }
+});

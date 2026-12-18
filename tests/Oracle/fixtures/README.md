@@ -349,9 +349,8 @@ the positive MOD9755 sum149+87+55=291 is independently calculated, not a second
 BMF worked example. Other positive control boundaries are constructed specimens.
 
 Historical numeric allocation exclusions are not timeless parser bans. Control
-pairs97/98/99 pass when they satisfy the stated two-digit equations. Current
-[HMRC Notice700/2 paragraph2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002#group-registration)
-supports the group representative's000 suffix. Native GB canonicalization,
+pairs97/98/99 pass when they satisfy the stated two-digit equations. BMF describes positive
+branch suffixes only. The parser also preserves a supplied 000. Native GB canonicalization,
 bounded grouping, masks and XI unsupported-context refusal are explicit library
 policies. No exhaustive history, holder identity, assignment or current status is
 inferred. Issuer-confirmed corporate observations remain in the separate reality

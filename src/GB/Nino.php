@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\GB\Internal\NinoComponents;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -49,7 +50,7 @@ use Stringable;
     additionalKinds: [Kind::Tax],
     id: 'gb.nino',
 )]
-final readonly class Nino implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Nino implements Detectable, Fakeable, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -128,6 +129,21 @@ final readonly class Nino implements Detectable, Fakeable, Formattable, JsonSeri
         $rng = Fake::rng($seed);
 
         return new static('AB'.sprintf('%06d', $rng->nextInt(0, 999_999)).'ABCD'[$rng->nextInt(0, 3)]);
+    }
+
+    public function prefix(): string
+    {
+        return substr($this->value, 0, 2);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value, 2, 6);
+    }
+
+    public function suffix(): string
+    {
+        return $this->value[8];
     }
 
     public function value(): string

@@ -12,7 +12,7 @@ use Stdnum\GenericInvalidReason;
 
 /**
  * Frozen before the validator: BMF November 2020 GB tables, pp.8–9, plus
- * current HMRC Notice700/2 §2.7 for the group representative's 000 suffix.
+ * the inherited structural acceptance of 000 outside the positive branch range.
  * 434031494 is BMF's format/arithmetic illustration. 562235945/562235987
  * are the supplied arithmetic anchors, not evidence of issued registrations.
  * All other numeric bodies below are independently constructed arithmetic
@@ -47,7 +47,7 @@ final class TestVectors
         'branch-first-nine-only' => ['434031494001', 'GB434031494001', 'GB4**********1', 'GB 434 0314 94 001', true],
         'branch-zero-preservation' => ['GB012345620007', 'GB012345620007', 'GB0**********7', 'GB 012 3456 20 007', true],
         'branch-last-suffix' => ['GB 434 0314 94 999', 'GB434031494999', 'GB4**********9', 'GB 434 0314 94 999', true],
-        'current-group-representative-000' => ['GB434031494000', 'GB434031494000', 'GB4**********0', 'GB 434 0314 94 000', true],
+        'retained-supplied-000' => ['GB434031494000', 'GB434031494000', 'GB4**********0', 'GB 434 0314 94 000', true],
         'alternative-core-branch' => ['562235987001', 'GB562235987001', 'GB5**********1', 'GB 562 2359 87 001', true],
         'GD-lower-bound' => ['GD000', 'GBGD000', 'GBGD***', 'GB GD000', false],
         'GD-source-shape' => ['GD123', 'GBGD123', 'GBGD***', 'GB GD123', false],

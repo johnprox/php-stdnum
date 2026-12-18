@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/hk.md#hk-brn-provenance
  */
 #[NumberType(iso: Iso::HK, kind: Kind::Company, name: 'Hong Kong business registration number or converted unique business identifier', abbreviation: 'BRN/UBI', id: 'hk.brn')]
-final readonly class Brn implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Brn implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,19 @@ final readonly class Brn implements Detectable, SensitiveIdentifier, Fakeable, F
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(self::EXAMPLES[Fake::rng($seed)->nextInt(0, count(self::EXAMPLES) - 1)]);
+    }
+
+    public function conversionPrefix(): ?string
+    {
+        $value = $this->value();
+        $length = strcspn($value, '0123456789');
+
+        return $length === 0 ? null : substr($value, 0, $length);
+    }
+
+    public function registrationDigits(): string
+    {
+        return substr($this->value(), strlen($this->conversionPrefix() ?? ''));
     }
 
     public function value(): string

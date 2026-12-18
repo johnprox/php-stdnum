@@ -20,6 +20,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -36,7 +37,7 @@ use Stringable;
  * @see docs/reference/no.md#no-kontonummer-provenance
  */
 #[NumberType(iso: Iso::NO, kind: Kind::Bank, name: 'Norwegian domestic bank account number', localName: 'Kontonummer', id: 'no.kontonummer')]
-final readonly class Kontonummer implements BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Kontonummer implements SemanticExtractor, BranchCorroborated, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -69,7 +70,7 @@ final readonly class Kontonummer implements BranchCorroborated, Detectable, Fake
         return substr($value, 4, 2) !== '00';
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): int
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): int
     {
         return (11 - Weighted::sum($body.'0', self::WEIGHTS) % 11) % 11;
     }
@@ -124,12 +125,12 @@ final readonly class Kontonummer implements BranchCorroborated, Detectable, Fake
         $prefix = sprintf('1234%02d', $rng->nextInt(1, 89));
         $individual = $rng->nextInt(0, 9_999);
         $body = $prefix.sprintf('%04d', $individual);
-        $control = self::checkDigit($body);
+        $control = self::computeCheckDigit($body);
         if ($control === 10) {
             // The final body digit has weight two. One step within 0..9 makes the control representable.
             $individual += $individual % 10 === 9 ? -1 : 1;
             $body = $prefix.sprintf('%04d', $individual);
-            $control = self::checkDigit($body);
+            $control = self::computeCheckDigit($body);
         }
 
         return new static($body.$control);
@@ -143,6 +144,47 @@ final readonly class Kontonummer implements BranchCorroborated, Detectable, Fake
         }
 
         return $value;
+    }
+
+    public function bankRegisterNumber(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function accountSeries(): string
+    {
+        return substr($this->value(), 4, 2);
+    }
+
+    /** Series reservation in the published BBAN layout. */
+    public function seriesType(): AccountSeries
+    {
+        $series = $this->accountSeries();
+
+        return match (true) {
+            $series === '00' => AccountSeries::Settlement,
+            $series >= '90' => AccountSeries::Internal,
+            default => AccountSeries::Ordinary,
+        };
+    }
+
+    public function individualNumber(): string
+    {
+        return substr($this->value(), 6, 4);
+    }
+
+    /** Supplied final digit in every series, including settlement. */
+    public function terminalDigit(): string
+    {
+        return $this->value()[10];
+    }
+
+    /** The ordinary check is inapplicable to the settlement series. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return self::usesChecksum($value) ? $value[10] : null;
     }
 
     public function compact(): string

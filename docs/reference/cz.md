@@ -15,6 +15,15 @@
 
 `cz.rc` · `Stdnum\CZ\Rc`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day
+at midnight UTC within the supported width-based interpretation, 1854–1953
+for nine digits and 1954–2053 for ten. The year stays fixed across reference
+changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+These readings include RČ+ offsets 20 and 70 and the admitted historical
+control exception. The separate EČP identifier remains outside scope.
+
 ### Validation rules
 
 - Whitespace and the slash separator (written `YYMMDD/SSS(S)`) are stripped; no other separator is accepted. **No separate grade**.
@@ -84,7 +93,8 @@ validator:
 - **[Standardní kontrola Rodného čísla a Evidenčního čísla pojištěnce][source-1], ČSSZ, retrieved 2026-11-06.** SOURCED (published administration check; no new grade for existing residuals). The named RČ/EČP check describes the width/YY53–54 century interpretation, the nine-digit 000 refusal, and EČP's day+40. Used for exact parser representation and distinguishing the neighbouring identifier.
 
 The public signature is `fake(?DateTimeImmutable $birthDate = null,
-?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static`.
+?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null,
+?int $minAge = null, ?int $maxAge = null): static`.
 `sex` is exactly `male` or `female`, or randomly drawn if null. An explicit civil
 date preserves its written calendar date; unsupported or future dates, invalid
 sex and out-of-range clocks fail with `InvalidArgumentException` before RNG
@@ -243,6 +253,15 @@ Czech Registr osob open data for 1 October 2026 contains legacy IČOs that fail 
 ## Czech domestic bank account number
 
 `cz.bank_account` · `Stdnum\CZ\BankAccount`
+
+**Domestic fields.** `accountPrefix(): string` returns the six-digit padded prefix and
+`mainAccountNumber(): string` the ten-digit padded main field.
+`paymentSystemCode(): string` returns the four-digit provider code.
+For example, `BankAccount::parse('27/0071')->accountPrefix()` returns `'000000'`.
+The same value results from an explicit zero prefix. The original printed width
+and presence of that prefix cannot be recovered. The fields follow ČNB Decree
+169/2011 arts. 3, 5 and 6 below, which define the national format and specify
+“The payment system code shall contain 4 digits”. No provider lookup is performed.
 
 **PARTIAL.** The Czech National Bank (ČNB) regulates the national client account number and assigns payment system codes to providers. Article 3 defines the national number as “a client account identifier (Article 5) and a payment system code (Article 6)”. Article 4 places the bank code before the client identifier in the separate 24-character IBAN. The domestic contract covers the account maintained by the provider, including its four-digit routing code. [ČNB Decree 169/2011, arts. 2–6 and Annex](https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf)
 

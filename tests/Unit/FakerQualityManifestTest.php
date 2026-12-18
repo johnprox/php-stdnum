@@ -94,16 +94,18 @@ it('qualifies ISSN construction by its control without inventing an allocation c
     }
 });
 
-it('describes the reference clock for native dates drawn without a birth date option', function (): void {
+it('distinguishes optional civil dates from a mandatory day draw', function (): void {
     try {
         $rows = array_column((new FakerQualityGenerator())->build()['rows'], null, 'id');
     } catch (RuntimeException $error) {
         $this->fail($error->getMessage());
     }
-    foreach (['cn.ric', 'ee.isikukood', 'za.idnr'] as $id) {
-        expect($rows[$id]['clock'])->toBe([
-            'policy' => 'CIVIL_DATE_DRAW',
-            'details' => 'The written reference day bounds the generated date. Omitted now uses the current UTC day.',
-        ])->and(array_column($rows[$id]['options'], 'name'))->toBe(['seed', 'now']);
+    foreach (['cn.ric', 'ee.isikukood'] as $id) {
+        expect($rows[$id]['clock']['policy'])->toBe('CIVIL_DATE')
+            ->and(array_column($rows[$id]['options'], 'name'))->toBe(['seed', 'now', 'birthDate', 'sex', 'minAge', 'maxAge']);
     }
+    expect($rows['za.idnr']['clock'])->toBe([
+        'policy' => 'CIVIL_DATE_DRAW',
+        'details' => 'The written reference day bounds the generated date. Omitted now uses the current UTC day.',
+    ])->and(array_column($rows['za.idnr']['options'], 'name'))->toBe(['seed', 'now', 'sex']);
 });

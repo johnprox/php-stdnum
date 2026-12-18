@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** German statutory pension insurance number. See de.svnr. */
 #[NumberType(iso: Iso::DE, kind: Kind::Person, name: 'German pension insurance number', localName: 'Versicherungsnummer', abbreviation: 'SVNR', id: 'de.svnr')]
-final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -64,7 +65,7 @@ final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, 
         if (! in_array(substr($number, 0, 2), self::AREAS, true)) {
             throw InvalidSvnrException::invalidComponent($value);
         }
-        if (self::checkDigit($number) !== (int) $number[11]) {
+        if (self::calculateCheckDigit($number) !== (int) $number[11]) {
             throw InvalidSvnrException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($number);
@@ -113,10 +114,10 @@ final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, 
     ): static {
         $body = '13010180A'.sprintf('%02d', Fake::rng($seed)->nextInt(0, 99));
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::calculateCheckDigit($body));
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $number): int
+    private static function calculateCheckDigit(#[\SensitiveParameter] string $number): int
     {
         $letter = sprintf('%02d', ord($number[8]) - ord('A') + 1);
         $digits = substr($number, 0, 8).$letter.substr($number, 9, 2);
@@ -137,6 +138,34 @@ final readonly class Svnr implements Detectable, SensitiveIdentifier, Fakeable, 
         }
 
         return $value;
+    }
+
+    /** Pension carrier area at assignment. */
+    public function areaCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    /** Ordinary DDMMYY or an administrative substitute. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 2, 6);
+    }
+
+    /** The encoded birth-name initial. It cannot recover the original spelling. */
+    public function nameInitial(): string
+    {
+        return $this->value()[8];
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 9, 2);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[11];
     }
 
     public function compact(): string

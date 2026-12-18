@@ -12,6 +12,8 @@
 
 ## Singapore Foreign Identification Number
 
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase F, G or M and `serialNumber(): string` for the seven digits, including any leading zeros. `controlLetter(): string` returns position 9, described as a “checksum alphabet”. The letter is unverified. A series introduction year cannot date a particular assignment or establish immigration status. The generator exclusion is unchanged.
+
 `sg.fin` · `Stdnum\SG\Fin`
 
 F, G or M, seven decimal digits and a terminal Latin letter. ASCII case folds to uppercase.
@@ -33,6 +35,8 @@ Keep `sg.fin` validator-only for the first stable release. Singpass limits its c
 <a id="sg-nric-provenance"></a>
 
 ## Singapore National Registration Identity Card number
+
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase S or T and `serialNumber(): string` for the seven digits, including any leading zeros. `controlLetter(): string` returns position 9, described as a “checksum alphabet”. The letter is unverified. The older NRIC series includes assignments with no birth-year digits. Do not derive a birth date or age. The generator exclusion is unchanged.
 
 `sg.nric` · `Stdnum\SG\Nric`
 
@@ -140,13 +144,17 @@ or travel eligibility. An MRZ control belongs to the separate TD3 contract.
 
 `sg.uen` · `Stdnum\SG\Uen`
 
+**Encoded fields.** `variant(): Stdnum\SG\UenVariant` distinguishes the `Business`, `LocalCompany` and `OtherEntity` layouts in [LTA circular VRL/02/2020, p. 1](https://onemotoring.lta.gov.sg/content/dam/onemotoring/pdf/Circulars%20to%20ESAs/2020/VRL_02_2020.pdf). The circular identifies the “Unique Entity Number (UEN)” and specifies “PQ = Entity-type”. `entityTypeCode(): ?string` returns the two PQ characters only for `OtherEntity`. `controlLetter(): string` returns the final letter without checking its calculation.
+
+`yearDigits(): ?string` is `null` for `Business`. For `LocalCompany` it preserves all four digits, even `0000`. The [IRAS jurisdiction sheet, §II][source-1] describes YYYY as a year. The LTA circular calls it the year of issuance. For `OtherEntity` it expands R, S and T to 18, 19 and 20 respectively under LTA note 3, then appends the two year digits. For example, S99 yields `1999`. This reading describes the encoding only. It cannot establish a plausible year, actual allocation or date of incorporation.
+
 ACRA and other issuing-agency UEN formats with an opaque check letter.
 
 **PARTIAL, 24 November 2026.** `sg.uen` recognizes the compact Unique Entity Number (UEN) used across Singapore government agencies. ACRA issues it to registered businesses, local companies and certain other entity classes. Other designated agencies issue UENs for their classes. The Ministry of Finance's 2008 transition retained existing business and local-company registration numbers, with new UENs for the other categories. The UEN took effect on 1 January 2009. Singapore's jurisdiction sheet distinguishes “UEN – Business (ROB)”, “UEN – Local Company (ROC)” and “UEN – Others”. IRAS confirms “The company's tax reference number is its Unique Entity Number (UEN)”. The registered Company and Tax facets describe these uses. [MOF rollout and Annexes B/E](https://www.mof.gov.sg/news-resources/newsroom/unique-entity-number-brings-convenience-to-entities/), [Singapore jurisdiction sheet, sections I–II][source-1], [IRAS corporate tax reference](https://www.iras.gov.sg/digital-services/companies-tax-agents/check-statuses-relating-to-corporate-income-tax).
 
 - **Eight digits and A–Z.** **SOURCED** ACRA business representation. MOF Annex E specifies “nnnnnnnnX” and illustrates `12345678A`.
 
-- **Nine digits and A–Z.** **SOURCED** local company representation. The first four digits represent the issuance year. MOF specifies “yyyynnnnnX” and illustrates `199012345X`. No complete historical year or serial allocation is enforced.
+- **Nine digits and A–Z.** **SOURCED** local company representation. The first four digits preserve the year field. The LTA receiving circular gives the more specific issuance-year reading. MOF specifies “yyyynnnnnX” and illustrates `199012345X`. No complete historical year or serial allocation is enforced.
 
 - **R, S or T, two digits, a letter, a letter or digit, four digits, and a letter.** **SOURCED** other-entity field widths, year and check-letter roles. MOF gives “TyyPQnnnnX” and `T08LL1234A`. The jurisdiction sheet confirms S and T. **CORROBORATED `sg-uen-other-layout`** for the full positional alphabet. LTA's table explicitly allows a digit for Q and explains R/S/T as the 18/19/20 century markers. BCA repeats that definition. They describe the same government format and do not constitute independent issuance corpora. LTA supplies the illustration `T09LL0001B`.
 

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.taxes.gov.az/az/post/370
  */
 #[NumberType(iso: Iso::AZ, kind: Kind::Tax, name: 'Azerbaijani taxpayer identification number', localName: 'Vergi ödəyicisinin eyniləşdirmə nömrəsi', abbreviation: 'VÖEN', additionalKinds: [Kind::Company, Kind::Person], id: 'az.voen')]
-final readonly class Voen implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Voen implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,35 @@ final readonly class Voen implements Detectable, Fakeable, SensitiveIdentifier, 
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('%09d', Fake::rng($seed)->nextInt(1, 999_999_999)));
+    }
+
+    public function territoryCode(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? substr($value, 0, 2) : null;
+    }
+
+    public function serialNumber(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? substr($value, 2, 6) : null;
+    }
+
+    /** Supplied ninth digit of the modern layout, without algorithmic verification. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? $value[8] : null;
+    }
+
+    public function holderTypeCode(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? $value[9] : null;
     }
 
     public function value(): string

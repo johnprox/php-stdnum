@@ -13,9 +13,20 @@
 
 `hu.adoazonosito` · `Stdnum\HU\Adoazonosito`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 10 digits,initial 8,5-digit elapsed day count, 3 serial digits,weighted modulo 11 control and current future-date policy.
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.
+
+**Encoded date.** `encodedBirthDate(): DateTimeImmutable` reads digits 2–6 as
+elapsed calendar days. It returns midnight UTC for day zero (1867-01-01)
+through day 99999 (2140-10-15), subject to the parser's reference day.
+[Act XX of 1996, Annex 1, points 1 and 2(b)–(c)][source-1] identifies the
+ten-digit field (“Az adóazonosító jel tízjegyű szám.”) and specifies
+“a 2–6. számjegyek a személy születési időpontja és az 1867. január 1. között eltelt napok száma”.
+The remaining serial distinguishes same-day births. It supplies no sex or
+regional information. No individual issuance check underpins this reading.
 
 ### Validation rules
 

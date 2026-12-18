@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=102851&param2=142498&param3=1
  */
 #[NumberType(iso: Iso::CR, kind: Kind::Company, name: 'Costa Rican legal-person identifier', localName: 'Cédula de Persona Jurídica', abbreviation: 'CPJ', id: 'cr.cpj')]
-final readonly class Cpj implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cpj implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -97,6 +98,27 @@ final readonly class Cpj implements Detectable, Fakeable, SensitiveIdentifier, F
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('3101%06d', Fake::rng($seed)->nextInt(0, 999_999)));
+    }
+
+    public function typeCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function classCode(): string
+    {
+        return substr($this->value(), 1, 3);
+    }
+
+    public function serialNumber(): ?string
+    {
+        $value = $this->value();
+        // The 1984 diagram can also read the final pair as a verifier.
+        if (strlen($value) === 12 && $value[0] === '3') {
+            return null;
+        }
+
+        return substr($value, 4);
     }
 
     public function value(): string

@@ -33,3 +33,11 @@ it('preserves the Tin field under explicit disclosure and redacts diagnostic sur
     $properties = array_values((array) Tin::parse('1000000042'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads the Anguillan taxpayer prefix independently of the trailing digits', function (): void {
+    // IRD jurisdiction sheet §II. Synthetic strings with opposite end digits.
+    expect(Tin::parse('1000000002')->holderTypeCode())->toBe('1')
+        ->and(Tin::parse('2000000001')->holderTypeCode())->toBe('2')
+        ->and(Tin::fake(seed: 42)->holderTypeCode())->toBe('2')
+        ->and(Tin::check('3000000001'))->toBe(GenericInvalidReason::InvalidComponent);
+});

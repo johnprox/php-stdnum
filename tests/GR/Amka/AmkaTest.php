@@ -102,3 +102,9 @@ it('is distinct from the GR VAT number', function (): void {
     expect($gr)->toContain(Amka::class)
         ->and($gr)->toContain(Stdnum\GR\Vat::class);
 });
+
+it('resolves AMKA leap days independently of the first sequence digit', function (): void {
+    // Synthetic Luhn words. The adjacent three digits 241 and 232 reverse the leap test.
+    expect(Amka::check('29022410004'))->toBeNull()
+        ->and(Amka::check('29022320005'))->toBe(GenericInvalidReason::InvalidDate);
+});
