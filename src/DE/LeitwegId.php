@@ -128,6 +128,9 @@ final readonly class LeitwegId implements Detectable, SemanticExtractor, Sensiti
 
     public function districtCode(): ?string
     {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
         $coarse = $this->coarseAddress();
 
         return strlen($coarse) >= 5 ? substr($coarse, 3, 2) : null;
@@ -135,6 +138,9 @@ final readonly class LeitwegId implements Detectable, SemanticExtractor, Sensiti
 
     public function municipalAssociationCode(): ?string
     {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
         $coarse = $this->coarseAddress();
 
         return match (strlen($coarse)) {
@@ -145,6 +151,9 @@ final readonly class LeitwegId implements Detectable, SemanticExtractor, Sensiti
 
     public function municipalityCode(): ?string
     {
+        if ($this->jurisdictionCode() === '99') {
+            return null;
+        }
         $coarse = $this->coarseAddress();
 
         return match (strlen($coarse)) {

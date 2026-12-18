@@ -33,7 +33,7 @@ it('identifies only the 6 or 7 immediately following the EIN prefix', function (
 
 it('preserves prefixed and numeric Companies House layouts without inferring legal form', function (): void {
     expect(method_exists(CompanyNumber::class, 'registerPrefix'))->toBeTrue();
-    foreach ([['12345', null], ['R0000001', 'R'], ['SC00001Z', 'SC'], ['ZZABC001', 'ZZ'], ['NILLP001', 'NILLP'], ['nillpabc', 'NILLP'], ['RA000006', 'RA']] as [$input, $prefix]) {
+    foreach ([['12345', null], ['R0000001', 'R0'], ['R0123456', 'R0'], ['R1234567', 'R'], ['SC00001Z', 'SC'], ['ZZABC001', 'ZZ'], ['NILLP001', 'NILLP'], ['nillpabc', 'NILLP'], ['RA000006', 'RA']] as [$input, $prefix]) {
         $number = CompanyNumber::parse($input);
         expect($number->registerPrefix())->toBe($prefix)
             ->and(CompanyNumber::parse($number->compact())->registerPrefix())->toBe($prefix);
@@ -94,6 +94,10 @@ it('retains the four optional KoSIT elements including both municipal widths', f
     foreach ([
         ['99-92', null, null, null, null],
         ['997-17', '7', null, null, null],
+        ['99661-WEBSERVICEOZG-28', '6', null, null, null],
+        ['99661003-92', '6', null, null, null],
+        ['996610004-19', '6', null, null, null],
+        ['996610004003-47', '6', null, null, null],
         ['01002-02', '0', '02', null, null],
         ['01002003-22', '0', '02', null, '003'],
         ['010020004-95', '0', '02', '0004', null],

@@ -136,7 +136,7 @@ Ordinary modern Personalausweis with the four-character LZ63 authority field fro
 
 For KoSIT v2, `jurisdictionCode(): string` returns the two Land or Bund digits and `coarseAddress(): string` the entire Grobadressierung including those digits. `fineAddress(): ?string` preserves the case of the optional Feinadressierung or returns `null` when absent. The recipient’s internal routing remains opaque.
 
-[KoSIT v2.0.2, table 1 and §§2.2.2–4](https://xeinkauf.de/app/uploads/2022/11/Leitweg-ID-Formatspezifikation-v2-0-2-1.pdf) defines the optional parts of the coarse address. Each method returns `null` when the address omits that part.
+[KoSIT v2.0.2, table 1 and §§2.2.2–4](https://xeinkauf.de/app/uploads/2022/11/Leitweg-ID-Formatspezifikation-v2-0-2-1.pdf) defines the optional parts of the coarse address. Each method returns `null` when the address omits that part. For federal `99`, §2.2.2 permits an “Ordnungskennzahl des Bundes” in element 2. The remaining digits are available in `coarseAddress()`. District, municipal association and municipality readings all return `null` for federal addresses.
 
 | Method | Coarse widths | Supplied positions |
 | --- | --- | --- |

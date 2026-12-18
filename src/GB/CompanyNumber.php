@@ -135,14 +135,14 @@ final readonly class CompanyNumber implements Detectable, SemanticExtractor, Fak
         return new static(sprintf('%08d', $rng->nextInt(0, 9_999_999)));
     }
 
-    /** Supplied prefix spelling only, including the historical R and NILLP forms. */
+    /** Supplied prefix spelling only, including the historical R, R0 and NILLP forms. */
     public function registerPrefix(): ?string
     {
         if (ctype_digit($this->value[0])) {
             return null;
         }
         if (ctype_digit($this->value[1])) {
-            return 'R';
+            return $this->value[1] === '0' ? 'R0' : 'R';
         }
 
         return str_starts_with($this->value, 'NILLP') ? 'NILLP' : substr($this->value, 0, 2);
