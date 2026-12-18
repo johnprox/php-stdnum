@@ -276,7 +276,28 @@ def download_cache_lock(command, environment):
             fcntl.flock(lock, fcntl.LOCK_UN)
 
 
-def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_stderr=False):
+def _exited(pid):
+    # Observe the child without releasing its PID or process group.
+    return os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+
+
+def _cancel_session(process):
+    # Only the spawning thread waits or signals. Its unreaped child pins
+    # the fresh session even if the leader exits before a worker.
+    pid = process.pid
+    exited = _exited(pid)  # waitid refuses a non-child.
+    if os.getsid(pid) != pid or os.getpgid(pid) != pid:
+        raise RuntimeError('Refusing to stop a non-private process group')
+    if not exited:
+        os.killpg(pid, signal.SIGTERM)
+        deadline = time.monotonic() + 5
+        while not _exited(pid) and time.monotonic() < deadline:
+            time.sleep(.05)
+    # A worker may have closed its pipes and outlived its leader.
+    os.killpg(pid, signal.SIGKILL)
+
+
+def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_stderr=False, supervise=None):
     """Stream capped output; resource failures terminate only this owned process group."""
     logfile = Path(logfile)
     allocated_peak = check_budget(environment)
@@ -298,7 +319,10 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
             selector.register(process.stderr, selectors.EVENT_READ, 'stderr')
         last_size = time.monotonic()
         try:
-            while selector.get_map():
+            # A supervised command can close its pipes before exiting.
+            while selector.get_map() or (supervise and not _exited(process.pid)):
+                if supervise:
+                    supervise(process.pid)
                 for key, _ in selector.select(.25):
                     block = os.read(key.fileobj.fileno(), 65536)
                     if not block:
@@ -325,7 +349,7 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                 raise RuntimeError('Command stderr is nonempty; the comparison is not qualified')
         except BaseException as error:
             failure = str(error)
-            if process.poll() is None:
+            if not supervise and process.poll() is None:
                 os.killpg(process.pid, signal.SIGTERM)
                 try:
                     process.wait(timeout=5)
@@ -333,13 +357,15 @@ def checked_run(command, cwd, environment, logfile, *, stderr_log=None, reject_s
                     os.killpg(process.pid, signal.SIGKILL)
             raise
         finally:
+            if supervise and process.returncode is None:
+                _cancel_session(process)
             selector.close()
             process.stdout.close()
             if process.stderr:
                 process.stderr.close()
             if error_output:
                 error_output.close()
-            code = process.wait()
+            code = process.wait(timeout=5 if supervise else None)
             report = {'argv': [str(p) for p in command], 'exit': code, 'output_bytes_seen': seen,
                       'retained_bytes': len(captured) + len(error_bytes), 'truncated': seen > limit,
                       'stderr_bytes_retained': len(error_bytes),

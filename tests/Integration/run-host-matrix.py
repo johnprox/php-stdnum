@@ -122,6 +122,10 @@ def run_graph_isolated(row, run_graph, database_locks):
 
 class PrivateDatabases:
     """Own Unix-socket-only databases; stop only a process with our exact datadir."""
+    start_timeout = 30
+    drain_timeout = 120
+    cancel_timeout = 12
+
     def __init__(self, work, environment, pg_bin):
         self.work, self.pg_bin = work, Path(pg_bin)
         # Keep the server monitors independent of the growing application trees.
@@ -130,39 +134,76 @@ class PrivateDatabases:
         self.pg_data = work/'postgres'; self.pg_socket = work/'p'
         self.maria_data = work/'mariadb'; self.maria_socket = work/'m.sock'
         self.servers = {}; self.configs = {}; self.started = []
+        self.owners = {}
+        self.cancel = {}
 
-    def run(self, argv, label):
-        return checked_run([str(v) for v in argv], self.work, self.env, self.work/(label+'.log'))
+    def run(self, argv, label, *, supervise=None, deadline=None):
+        if supervise is None:
+            if deadline is None:
+                deadline = time.monotonic()+60
+
+            def supervise(pid):
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('Private database command timed out: '+label)
+
+        return checked_run([str(v) for v in argv], self.work, self.env, self.work/(label+'.log'), supervise=supervise)
 
     @staticmethod
-    def own_pid(pid_file, datadir):
+    def identity(pid):
+        # Linux /proc stat field 22, following a possibly parenthesized comm.
+        return pid, (Path('/proc')/str(pid)/'stat').read_bytes().rsplit(b')', 1)[1].split()[19]
+
+    def own_pid(self, pid_file, datadir):
         pid = int(pid_file.read_text().splitlines()[0])
         proc = Path('/proc')/str(pid)
+        if self.owners.get(datadir) != self.identity(pid) or proc.stat().st_uid != os.getuid():
+            raise RuntimeError('Database PID ownership mismatch; refusing shutdown')
         arguments = (proc/'cmdline').read_bytes().split(b'\0')
         expected = str(datadir).encode()
-        if proc.stat().st_uid != os.getuid() or not (expected in arguments or b'--datadir='+expected in arguments):
-            raise RuntimeError('Database PID/datadir ownership mismatch; refusing shutdown')
+        if not (expected in arguments or b'--datadir='+expected in arguments):
+            raise RuntimeError('Database datadir ownership mismatch; refusing shutdown')
         return pid
 
     def launch(self, name, command, ready_command, pid_file, datadir):
         errors = []
+        cancel = self.cancel[name] = threading.Event()
+
+        def supervise(pid):
+            if datadir not in self.owners:
+                self.owners[datadir] = self.identity(pid)
+            if cancel.is_set():
+                raise RuntimeError('Cancelled private database: '+name)
+
         def serve():
-            try: self.run(command, name+'-server')
+            try: self.run(command, name+'-server', supervise=supervise)
             except BaseException as error: errors.append(str(error))
+
         thread = threading.Thread(target=serve, daemon=True)
-        self.servers[name] = (thread, errors); thread.start(); self.started.append(name)
-        deadline = time.monotonic()+30
-        while True:
-            if errors or not thread.is_alive() or time.monotonic() >= deadline:
-                raise RuntimeError('Private database did not become ready: '+name+' '+str(errors))
-            if pid_file.exists():
-                self.own_pid(pid_file, datadir)
-                try:
-                    self.run(ready_command, name+'-ready')
-                    break
-                except RuntimeError:
-                    pass
-            time.sleep(.25)
+        self.servers[name] = (thread, errors)
+        self.started.append(name)
+        deadline = time.monotonic()+self.start_timeout
+        last_error = ''
+        try:
+            thread.start()
+            while True:
+                if errors or not thread.is_alive() or time.monotonic() >= deadline:
+                    reason = '; '.join(errors) or last_error or ('startup timed out' if thread.is_alive() else 'server exited')
+                    raise RuntimeError(f'Private database did not become ready: {name} {reason}')
+                if datadir in self.owners and pid_file.exists():
+                    self.own_pid(pid_file, datadir)
+                    try:
+                        self.run(ready_command, name+'-ready', deadline=deadline)
+                        if thread.is_alive() and time.monotonic() < deadline:
+                            return
+                    except RuntimeError as error:
+                        last_error = str(error)
+                time.sleep(.25)
+        except BaseException:
+            # No trustworthy PID file is needed to cancel our own Popen.
+            cancel.set()
+            if thread.is_alive():
+                thread.join(self.cancel_timeout)
+            raise
 
     def start(self, selected):
         socket_files = {'pg': self.pg_socket/'.s.PGSQL.55439', 'mariadb': self.maria_socket}
@@ -216,18 +257,27 @@ class PrivateDatabases:
                 stopped[name] = pid
             except Exception as error:
                 errors.append(name+': '+str(error))
-                errors.extend(name+': '+detail for detail in thread_errors)
+                if name in self.cancel:
+                    self.cancel[name].set()
+                stopped[name] = None
 
         # The server can exit while checked_run is still accounting for the
         # final sample. Give all monitors one separate, finite drain deadline.
-        deadline = time.monotonic()+120
-        for name, pid in stopped.items():
-            thread, thread_errors = self.servers[name]
+        deadline = time.monotonic()+self.drain_timeout
+        for name in stopped:
+            thread = self.servers[name][0]
             thread.join(max(0, deadline-time.monotonic()))
             if thread.is_alive():
-                errors.append(name+': monitor did not finish within 120 seconds')
+                errors.append(f'{name}: monitor did not finish within {self.drain_timeout} seconds')
+                if name in self.cancel:
+                    self.cancel[name].set()
+        deadline = time.monotonic()+self.cancel_timeout
+        for name, pid in stopped.items():
+            thread, thread_errors = self.servers[name]
+            if thread.is_alive() and name in self.cancel:
+                thread.join(max(0, deadline-time.monotonic()))
             errors.extend(name+': '+detail for detail in thread_errors)
-            if (Path('/proc')/str(pid)).exists():
+            if pid is not None and (Path('/proc')/str(pid)).exists():
                 errors.append(name+': owned database process remains after shutdown')
         if errors:
             raise RuntimeError('Private database shutdown failed: '+ '; '.join(errors))

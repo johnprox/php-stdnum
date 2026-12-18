@@ -5,6 +5,8 @@ import importlib.util
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -198,6 +200,78 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual(17, receipt['exit'])
             self.assertFalse(receipt['passed'])
             self.assertFalse(receipt['truncated'])
+
+    def test_failed_start_or_stop_reaps_only_the_spawned_database_group(self):
+        for mode in ('foreign', 'same-directory', 'missing', 'blocked', 'failed-stop', 'stuck', 'crash'):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                env = storage_environment(root/'hosts', root, reserve_bytes=16*1024*1024)
+                db = host_matrix.PrivateDatabases(root/'hosts/db', env, root)
+                db.pg_data.mkdir(parents=True)
+                db.start_timeout = 2
+                db.drain_timeout = .5
+                pidfile = db.pg_data/'postmaster.pid'
+                idle = [sys.executable, '-c', 'import time; time.sleep(240)']
+                # Even a live process with our datadir in argv is not our server.
+                sentinel = subprocess.Popen(idle + [str(db.pg_data if mode == 'same-directory' else root)])
+                try:
+                    server = [sys.executable, '-c', """
+import os, signal, subprocess, sys, time
+from pathlib import Path
+def stop(*args):
+    raise SystemExit(23)
+signal.signal(signal.SIGTERM, stop)
+child = subprocess.Popen([sys.executable, '-c', '''
+from pathlib import Path
+import time
+for _ in range(2400):
+    if Path('finish').exists(): break
+    time.sleep(.1)
+'''], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+Path('workers').write_text(f'{os.getpid()} {child.pid}')
+if sys.argv[2] == 'crash':
+    raise SystemExit(17)  # Helper holds no pipes open.
+try:
+    if sys.argv[2] != 'missing':
+        pid = sys.argv[3] if sys.argv[2] in ('foreign', 'same-directory') else os.getpid()
+        (Path(sys.argv[1])/'postmaster.pid').write_text(str(pid))
+    while not Path('finish').exists():
+        time.sleep(.05)
+finally:
+    if Path('finish').exists():
+        child.terminate()  # Rescue only on a regression.
+    child.wait(timeout=3)
+""", db.pg_data, mode, str(sentinel.pid)]
+                    ready = [sys.executable, '-c', 'pass']
+                    expected = 'ownership mismatch'
+                    if mode == 'crash':
+                        expected = 'exited 17'
+                    elif mode in ('missing', 'blocked'):
+                        expected = 'did not become ready'
+                        ready[-1] = 'import os, time; os.close(1); os.close(2); time.sleep(8)'
+                    elif mode in ('failed-stop', 'stuck'):
+                        expected = 'stop failed' if mode == 'failed-stop' else 'monitor did not finish'
+                    with self.assertRaisesRegex(RuntimeError, expected):
+                        with host_matrix.matrix_session(mock.Mock(work=db.work), db):
+                            db.launch('pg', server, ready, pidfile, db.pg_data)
+                            if mode in ('failed-stop', 'stuck'):
+                                db.run = mock.Mock(side_effect=RuntimeError('stop failed') if mode == 'failed-stop' else None)
+                    if mode == 'blocked':
+                        result = json.loads((db.work/'pg-ready.log.status.json').read_text())
+                        self.assertFalse(result['passed'])
+                        self.assertIn('timed out', result['resource_failure'])
+                    self.assertIsNone(sentinel.poll())
+                    self.assertFalse(db.servers['pg'][0].is_alive())
+                    for pid in (db.work/'workers').read_text().split():
+                        self.assertFalse((Path('/proc')/pid).exists())
+                    report = json.loads((db.work/'pg-server.log.status.json').read_text())
+                    self.assertFalse(report['passed'])
+                    self.assertEqual(17 if mode == 'crash' else 23, report['exit'])
+                finally:
+                    (db.work/'finish').touch()
+                    db.servers['pg'][0].join(5)
+                    sentinel.terminate()
+                    sentinel.wait(timeout=3)
 
     def test_failed_service_stop_prevents_passing(self):
         db, _ = self.database(1)
