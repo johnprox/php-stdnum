@@ -156,7 +156,7 @@ interpretation for these bands. The reproduced page provides no 7/8 reading. The
 - Length: exactly 11 digits, else InvalidLength. **Sourced**.
 - A leading 9 is refused as a declared different identifier (the ILTU foreigner code) with reason UnsupportedIdentifierClass, before the leading-digit check. **Sourced**.
 - Leading digit 1-6: names the century and sex (1,2 -> 1800s; 3,4 -> 1900s; 5,6 -> 2000s; odd male, even female); a leading 0 -> InvalidComponent. **Sourced** for the six entries. The YY = 00 boundary follows the convention above. Not tested against issued numbers (no public existence oracle for personal codes; open risk, issued-example).
-- Leading digit 7 or 8: read as the 2100s (7 male, 8 female), so a future birth date (InvalidDate) at any reference date before the date it names (`lt-asmens-century-7-8`). **UNSOURCED**.
+- For a leading 7 or 8, validation extrapolates the 2100s and returns `InvalidDate` before the resulting date (`lt-asmens-century-7-8`). **UNSOURCED**.
 - Birth date: positions 2-7 (YYMMDD) with the century from the leading digit must form a real calendar date, else InvalidDate (checked before the check digit). **Sourced**.
 - future birth date policy: a birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - Check digit: position 11 = (sum of d_i*w_i over the first ten digits with w = 1,2,3,4,5,6,7,8,9,1) mod 11; if that is 10, recompute with w = 3,4,5,6,7,8,9,1,2,3; the result mod 10 (a second 10 gives 0), else InvalidChecksum. **Sourced**.
@@ -170,7 +170,7 @@ interpretation for these bands. The reproduced page provides no 7/8 reading. The
 
 ### Limits of the evidence
 
-- **UNSOURCED.** A leading 7 or 8 read as the 2100s (7 male, 8 female), continuing the century pairs 1/2, 3/4, 5/6 (`lt-asmens-century-7-8`). The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. Cost: before 2100 a leading 7/8 code is InvalidDate (a future birth date) instead of InvalidComponent — the reason only; with a reference date after 2100 one with a real date and a correct check digit is accepted. **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values.
+- **UNSOURCED.** The 2100s interpretation for validation with a leading 7 or 8 (`lt-asmens-century-7-8`). The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. Before 2100 this gives `InvalidDate` instead of `InvalidComponent`. An otherwise valid value passes from its extrapolated date onwards, even if the register never assigns that series. **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values.
 
 ### Issuance and scope
 
@@ -204,12 +204,12 @@ interpretation for these bands. The reproduced page provides no 7/8 reading. The
 
 - **`LT.ILTU` — ILTU kodas** (Užsieniečių registras (Register of Foreigners)). The authority issues it for: person, tax. Sources: [VMI (Lithuania)][source-2], [VMI (Lithuania)][source-3].
 
-- **ILTU foreigner code** (`lt-iltu`, ILTU register scope): recognised offline and reported as `unsupported_identifier_class`. The 11-digit foreigner code (leading `9`, positions 2–10 a generated serial, position 11 a control digit) is primary-sourced in structure (Foreigners Register Regulations §34²) but its control-digit **algorithm is not** — no Lithuanian authority states it, and the mod-11 claim is python-stdnum folklore (Wikipedia-cited, and contradicted by LT Wikip …
+- **ILTU foreigner code** (`lt-iltu`). The [ILTU register](#lt-iltu-coverage-gap) uses eleven digits starting with 9. The personal code parser reports `unsupported_identifier_class` for that layout. The ILTU control calculation remains unverified.
 
 **Open questions**
 
 - LT: the ILTU foreigner code is recognised but not validated (known limitation)
-- LT personal code: whether a leading 7 or 8 is valid rests on an unread standard (known limitation)
+- The reproduced first page of RST 1185-91 lists only 1–6. The complete LST edition and later revisions remain unverified. Assignment of a leading 7 or 8 is unresolved.
 
 Further source material: [Gyventojų registro raida, p. 10, figure 6](https://www.registrucentras.lt/bylos/dokumentai/literatura/01%20Gyventoj%C5%B3%20registro%20raida%20Norkevi%C4%8Dien%C4%97%20Marija%20.pdf) · [Population Register Regulations, consolidation 2024-05-25, point 25](https://e-seimas.lrs.lt/rs/actualedition/478d0920903111e48028e9b85331c55d/jJVblsLNKm/)
 

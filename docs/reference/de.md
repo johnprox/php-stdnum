@@ -141,9 +141,9 @@ For KoSIT v2, `jurisdictionCode(): string` returns the two Land or Bund digits a
 | Method | Coarse widths | Supplied positions |
 | --- | --- | --- |
 | `regionOrFederalCode(): ?string` | 3, 5, 8, 9, 12 | 3, the Regierungsbezirk or the federal order code for Bund (`99`) |
-| `districtCode(): ?string` | 5, 8, 9, 12 | 4–5, Landkreis |
-| `municipalAssociationCode(): ?string` | 9, 12 | 6–9, Gemeindeverband |
-| `municipalityCode(): ?string` | 8, 12 | Last three, Gemeindekennzahl |
+| `districtCode(): ?string` | 5, 8, 9, 12 | 4–5, Landkreis. Returns `null` for federal `99`. |
+| `municipalAssociationCode(): ?string` | 9, 12 | 6–9, Gemeindeverband. Returns `null` for federal `99`. |
+| `municipalityCode(): ?string` | 8, 12 | Last three, Gemeindekennzahl. Returns `null` for federal `99`. |
 
 `checkDigits(): string` returns the two digits after the final hyphen. The checksum covers the address, including any fine component. No lookup confirms an allocation.
 
