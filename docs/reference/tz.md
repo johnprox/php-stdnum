@@ -14,7 +14,7 @@
 
 Twenty decimal digits, compact or hyphenated in groups of eight, five, five and two.
 
-**Generation.** BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits.
+**Generation.** February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position.
 
 **PARTIAL.** Tanzania’s National Identification Authority (NIDA) assigns the National Identification Number (NIN) to the person. The National Audit Office describes the point in registration when the “national Identification Number (NIN) is immediately generated from the system”. Physical card production follows approval. The register covers citizens, eligible noncitizen residents and refugees. The audit documents NIN issuance before card delivery in both Mainland Tanzania and Zanzibar. An enrolment reference, card production serial and taxpayer number identify other fields. [National Audit Office, registration and issuance, §§2.2–2.3](https://www.nao.go.tz/uploads/Registration_and_Issuance_of_National_Identification_Cards_by_NIDA.pdf)
 
@@ -26,7 +26,7 @@ Twenty decimal digits, compact or hyphenated in groups of eight, five, five and 
 
 Public fixtures use synthetic fields. A holder-existence check, exhaustive historical specimens and a safe allocation domain for generation are unavailable for this qualification. Input length alone cannot establish allocation, a biometric match or card validity. String conversion and JSON return canonical text. Select the masked format for display.
 
-**Native generation.** BRELA’s 2019 NIDA integration identifies “Date of Birth” and “Postcode” in its NIN layout. The UPU identifies 14111 for Msasani. The library pairs that postal field with a selected February 1984 birth day, five decimal positions 00001–99999 and two opaque positions 00–99. The written reference civil date bounds the day. Dates before 1 February 1984 fail before the global seed draw. The sequence and ending have no qualified NIDA allocation or control rule. A matching spelling can belong to a real person. [BRELA integration, 2019][source-1] · [Tanzanian postal evidence](tz.md#tz-postcode-provenance)
+**Native generation.** BRELA’s 2019 NIDA integration identifies “Date of Birth” and “Postcode” in its NIN layout. The UPU identifies 14111 for Msasani. BRELA does not distinguish the two five-place positions in the cited list. The library places the postal field in the first of them and pairs it with a selected February 1984 birth day, five decimal positions 00001–99999 and two opaque positions 00–99. The written reference civil date bounds the day. Dates before 1 February 1984 fail before the global seed draw. The sequence and ending have no qualified NIDA allocation or control rule. A matching spelling can belong to a real person. [BRELA integration, 2019][source-1] · [Tanzanian postal evidence](tz.md#tz-postcode-provenance)
 
 <a id="tz-passport-provenance"></a>
 

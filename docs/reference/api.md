@@ -62,14 +62,17 @@ The library counts a leap-day anniversary on 1 March in a common year. Local leg
 Romanian CNP retains `getGender()` and its own age API. Its compatibility getter can return an inferred date. The shared policy excludes that reading from date and age comparisons. PESEL and codice fiscale keep their existing sex enums. These types map their own enums through `encodedSex()`. PESEL and CNP also implement `encodedBirthDate()`. The Italian candidate list cannot establish one birth date.
 
 ```php
+use Stdnum\PL\Pesel\Enum\Sex;
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 
 $at = new DateTimeImmutable('2026-03-01 UTC');
-$value = Pesel::fake(minAge: 20, maxAge: 20, seed: 7, now: $at);
+$value = Pesel::fake(sex: Sex::Female, minAge: 20, maxAge: 20, seed: 7, now: $at);
 $policy = new PersonalRequirements(at: $at, minAge: 18, maxAge: 30, sex: EncodedSex::Female);
-$failure = $policy->failure($value);
+assert($policy->failure($value) === null);
+$older = new PersonalRequirements(at: $at, minAge: 21);
+assert($older->failure($value) === Stdnum\Semantic\RequirementFailure::Mismatch);
 ```
 
 The constructor takes a required `DateTimeImmutable $at` and optional `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate` and `?EncodedSex $sex`, in that order.

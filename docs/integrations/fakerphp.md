@@ -45,10 +45,10 @@ use Stdnum\EE\Isikukood;
 use Stdnum\Semantic\EncodedSex;
 
 $factory = static function (Faker\Generator $faker, DateTimeImmutable $day): array {
-    $id = Isikukood::fake(now: $day, sex: EncodedSex::Female, minAge: 21, maxAge: 30);
+    $id = Isikukood::fake(seed: 42, now: $day, sex: EncodedSex::Female, minAge: 21, maxAge: 30);
 
     return ['name' => $faker->name(), 'personal_code' => $id->compact()];
 };
 ```
 
-The native seed is independent of FakerPHP's state. Pass `seed:` explicitly to reproduce a code. The optional sex parameter on Estonian and Chinese generators uses `EncodedSex`. Existing string and per-scheme enum options on other types retain their types.
+Here the explicit seed makes the personal code reproducible for a fixed day. The display name still comes from FakerPHP. With no native seed, PHP’s shared MT stream supplies one draw, so seeding FakerPHP or changing call order can change the code. The Estonian, Chinese and South African generators use `EncodedSex`. See [native option types](../guide/generation.md#encoded-sex-options) for other schemes.

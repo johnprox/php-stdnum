@@ -295,6 +295,9 @@ Treat cached constraints as sensitive. They may include an expected birth date, 
 A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
 
 ```php
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Symfony\Validator\Identifier;
+
 $policy = new PersonalRequirements($clock->now(), minAge: 18);
 $violations = $validator->validate($submittedCode, new Identifier('pl.pesel', requirements: $policy));
 ```

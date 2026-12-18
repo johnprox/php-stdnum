@@ -48,12 +48,25 @@ $number = Idnr::fake(seed: 42, now: new DateTimeImmutable('2026-03-01 UTC'), sex
 assert($number->encodedSex() === EncodedSex::Female);
 ```
 
+### Encoded sex options
+
+Use the native method’s named argument. The same spelling does not imply the same PHP type. Omitting the argument retains the generator’s existing distribution and draw order.
+
+| Selectors | Argument | Accepted non-null values |
+| --- | --- | --- |
+| `be.bis`, `be.rrn`, `bg.egn`, `cz.rc`, `cz.vat`, `dk.cpr`, `fi.hetu`, `fr.nir`, `it.codice_fiscale`, `lt.asmens_kodas`, `se.personnummer`, `se.samordningsnummer`, `si.emso`, `sk.rc` | `sex` | Strings `'male'` or `'female'` |
+| `cn.ric`, `ee.isikukood`, `za.idnr` | `sex` | `Stdnum\Semantic\EncodedSex` |
+| `pl.pesel` | `sex` | `Stdnum\PL\Pesel\Enum\Sex` |
+| `ro.cnp` | `gender` | `Stdnum\RO\Cnp\Enum\Gender` |
+
+For Czech VAT, personnummer and samordningsnummer the optional sex draw precedes the optional date draw. A supplied value skips its draw. The resulting serial or suffix is then selected. These options constrain a synthetic encoding. They do not describe the identity of a person.
+
 ### Optional age bounds
 
 `be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas` and `sk.rc` append nullable integer `minAge` and `maxAge` to their native signatures.
 Omit both to keep the original sampling range and draw order. Supplying either activates an inclusive completed-year window with a missing lower bound of 0 or upper bound of 100.
 The window intersects each scheme's supported dates. The BIS and RRN age draws require the unambiguous 2000–2099 branch. The EGN age draw excludes years before 1900 because that band leaves the century uncertain.
-An explicit date takes precedence after validation of the bounds. A 29 February anniversary falls on 1 March in a common year.
+An explicit date takes precedence after validation of the bounds, even if its age falls outside them. Use a separate comparison when you must enforce both. A 29 February anniversary falls on 1 March in a common year.
 
 ```php
 use Stdnum\FI\Hetu;

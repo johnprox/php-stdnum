@@ -3531,7 +3531,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation. The age draw starts in 1900."
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation. The age draw starts in 1900."
             },
             "assignment": {
                 "issued": false,
@@ -7594,7 +7594,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set."
             },
             "assignment": {
                 "issued": false,
@@ -8333,7 +8333,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "sex draw unless explicit; date draw unless explicit;seventh-digit table draw; parity tail draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw the seventh digit from its table, then the parity tail. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -11203,7 +11203,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -17252,7 +17252,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "date draw unless explicit;two-digit serial prefix draw;finite final-digit candidate draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
+                "local_draws": "Draw the date unless supplied. Draw a two-digit serial prefix, then select the final serial digit from the admissible set. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -21327,7 +21327,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -29071,7 +29071,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity."
             },
             "assignment": {
                 "issued": false,
@@ -29211,7 +29211,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity."
             },
             "assignment": {
                 "issued": false,
@@ -32105,7 +32105,7 @@
                 "SOURCE_CONSTRAINED"
             ],
             "parser_acceptance": "Twenty decimal digits, compact or hyphenated in groups of eight, five, five and two. Parser acceptance concerns local checks, never actual issuer assignment or status.",
-            "construction_subset": "BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits.",
+            "construction_subset": "February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position.",
             "source_reference": "docs/reference/tz.md#tz-nin-provenance",
             "formation_rules": [
                 {

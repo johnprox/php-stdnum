@@ -1232,7 +1232,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation. The age draw starts in 1900.",
+            "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation. The age draw starts in 1900.",
             "limitations": [
                 "No geographical allocation claim from random serial."
             ],
@@ -2680,7 +2680,7 @@
             ],
             "control_applicability": "CONDITIONAL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set.",
             "limitations": [
                 "No overflow, exceptional remainder10, IČO or leading6 VČP generation. Date range is a library subset."
             ],
@@ -2962,7 +2962,7 @@
             "control_rules": [],
             "control_applicability": "NONE",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "sex draw unless explicit; date draw unless explicit;seventh-digit table draw; parity tail draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw the seventh digit from its table, then the parity tail. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
             "limitations": [
                 "Nonzero0000 exclusion is CORROBORATED table interpretation in parser; generation uses positive serial. Not an allocation-era simulation."
             ],
@@ -3894,7 +3894,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
             "limitations": [
                 "No modern extra markers, artificial900..999, reservation or administrative modes."
             ],
@@ -6210,7 +6210,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "date draw unless explicit;two-digit serial prefix draw;finite final-digit candidate draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw the date unless supplied. Draw a two-digit serial prefix, then select the final serial digit from the admissible set. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
             "limitations": [
                 "No sex or regional inference from serial."
             ],
@@ -7610,7 +7610,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit; one sex draw unless explicit; one serial draw Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
+            "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation.",
             "limitations": [
                 "No7/8-century extrapolation or ILTU output; broader parser residuals remain."
             ],
@@ -10376,7 +10376,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity.",
             "limitations": [
                 "No short/plus,administrative date or blocked test catalogue sampling."
             ],
@@ -10433,7 +10433,7 @@
             ],
             "control_applicability": "ALL",
             "clock_policy": "CIVIL_DATE",
-            "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw",
+            "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity.",
             "limitations": [
                 "No administrative-date or test-catalogue output. Historical-compatible subset does not establish all current allocations."
             ],
@@ -11467,7 +11467,7 @@
             "id": "tz.nin",
             "source_reference": "docs/reference/tz.md#tz-nin-provenance",
             "lexical_contract": "Twenty decimal digits, compact or hyphenated in groups of eight, five, five and two.",
-            "construction_subset": "BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits.",
+            "construction_subset": "February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position.",
             "formation_rules": [
                 {
                     "rule": "Birth date and postcode are identified in the receiving layout.",

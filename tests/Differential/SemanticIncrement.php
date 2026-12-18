@@ -42,7 +42,7 @@ final class SemanticIncrement
         return $before === array_intersect_key($after, $before);
     }
 
-    /** Keep every old option. Only extended generators can revise their draw and clock descriptions. */
+    /** Keep every old option. Allow only the documented corrections to unchanged generators. */
     public static function metadata(array $before, array $after, array $catalog): bool
     {
         foreach ($before['rows'] as $index => $row) {
@@ -53,6 +53,21 @@ final class SemanticIncrement
                 return false;
             }
             if ($row['options'] === $expected) {
+                // Preserve both sides of each measured correction. Other fields,
+                // option types and unlisted rows remain byte-for-byte comparable.
+                $corrected = match ($row['id'] ?? '') {
+                    'cz.vat' => ['one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw', 'Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set.'],
+                    'se.personnummer', 'se.samordningsnummer' => ['one date draw unless explicit;one sex draw unless explicit;one parity serial draw', 'Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity.'],
+                    default => null,
+                };
+                if ($corrected !== null && $row['rng']['local_draws'] === $corrected[0] && $next['rng']['local_draws'] === $corrected[1]) {
+                    $before['rows'][$index]['rng']['local_draws'] = $corrected[1];
+                }
+                if (($row['id'] ?? null) === 'tz.nin'
+                    && $row['construction_subset'] === 'BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits.'
+                    && $next['construction_subset'] === 'February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position.') {
+                    $before['rows'][$index]['construction_subset'] = $next['construction_subset'];
+                }
                 continue;
             }
             if (! $row['fakeable'] || count($expected) <= count($row['options'])
