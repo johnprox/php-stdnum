@@ -14,7 +14,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ### Upgrade notes
 
-- Clear and rebuild Symfony validator metadata and restart workers on upgrade or rollback when using [personal requirements](docs/integrations/symfony.md#cached-constraints). Serialized policies can contain sensitive expected values.
+- Isolate [Symfony validator caches](docs/integrations/symfony.md#cached-constraints) per release or clear and rebuild them with the destination version on upgrade and rollback. Restart workers before taking requests. On Symfony 6.4 and 7.4 this applies even to compiled `Identifier` constraints without requirements. Stale metadata can skip new checks. Serialized policies can contain sensitive expected values.
 
 ## [0.3.0] - 2026-12-16
 
