@@ -122,3 +122,9 @@ it('treats a malformed numeric-string lookup like its integer array key in damag
     expect(readIbanProfileFixture($table, '42'))->toBe(['error' => MissingResourceException::class, 'names_file' => true])
         ->and((new ReflectionProperty(IbanProfiles::class, 'profiles'))->getValue())->toBeNull();
 });
+
+it('accepts a single BBAN position at the last available offset', function (): void {
+    $table = exampleIbanTable();
+    $table['profiles']['DE']['branch'] = [12, 1];
+    expect(readIbanProfileFixture($table, 'DE')['rows']['DE']['branch'])->toBe([12, 1]);
+});
