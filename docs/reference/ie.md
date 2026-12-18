@@ -117,7 +117,7 @@ Current 8/9-character ordinary and historical representations,with exact old-sty
 - The symbols + and * in position 2 of an old-style number are accepted (`ie-vat-old-style-symbols`); the value must satisfy the old-style checksum. **Corroborated**.
 - Old system length: an old-style number is exactly 8 characters; a 9-character value with a non-digit in position 2 -> InvalidFormat. **Sourced**.
 - Old-system check letter: the body is rebuilt as 0 + positions 3-7 + position 1 and the mod-23 letter (blank trailing letter) must equal position 8, else InvalidChecksum (`ie-vat-old-style-check`). **Corroborated**.
-- Facets per value (BranchFaceted::kinds()): {Vat, Tax} when the ninth character is H, {Vat, Tax, Person} otherwise; Kind::Tax and Kind::Person are in the maximal set (`ie-vat-person-possibility`). **Sourced**.
+- `kinds()` returns Vat and Tax when position nine is H. For every other value it also returns Person as a possibility. An organisation’s number can appear in a person-scoped search. [Evidence for this unsourced inference](../../PROVENANCE.md#ie-vat-person-possibility)
 
 **Rule sources**
 
@@ -131,7 +131,7 @@ Current 8/9-character ordinary and historical representations,with exact old-sty
 
 ### Limits of the evidence
 
-- **UNSOURCED.** ACCEPTANCE: a T, X or Z suffix is accepted with NO check letter verified — the numeric contribution of those three letters is published by nobody (`ie-vat-suffix-contribution`). Revenue's ROS VIES schema notes (viesnot.pdf) define Tradernumber as "The VAT registered number of the Trader" and publish its domain as [0-9]{7,8}[A-Wa-w][A-ITWXZa-itwxz ]?, so T/X/Z are admitted in position 9 — but that document publishes no arithmetic at all. DG TAXUD's public FS-TIN v7.00 Table 21 (Ireland) publishes the arithmetic in full, and its LetterToNumber(C9) mapping is defined on exac … **Open question.** Any Revenue or DG TAXUD statement of what T, X and Z contribute in position 9. The leading candidate — and the reason this is UNSOURCED rather than absent — is that they contribute 0, like the W they share the pre-2013 legacy family with, which is wh …
+- **UNSOURCED.** Revenue’s ROS VIES schema allows `T`, `X` and `Z` in position nine. DG TAXUD FS-TIN v7.00, table 21, supplies contributions only for A–I, W and the absent suffix. With T, X or Z the validator checks the structure and gives no checksum credit. [Evidence and open question](../../PROVENANCE.md#ie-vat-suffix-contribution)
 
 - **UNSOURCED.** The `person` facet on an Irish VAT number without a ninth letter H, as a per-value possibility, not a fact (`ie-vat-person-possibility`). s. 885(1) makes an individual's VAT registration number a tax reference number; eBrief 03/13 gives non-individuals registered from 2013 the second letter H and keeps earlier numbers valid; nothing tells a pre-2013 non-individual number from an individual's (the search behind ie-pps-person-ambiguous asks the same question). Cost: 900 of the 1,458 organisation numbers in the reality corpus are reported person. **Open question.** A Revenue publication that tells a pre-2013 non-individual VAT number from an individual's offline.
 

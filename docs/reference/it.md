@@ -70,7 +70,7 @@ for births before the rename. [Liguria Regional Law 1/2026, art. 1](https://lrv.
 
 - [Carta dei servizi — 1 Area identificazione del contribuente, 1.2 Partita IVA][source-1]. Agenzia delle Entrate (Italy). Current, accessed 2026-07-23. `S3`. «La partita IVA è un codice di 11 cifre che identifica univocamente gli operatori che intendono svolgere un'attività economica nel territorio dello Stato.»
 
-- **provisional numeric codice fiscale (natural person)** (`it-provisional-cf`, it.codice_fiscale): declared, not recognised offline (no published shape to match). The 11-digit all-numeric codice fiscale the Agenzia delle Entrate issues to a **natural person** when the alphabetic CF cannot be formed (its VerificaCF service verifies the "codice fiscale provvisorio numerico"). `IT\CodiceFiscale` models the 16-character alphanumeric form, so the 11-digit numeric provisional CF is `InvalidLength` — note it shares …
+- **Provisional numeric codice fiscale** (`it-provisional-cf`). The Agenzia delle Entrate can issue an eleven-digit provisional code to a natural person. `it.codice_fiscale` requires the sixteen-character alphanumeric form and reports `InvalidLength` for eleven digits. The width alone cannot distinguish the provisional code from a Partita IVA.
 
 **Open questions**
 

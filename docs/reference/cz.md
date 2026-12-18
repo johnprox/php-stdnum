@@ -50,7 +50,7 @@ control exception. The separate EČP identifier remains outside scope.
 
 ### Limits of the evidence
 
-- **CORROBORATED.** The remainder-10 exception with no upper year bound (`cz-rc-remainder10-no-year-bound`). MZ CR DASTA states the rule and its provenance (FSU CVK 2898/1985, ~1000 assigned) and then refuses an upper bound: "neni vyloučeno, ze se v minimalnim poctu vyskytly i po tomto roce". CSSZ's published standard check contains no such exception and would reject the cohort outright — a direct conflict between two Czech authorities, resolved toward the one that describes issuance. The FSU circular it … **Open question.** FSU circular CVK 2898/1985, or an MV CR statement of how many post-1985 exceptions exist.
+- **CORROBORATED.** The parser allows a final zero for remainder 10 without an upper year limit. The Ministry of Health’s DASTA account leaves open a small number of cases after 1985. The ordinary ČSSZ check would reject them. The original FSÚ circular CVK 2898/1985 remains unverified. [Evidence and open question](../../PROVENANCE.md#cz-rc-remainder10-no-year-bound)
 
 ### Issuance and scope
 

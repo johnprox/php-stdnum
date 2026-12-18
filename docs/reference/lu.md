@@ -115,7 +115,7 @@ remain unchanged and no new validator rejection is introduced.
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The acceptance of a matricule whose check digit matches no published series (`lu-legalmatricule-unverified-series`). Both published series are implemented (RGD 21.12.1987 as replaced 16.03.1994; AM 30.03.2022 for legal form 24). Art. 1(3) allows the CTIE to allocate on alternative criteria approved by the Minister — approval, not publication — and an exhaustive Legilux SPARQL sweep of every act based on or modifying the 1987 RGD found no further published series. Reality: 2 of the 414 matricules on the governmen … **Open question.** CTIE publication of the Art. 1(3) alternative criteria, or a rule that decides membership offline.
+- **UNSOURCED.** Two of the 414 matricules examined on the government e-invoicing roster matched neither published check series. Article 1(3) allows alternative allocation criteria with ministerial approval. An otherwise acceptable value outside both series receives no checksum credit. [Evidence and open question](../../PROVENANCE.md#lu-legalmatricule-unverified-series)
 
 ### Issuance and scope
 
@@ -146,7 +146,7 @@ remain unchanged and no new validator rejection is introduced.
 
 - **`LU.NUMERO-DOSSIER` — Numéro de dossier** (Administration des contributions directes (ACD)). The authority issues it for: person, tax. Sources: [Administration des contributions directes (ACD), Luxembourg][source-1], [Guichet.lu / AED][source-3].
 
-- **legal matricule allocated under exceptional criteria (RGD Art. 1(3))** (`lu-exceptional-matricule`, Legal-entity matricule check series): declared, not recognised offline (no published shape to match). Art. 1(3) of the Grand-Ducal Regulation of 21 December 1987 (as replaced 16 March 1994) provides that where allocation under the ordinary rules proves impossible, the Centre Informatique de l'Etat allocates *"un numéro d'après des critères alternatifs qu'il détermine et qui sont à approuver par le Ministre"*. Ministerial approval is required; **pub …
+- **Exceptional legal matricules** (`lu-exceptional-matricule`). Article 1(3) of the Grand-Ducal Regulation of 21 December 1987, as replaced on 16 March 1994, permits alternative criteria approved by the Minister. The library cannot identify those allocations offline.
 
 **Open questions**
 

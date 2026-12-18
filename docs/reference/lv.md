@@ -197,7 +197,7 @@ The sources describe the historical and current formats. No personal-register ch
 
 ### Limits of the evidence
 
-- **CORROBORATED.** legacy (old-format) check digit, weights [10,5,8,4,2,1,6,3,7,9], (1 + Σ) mod 11 mod 10 (`lv-personaskods-legacy-checkdigit`). RE-SEARCHED, and STRENGTHENED rather than falsified: DG TAXUD, Functional Specifications - TIN Algorithms v7.00, 22/11/2024, marked 'Confidentiality: Publicly available (PA)' and scoped to 'all the algorithms of the MSs who are willing to share this information' (taxation-customs.ec.europa.eu/document/download/d416448b-e055-472d-b0e0-4ffc07a7a407_en, HTTP 200, 575,876 bytes, re-fetched a … **Open question.** By design, unpublishable: only a motivated PMLP request under state-inspectorate oversight, or the classified module, states the weights.
+- **CORROBORATED.** The legacy check digit uses weights 10, 5, 8, 4, 2, 1, 6, 3, 7, 9. Add 1 to the weighted sum and reduce modulo 11, then modulo 10. Cabinet Regulation No. 98 §5 restricted access to the algorithm during its period in force. It ceased to apply on 1 June 2017. [Evidence and open question](../../PROVENANCE.md#lv-personaskods-legacy-checkdigit)
 
 ### Issuance and scope
 
@@ -229,9 +229,9 @@ Latvian Cabinet Regulation No. 98, §§4–5, describes the historic eleven-digi
 
 `lv.vat` · `Stdnum\LV\Vat`
 
-11 national digits with separate legal-entity,legacy personal and modern random personal-code branches.
+Eleven national digits cover legal entities, legacy personal codes and modern random personal codes.
 
-**Generation.** Modern personal-code subset:one PersonasKods Faker call, national value omitsLV.
+**Generation.** One `PersonasKods::fake()` call produces a modern personal code without the LV prefix.
 
 ### Validation rules
 
@@ -242,7 +242,7 @@ Latvian Cabinet Regulation No. 98, §§4–5, describes the historic eleven-digi
 - Legal-entity branch: a first digit above 3 (4-9) routes the value to the legal-entity check. **No separate grade**.
 - Legal-entity check: the weighted sum of all eleven digits with weights 9,1,4,8,3,10,2,5,7,6, 1 must be 3 mod 11, else InvalidChecksum (`lv-vat-legalentity-checksum`). **Corroborated**.
 - New personal code: a first digit 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone (branch corroboration []). **Sourced**.
-- Old personal code, birth date: positions 1-6 (ddmmyy) with the century from the seventh digit (year = 1800 + 100*digit + yy) must form a real calendar date, else InvalidComponent (`lv-vat-century-extrapolation`). **Sourced**.
+- In the dated personal branch positions 1–6 must form a real date (DDMMYY), else `InvalidComponent`. The year is `1800 + 100 × digit 7 + YY`. Century digits 0–2 are supported for the old personal code. The VAT parser also extrapolates digits 3–9, an [unsourced extension](../../PROVENANCE.md#lv-vat-century-extrapolation).
 - future birth date policy: an old-personal-code birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - Old personal code, check digit: position 11 = (1 + sum of d_i*w_i over the first ten digits, w = 10,5,8,4,2,1,6,3,7,9) mod 11 mod 10, else InvalidChecksum (`lv-personaskods-legacy-checkdigit`). **Corroborated**.
 
@@ -258,7 +258,7 @@ Latvian Cabinet Regulation No. 98, §§4–5, describes the historic eleven-digi
 
 ### Limits of the evidence
 
-- **CORROBORATED.** legal-entity checksum, weights [9,1,4,8,3,10,2,5,7,6,1] over 11 digits, Σ mod 11 == 3 (`lv-vat-legalentity-checksum`). RE-SEARCHED, and STRENGTHENED rather than falsified: DG TAXUD, Functional Specifications - TIN Algorithms v7.00, 22/11/2024, marked 'Confidentiality: Publicly available (PA)' and scoped to 'all the algorithms of the MSs who are willing to share this information' (taxation-customs.ec.europa.eu/document/download/d416448b-e055-472d-b0e0-4ffc07a7a407_en, HTTP 200, 575,876 bytes, re-fetched a … **Open question.** A VID or Enterprise Register publication of the legal-entity check.
+- **CORROBORATED.** The legal-entity branch uses weights 9, 1, 4, 8, 3, 10, 2, 5, 7, 6, 1 and requires remainder 3 modulo 11. DG TAXUD FS-TIN v7.00 lists the Latvian check as unavailable to the public. An issuer specification for the VAT calculation remains unverified. [Evidence and open question](../../PROVENANCE.md#lv-vat-legalentity-checksum)
 
 - **UNSOURCED.** The `person` facet on the PVN number's legal-entity form (leading digit 4 to 9) as a per-value possibility, not a fact (`lv-vat-person-possibility`). the VAT Act registers natural persons (art. 56(1)); the personal-code forms are theirs; the legal-entity form may be an individual merchant's register code or a VID code of a person without a personal code (MK 537 p. 21.2; VAT Act art. 145(8)); no source maps a legal-entity-form value to its holder class. Cost: all 255 VIES-confirmed organisation numbers in the reality corpora are reported person. **Open question.** A VID publication of a structural rule separating an individual merchant's or a VID-coded natural person's PVN number from an entity's.
 

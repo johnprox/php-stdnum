@@ -135,7 +135,7 @@ The Croatian *osobni identifikacijski broj* (OIB) is used for identification of 
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The `person` facet the authority assigns the OIB (a per-value possibility in the maximal facet set), withheld from the class as a fact because the statute forbids any holder class from being derivable, and recorded as a possibility only (`hr-vat-person-possibility`). The OIB is assigned to natural persons (Ministarstvo financija - Porezna uprava; authority person=T), but Zakon o OIB-u čl. 3-4 states by statute that the OIB digits "ne sadrže informacije... s obveznikom" and are "nekazujući" — no holder class is derivable from the value. A review recorded a published legal-entity OIB returned under Scope::kind(Person), a concrete false positive, so Person cannot be a … **Open question.** By statutory design there is no offline discriminator that could close this to a fact; only an external register lookup (out of scope for an offline validator) resolves the holder class of a given OIB.
+- **UNSOURCED.** The OIB can be issued to natural persons. Under Zakon o OIB-u arts. 3–4 its digits do not reveal the holder class. The registry includes `Kind::Person` as a possibility, so a person-scoped search can also return an organisation’s OIB. [Evidence and open question](../../PROVENANCE.md#hr-vat-person-possibility)
 
 ### Issuance and scope
 

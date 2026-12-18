@@ -146,7 +146,7 @@ Review synthetic fixtures that explicitly request a foreign-resident birth in co
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The `person` facet on the CIF/CUI (a per-value possibility in the maximal facet set) (a company CUI must not surface under a person scope) and recorded as a possibility only (`ro-vat-person-possibility`). Codul fiscal art. 316-317 assigns a VAT registration code (cod de înregistrare în scopuri de TVA) to a natural person carrying on independent activity (PFA) as well as to entities (authority person=T), but publishes no structural rule separating the two — the CUI is a plain sequence, so the value cannot prove a natural-person holder, and Person is withheld from the maximal set to avoid surfacing e … **Open question.** An ANAF publication of a structural rule distinguishing a PFA/natural-person CUI from a company CUI — at which point Person could be modelled as a per-value BranchFaceted fact.
+- **UNSOURCED.** Under Codul fiscal arts. 316–317, a natural person carrying on independent activity can receive a VAT registration code. `Kind::Person` is in the registry, so a person-scoped search can also return a company CUI. The number cannot establish the holder class. [Evidence and open question](../../PROVENANCE.md#ro-vat-person-possibility)
 
 ### Issuance and scope
 
