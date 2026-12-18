@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'A CNP-kódból számított életkor nem lehet több {{ max_age }} évnél.',
     'plain_requirement_mismatch' => 'Az azonosító nem felel meg a követelménynek.',
     'plain_requirement_unavailable' => 'Az azonosító nem tartalmaz elegendő adatot annak ellenőrzéséhez, hogy teljesül-e a követelmény.',
-    'requirement_mismatch' => 'Az azonosító nem felel meg a követelménynek.',
-    'requirement_unavailable' => 'Az azonosító nem tartalmaz elegendő adatot annak ellenőrzéséhez, hogy teljesül-e a követelmény.',
+    'requirement_mismatch' => ':attribute — Az azonosító nem felel meg a követelménynek.',
+    'requirement_unavailable' => ':attribute — Az azonosító nem tartalmaz elegendő adatot annak ellenőrzéséhez, hogy teljesül-e a követelmény.',
 ];

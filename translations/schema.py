@@ -74,7 +74,7 @@ PRESENTATION = ("unsupported_representation", "invalid_target", "invalid_context
 # Keep contextual lookups after the original structural and CNP aliases.
 REQUIREMENTS = {
     "requirement_mismatch": "The identifier does not meet the requirement.",
-    "requirement_unavailable": "The identifier does not provide enough information to check the requirement.",
+    "requirement_unavailable": "The identifier does not provide enough information to determine whether the requirement is met.",
 }
 # Legacy custom translations can still use reason and expected_gender. Default targets omit both.
 CNP_ALIASES = {

@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP로 계산한 나이는 {{ max_age }}세 이하여야 합니다.',
     'plain_requirement_mismatch' => '식별자가 요구 사항을 충족하지 않습니다.',
     'plain_requirement_unavailable' => '식별자에 포함된 정보만으로는 요구 사항 충족 여부를 확인할 수 없습니다.',
-    'requirement_mismatch' => '식별자가 요구 사항을 충족하지 않습니다.',
-    'requirement_unavailable' => '식별자에 포함된 정보만으로는 요구 사항 충족 여부를 확인할 수 없습니다.',
+    'requirement_mismatch' => ':attribute — 식별자가 요구 사항을 충족하지 않습니다.',
+    'requirement_unavailable' => ':attribute — 식별자에 포함된 정보만으로는 요구 사항 충족 여부를 확인할 수 없습니다.',
 ];

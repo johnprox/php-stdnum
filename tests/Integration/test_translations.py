@@ -104,6 +104,21 @@ class TranslationTests(unittest.TestCase):
         self.assertNotEqual(schema.read_bytes(), original)
         self.compile(error="de: untranslated English copy")
 
+    def test_english_requirement_text_must_match_the_symfony_lookup_phrase(self):
+        path = self.root / "translations/en.json"
+        original = path.read_bytes()
+        for key in ("requirement_mismatch", "requirement_unavailable"):
+            with self.subTest(key=key):
+                data = json.loads(original)
+                text = "The identifier needs a different check."
+                self.assertNotEqual(data["messages"][key], text)
+                data["messages"][key] = text
+                path.write_text(json.dumps(data), encoding="utf-8")
+                self.assertEqual(json.loads(path.read_bytes())["messages"][key], text)
+                error = f"en.{key}: expected the Symfony lookup phrase"
+                self.compile(error=error)
+                self.compile("--check", error=error)
+
     def test_requirement_slots_exclude_values_and_machine_reasons(self):
         original = self.source.read_bytes()
         for key in ("requirement_mismatch", "requirement_unavailable"):

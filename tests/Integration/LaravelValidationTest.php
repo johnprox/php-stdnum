@@ -492,7 +492,7 @@ it('separates native reasons from optional personal requirements on the Laravel 
         ->and($artificial->failureCode('131052-900W'))->toBe('requirement_unavailable')
         ->and($factory->make(['id' => null], ['id' => ['nullable', $rule]])->passes())->toBeTrue()
         ->and($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))
-        ->toBe('Identificatorul nu îndeplinește cerința.')
+        ->toBe('id — Identificatorul nu îndeplinește cerința.')
         ->and(fn () => IdentifierRule::for('pl.pesel', options: ['now' => $at], now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
     $factory->getTranslator()->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'ro', 'stdnum');
     expect($factory->make(['id' => $raw], ['id' => $rule])->errors()->first('id'))->toBe('Review id.');
@@ -504,6 +504,19 @@ it('translates personal requirements through the Laravel catalogue', function (s
     $requirements = new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
     $rule = IdentifierRule::for('pl.pesel', requirements: $requirements);
     $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
-    expect($factory->make(['id' => '00222901536'], ['id' => $rule])->errors()->first('id'))->toBe($catalogue['requirement_mismatch'])
-        ->and($factory->make(['id' => '131052-900W'], ['id' => $optional])->errors()->first('id'))->toBe($catalogue['requirement_unavailable']);
+    foreach ([[$rule, '00222901536', 'plain_requirement_mismatch'], [$optional, '131052-900W', 'plain_requirement_unavailable']] as [$check, $value, $key]) {
+        $data = ['rows' => [':input' => $value]];
+        $rules = ['rows.*' => [$check]];
+        expect($factory->make($data, $rules)->errors()->first('rows.:input'))->toBe($catalogue['resource_label'].' — '.$catalogue[$key])
+            ->and($factory->make($data, $rules, [], ['rows.*' => 'Field A'])->errors()->first('rows.:input'))->toBe('Field A — '.$catalogue[$key]);
+    }
 })->with(fn (): array => array_keys(BundledLocales::FILES));
+
+it('separates Laravel field labels from the plain contextual messages', function (): void {
+    foreach (BundledLocales::FILES as $locale => $file) {
+        $messages = require $file;
+        foreach (['requirement_mismatch', 'requirement_unavailable'] as $key) {
+            expect($messages[$key])->toBe(':attribute — '.$messages['plain_'.$key], $locale);
+        }
+    }
+});

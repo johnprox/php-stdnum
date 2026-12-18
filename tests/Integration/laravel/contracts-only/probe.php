@@ -29,8 +29,8 @@ $age = IdentifierRule::for('pl.pesel', requirements: $policy);
 $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $policy);
 
 foreach ([
-    [$age, '00222901536', 'The identifier does not meet the requirement.'],
-    [$optional, '131052-900W', 'The identifier does not provide enough information to check the requirement.'],
+    [$age, '00222901536', ':attribute — The identifier does not meet the requirement.'],
+    [$optional, '131052-900W', ':attribute — The identifier does not provide enough information to determine whether the requirement is met.'],
     [$generic, 'x', 'The :attribute has an invalid format.'],
     [$generic, $oversized, $sizeMessage],
     [$dedicated, 'x', 'The :attribute is not a valid CNP.'],

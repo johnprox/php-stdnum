@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP коды бойынша есептелген жас ең көбі {{ max_age }} болуы керек.',
     'plain_requirement_mismatch' => 'Идентификатор талапқа сай емес.',
     'plain_requirement_unavailable' => 'Идентификаторда талаптың орындалғанын тексеруге жеткілікті ақпарат жоқ.',
-    'requirement_mismatch' => 'Идентификатор талапқа сай емес.',
-    'requirement_unavailable' => 'Идентификаторда талаптың орындалғанын тексеруге жеткілікті ақпарат жоқ.',
+    'requirement_mismatch' => ':attribute — Идентификатор талапқа сай емес.',
+    'requirement_unavailable' => ':attribute — Идентификаторда талаптың орындалғанын тексеруге жеткілікті ақпарат жоқ.',
 ];

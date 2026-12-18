@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'ອາຍຸທີ່ຄິດໄລ່ຈາກ CNP ຕ້ອງບໍ່ເກີນ {{ max_age }} ປີ',
     'plain_requirement_mismatch' => 'ລະຫັດລະບຸບໍ່ກົງຕາມເງື່ອນໄຂ',
     'plain_requirement_unavailable' => 'ລະຫັດລະບຸມີຂໍ້ມູນບໍ່ພຽງພໍທີ່ຈະກວດສອບວ່າກົງຕາມເງື່ອນໄຂຫຼືບໍ່',
-    'requirement_mismatch' => 'ລະຫັດລະບຸບໍ່ກົງຕາມເງື່ອນໄຂ',
-    'requirement_unavailable' => 'ລະຫັດລະບຸມີຂໍ້ມູນບໍ່ພຽງພໍທີ່ຈະກວດສອບວ່າກົງຕາມເງື່ອນໄຂຫຼືບໍ່',
+    'requirement_mismatch' => ':attribute — ລະຫັດລະບຸບໍ່ກົງຕາມເງື່ອນໄຂ',
+    'requirement_unavailable' => ':attribute — ລະຫັດລະບຸມີຂໍ້ມູນບໍ່ພຽງພໍທີ່ຈະກວດສອບວ່າກົງຕາມເງື່ອນໄຂຫຼືບໍ່',
 ];

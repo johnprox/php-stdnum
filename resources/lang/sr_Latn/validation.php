@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Starost u godinama izračunata na osnovu koda CNP može biti najviše {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identifikator ne ispunjava uslov.',
     'plain_requirement_unavailable' => 'Identifikator ne sadrži dovoljno podataka da bi se proverilo da li je uslov ispunjen.',
-    'requirement_mismatch' => 'Identifikator ne ispunjava uslov.',
-    'requirement_unavailable' => 'Identifikator ne sadrži dovoljno podataka da bi se proverilo da li je uslov ispunjen.',
+    'requirement_mismatch' => ':attribute — Identifikator ne ispunjava uslov.',
+    'requirement_unavailable' => ':attribute — Identifikator ne sadrži dovoljno podataka da bi se proverilo da li je uslov ispunjen.',
 ];

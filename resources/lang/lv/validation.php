@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Vecums gados, kas aprēķināts pēc CNP koda, nedrīkst pārsniegt {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identifikators neatbilst prasībai.',
     'plain_requirement_unavailable' => 'Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta.',
-    'requirement_mismatch' => 'Identifikators neatbilst prasībai.',
-    'requirement_unavailable' => 'Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta.',
+    'requirement_mismatch' => ':attribute — Identifikators neatbilst prasībai.',
+    'requirement_unavailable' => ':attribute — Identifikatorā nav pietiekami daudz informācijas, lai pārbaudītu, vai prasība ir izpildīta.',
 ];

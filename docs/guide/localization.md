@@ -56,7 +56,7 @@ $messages = new ValidationMessages('ro');
 echo $messages->message(RequirementFailure::Mismatch->value);
 // Identificatorul nu îndeplinește cerința.
 echo $messages->message(RequirementFailure::Unavailable->value);
-// Identificatorul nu oferă suficiente informații pentru a verifica cerința.
+// Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.
 ```
 
 ## Application overrides

@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Вік у роках, обчислений за кодом CNP, має бути не більшим за {{ max_age }}.',
     'plain_requirement_mismatch' => 'Ідентифікатор не відповідає вимозі.',
     'plain_requirement_unavailable' => 'В ідентифікаторі недостатньо даних, щоб перевірити виконання вимоги.',
-    'requirement_mismatch' => 'Ідентифікатор не відповідає вимозі.',
-    'requirement_unavailable' => 'В ідентифікаторі недостатньо даних, щоб перевірити виконання вимоги.',
+    'requirement_mismatch' => ':attribute — Ідентифікатор не відповідає вимозі.',
+    'requirement_unavailable' => ':attribute — В ідентифікаторі недостатньо даних, щоб перевірити виконання вимоги.',
 ];

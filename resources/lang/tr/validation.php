@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP üzerinden hesaplanan yaş en fazla {{ max_age }} olmalıdır.',
     'plain_requirement_mismatch' => 'Tanımlayıcı koşulu karşılamıyor.',
     'plain_requirement_unavailable' => 'Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor.',
-    'requirement_mismatch' => 'Tanımlayıcı koşulu karşılamıyor.',
-    'requirement_unavailable' => 'Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor.',
+    'requirement_mismatch' => ':attribute — Tanımlayıcı koşulu karşılamıyor.',
+    'requirement_unavailable' => ':attribute — Tanımlayıcı, koşulun karşılanıp karşılanmadığını denetlemek için yeterli bilgi içermiyor.',
 ];

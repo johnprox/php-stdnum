@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Tuổi tính từ CNP không được quá {{ max_age }} tuổi.',
     'plain_requirement_mismatch' => 'Mã định danh không đáp ứng yêu cầu.',
     'plain_requirement_unavailable' => 'Mã định danh không chứa đủ thông tin để kiểm tra xem yêu cầu có được đáp ứng hay không.',
-    'requirement_mismatch' => 'Mã định danh không đáp ứng yêu cầu.',
-    'requirement_unavailable' => 'Mã định danh không chứa đủ thông tin để kiểm tra xem yêu cầu có được đáp ứng hay không.',
+    'requirement_mismatch' => ':attribute — Mã định danh không đáp ứng yêu cầu.',
+    'requirement_unavailable' => ':attribute — Mã định danh không chứa đủ thông tin để kiểm tra xem yêu cầu có được đáp ứng hay không.',
 ];

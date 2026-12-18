@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Umri (kwa miaka) unaokokotolewa kutokana na CNP usizidi {{ max_age }}.',
     'plain_requirement_mismatch' => 'Kitambulishi hakikidhi sharti.',
     'plain_requirement_unavailable' => 'Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa.',
-    'requirement_mismatch' => 'Kitambulishi hakikidhi sharti.',
-    'requirement_unavailable' => 'Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa.',
+    'requirement_mismatch' => ':attribute — Kitambulishi hakikidhi sharti.',
+    'requirement_unavailable' => ':attribute — Kitambulishi hakina taarifa za kutosha kuangalia kama sharti limetimizwa.',
 ];

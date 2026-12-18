@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Umur yang dikira berdasarkan CNP tidak boleh melebihi {{ max_age }} tahun.',
     'plain_requirement_mismatch' => 'Pengecam tidak memenuhi syarat.',
     'plain_requirement_unavailable' => 'Pengecam tidak mengandungi maklumat yang mencukupi untuk menyemak sama ada syarat dipenuhi.',
-    'requirement_mismatch' => 'Pengecam tidak memenuhi syarat.',
-    'requirement_unavailable' => 'Pengecam tidak mengandungi maklumat yang mencukupi untuk menyemak sama ada syarat dipenuhi.',
+    'requirement_mismatch' => ':attribute — Pengecam tidak memenuhi syarat.',
+    'requirement_unavailable' => ':attribute — Pengecam tidak mengandungi maklumat yang mencukupi untuk menyemak sama ada syarat dipenuhi.',
 ];

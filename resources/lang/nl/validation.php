@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'De leeftijd die uit de CNP is berekend, mag hoogstens {{ max_age }} jaar zijn.',
     'plain_requirement_mismatch' => 'De identificatiecode voldoet niet aan de eis.',
     'plain_requirement_unavailable' => 'De identificatiecode bevat te weinig informatie om te controleren of aan de eis is voldaan.',
-    'requirement_mismatch' => 'De identificatiecode voldoet niet aan de eis.',
-    'requirement_unavailable' => 'De identificatiecode bevat te weinig informatie om te controleren of aan de eis is voldaan.',
+    'requirement_mismatch' => ':attribute — De identificatiecode voldoet niet aan de eis.',
+    'requirement_unavailable' => ':attribute — De identificatiecode bevat te weinig informatie om te controleren of aan de eis is voldaan.',
 ];

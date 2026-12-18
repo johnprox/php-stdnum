@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP koduna əsasən hesablanmış yaş ən çoxu {{ max_age }} olmalıdır.',
     'plain_requirement_mismatch' => 'İdentifikator tələbə uyğun gəlmir.',
     'plain_requirement_unavailable' => 'Tələbin ödənilib-ödənilmədiyini yoxlamaq üçün identifikatorda kifayət qədər məlumat yoxdur.',
-    'requirement_mismatch' => 'İdentifikator tələbə uyğun gəlmir.',
-    'requirement_unavailable' => 'Tələbin ödənilib-ödənilmədiyini yoxlamaq üçün identifikatorda kifayət qədər məlumat yoxdur.',
+    'requirement_mismatch' => ':attribute — İdentifikator tələbə uyğun gəlmir.',
+    'requirement_unavailable' => ':attribute — Tələbin ödənilib-ödənilmədiyini yoxlamaq üçün identifikatorda kifayət qədər məlumat yoxdur.',
 ];

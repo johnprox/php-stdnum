@@ -28,6 +28,7 @@ final class ApplicationSuite extends TestCase
             $policy = new \Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable('2023-02-28'), minAge: 23);
             $rule = IdentifierRule::for('pl.pesel', requirements: $policy);
             self::assertTrue($validator->make(['id' => '55030148659'], ['id' => $rule])->passes());
+            self::assertSame('id — The identifier does not meet the requirement.', $validator->make(['id' => '00222901536'], ['id' => $rule])->errors()->first('id'));
             $app->make('translator')->addLines(['validation.types.pl.pesel.requirement_mismatch' => 'Review :attribute.'], 'en', 'stdnum');
             self::assertSame('Review id.', $validator->make(['id' => '00222901536'], ['id' => $rule])->errors()->first('id'));
             $optional = IdentifierRule::for('fi.hetu', ['allowArtificial' => true], requirements: $policy);

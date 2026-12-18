@@ -46,8 +46,7 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
         $xlf = dirname(__DIR__, 2)."/src/Symfony/translations/validators.$locale.xlf";
         $messages = (new XliffFileLoader())->load($xlf, $locale, 'validators')->all('validators');
         foreach ($requirements as $key) {
-            expect($php[$key])->toBe($php['plain_'.$key])
-                ->and($messages[$english->message($key)])->toBe($php[$key]);
+            expect($messages[$english->message($key)])->toBe($php['plain_'.$key]);
         }
         expect($php)->toHaveCount(56)->and($messages)->toHaveCount(37);
         foreach (array_merge($reasons, $presentation, $requirements) as $key) {
@@ -56,7 +55,8 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
             if (isset($legacy[$key])) {
                 expect($messages[$legacy[$key]])->toBe($target);
             } else {
-                expect($php[$key])->toBe($target);
+                $slot = in_array($key, $requirements, true) ? 'plain_'.$key : $key;
+                expect($php[$slot])->toBe($target);
             }
             if ($locale === 'en') {
                 expect(Messages::text(null, $key))->toBe($target);

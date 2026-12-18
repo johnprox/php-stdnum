@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Alderen beregnet ud fra CNP’en må højst være {{ max_age }} år.',
     'plain_requirement_mismatch' => 'Identifikationskoden opfylder ikke kravet.',
     'plain_requirement_unavailable' => 'Identifikationskoden indeholder ikke nok oplysninger til at kontrollere, om kravet er opfyldt.',
-    'requirement_mismatch' => 'Identifikationskoden opfylder ikke kravet.',
-    'requirement_unavailable' => 'Identifikationskoden indeholder ikke nok oplysninger til at kontrollere, om kravet er opfyldt.',
+    'requirement_mismatch' => ':attribute — Identifikationskoden opfylder ikke kravet.',
+    'requirement_unavailable' => ':attribute — Identifikationskoden indeholder ikke nok oplysninger til at kontrollere, om kravet er opfyldt.',
 ];

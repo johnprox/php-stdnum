@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP-tunnuksesta lasketun iän on oltava vuosina enintään {{ max_age }}.',
     'plain_requirement_mismatch' => 'Tunniste ei täytä vaatimusta.',
     'plain_requirement_unavailable' => 'Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen.',
-    'requirement_mismatch' => 'Tunniste ei täytä vaatimusta.',
-    'requirement_unavailable' => 'Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen.',
+    'requirement_mismatch' => ':attribute — Tunniste ei täytä vaatimusta.',
+    'requirement_unavailable' => ':attribute — Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen.',
 ];

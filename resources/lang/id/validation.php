@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Usia yang dihitung dari CNP harus maksimal {{ max_age }} tahun.',
     'plain_requirement_mismatch' => 'Pengenal tidak memenuhi persyaratan.',
     'plain_requirement_unavailable' => 'Pengenal tidak memuat cukup informasi untuk memeriksa apakah persyaratan terpenuhi.',
-    'requirement_mismatch' => 'Pengenal tidak memenuhi persyaratan.',
-    'requirement_unavailable' => 'Pengenal tidak memuat cukup informasi untuk memeriksa apakah persyaratan terpenuhi.',
+    'requirement_mismatch' => ':attribute — Pengenal tidak memenuhi persyaratan.',
+    'requirement_unavailable' => ':attribute — Pengenal tidak memuat cukup informasi untuk memeriksa apakah persyaratan terpenuhi.',
 ];

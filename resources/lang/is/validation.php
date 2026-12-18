@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Aldur í árum, reiknaður út frá CNP-númerinu, má ekki vera hærri en {{ max_age }}.',
     'plain_requirement_mismatch' => 'Auðkennið uppfyllir ekki kröfuna.',
     'plain_requirement_unavailable' => 'Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt.',
-    'requirement_mismatch' => 'Auðkennið uppfyllir ekki kröfuna.',
-    'requirement_unavailable' => 'Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt.',
+    'requirement_mismatch' => ':attribute — Auðkennið uppfyllir ekki kröfuna.',
+    'requirement_unavailable' => ':attribute — Auðkennið inniheldur ekki nægar upplýsingar til að kanna hvort krafan sé uppfyllt.',
 ];

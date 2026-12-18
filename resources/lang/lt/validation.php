@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Pagal CNP kodą apskaičiuotas amžius metais turi būti ne didesnis kaip {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identifikatorius neatitinka reikalavimo.',
     'plain_requirement_unavailable' => 'Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas.',
-    'requirement_mismatch' => 'Identifikatorius neatitinka reikalavimo.',
-    'requirement_unavailable' => 'Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas.',
+    'requirement_mismatch' => ':attribute — Identifikatorius neatitinka reikalavimo.',
+    'requirement_unavailable' => ':attribute — Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas.',
 ];

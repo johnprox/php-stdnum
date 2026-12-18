@@ -116,7 +116,7 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
         'unsupported_identifier_class' => ['This identifier is not supported here.', 'Acest identificator nu este acceptat aici.'],
         'input_too_large' => ['The input is too long to check.', 'Valoarea introdusă este prea lungă pentru a fi verificată.'],
         'requirement_mismatch' => ['The identifier does not meet the requirement.', 'Identificatorul nu îndeplinește cerința.'],
-        'requirement_unavailable' => ['The identifier does not provide enough information to check the requirement.', 'Identificatorul nu oferă suficiente informații pentru a verifica cerința.'],
+        'requirement_unavailable' => ['The identifier does not provide enough information to determine whether the requirement is met.', 'Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.'],
         'cnp.invalid' => ['The CNP could not be validated.', 'CNP-ul nu a putut fi validat.'],
         'cnp.gender_mismatch' => ['The CNP does not indicate the required sex.', 'CNP-ul nu îndeplinește cerința privind sexul.'],
     ] as $id => [$en, $ro]) {
@@ -139,7 +139,7 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
 it('uses neutral requirement messages with fallback and rejects additional personal details', function (): void {
     $messages = new ValidationMessages('xx-YY', ['xx' => ['requirement_mismatch' => 'Check the details.']]);
     expect($messages->message('requirement_mismatch'))->toBe('Check the details.')
-        ->and($messages->message('requirement_unavailable'))->toBe('The identifier does not provide enough information to check the requirement.');
+        ->and($messages->message('requirement_unavailable'))->toBe('The identifier does not provide enough information to determine whether the requirement is met.');
     foreach (['requirement_mismatch', 'requirement_unavailable'] as $id) {
         expect(fn () => $messages->message($id, ['min_age' => 17]))->toThrow(InvalidArgumentException::class)
             ->and(fn () => new ValidationMessages('en', ['en' => [$id => 'Given {{ value }}.']]))->toThrow(InvalidArgumentException::class);

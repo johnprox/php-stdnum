@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP kodi asosida hisoblangan yosh koʻpi bilan {{ max_age }} boʻlishi kerak.',
     'plain_requirement_mismatch' => 'Identifikator talabga mos kelmaydi.',
     'plain_requirement_unavailable' => 'Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq.',
-    'requirement_mismatch' => 'Identifikator talabga mos kelmaydi.',
-    'requirement_unavailable' => 'Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq.',
+    'requirement_mismatch' => ':attribute — Identifikator talabga mos kelmaydi.',
+    'requirement_unavailable' => ':attribute — Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq.',
 ];

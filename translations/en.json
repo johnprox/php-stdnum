@@ -52,6 +52,6 @@
         "cnp.min_age": "The age calculated from the CNP must be at least {{ min_age }}.",
         "cnp.max_age": "The age calculated from the CNP must be at most {{ max_age }}.",
         "requirement_mismatch": "The identifier does not meet the requirement.",
-        "requirement_unavailable": "The identifier does not provide enough information to check the requirement."
+        "requirement_unavailable": "The identifier does not provide enough information to determine whether the requirement is met."
     }
 }

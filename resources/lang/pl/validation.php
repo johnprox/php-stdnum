@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Wiek w latach obliczony na podstawie kodu CNP musi wynosić co najwyżej {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identyfikator nie spełnia wymagania.',
     'plain_requirement_unavailable' => 'Identyfikator nie zawiera wystarczających informacji, aby sprawdzić, czy wymaganie jest spełnione.',
-    'requirement_mismatch' => 'Identyfikator nie spełnia wymagania.',
-    'requirement_unavailable' => 'Identyfikator nie zawiera wystarczających informacji, aby sprawdzić, czy wymaganie jest spełnione.',
+    'requirement_mismatch' => ':attribute — Identyfikator nie spełnia wymagania.',
+    'requirement_unavailable' => ':attribute — Identyfikator nie zawiera wystarczających informacji, aby sprawdzić, czy wymaganie jest spełnione.',
 ];

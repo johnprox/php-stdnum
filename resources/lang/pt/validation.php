@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'A idade em anos calculada a partir do CNP deve ser igual ou inferior a {{ max_age }}.',
     'plain_requirement_mismatch' => 'O identificador não cumpre o requisito.',
     'plain_requirement_unavailable' => 'O identificador não contém informação suficiente para verificar se o requisito é cumprido.',
-    'requirement_mismatch' => 'O identificador não cumpre o requisito.',
-    'requirement_unavailable' => 'O identificador não contém informação suficiente para verificar se o requisito é cumprido.',
+    'requirement_mismatch' => ':attribute — O identificador não cumpre o requisito.',
+    'requirement_unavailable' => ':attribute — O identificador não contém informação suficiente para verificar se o requisito é cumprido.',
 ];

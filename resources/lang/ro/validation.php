@@ -62,7 +62,7 @@ return [
     'plain_cnp_min_age' => 'Vârsta minimă admisă (în ani) este {{ min_age }}.',
     'plain_cnp_max_age' => 'Vârsta maximă admisă (în ani) este {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identificatorul nu îndeplinește cerința.',
-    'plain_requirement_unavailable' => 'Identificatorul nu oferă suficiente informații pentru a verifica cerința.',
-    'requirement_mismatch' => 'Identificatorul nu îndeplinește cerința.',
-    'requirement_unavailable' => 'Identificatorul nu oferă suficiente informații pentru a verifica cerința.',
+    'plain_requirement_unavailable' => 'Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.',
+    'requirement_mismatch' => ':attribute — Identificatorul nu îndeplinește cerința.',
+    'requirement_unavailable' => ':attribute — Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.',
 ];

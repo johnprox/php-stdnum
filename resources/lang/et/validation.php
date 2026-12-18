@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'CNP-koodi põhjal arvutatud vanus aastates võib olla kõige rohkem {{ max_age }}.',
     'plain_requirement_mismatch' => 'Tunnus ei vasta nõudele.',
     'plain_requirement_unavailable' => 'Tunnuses ei ole piisavalt andmeid, et kontrollida nõude täitmist.',
-    'requirement_mismatch' => 'Tunnus ei vasta nõudele.',
-    'requirement_unavailable' => 'Tunnuses ei ole piisavalt andmeid, et kontrollida nõude täitmist.',
+    'requirement_mismatch' => ':attribute — Tunnus ei vasta nõudele.',
+    'requirement_unavailable' => ':attribute — Tunnuses ei ole piisavalt andmeid, et kontrollida nõude täitmist.',
 ];

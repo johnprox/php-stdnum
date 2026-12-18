@@ -141,7 +141,7 @@
         <target>شناختی کوڈ مطلوبہ شرط پوری نہیں کرتا۔</target>
       </trans-unit>
       <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
-        <source>The identifier does not provide enough information to check the requirement.</source>
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
         <target>شناختی کوڈ میں اتنی معلومات نہیں ہیں کہ یہ جانچا جا سکے کہ مطلوبہ شرط پوری ہوتی ہے یا نہیں۔</target>
       </trans-unit>
       <trans-unit id="standalone_10">
@@ -149,7 +149,7 @@
         <target>شناختی کوڈ مطلوبہ شرط پوری نہیں کرتا۔</target>
       </trans-unit>
       <trans-unit id="standalone_11">
-        <source>The identifier does not provide enough information to check the requirement.</source>
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
         <target>شناختی کوڈ میں اتنی معلومات نہیں ہیں کہ یہ جانچا جا سکے کہ مطلوبہ شرط پوری ہوتی ہے یا نہیں۔</target>
       </trans-unit>
     </body>

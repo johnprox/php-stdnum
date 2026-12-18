@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => '根据CNP计算出的年龄不得高于{{ max_age }}岁。',
     'plain_requirement_mismatch' => '标识符不符合要求。',
     'plain_requirement_unavailable' => '标识符中的信息不足，无法判断是否符合要求。',
-    'requirement_mismatch' => '标识符不符合要求。',
-    'requirement_unavailable' => '标识符中的信息不足，无法判断是否符合要求。',
+    'requirement_mismatch' => ':attribute — 标识符不符合要求。',
+    'requirement_unavailable' => ':attribute — 标识符中的信息不足，无法判断是否符合要求。',
 ];

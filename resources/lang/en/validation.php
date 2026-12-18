@@ -62,7 +62,7 @@ return [
     'plain_cnp_min_age' => 'The age calculated from the CNP must be at least {{ min_age }}.',
     'plain_cnp_max_age' => 'The age calculated from the CNP must be at most {{ max_age }}.',
     'plain_requirement_mismatch' => 'The identifier does not meet the requirement.',
-    'plain_requirement_unavailable' => 'The identifier does not provide enough information to check the requirement.',
-    'requirement_mismatch' => 'The identifier does not meet the requirement.',
-    'requirement_unavailable' => 'The identifier does not provide enough information to check the requirement.',
+    'plain_requirement_unavailable' => 'The identifier does not provide enough information to determine whether the requirement is met.',
+    'requirement_mismatch' => ':attribute — The identifier does not meet the requirement.',
+    'requirement_unavailable' => ':attribute — The identifier does not provide enough information to determine whether the requirement is met.',
 ];

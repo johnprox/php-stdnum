@@ -271,7 +271,7 @@ it('preserves Symfony groups, optional fields and safe reasons with personal req
     $artificial = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
     $violation = $validator->validate('131052-900W', $artificial)[0];
     expect($violation->getCode())->toBe('requirement_unavailable')
-        ->and($violation->getMessage())->toBe('The identifier does not provide enough information to check the requirement.');
+        ->and($violation->getMessage())->toBe('The identifier does not provide enough information to determine whether the requirement is met.');
     $custom = new Identifier('pl.pesel', message: 'Please review.', requirements: $requirements);
     expect($validator->validate($raw, $custom)[0]->getMessage())->toBe('Please review.');
 });

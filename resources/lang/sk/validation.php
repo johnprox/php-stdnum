@@ -63,6 +63,6 @@ return [
     'plain_cnp_max_age' => 'Vek v rokoch vypočítaný z kódu CNP môže byť najviac {{ max_age }}.',
     'plain_requirement_mismatch' => 'Identifikátor nespĺňa požiadavku.',
     'plain_requirement_unavailable' => 'Identifikátor neobsahuje dostatok údajov na overenie, či je požiadavka splnená.',
-    'requirement_mismatch' => 'Identifikátor nespĺňa požiadavku.',
-    'requirement_unavailable' => 'Identifikátor neobsahuje dostatok údajov na overenie, či je požiadavka splnená.',
+    'requirement_mismatch' => ':attribute — Identifikátor nespĺňa požiadavku.',
+    'requirement_unavailable' => ':attribute — Identifikátor neobsahuje dostatok údajov na overenie, či je požiadavka splnená.',
 ];
