@@ -20,7 +20,7 @@ MIT covers the independent implementation, selection, metadata and builders.
 The rules are independently implemented from the authorities in the Polish, Finnish and Swedish source records.
 GUS's published BIR and Skatteverket's named organisation-control routines supply
 technical arithmetic evidence; their JavaScript bundles are neither copied nor
-distributed. Finnish arithmetic is expressly stated in Decree288/2001 and Vero's
+distributed. Finnish arithmetic is expressly stated in Decree 288/2001 and Vero's
 2023 technical note. No external stdnum implementation supplies normative rules
 or runtime dependencies.
 
@@ -33,9 +33,9 @@ application code or a bulk register. No blanket authority-data licence is assert
 ## ISMN structural and publication facts
 
 ISMN formation facts and five isolated illustrations are attributed to the
-International ISMN Agency (Users Manual fifth revised edition2016, current
-resources/ranges and the historical Latvian2006 manual) and Library of Congress
-U.S. ISMN Agency/MARC024. Two minimal G. Henle Verlag title/identifier/product
+International ISMN Agency (Users Manual fifth revised edition, 2016, current
+resources/ranges and the historical Latvian 2006 manual) and Library of Congress
+U.S. ISMN Agency/MARC 024. Two minimal G. Henle Verlag title/identifier/product
 observations retain their exact page URLs and retrieval times in
 `tests/Global/Ismn/observed-publications.json`. They are separate from synthetic
 vectors and certify no complete catalogue, current availability or rights.
@@ -240,21 +240,21 @@ is bundled. ISO publications retain their copyright and are not relicensed or co
 ## GS1 structural facts and development fixtures
 
 GTIN width and control facts are independently implemented from GS1 AISBL,
-*GS1 General Specifications*, release26.0, Ratified January2026, sections1.3.1,
-2.1.3.3,2.1.7.2 and7.9.1. The attributed numeric format examples in development
+*GS1 General Specifications*, release 26.0, ratified January 2026, sections 1.3.1,
+2.1.3.3, 2.1.7.2 and 7.9.1. The attributed numeric format examples in development
 fixtures come from GS1's *2D Barcodes at Retail Point-of-Sale Implementation
-Guideline*, release1.1.0, Ratified December2025, table4-2. GS1 retains its rights;
+Guideline*, release 1.1.0, ratified December 2025, table 4-2. GS1 retains its rights;
 no standard, diagram, barcode image or third-party implementation is bundled.
 The family and identifier source records identify the bounded rules and contexts.
 The library has no GS1 endorsement or product-assignment guarantee.
 
 GLN and SSCC are independently implemented from the same standard's
-sections1.3.3–1.3.5,3.3.1,3.7.5–3.7.12,4.5.1.3 and7.9.1. Development fixtures
+sections 1.3.3–1.3.5, 3.3.1, 3.7.5–3.7.12, 4.5.1.3 and 7.9.1. Development fixtures
 retain three isolated GLN illustrations from that standard and five separately
 named SSCC illustrations from GS1 Denmark's public SSCC guidance, alongside
 independent mathematical constructions. These facts grant no prefix licence,
 GS1 assignment or database rights. No standard, substantial register extract,
-barcode image or agency implementation is bundled. the GS1 source records retain attribution
+barcode image or agency implementation is bundled. The GS1 source records retain attribution
 and explicit allocation/existence limitations.
 
 One development fixture records a minimal public FDA GUDID device-identifier
@@ -266,10 +266,10 @@ data is bundled; no current product-status or ownership claim follows.
 
 ISBN controls are independently implemented from competent ISBN agencies:
 National Library of Canada, *ISBN Users' Manual* (1984), and International ISBN
-Agency, *ISBN Users' Manual*, seventh edition (2017; offered English revision2018).
+Agency, *ISBN Users' Manual*, seventh edition (2017; English revision 2018).
 Development fixtures distinguish agency illustrations, arithmetic constructions
 and three isolated public book-ISBN facts from the Canadian manual and OpenStax's
-*Principles of Data Science* (Rice University,2025). Their URLs, dates and reuse
+*Principles of Data Science* (Rice University, 2025). Their URLs, dates and reuse
 boundaries remain with the observations. MIT covers project selection, metadata
 and code; it does not relicense protected manuals, publisher text or databases.
 
@@ -283,13 +283,14 @@ is asserted, and no generated identifier is sent to a publisher/authority servic
 
 Five isolated numeric illustrations in `tests/Global/Issn/native.generated.json`
 and the source-adjudicated fixture are attributed to the ISSN International Centre
-identification page and ISSN Manual, edition December2024, current compilation
-4November2026. GS1's separate977 commercial illustration is attributed to its
+identification page and ISSN Manual, December 2024 edition, compiled
+4 November 2026. GS1's separate 977 commercial illustration is attributed to its
 support article. Project selection, metadata and independently constructed vectors
 are MIT; this does not relicense ISSN/ISO/GS1 publications or the ISSN database.
 No substantial registry extract or subscriber data is included. Released ISSN
 Data has CC BY-NC-SA terms; Complete ISSN Data has separate subscription terms.
-# Unicode graphic character data
+
+## Unicode graphic character data
 
 `src/Global/Internal/DoiGraphic.php` derives the Unicode 17.0 general-category
 facts from [UnicodeData.txt](https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt).
@@ -297,7 +298,7 @@ Copyright © 1991–2026 Unicode, Inc. The data is used under the Unicode Licens
 reproduced in `LICENSES/Unicode-3.0.txt`. The generated expression and independent
 builders are project code; this notice retains the data's attribution and licence.
 
-# Payment card PAN test specimens
+## Payment card PAN test specimens
 
 PAN arithmetic specimens are isolated historical ISO/IEC 7812 illustrations;
 four exact sandbox specimens are attributed to the official
@@ -310,7 +311,7 @@ relicensed. Source qualifications are in [the source record](https://github.com/
 ## RF Creditor Reference illustrations
 
 RF implements ISO 11649:2009 independently. Minimal illustrative strings are
-attributed to ISO's public preview, EPC069-12 v3.1, Finance Finland's October2023
+attributed to ISO's public preview, EPC069-12 v3.1, Finance Finland's October 2023
 RF guide and Nordea's instructional example in the fixture metadata and
 [global rf creditor reference source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/banking-and-securities.md#global-rf-creditor-reference-provenance). Those publications
 retain their copyrights and are not bundled or relicensed. MIT covers the
@@ -320,15 +321,15 @@ invoice, account or payment dataset is included.
 ## Argentine CBU illustrations
 
 The isolated illustrative CBU and worked control are attributed to Banco Central
-de la República Argentina, Communication A2741 section III1.3.2 and CIMPRA016
-section4. The publications retain their copyrights; no full source document,
+de la República Argentina, Communication A 2741 section III 1.3.2 and CIMPRA 016
+section 4. The publications retain their copyrights; no full source document,
 bank directory, customer/account dataset or payment-service data is bundled or
 relicensed. MIT covers the independent implementation, factual selection,
 metadata and synthetic fixture builder. See [the source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/ar.md#ar-cbu-provenance) and the fixture source notes.
 
 ## Argentine CVU structural facts
 
-CVU formation follows BCRA's current SNP Servicios de Pago section2.3 and A7533,
+CVU formation follows BCRA's current SNP Servicios de Pago section 2.3 and A 7533,
 with minimal attributed facts in [ar cvu source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/ar.md#ar-cvu-provenance).
 The independent fixtures are constructed from those rules; no complete numeric
 CVU specimen was found in the reviewed primary sources. No customer data,
@@ -339,7 +340,7 @@ CVU controls explicitly reuse the BCRA CBU procedure already attributed above.
 
 The independent implementations use mathematical formation rules from Febelfin's
 AOS1 OGM-VCS v1.2 Final (27 July 2017) and SIX Interbank Clearing's QR-bill
-Implementation Guidelines2.3/2.4, including the AnnexB recursive MOD10 table.
+Implementation Guidelines 2.3/2.4, including the Annex B recursive MOD10 table.
 Isolated instructional reference specimens are attributed in the Belgian and Swiss payment-reference records and
 the test READMEs. The project does not bundle or relicense the publications,
 allocation data or payment records. MIT covers its implementation and independently
