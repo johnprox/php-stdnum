@@ -8,6 +8,7 @@ definition. Composer downloads default to the qualified shared cache with networ
 disabled; actual installed-lock audits still query Packagist.
 """
 from pathlib import Path
+from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import argparse
 import json
@@ -26,6 +27,13 @@ def qualify_audit(audit):
     if (not audit['installed_matches_lock'] or audit['exit'] != 0 or audit['abandoned']
             or audit['advisory_count'] or audit['advisories'] or audit['ignored_advisories']):
         raise RuntimeError('Release qualification requires a clean audit of the installed graph')
+
+
+def qualify_core_audit(output):
+    audit = json.loads(output)
+    if (not isinstance(audit, dict) or audit.get('advisories') not in ([], {})
+            or audit.get('abandoned') or audit.get('ignored-advisories') or audit.get('filter')):
+        raise RuntimeError('The production graph needs a complete, unfiltered and clean audit')
 
 
 def installed_lock(work):
@@ -115,7 +123,10 @@ def run_graph_isolated(row, run_graph, database_locks):
 class PrivateDatabases:
     """Own Unix-socket-only databases; stop only a process with our exact datadir."""
     def __init__(self, work, environment, pg_bin):
-        self.work, self.env, self.pg_bin = work, environment, Path(pg_bin)
+        self.work, self.pg_bin = work, Path(pg_bin)
+        # Keep the server monitors independent of the growing application trees.
+        # The launcher checks the aggregate while running hosts and at final seal.
+        self.env = dict(environment, STDNUM_VERIFY_WORKSPACE=str(work))
         self.pg_data = work/'postgres'; self.pg_socket = work/'p'
         self.maria_data = work/'mariadb'; self.maria_socket = work/'m.sock'
         self.servers = {}; self.configs = {}; self.started = []
@@ -142,7 +153,7 @@ class PrivateDatabases:
         self.servers[name] = (thread, errors); thread.start(); self.started.append(name)
         deadline = time.monotonic()+30
         while True:
-            if errors or time.monotonic() >= deadline:
+            if errors or not thread.is_alive() or time.monotonic() >= deadline:
                 raise RuntimeError('Private database did not become ready: '+name+' '+str(errors))
             if pid_file.exists():
                 self.own_pid(pid_file, datadir)
@@ -186,23 +197,83 @@ class PrivateDatabases:
 
     def close(self):
         errors = []
+        stopped = {}
+        # First stop every owned service. Never hold one open while waiting
+        # for another server's output, resource accounting or exit receipt.
         for name in reversed(self.started):
+            thread, thread_errors = self.servers[name]
+            if not thread.is_alive():
+                errors.append(name+': '+('; '.join(thread_errors) or 'server exited unexpectedly'))
+                continue
             try:
-                thread, thread_errors = self.servers[name]
-                pid_file = self.pg_data/'postmaster.pid' if name == 'pg' else self.work/'mariadb.pid'
-                if not thread.is_alive() and not pid_file.exists():
-                    continue  # checked_run already reaped a startup failure; no live server can be stopped.
                 if name == 'pg':
                     pid = self.own_pid(self.pg_data/'postmaster.pid', self.pg_data)
                     self.run([self.pg_bin/'pg_ctl', '-D', self.pg_data, '-m', 'fast', '-w', '-t', '30', 'stop'], 'pg-stop')
                 else:
                     pid = self.own_pid(self.work/'mariadb.pid', self.maria_data)
-                    self.run(['mariadb-admin', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket), '--user=root', 'shutdown'], 'mariadb-stop')
-                thread.join(30)
-                if thread.is_alive() or thread_errors: raise RuntimeError(str(thread_errors))
-                if (Path('/proc')/str(pid)).exists(): raise RuntimeError('Owned database process remains after shutdown')
-            except BaseException as error: errors.append(name+': '+str(error))
-        if errors: raise RuntimeError('Private database shutdown failed: '+ '; '.join(errors))
+                    self.run(['mariadb-admin', '--no-defaults', '--protocol=SOCKET', '--socket='+str(self.maria_socket),
+                              '--user=root', '--connect-timeout=5', '--shutdown-timeout=30', 'shutdown'], 'mariadb-stop')
+                stopped[name] = pid
+            except Exception as error:
+                errors.append(name+': '+str(error))
+                errors.extend(name+': '+detail for detail in thread_errors)
+
+        # The server can exit while checked_run is still accounting for the
+        # final sample. Give all monitors one separate, finite drain deadline.
+        deadline = time.monotonic()+120
+        for name, pid in stopped.items():
+            thread, thread_errors = self.servers[name]
+            thread.join(max(0, deadline-time.monotonic()))
+            if thread.is_alive():
+                errors.append(name+': monitor did not finish within 120 seconds')
+            errors.extend(name+': '+detail for detail in thread_errors)
+            if (Path('/proc')/str(pid)).exists():
+                errors.append(name+': owned database process remains after shutdown')
+        if errors:
+            raise RuntimeError('Private database shutdown failed: '+ '; '.join(errors))
+
+
+class TeardownError(RuntimeError):
+    """The selected hosts finished but their private databases did not close cleanly."""
+
+
+@contextmanager
+def matrix_session(manager, databases):
+    results = {}
+
+    def shutdown():
+        started = time.monotonic()
+        outcome = {'passed': False}
+        try:
+            databases.close()
+            outcome['passed'] = True
+        except BaseException as error:
+            outcome['error'] = str(error)
+            raise
+        finally:
+            outcome['seconds'] = round(time.monotonic()-started, 3)
+            (manager.work/'teardown.json').write_text(json.dumps(outcome, indent=2)+'\n')
+
+    try:
+        try:
+            yield results
+            # A crash during teardown must leave the completed host observations
+            # readable without a successful launcher status or a reusable lease.
+            pending = dict(results, passed=False, complete_matrix=False, teardown_receipt='teardown.json')
+            (manager.work/'execution-summary.json').write_text(json.dumps(pending, indent=2)+'\n')
+        except BaseException as original:
+            try:
+                shutdown()
+            except Exception as error:
+                raise original from error
+            raise
+        try:
+            shutdown()
+        except Exception as error:
+            raise TeardownError(str(error)) from error
+        manager.complete_external(results)
+    finally:
+        manager.close()
 
 
 def main():
@@ -255,7 +326,7 @@ def main():
     selected_databases = {part.split('=', 1)[1] for row in rows for part in row['arguments'] if part.startswith('--database=')}
     database_locks = {name: threading.Lock() for name in selected_databases}
     results = []
-    try:
+    with matrix_session(manager, databases) as summary:
         configs = databases.start(selected_databases) if selected_databases else {}
         def run_graph(row):
             php, env = runtime_env[row['php']]
@@ -296,20 +367,25 @@ def main():
                 command = [sys.executable, str(source/'tests/Integration/verification_storage.py'), 'core', '--php='+php, '--work-dir='+str(work), '--tooling-dir='+str(tooling.resolve())]
                 checked_run(command, source, env, manager.work/('core'+version+'.log'))
                 result = json.loads((work/'result.json').read_bytes())
-                checked_run([php, shutil.which('composer'), 'audit', '--locked', '--format=json'], work, dict(env, COMPOSER_DISABLE_NETWORK='0'), manager.work/('core'+version+'-audit.log'))
+                audit = checked_run([php, shutil.which('composer'), 'audit', '--locked', '--format=json'], work, dict(env, COMPOSER_DISABLE_NETWORK='0'), manager.work/('core'+version+'-audit.log'))
+                qualify_core_audit(audit)
                 cores.append({'command': command, 'result': result, 'lock_sha256': installed_lock(work)})
         tool_changes = qualify_tool_changes(initial_source, source_identity(source))
         expected = {r['name'] for r in rows}
         if {r['graph']['name'] for r in results} != expected or len(results) != len(rows): raise RuntimeError('The measured graph population is incomplete')
-        summary = {'passed': True, 'complete_matrix': not args.only, 'application_hosts': len(results), 'no_dev_consumers': len(cores),
+        summary.update({'passed': True, 'complete_matrix': not args.only, 'application_hosts': len(results), 'no_dev_consumers': len(cores),
                    'workers_per_host': 28, 'simultaneous_hosts': args.jobs, 'graphs': sorted(results, key=lambda r: r['graph']['name']), 'cores': cores,
-                   'unconsumed_tool_changes': tool_changes, 'full_snapshot_current': not tool_changes, 'host_reuse_allowed': False}
-    finally:
-        databases.close()
-    manager.complete_external(summary)
-    manager.close()
+                   'unconsumed_tool_changes': tool_changes, 'full_snapshot_current': not tool_changes, 'host_reuse_allowed': False})
     print(json.dumps({'passed': True, 'complete_matrix': summary['complete_matrix'], 'application_hosts': len(results), 'no_dev_consumers': len(cores)}))
 
 
+def cli():
+    try:
+        main()
+    except TeardownError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(3) from error
+
+
 if __name__ == '__main__':
-    main()
+    cli()
