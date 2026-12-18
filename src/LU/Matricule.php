@@ -277,6 +277,16 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
         return $this->value;
     }
 
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 8, 3);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 11, 2);
+    }
+
     /**
      * Canonical form: the fixed 13 digits, no separators.
      */

@@ -179,14 +179,13 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
         return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
     }
 
-    public function encodedSex(): ?EncodedSex
+    /** Sequence parity is independent of the historical form's missing century. */
+    public function encodedSex(): EncodedSex
     {
         $value = $this->value();
-        if (strlen($value) === 15) {
-            return null;
-        }
+        $last = strlen($value) === 15 ? $value[14] : $value[16];
 
-        return (int) $value[16] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+        return (int) $last % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function compact(): string

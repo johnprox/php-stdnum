@@ -14,14 +14,15 @@
 `mz.bi` · `Stdnum\MZ\Bi`
 
 **BI layout.** `usesModernLayout(): bool` identifies the thirteen-character
-form. Under Law 6/2022 art. 24 and Decree 34/2026 art. 28,
-`birthProvinceCode(): ?string`, `birthDistrictCode(): ?string`,
+form, also seen on the 2008–2018 model.
+`provinceCode(): ?string`, `districtCode(): ?string`,
 `sequenceNumber(): ?string` and `controlCharacter(): ?string` read
 two, two, eight and one characters respectively. All four return `null`
-for both shorter forms. The control is unverified. Births abroad or aboard
-use Maputo city and KaMpfumo district codes, so even a recognised pair
-cannot establish birthplace. Width alone cannot date a card or establish
-how older cards with the same width were assigned.
+for both shorter forms. The control is unverified. These are positional
+readings. Law 6/2022 art. 24 and Decree 34/2026 art. 28 describe birth
+province and district, with Maputo city and KaMpfumo district codes for
+births abroad or aboard. Width alone cannot date a card, establish the
+assignment rules for earlier models or prove a birthplace.
 
 **PARTIAL.** The Serviços de Identificação Civil issue the national citizen's Bilhete de Identidade. Law 6/2022 art. 24 names “um número de identificação civil, constituído por 13 caracteres” under which successive cards are issued. Decree 34/2026, published and effective on 16 July 2026, repeats the structure in art. 28 of its annex. The Person facet describes the continuing identification number. The decree is printed in the complete official issue made available by the communications regulator, beginning at Gazette p. 1151. [Law 6/2022, art. 24, p. 969](https://archive.gazettes.africa/archive/mz/2022/mz-government-gazette-series-i-dated-2022-06-20-no-117.pdf) · [Decree 34/2026, annex art. 28, p. 1154](https://www.incm.gov.mz/wp-content/uploads/2026/08/Decreto-no-362026-Regulamento-de-Licenciamento-de-Telecomunicacoes-e-de-Recursos-Escassos.pdf) · [Imprensa Nacional issue index](https://inm.gov.mz/pt-br/content/br-n%C2%BA-134-de-160726-boletim-da-rep%C3%BAblica-i-serie)
 

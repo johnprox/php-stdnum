@@ -37,10 +37,10 @@ it('declares an immutable structural Canadian SIN with Person Tax purposes and c
     expect(class_exists(InvalidSinException::class))->toBeTrue()->and(enum_exists(SinFormat::class))->toBeTrue();
     $class = new ReflectionClass(Sin::class);
     expect($class->isFinal())->toBeTrue()->and($class->isReadOnly())->toBeTrue();
-    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
+    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, SemanticExtractor::class] as $contract) {
+    foreach ([NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeFalse();
     }
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();

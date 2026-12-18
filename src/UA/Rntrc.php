@@ -119,6 +119,11 @@ final readonly class Rntrc implements SemanticExtractor, Detectable, Fakeable, S
         return substr($this->value(), 5, 4);
     }
 
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
+    }
+
     public function compact(): string
     {
         return $this->value();

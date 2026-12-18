@@ -12,7 +12,7 @@
 
 ## Singapore Foreign Identification Number
 
-**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase F, G or M and `serialNumber(): string` for the seven digits, including any leading zeros. A series introduction year cannot date a particular assignment or establish immigration status. The generator exclusion is unchanged.
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase F, G or M and `serialNumber(): string` for the seven digits, including any leading zeros. `controlLetter(): string` returns position 9, described as a “checksum alphabet”. The letter is unverified. A series introduction year cannot date a particular assignment or establish immigration status. The generator exclusion is unchanged.
 
 `sg.fin` · `Stdnum\SG\Fin`
 
@@ -36,7 +36,7 @@ Keep `sg.fin` validator-only for the first stable release. Singpass limits its c
 
 ## Singapore National Registration Identity Card number
 
-**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase S or T and `serialNumber(): string` for the seven digits, including any leading zeros. The older NRIC series includes assignments with no birth-year digits. Do not derive a birth date or age. The generator exclusion is unchanged.
+**Series and serial.** The [Singapore TIN sheet][source-1] identifies “NRIC/FIN - #0000000@” and describes a “7-digit serial number”. Read `seriesCode(): string` for the uppercase S or T and `serialNumber(): string` for the seven digits, including any leading zeros. `controlLetter(): string` returns position 9, described as a “checksum alphabet”. The letter is unverified. The older NRIC series includes assignments with no birth-year digits. Do not derive a birth date or age. The generator exclusion is unchanged.
 
 `sg.nric` · `Stdnum\SG\Nric`
 

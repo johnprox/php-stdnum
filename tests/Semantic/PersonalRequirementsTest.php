@@ -70,7 +70,7 @@ it('compares a new binary field and distinguishes an absent field from a mismatc
         ->and($policy->failure($legacy))->toBe(RequirementFailure::Unavailable)
         ->and($policy->failure($dateOnly))->toBe(RequirementFailure::Unavailable)
         ->and((new PersonalRequirements($birth, sex: EncodedSex::Male))->failure($current))->toBe(RequirementFailure::Mismatch)
-        ->and((new PersonalRequirements($birth, sex: EncodedSex::Male))->failure($legacy))->toBe(RequirementFailure::Unavailable)
+        ->and((new PersonalRequirements($birth, sex: EncodedSex::Male))->failure($legacy))->toBe(RequirementFailure::Mismatch)
         ->and((new PersonalRequirements($birth, sex: EncodedSex::Female))->failure($dateOnly))->toBe(RequirementFailure::Unavailable)
         ->and((new PersonalRequirements($birth, minAge: 1, sex: EncodedSex::Male))->failure($dateOnly))->toBe(RequirementFailure::Mismatch);
 });

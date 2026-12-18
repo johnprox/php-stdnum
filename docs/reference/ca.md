@@ -20,6 +20,8 @@
 
 `ca.bc_phn` · `Stdnum\CA\BcPhn`
 
+**Encoded fields.** The [BC Ministry of Health PHN check routine, §3.0][source-1] separates the final check digit from the first nine digits of the ten-digit PHN. `body(): string` and `checkDigit(): string` return those supplied fields. Neither indicates insurance coverage or eligibility.
+
 **PARTIAL.** The provincial Ministry of Health administers the Provincial Client Registry. Its application rules say “The PHN is transmitted as a 10-digit number.” The first digit identifies the provincial series. The checked field identifies a person in health systems. This class uses the Canadian Person facet. String conversion and JSON return canonical text. Select the masked format for display. [BC Ministry of Health, Volume 4B, version 3.7, 20 February 2026, §3.0, pp. 37–38][source-1]
 
 - **Width, alphabet and leading digit.** **SOURCED.** The ministry says the first digit is “always 9”. Keep the other nine ASCII digits, including any interior zeros. Extra digits and transcribed separators outside the documented forms fail. [Current PCR specification §3.0][source-1].
@@ -535,6 +537,8 @@ For a nonempty compact value entirely within the field alphabet, wrong width yie
 ## Canadian Social Insurance Number structural validation
 
 `ca.sin` · `Stdnum\CA\Sin`
+
+**Encoded fields.** [Service Canada’s guidance on temporary residents](https://www.canada.ca/en/employment-social-development/services/sin/receiving-updating.html) says “Your SIN starts with "9"”. `usesTemporarySeries(): bool` reports that leading digit only. The number cannot establish actual expiry, residence or permission to work. A different prefix gives no guarantee of permanent status.
 
 | Rule / facet | Source, issuer and period | Grade and limitation |
 | --- | --- | --- |

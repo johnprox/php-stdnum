@@ -55,7 +55,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ar.cpa` | `Stdnum\AR\Cpa` | Argentine postal code · Código Postal Argentino · CPA | postal_routing | Faker |
 | `ar.cuit` | `Stdnum\AR\Cuit` | Argentine taxpayer identification key · Clave Única de Identificación Tributaria · CUIT | tax | Faker, Semantics |
 | `ar.cvu` | `Stdnum\AR\Cvu` | Argentine CVU · Clave Virtual Uniforme · CVU | bank | Faker, Semantics |
-| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker, Semantics |
+| `ar.dni` | `Stdnum\AR\Dni` | Argentine national identity document number · Documento Nacional de Identidad · DNI | person | Faker, Semantics, Encoded sex |
 | `ar.passport` | `Stdnum\AR\Passport` | Argentine passport number (ordinary electronic lexical representation) · Passport | document, person | Faker |
 | `at.businessid` | `Stdnum\AT\Firmenbuchnummer` | Austrian business register number · Firmenbuchnummer · FN | company, person | Faker, Semantics |
 | `at.passport` | `Stdnum\AT\Passport` | Austrian passport number (qualified representation) · Passport | document, person | Faker |
@@ -104,7 +104,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `bo.ci` | `Stdnum\BO\Ci` | Bolivian civil identity number · Cédula de Identidad · CI | person | Faker, Semantics |
 | `br.cep` | `Stdnum\BR\Cep` | Brazilian postal routing code · Código de Endereçamento Postal · CEP | postal_routing | Faker |
 | `br.cnpj` | `Stdnum\BR\Cnpj` | Brazilian legal entity register number · Cadastro Nacional da Pessoa Jurídica · CNPJ | company, tax, person | Faker, Semantics |
-| `br.cpf` | `Stdnum\BR\Cpf` | Brazilian individual taxpayer register number · Cadastro de Pessoas Físicas · CPF | person, tax | Faker |
+| `br.cpf` | `Stdnum\BR\Cpf` | Brazilian individual taxpayer register number · Cadastro de Pessoas Físicas · CPF | person, tax | Faker, Semantics |
 | `br.nis` | `Stdnum\BR\Nis` | Brazilian social registration number · Número de Identificação Social · NIS | person | Faker |
 | `br.passport` | `Stdnum\BR\Passport` | Brazilian passport number (qualified representation) · Passport | document, person | Faker |
 | `bs.passport` | `Stdnum\BS\Passport` | Bahamian ordinary passport number · Passport | document, person | Faker |
@@ -114,7 +114,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `by.unp` | `Stdnum\BY\Unp` | Belarusian taxpayer account number · Учетный номер плательщика · УНП | tax, company, person | Faker |
 | `bz.passport` | `Stdnum\BZ\Passport` | Belizean ordinary passport number · Passport | document, person | Faker |
 | `bz.tin` | `Stdnum\BZ\Tin` | Belize tax identification number · Tax Identification Number · TIN | tax, company, person | Faker |
-| `ca.bc_phn` | `Stdnum\CA\BcPhn` | British Columbia Personal Health Number · PHN | person | Faker |
+| `ca.bc_phn` | `Stdnum\CA\BcPhn` | British Columbia Personal Health Number · PHN | person | Faker, Semantics |
 | `ca.bc_pst` | `Stdnum\CA\BcPst` | British Columbia provincial sales tax registration number · PST | tax | Faker |
 | `ca.business_number` | `Stdnum\CA\BusinessNumber` | Canadian Business Number (format only) · BN | tax | Faker |
 | `ca.gst_hst` | `Stdnum\CA\GstHst` | Canadian GST/HST program account (format only) · Compte de programme TPS/TVH · GST/HST | vat, tax | Faker |
@@ -122,7 +122,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ca.passport` | `Stdnum\CA\Passport` | Canadian passport number (qualified formats) · Passport | document, person | Faker |
 | `ca.postal_code` | `Stdnum\CA\PostalCode` | Canadian postal code · Postal code / Code postal | postal_routing | Faker |
 | `ca.qst` | `Stdnum\CA\Qst` | Québec sales tax registration number · Numéro d’inscription au fichier de la TVQ · QST | vat, tax | Faker, Semantics |
-| `ca.sin` | `Stdnum\CA\Sin` | Canadian Social Insurance Number (structure only) · SIN | person, tax | Faker |
+| `ca.sin` | `Stdnum\CA\Sin` | Canadian Social Insurance Number (structure only) · SIN | person, tax | Faker, Semantics |
 | `ca.trust_account_number` | `Stdnum\CA\TrustAccountNumber` | CRA trust account number (format only) · TN | tax | Faker |
 | `ca.ttn` | `Stdnum\CA\Ttn` | CRA Temporary Tax Number (format only) · TTN | person, tax | Faker |
 | `cd.code_postal` | `Stdnum\CD\CodePostal` | Congolese postal code (Democratic Republic of the Congo) · Code postal | postal_routing | Faker |
@@ -285,7 +285,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ie.cro_company_number` | `Stdnum\IE\CroCompanyNumber` | Companies Registration Office company number · CRO | company | Faker |
 | `ie.eircode` | `Stdnum\IE\Eircode` | Irish Eircode · Eircode | postal_routing | Faker |
 | `ie.passport` | `Stdnum\IE\Passport` | Irish passport number (qualified representation) · Passport | document, person | Faker |
-| `ie.pps` | `Stdnum\IE\Pps` | PPS number · Personal Public Service Number · PPSN | person, tax | Faker |
+| `ie.pps` | `Stdnum\IE\Pps` | PPS number · Personal Public Service Number · PPSN | person, tax | Faker, Semantics |
 | `ie.vat` | `Stdnum\IE\Vat` | Irish VAT · Value Added Tax number · VAT | vat, tax, person | Faker |
 | `il.hp` | `Stdnum\IL\Hp` | Israeli company registration number · מספר חברה · ח״פ | company, tax | Faker, Semantics |
 | `il.idnr` | `Stdnum\IL\Idnr` | Israeli national identity number · מספר זהות · ID | person, tax | Faker |
@@ -344,7 +344,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `lc.postcode` | `Stdnum\LC\Postcode` | Saint Lucia postcode · Postcode | postal_routing | Faker |
 | `li.passport` | `Stdnum\LI\Passport` | Liechtenstein passport number (qualified historical receiving representation) · Passport | document, person | Faker |
 | `li.peid` | `Stdnum\LI\Peid` | Liechtenstein central register identification number · Persönliche Identifikationsnummer · PEID | person, company, tax | Faker |
-| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker |
+| `lk.nic` | `Stdnum\LK\Nic` | Sri Lankan National Identity Card number · NIC | person | Faker, Semantics, Encoded sex |
 | `lk.passport` | `Stdnum\LK\Passport` | Sri Lankan ordinary passport number · Passport | document, person | Faker |
 | `lk.postcode` | `Stdnum\LK\Postcode` | Sri Lankan postcode · Postcode | postal_routing | Faker |
 | `lr.postcode` | `Stdnum\LR\Postcode` | Liberian postcode · Postcode | postal_routing | Faker |
@@ -442,7 +442,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `ph.pcn` | `Stdnum\PH\Pcn` | PhilSys Card Number · PCN | document, person | Faker |
 | `ph.tin` | `Stdnum\PH\Tin` | Philippine taxpayer identification number proper · TIN | tax, person, company | Faker |
 | `ph.zip_code` | `Stdnum\PH\ZipCode` | Philippine four-digit ZIP Code · ZIP Code | postal_routing | Faker |
-| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker |
+| `pk.cnic` | `Stdnum\PK\Cnic` | Pakistani CNIC citizen number · Computerised National Identity Card · CNIC | person, tax | Faker, Semantics, Encoded sex |
 | `pk.ntn` | `Stdnum\PK\Ntn` | Pakistani FBR-issued national tax number · National Tax Number · NTN | tax, person, company | Faker |
 | `pk.passport` | `Stdnum\PK\Passport` | Pakistani passport number (qualified ordinary lexical representation) · Passport | document, person | Faker |
 | `pk.postcode` | `Stdnum\PK\Postcode` | Pakistani postcode · Post code | postal_routing | Faker |
@@ -527,7 +527,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `tr.mersis` | `Stdnum\TR\Mersis` | Turkish Central Registry Record System number · MERSİS numarası · MERSİS | company | Faker |
 | `tr.passport` | `Stdnum\TR\Passport` | Turkish passport number (qualified historical 2010 ordinary lexical envelope) · Passport | document, person | Faker |
 | `tr.posta_kodu` | `Stdnum\TR\PostaKodu` | Turkish postcode · Posta kodu | postal_routing | Faker |
-| `tr.tckimlik` | `Stdnum\TR\TcKimlik` | Turkish citizen identity number · Türkiye Cumhuriyeti kimlik numarası · TCKN | person, tax | Faker |
+| `tr.tckimlik` | `Stdnum\TR\TcKimlik` | Turkish citizen identity number · Türkiye Cumhuriyeti kimlik numarası · TCKN | person, tax | Faker, Semantics |
 | `tr.vkn` | `Stdnum\TR\Vkn` | Turkish tax identification number · Vergi Kimlik Numarası · VKN | tax, company, person | Faker, Semantics |
 | `tt.bir` | `Stdnum\TT\Bir` | Trinidad and Tobago Board of Inland Revenue file number · Board of Inland Revenue file number · BIR | tax, company, person | Faker |
 | `tt.passport` | `Stdnum\TT\Passport` | Trinidad and Tobago ordinary passport number · Passport | document, person | Faker |
@@ -585,7 +585,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `za.idnr` | `Stdnum\ZA\Idnr` | South African population-register identity number · Identity number · ID | person | Faker, Semantics, Encoded sex |
 | `za.passport` | `Stdnum\ZA\Passport` | South African passport number (tourist and historical ordinary forms) · Passport | document, person | Faker |
 | `za.postcode` | `Stdnum\ZA\Postcode` | South African postcode · Postal code | postal_routing | Faker |
-| `za.tin` | `Stdnum\ZA\Tin` | South African income tax reference number · TIN | tax, person, company | Faker |
+| `za.tin` | `Stdnum\ZA\Tin` | South African income tax reference number · TIN | tax, person, company | Faker, Semantics |
 | `za.vat` | `Stdnum\ZA\Vat` | South African VAT registration number · VAT | vat, tax | Faker |
 | `zm.passport` | `Stdnum\ZM\Passport` | Zambian ordinary passport number · Passport | document, person | Faker |
 

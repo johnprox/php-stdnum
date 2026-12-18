@@ -16,10 +16,10 @@
 
 `no.d_nummer` · `Stdnum\NO\DNummer`
 
-**Encoded field.** `dateCode(): string` reads DDMMYY under both checksum
+**Encoded fields.** `dateCode(): string` reads DDMMYY under both checksum
 policies, removing the day offset (“det første tallet er økt med 4”, UDI).
 An administrative day and month can appear here. No century, actual birth
-date or corresponding fødselsnummer is inferred.
+date or corresponding fødselsnummer is inferred. [Skatteetaten’s D-number guidance](https://www.skatteetaten.no/person/folkeregister/identitetsnummer-og-elektronisk-id/d-nummer/) calls positions 7–9 “individnummer” and the final two “kontrollsiffer”. `individualNumber(): string` and `checkDigits(): string` return those fields under either policy. The 2032 transition prevents a general century or sex reading.
 
 Issuer rules and synthetic tests qualify the structural checks. No holder-register check establishes their coverage across all issued D-numbers.
 
@@ -130,11 +130,11 @@ The Faker fixes the bank field to 1234 from SEB’s illustration and constructs 
 
 `no.fodselsnummer` · `Stdnum\NO\Fodselsnummer`
 
-**Encoded field.** `dateCode(): string` reads the DDMMYY field under both
+**Encoded fields.** `dateCode(): string` reads the DDMMYY field under both
 checksum policies. Skatteetaten explicitly qualifies the ordinary reading
 (“I de fleste tilfellene viser de 6 første sifrene fødselsdatoen din”).
 An administrative day and month may replace the actual ones. Neither the
-century nor the assignment period follows from this field.
+century nor the assignment period follows from this field. [Skatteetaten’s fødselsnummer guidance](https://www.skatteetaten.no/person/folkeregister/identitetsnummer-og-elektronisk-id/fodselsnummer/) calls positions 7–9 “individnummer” and the final two “kontrollsiffer”. `individualNumber(): string` and `checkDigits(): string` return those fields under either policy. The 2032 transition prevents a general century or sex reading.
 
 The checks implement the documented formation rules. No personal-register check establishes that every issued fødselsnummer passes them.
 
@@ -195,8 +195,8 @@ committed 2026-11-06 12:15:43 UTC. The exact source versions inspected are:
   2026-11-06 10:52:13 UTC. Blob `8e05cdc82a026e2e82ba2cfebcbe7c15e2da37c1`;
   SHA256 `20f64d8b8fb643b057ce4ec3fdb4d00d0716ff4c6a44a7a2f89a7b610ad2fc24`.
 
-There is no `SemanticExtractor`, birthDate, gender/sex, birthCentury, age,
-residence, nationality, citizenship, assignment-date or status getter. Historical
+No birth date, sex, century, age, residence, nationality, citizenship,
+assignment date or status is returned. Historical
 parity conventions cannot establish gender for a new 2032 assignment. The individual
 part cannot reliably establish century; administrative date substitution also
 prevents unconditional birth-date inference. Detection credits checksum only.

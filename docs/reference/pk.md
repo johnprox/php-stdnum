@@ -13,7 +13,9 @@
 
 `pk.cnic` · `Stdnum\PK\Cnic`
 
-Adult NADRA citizen number in compact or printed form. No inferred region, parity or checksum.
+**Encoded fields.** The [FBR jurisdiction sheet, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf) describes a 13-digit CNIC. Its text gives five locality digits, “Next 7 digits” for a family number and a final marker. The diagram shows one fewer middle position. The written widths agree with NADRA’s grouping. `localityCode(): string` and `familyNumber(): string` retain the first two fields. `encodedSex(): ?EncodedSex` reads the listed odd digits 1–9 as male and 2, 4, 6 or 8 as female. An accepted zero returns null. These CORROBORATED readings cannot establish residence, family relationships or the holder’s current sex.
+
+Adult NADRA citizen number in compact or printed form. No location lookup or checksum test.
 
 **Generation.** Use the geographic field 12345 from the NADRA renewal illustration for the adult CNIC. Draw the seven-position family field and terminal 1–9 for the published 5–7–1 layout. The sample describes neither a particular family nor a holder’s sex or residence.
 
@@ -27,7 +29,7 @@ Adult NADRA citizen number in compact or printed form. No inferred region, parit
 
 - **Application purpose.** SOURCED. FBR uses the CNIC as the NTN/registration number of an enrolled individual. Primary Person and secondary Tax follow Registry and detection. Companies and associations receive distinct seven-digit numbers. A successful parse does not imply enrolment.
 
-- **Allocation and terminal digit.** UNSOURCED for a universally rejecting allocation rule (`pk-cnic-allocation`). The jurisdiction-supplied TIN sheet, section II, describes five geographic positions, seven family positions and a terminal digit. Its terminal list is 1–9, whereas NADRA's illustrative renewal number ends in zero. The comparison provides no issuer rule for rejecting zero or treating this digit as a checksum. No series whitelist, parity inference or component getter.
+- **Allocation and terminal digit.** UNSOURCED for a universally rejecting allocation rule (`pk-cnic-allocation`). The jurisdiction-supplied TIN sheet, section II, describes five geographic positions, seven family positions and a terminal digit. Its terminal list is 1–9, whereas NADRA's illustrative renewal number ends in zero. The comparison provides no issuer rule for rejecting zero or treating this digit as a checksum. The marker reading adds no series or parity restriction.
 
 The tax sheet's parenthetic placeholder has the wrong number of Xs; the text says thirteen, its itemized components total thirteen, and the issuer image shows five/seven/one. The same number can appear in other NADRA settings. A lexical match cannot establish eligibility for NICOP, POC, a juvenile card, CRC or a historical manual NIC. These are distinct documents. Old manual numbers are outside this contract. [NADRA renewal guide, printed pp.4 and 9](https://www.nadra.gov.pk/assests/downloadsPdf/renewal-guidelines.pdf), [FBR registration guidance](https://fbr.gov.pk/categ/register-income-tax/51147/30846/71148), [FBR Iris FAQ](https://e.fbr.gov.pk/SOP/IRIS/Iris_FAQs.pdf), [Pakistan's TIN information, sections I–II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf)
 

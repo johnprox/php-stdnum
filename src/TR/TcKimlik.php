@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://tbmm.gov.tr/Denetim/Yazili-Soru-Onergesi-Detay/f72877be-8e36-037b-e050-007f01005610
  */
 #[NumberType(iso: Iso::TR, kind: Kind::Person, name: 'Turkish citizen identity number', localName: 'Türkiye Cumhuriyeti kimlik numarası', abbreviation: 'TCKN', additionalKinds: [Kind::Tax], id: 'tr.tckimlik')]
-final readonly class TcKimlik implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class TcKimlik implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -115,6 +116,16 @@ final readonly class TcKimlik implements Detectable, Fakeable, SensitiveIdentifi
         }
 
         return $value;
+    }
+
+    public function body(): string
+    {
+        return substr($this->value(), 0, 9);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 9, 2);
     }
 
     public function compact(): string

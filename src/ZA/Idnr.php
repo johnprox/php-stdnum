@@ -149,6 +149,12 @@ final readonly class Idnr implements EncodesSex, Fakeable, Detectable, Sensitive
         return (int) $this->value()[6] < 5 ? EncodedSex::Female : EncodedSex::Male;
     }
 
+    /** Supplied position 11. This does not establish a current legal status. */
+    public function citizenshipCode(): string
+    {
+        return $this->value()[10];
+    }
+
     public function compact(): string
     {
         return $this->value();

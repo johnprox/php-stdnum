@@ -154,6 +154,17 @@ final readonly class Fodselsnummer implements SemanticExtractor, Detectable, Fak
         return $this->value;
     }
 
+    /** The three supplied digits. Assignment rules can change without a change of width. */
+    public function individualNumber(): string
+    {
+        return substr($this->value(), 6, 3);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 9, 2);
+    }
+
     public function compact(): string
     {
         return $this->value;

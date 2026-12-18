@@ -13,7 +13,7 @@
 
 `gt.cui` · `Stdnum\GT\Cui`
 
-**Encoded fields.** Under [Decree 39-2010, art. 1](https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/2010/039-2010.pdf), `assignedDigits(): string` returns the first eight digits and `checkDigit(): string` the ninth as supplied. `departmentCode(): string` and `municipalityCode(): string` retain the final two pairs, including leading zeros. The law provides for special assignments on consular, naturalisation and foreign-resident registrations. These codes cannot establish a birthplace or current address. Reading the verifier does not check it.
+**Encoded fields.** Under [Decree 39-2010, art. 1](https://www.congreso.gob.gt/assets/uploads/info_legislativo/decretos/2010/039-2010.pdf), `assignedDigits(): string` returns the first eight digits and `checkDigit(): string` the ninth as supplied. `departmentCode(): string` and `municipalityCode(): string` retain the final two pairs, including leading zeros. The decree names the ordinary pair “departamento de su nacimiento” and “municipio de su nacimiento”. It provides for special assignments on consular, naturalisation and foreign-resident registrations. These codes cannot establish a birthplace or current address. Reading the verifier does not check it.
 
 Thirteen decimal digits, compact or printed in groups of four, five and four separated by spaces.
 

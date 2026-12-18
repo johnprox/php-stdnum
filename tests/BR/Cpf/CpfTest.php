@@ -35,10 +35,10 @@ it('declares a distinct immutable Brazilian CPF with Person Tax purpose and stru
     $class = new ReflectionClass(Cpf::class);
     expect($class->isFinal())->toBeTrue()->and($class->isReadOnly())->toBeTrue()
         ->and(class_exists(InvalidCpfException::class))->toBeTrue()->and(enum_exists(CpfFormat::class))->toBeTrue();
-    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, JsonSerializable::class, Stringable::class] as $contract) {
+    foreach ([Validator::class, Detectable::class, Fakeable::class, Formattable::class, SemanticExtractor::class, JsonSerializable::class, Stringable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeTrue();
     }
-    foreach ([NationalVatNumber::class, ExistenceVerifiable::class, SemanticExtractor::class] as $contract) {
+    foreach ([NationalVatNumber::class, ExistenceVerifiable::class] as $contract) {
         expect($class->implementsInterface($contract))->toBeFalse();
     }
     $metadata = $class->getAttributes(NumberType::class)[0]->newInstance();

@@ -127,8 +127,8 @@ final readonly class Nuip implements Detectable, SemanticExtractor, SensitiveIde
     {
         $value = $this->value();
 
-        // Modern numeric NUIPs start at one billion and can overlap the old syntax.
-        return strlen($value) === 10 && ($value[0] === '0' || ! ctype_digit($value));
+        // A decimal prefix alone does not establish a historical office code.
+        return ! ctype_digit($value);
     }
 
     public function value(): string

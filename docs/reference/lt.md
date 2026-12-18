@@ -143,7 +143,7 @@ allows parsing. The 1–6 readings follow §§2–2.1 of RST 1185-91, effective
 “Asmens kodas – vienuolika dešimtainių skaitmenų” identifies the field and
 “Lyties ir gimimo šimtmečio indeksas” labels its first digit. The six entries
 cover three century pairs. The parser retains its existing 1800–2099
-interpretation for these bands. The reproduced page provides no 7/8 reading.
+interpretation for these bands. The reproduced page provides no 7/8 reading. The ordinal century labels leave the boundary year ambiguous. By convention, YY = 00 maps to 1800 for 1–2, 1900 for 3–4 and 2000 for 5–6. No distinguishing issued example independently confirms that century boundary here.
 
 11 digits with ordinary 1..6 and existing 7/8-century extrapolation,date/future checks and two-pass control; ILTU separate.
 

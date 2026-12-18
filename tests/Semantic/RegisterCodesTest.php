@@ -36,6 +36,8 @@ it('limits the Emirates ID diagram reading to the illustrated country field', fu
     expect($id->yearCode())->toBe('0000')
         ->and(EmiratesId::parse('784190012345678')->yearCode())->toBe('1900')
         ->and(EmiratesId::parse('000190012345678')->yearCode())->toBeNull()
+        ->and(EmiratesId::parse('000194500000000')->checkDigit())->toBeNull()
+        ->and(EmiratesId::parse('000194500000000')->serialNumber())->toBeNull()
         ->and($id)->not->toBeInstanceOf(EncodesBirthDate::class);
 });
 

@@ -38,13 +38,13 @@ it('reads modern Mozambican BI codes without imposing an assignment table', func
     ] as [$text, $province, $district, $sequence, $control]) {
         $number = MozambicanBi::parse($text);
         expect($number->usesModernLayout())->toBeTrue()
-            ->and($number->birthProvinceCode())->toBe($province)
-            ->and($number->birthDistrictCode())->toBe($district)
+            ->and($number->provinceCode())->toBe($province)
+            ->and($number->districtCode())->toBe($district)
             ->and($number->sequenceNumber())->toBe($sequence)
             ->and($number->controlCharacter())->toBe($control);
     }
     expect(MozambicanBi::check('110100000078a'))->toBe(GenericInvalidReason::InvalidFormat)
-        ->and(MozambicanBi::fake(seed: 42)->birthDistrictCode())->toBe('01');
+        ->and(MozambicanBi::fake(seed: 42)->districtCode())->toBe('01');
 });
 
 it('leaves both historical Mozambican BI layouts uninterpreted after restoration', function (): void {
@@ -53,8 +53,8 @@ it('leaves both historical Mozambican BI layouts uninterpreted after restoration
         $number = unserialize(serialize(MozambicanBi::parse($text)));
         expect($number->compact())->toBe($text)
             ->and($number->usesModernLayout())->toBeFalse()
-            ->and($number->birthProvinceCode())->toBeNull()
-            ->and($number->birthDistrictCode())->toBeNull()
+            ->and($number->provinceCode())->toBeNull()
+            ->and($number->districtCode())->toBeNull()
             ->and($number->sequenceNumber())->toBeNull()
             ->and($number->controlCharacter())->toBeNull();
     }

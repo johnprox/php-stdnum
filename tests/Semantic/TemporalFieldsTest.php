@@ -15,7 +15,7 @@ use Stdnum\MX\Curp;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\TW\TaxCode;
 
-it('reads the GB 11643 full date and sequence parity only on the current spelling', function (): void {
+it('reads RIC parity on both layouts and a full date on the current spelling', function (): void {
     // Synthetic bodies. Solve the Annex B sum of digits times powers of two
     // for remainder one. Suffix 042 gives control 4, suffix 013 gives 7.
     $current = Ric::parse('440524200002290424', now: new DateTimeImmutable('2000-02-29T00:01+14:00'));
@@ -30,7 +30,7 @@ it('reads the GB 11643 full date and sequence parity only on the current spellin
         ->and($early->encodedBirthDate()->format('Y-m-d'))->toBe('0001-01-01')
         ->and($early->encodedSex())->toBe(EncodedSex::Male)
         ->and($historical->encodedBirthDate())->toBeNull()
-        ->and($historical->encodedSex())->toBeNull()
+        ->and($historical->encodedSex())->toBe(EncodedSex::Female)
         ->and($historical->dateCode())->toBe('000229')
         ->and($historical->addressCode())->toBe('440524')
         ->and(Ric::check('440524200002290423'))->toBe(GenericInvalidReason::InvalidChecksum);

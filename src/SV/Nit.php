@@ -132,6 +132,11 @@ final readonly class Nit implements SemanticExtractor, Detectable, Fakeable, Sen
         return substr($this->value(), 10, 3);
     }
 
+    public function checkDigit(): string
+    {
+        return $this->value()[13];
+    }
+
     public function compact(): string
     {
         return $this->value();

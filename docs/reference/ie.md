@@ -15,6 +15,8 @@
 
 `ie.pps` · `Stdnum\IE\Pps`
 
+**Encoded fields.** The [Department of Social Protection’s PPS number range notice](https://web.archive.org/web/20200124134005id_/http://www.welfare.ie:80/en/Pages/Extension-of-the-Personal-Public-Service-Number-Range.aspx) retains the “check character in position 8”. `body(): string` keeps the seven digits, `checkLetter(): string` returns the eighth character and `extensionLetter(): ?string` returns the supplied ninth character or null when absent. The extension includes legacy [W spellings](https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-37/37-00-07b.pdf). A letter alone cannot establish marital status or current tax registration.
+
 No personal-register check establishes that every issued PPS number passes these rules. Issued organisation VAT examples document overlap with PPS syntax.
 
 7 digits+[A-W] and optional permitted ninth letter,with significant/legacy second-letter control policy.

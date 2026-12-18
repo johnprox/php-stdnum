@@ -117,6 +117,21 @@ final readonly class Pin implements SemanticExtractor, Detectable, Fakeable, Sen
         return $value;
     }
 
+    public function groupCode(): string
+    {
+        return substr($this->value(), 5, 2);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 7, 5);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[12];
+    }
+
     public function compact(): string
     {
         return $this->value();

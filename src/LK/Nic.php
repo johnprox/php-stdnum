@@ -15,12 +15,14 @@ use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -29,7 +31,7 @@ use Stringable;
 
 /** Sri Lankan legacy and smart-card National Identity Card numbers (docs/reference/lk.md#lk-nic-provenance). */
 #[NumberType(iso: Iso::LK, kind: Kind::Person, name: 'Sri Lankan National Identity Card number', abbreviation: 'NIC', id: 'lk.nic')]
-final readonly class Nic implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nic implements EncodesSex, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -103,6 +105,52 @@ final readonly class Nic implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Only the ten-position NICN has a documented layout here. */
+    private function legacyField(#[\SensitiveParameter] int $offset, #[\SensitiveParameter] int $length): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? substr($value, $offset, $length) : null;
+    }
+
+    public function birthYearDigits(): ?string
+    {
+        return $this->legacyField(0, 2);
+    }
+
+    /** Day of year including the female offset, even outside the ordinary bands. */
+    public function dayCode(): ?string
+    {
+        return $this->legacyField(2, 3);
+    }
+
+    public function serialNumber(): ?string
+    {
+        return $this->legacyField(5, 3);
+    }
+
+    public function checkDigit(): ?string
+    {
+        return $this->legacyField(8, 1);
+    }
+
+    /** Final letter only. It does not establish voting rights. */
+    public function voterCode(): ?string
+    {
+        return $this->legacyField(9, 1);
+    }
+
+    public function encodedSex(): ?EncodedSex
+    {
+        $day = (int) $this->dayCode();
+
+        return match (true) {
+            $day >= 1 && $day <= 366 => EncodedSex::Male,
+            $day >= 501 && $day <= 866 => EncodedSex::Female,
+            default => null,
+        };
     }
 
     public function compact(): string

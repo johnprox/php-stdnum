@@ -100,7 +100,7 @@ eligibility.
 
 `my.nric` · `Stdnum\MY\Nric`
 
-**Encoded fields.** `dateCode(): string` and `birthplaceCode(): string` preserve YYMMDD and the two PB digits. [IRBM 2020, §2](https://phl.hasil.gov.my/pdf/pdfam/MALAYSIA_TIN_NUMBER_AND_TIN_REGISTRATION_02122020.pdf) describes the “NRIC Number” as “YYMMDD-PB-###G” with PB “based on the place of birth”. Keep codes opaque across allocation periods. No century, place name or reliable sex determination follows.
+**Encoded fields.** `dateCode(): string` and `birthplaceCode(): string` preserve YYMMDD and the two PB digits. [IRBM 2020, §2](https://phl.hasil.gov.my/pdf/pdfam/MALAYSIA_TIN_NUMBER_AND_TIN_REGISTRATION_02122020.pdf) describes the “NRIC Number” as “YYMMDD-PB-###G” with PB “based on the place of birth”. The birth label follows this tax authority description. JPN’s published code lists identify codes and names without independently defining PB. Keep codes opaque across allocation periods. No century, place name or reliable sex determination follows.
 
 Twelve digits with attainable YYMMDD, compact or 6-2-4 spelling.
 

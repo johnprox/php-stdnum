@@ -163,7 +163,7 @@ or the year of entry under art. 1 of the 2013 regulation below.
 `birthMonth(): ?int` and `birthDay(): ?int` each return null for 00.
 Even when all three fields are present, combining them can yield an
 impossible date, such as 29 February in a common year. No full birth
-date or age follows from this number alone.
+date or age follows from this number alone. [Article 1(d)–(f)](https://data.legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo/fr/xml) defines the three-digit “plage séquentielle” and two controls. `sequenceNumber(): string` preserves positions 9–11 and `checkDigits(): string` returns the Luhn and Verhoeff digits in that order.
 
 ### Validation rules
 

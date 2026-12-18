@@ -11,7 +11,7 @@
 
 ## Thai civil-registration personal identification number
 
-**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `categoryCode(): string` and the following four via `registryOfficeCode(): string`. These are raw codes, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
+**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `categoryCode(): string` and the following four via `registryOfficeCode(): string`. The same diagram gives `groupCode(): string` at 6–7, `sequenceNumber(): string` at 8–12 and `checkDigit(): string` at 13. These are supplied fields, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
 
 `th.pin` · `Stdnum\TH\Pin`
 

@@ -333,12 +333,9 @@ final readonly class Samordningsnummer implements EncodesSex, BranchCorroborated
         return new DateTimeImmutable($code.' UTC');
     }
 
-    public function encodedSex(): ?EncodedSex
+    /** Statutory parity also applies to 000, without confirming allocation. */
+    public function encodedSex(): EncodedSex
     {
-        if (substr($this->value, 8, 3) === '000') {
-            return null;
-        }
-
         return (int) $this->value[10] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 

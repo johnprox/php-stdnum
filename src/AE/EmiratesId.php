@@ -120,6 +120,22 @@ final readonly class EmiratesId implements SemanticExtractor, Detectable, Fakeab
         return str_starts_with($value, '784') ? substr($value, 3, 4) : null;
     }
 
+    /** Seven random positions in the issuer's 784 layout. */
+    public function serialNumber(): ?string
+    {
+        $value = $this->value();
+
+        return str_starts_with($value, '784') ? substr($value, 7, 7) : null;
+    }
+
+    /** Supplied only. No checksum equation is applied. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return str_starts_with($value, '784') ? $value[14] : null;
+    }
+
     public function compact(): string
     {
         return $this->value();

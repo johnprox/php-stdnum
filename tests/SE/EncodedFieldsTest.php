@@ -13,7 +13,7 @@ use Stdnum\Semantic\EncodedSex;
 
 // Synthetic Luhn vectors. The 004 and 002 cases use weighted sums 23 and 28.
 // SFS 1991:481 §18 and SFS 2022:1697 ch. 2 §8 each allow substitute dates.
-it('retains the resolved Swedish year but does not assert a birthday', function (string $class, string $input, string $fields, ?string $calendar, ?EncodedSex $sex): void {
+it('retains the resolved Swedish year but does not assert a birthday', function (string $class, string $input, string $fields, ?string $calendar, EncodedSex $sex): void {
     $id = $class::parse($input, new DateTimeImmutable('2026-06-15'));
     foreach ([$id, unserialize(serialize($id))] as $copy) {
         expect($copy)->not->toBeInstanceOf(EncodesBirthDate::class)
@@ -33,7 +33,7 @@ it('retains the resolved Swedish year but does not assert a birthday', function 
     [Samordningsnummer::class, '8803600017', '19880300', null, EncodedSex::Male],
     [Samordningsnummer::class, '8800800016', '19880020', null, EncodedSex::Male],
     [Samordningsnummer::class, '8802910011', '19880231', null, EncodedSex::Male],
-    [Samordningsnummer::class, '8803800005', '19880320', '1988-03-20', null],
+    [Samordningsnummer::class, '8803800005', '19880320', '1988-03-20', EncodedSex::Female],
 ]);
 
 it('recovers the explicit date and serial parity in both Swedish generation subsets', function (string $class): void {

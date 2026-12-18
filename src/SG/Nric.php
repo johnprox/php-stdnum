@@ -111,6 +111,12 @@ final readonly class Nric implements SemanticExtractor, Detectable, SensitiveIde
         return $value;
     }
 
+    /** Supplied character. The parser does not verify its calculation. */
+    public function controlLetter(): string
+    {
+        return $this->value()[8];
+    }
+
     public function compact(): string
     {
         return $this->value();

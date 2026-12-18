@@ -65,7 +65,7 @@ final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIde
         if (! in_array(substr($number, 0, 2), self::AREAS, true)) {
             throw InvalidSvnrException::invalidComponent($value);
         }
-        if (self::checkDigit($number) !== (int) $number[11]) {
+        if (self::calculateCheckDigit($number) !== (int) $number[11]) {
             throw InvalidSvnrException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($number);
@@ -114,10 +114,10 @@ final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIde
     ): static {
         $body = '13010180A'.sprintf('%02d', Fake::rng($seed)->nextInt(0, 99));
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::calculateCheckDigit($body));
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $number): int
+    private static function calculateCheckDigit(#[\SensitiveParameter] string $number): int
     {
         $letter = sprintf('%02d', ord($number[8]) - ord('A') + 1);
         $digits = substr($number, 0, 8).$letter.substr($number, 9, 2);
@@ -150,6 +150,22 @@ final readonly class Svnr implements SemanticExtractor, Detectable, SensitiveIde
     public function dateCode(): string
     {
         return substr($this->value(), 2, 6);
+    }
+
+    /** The encoded birth-name initial. It cannot recover the original spelling. */
+    public function nameInitial(): string
+    {
+        return $this->value()[8];
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 9, 2);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[11];
     }
 
     public function compact(): string

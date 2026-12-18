@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -111,7 +112,7 @@ use Stringable;
     abbreviation: 'PPSN',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Pps implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Pps implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -229,6 +230,22 @@ final readonly class Pps implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    public function body(): string
+    {
+        return substr($this->value(), 0, 7);
+    }
+
+    public function checkLetter(): string
+    {
+        return $this->value()[7];
+    }
+
+    /** Position nine, including the legacy W where supplied. */
+    public function extensionLetter(): ?string
+    {
+        return $this->value()[8] ?? null;
     }
 
     /**

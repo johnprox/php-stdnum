@@ -13,9 +13,9 @@
 
 `co.nuip` · `Stdnum\CO\Nuip`
 
-**Encoded fields.** `registrationOfficeCode(): ?string` and `sequenceNumber(): ?string` return the three office characters and seven sequence digits in the historical registration layout. [RNEC Circular Única v9, §2.2.2][source-2] identifies the first three as the code for the “oficina de inscripción del nacimiento”. Letters normalize to uppercase. A ten-digit value starting with zero can also fit only the historical grammar, although an actual office assignment remains unverified.
+**Encoded fields.** `registrationOfficeCode(): ?string` and `sequenceNumber(): ?string` return the three office characters and seven sequence digits in the historical registration layout. [RNEC Circular Única v9, §2.2.2][source-2] identifies the first three as the code for the “oficina de inscripción del nacimiento”. Letters normalize to uppercase. A letter in the prefix distinguishes the office layout. This does not verify that the office code was assigned.
 
-Both methods return `null` for a short cédula or a ten-digit value from one billion upward. A modern numeric NUIP can resemble the old layout, and canonicalization discards thousands separators. These readings cannot establish a numeric equivalent or the place of birth.
+Both methods return `null` on all-decimal inputs, including short cédulas and ten digits starting with zero. The latter fit the permissive historical grammar, but the available office table does not establish a decimal code. A modern numeric NUIP can resemble the old layout, and canonicalization discards thousands separators. These readings cannot establish a numeric equivalent or the place of birth.
 
 **PARTIAL, with a structural Faker for the EIS series.** The Registraduría Nacional del Estado Civil (RNEC) administers the Número Único de Identificación Personal. Its 2004 notice says “El NUIP será el mismo en el Registro civil, tarjeta de identidad y cédula de ciudadanía.” Existing cédulas kept their numbers. The civil-record entry serial, earlier NIP, foreigner’s cédula, DIAN NIT and passport identify different records. Local syntax does not select an individual document. [RNEC introduction, 12 April 2004][source-1], [Law 962 of 2005, art. 22](https://gestornormativo.creg.gov.co/Publicac.nsf/2b8fb06f012cc9c245256b7b00789b0c/401c2495a853f4bc0525785a007a6bd5.html)
 

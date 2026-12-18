@@ -48,7 +48,7 @@ it('reproduces independent Nuip Faker anchors including seed wrapping', function
 });
 
 it('separates historical NUIP office and sequence only for an unambiguous layout', function (string $input, ?string $office, ?string $sequence): void {
-    // RNEC Circular Única v9 §§2.2.2–3. The first three positions can be numeric.
+    // RNEC Circular Única v9 §§2.2.2–3. Require a letter to establish the older office layout.
     $number = Nuip::parse($input);
     expect($number->registrationOfficeCode())->toBe($office)
         ->and($number->sequenceNumber())->toBe($sequence)
@@ -57,7 +57,7 @@ it('separates historical NUIP office and sequence only for an unambiguous layout
     ['a1b0000001', 'A1B', '0000001'],
     ['xyz9999999', 'XYZ', '9999999'],
     ['1z00000123', '1Z0', '0000123'],
-    ['0120000003', '012', '0000003'],
+    ['0120000003', null, null],
     ['12345678', null, null],
     ['1.000.000.000', null, null],
     ['1000000001', null, null],

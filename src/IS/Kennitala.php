@@ -141,6 +141,18 @@ final readonly class Kennitala implements SemanticExtractor, Detectable, Sensiti
         return $day >= 41 && $day <= 71;
     }
 
+    /** The ninth position is a verifier in the entity band. Other series span two regimes. */
+    public function checkDigit(): ?string
+    {
+        return $this->usesEntityDayOffset() ? $this->value()[8] : null;
+    }
+
+    /** Supplied tenth position, including exceptional codes. No century resolution. */
+    public function centuryCode(): string
+    {
+        return $this->value()[9];
+    }
+
     public function compact(): string
     {
         return $this->value();

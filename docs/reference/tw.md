@@ -29,7 +29,7 @@
 
 The Faker fixes the first three positions to B12, the start of the Gazette's arithmetic example. Table 3 gives positions 4–9 as six decimal serial positions. A single seeded draw from 0 through 999999 is padded to six digits. B contributes zero modulo ten, and positions 2–3 contribute 22. The generator applies the standard control to this published structure. A seed of 42 yields `B126011032`. No allocation, nonassignment, uniqueness or personal characteristics are established. There is no personal existence oracle in the tests.
 
-Taiwan's resident Unified ID Number has separately issued old and new forms. The UBN/BAN belongs to businesses. The citizen number has no alias for either. The Personal Data Protection Act, article 2, expressly includes the national identification card number within personal data. The parser exposes no personal semantics. [National Immigration Agency comparison](https://www.immigration.gov.tw/5382/5385/12162/238449/382804/), [Personal Data Protection Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021)
+Taiwan's resident Unified ID Number has separately issued old and new forms. The UBN/BAN belongs to businesses. The citizen number has no alias for either. The Personal Data Protection Act, article 2, expressly includes the national identification card number within personal data. The encoded fields above describe the number and do not verify its holder. [National Immigration Agency comparison](https://www.immigration.gov.tw/5382/5385/12162/238449/382804/), [Personal Data Protection Act](https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021)
 
 <a id="tw-passport-provenance"></a>
 

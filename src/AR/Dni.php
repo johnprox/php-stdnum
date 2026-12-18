@@ -15,13 +15,14 @@ use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
-use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://www.argentina.gob.ar/interior/renaper
  */
 #[NumberType(iso: Iso::AR, kind: Kind::Person, name: 'Argentine national identity document number', localName: 'Documento Nacional de Identidad', abbreviation: 'DNI', id: 'ar.dni')]
-final readonly class Dni implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Dni implements EncodesSex, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -125,6 +126,16 @@ final readonly class Dni implements Detectable, Fakeable, SemanticExtractor, Sen
         }
 
         return $value;
+    }
+
+    /** RENAPER field 10 on a prefixed matrícula below ten million. */
+    public function encodedSex(): ?EncodedSex
+    {
+        return match ($this->registrationPrefix()) {
+            'F' => EncodedSex::Female,
+            'M' => EncodedSex::Male,
+            default => null,
+        };
     }
 
     public function compact(): string

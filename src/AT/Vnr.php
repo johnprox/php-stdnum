@@ -189,6 +189,16 @@ final readonly class Vnr implements SemanticExtractor, Detectable, Fakeable, For
         return substr($this->value(), 4, 6);
     }
 
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[3];
+    }
+
     /**
      * Canonical form: the fixed 10 digits, no separators.
      */

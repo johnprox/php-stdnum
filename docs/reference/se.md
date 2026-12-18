@@ -30,6 +30,7 @@ Skatteverket's Navet XML specification v5.2 (10 September 2025) names both field
 **Encoded fields.** `dateCode(): string` returns the canonical YYYYMMDD.
 `resolvedDate(): DateTimeImmutable` reads this day at midnight UTC with
 the century fixed when parsing, including inferences from a short spelling.
+Canonical and serialized values retain this resolution without a flag for the original width.
 `encodedSex(): Stdnum\Semantic\EncodedSex` reads the three-digit serial's parity.
 [Section 18][source-1] specifies “udda för män och jämnt för kvinnor” and
 permits “en närliggande dag i månaden” when serials run out. An application
@@ -118,8 +119,10 @@ Canonical 12 digits;accepted short/long,+/- presentation resolves current centur
 from the day. The year includes any century inferred during parsing. Zero
 fields and impossible dates survive. `resolvedDate(): ?DateTimeImmutable`
 returns a real calendar day at midnight UTC, otherwise null.
-`encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the serial parity, returning
-null for the unresolved 000 series. [Chapter 2 §8][source-5] specifies
+Canonical and serialized values cannot distinguish an inferred century from an explicit one.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the serial parity. This
+includes 000 as even (female), without confirming allocation.
+[Chapter 2 §8][source-5] specifies
 “udda för män och jämnt för kvinnor” and permits “en närliggande dag i
 månaden” on exhaustion. Even a complete date can reflect a substitute day
 and cannot determine age.

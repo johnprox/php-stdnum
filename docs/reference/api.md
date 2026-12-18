@@ -42,8 +42,10 @@ The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtrac
 
 | Reading | Interpretation |
 | --- | --- |
-| `dateCode()` | A scheme-specific string. It may include offsets, a substitute day or an incomplete year. |
-| `resolvedDate()` | The resolved Swedish register date. A nearby day may have been used. |
+| `dateCode()` | A scheme-specific string that can include a substitute day or an incomplete year. The Norwegian D-number and Swedish coordination number remove their fixed day offsets of 40 and 60. The Icelandic kennitala and Indonesian NIK preserve offsets that can vary within the scheme. |
+| `resolvedDate()` | The resolved Swedish register date. A short spelling can imply the century, and a nearby day may have been used. |
+| `body()`, `serialNumber()`, `sequenceNumber()` | Scheme-specific components retain significant zeros. They cannot establish allocation or identify a holder. |
+| `checkDigit()`, `checkDigits()`, `checkLetter()`, `controlLetter()` | Supplied positions. Reading a control does not imply the parser verified its equation. Check the scheme’s guide for the applicable layouts. |
 | `birthDay()`, `birthMonth()`, `encodedYear()` | Numeric components, with null for missing fields where the signature allows it. |
 | `birthYearSuffix()`, `registrationYearDigits()`, `allocationYearDigits()` | Strings retaining the supplied digits. A short year does not establish a century. |
 | `issueYearSuffix()`, `yearDigits()` | The Nigerian taxpayer code supplies two digits without a century. For a Singapore UEN, the latter returns four digits from the year or its documented century prefix, or null when absent. |

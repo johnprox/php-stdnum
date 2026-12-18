@@ -39,6 +39,8 @@ The LEXICAL_ONLY Faker uses the modern spelling in the CIPC iXBRL filename illus
 
 `za.tin` · `Stdnum\ZA\Tin`
 
+**Encoded fields.** The [SARS AEOI specification, field 47 and Appendix D](https://www.sars.gov.za/wp-content/uploads/Docs/AEOI/SARS_External_BRS_2025_Automatic_Exchange_of_Information_v_3_0_0-8.pdf) identifies the “Income Tax Reference Number” and states “The last character is a check digit”. Read the nine digits via `body(): string` and the tenth via `checkDigit(): string`. The prefix does not classify the taxpayer.
+
 **PASS for the SARS income tax reference number.** The jurisdiction sheet says “An Income Tax Reference number is only issued by SARS when a person/entity registers for Income Tax purposes.” The South African Revenue Service (SARS) allocates this identifier to individuals and entities. `za.tin` has Tax, Person and Company facets. SARS issues separate VAT and PAYE references. Passport and population-register ID numbers may serve as functional equivalents on some CRS reports. These uses do not make them SARS income tax references. Company registration is a separate register. [South African jurisdiction sheet, §§I–III and Appendix II][source-1].
 
 **SOURCED for ten ASCII digits, prefix and control.** SARS's Automatic Exchange of Information specification names field 47 “Income Tax Reference Number”. It requires ten numeric positions, the leading set 0, 1, 2, 3 or 9 and the Appendix D control. Preserve leading zeros. Double positions 1, 3, 5, 7 and 9 from the left and sum the decimal digits of the products with the other four body digits. Position ten completes this sum to a multiple of ten (Luhn). The SARS Appendix D worked example has control zero. The income-tax example in the directive specification gives a nonzero control. The jurisdiction sheet's 0123456789 illustrates shape and fails the control. [SARS AEOI BRS v3.0.0-8, field 47 and Appendix D](https://www.sars.gov.za/wp-content/uploads/Docs/AEOI/SARS_External_BRS_2025_Automatic_Exchange_of_Information_v_3_0_0-8.pdf), [SARS directive interface IBIR-006 rev. 6.902, §7.16][source-2].
@@ -107,7 +109,7 @@ holder identity, status, expiry or travel eligibility.
 
 `za.idnr` · `Stdnum\ZA\Idnr`
 
-**Encoded fields.** `dateCode(): string` preserves YYMMDD without a century. `encodedSex(): EncodedSex` applies the SOURCED position-seven bands for the population-register number. [SARS Appendix L, p. 149](https://www.sars.gov.za/wp-content/uploads/Docs/3rdParty/BRS/SARS_External-BRS-MSC_v1.09-2.pdf) names “South African Identification Number” and specifies “G : Gender. 0-4 Female; 5-9 Male.” These readings establish no age or citizenship.
+**Encoded fields.** `dateCode(): string` preserves YYMMDD without a century. `encodedSex(): EncodedSex` applies the SOURCED position-seven bands for the population-register number. [SARS Appendix L, p. 149](https://www.sars.gov.za/wp-content/uploads/Docs/3rdParty/BRS/SARS_External-BRS-MSC_v1.09-2.pdf) names “South African Identification Number” and specifies “G : Gender. 0-4 Female; 5-9 Male.” [Identification Act 68 of 1997, §7(2)](https://www.gov.za/sites/default/files/gcis_document/201409/a68-97.pdf) and the SARS layout identify the citizenship field. `citizenshipCode(): string` preserves digit 11. The number cannot establish current legal status or age.
 
 Thirteen decimal positions, attainable YYMMDD, citizenship 0/1 and corroborated Luhn.
 

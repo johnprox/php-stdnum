@@ -112,14 +112,14 @@ final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, Sens
         return strlen($this->value()) === 13;
     }
 
-    /** Field code only. Foreign and onboard births use a local fallback. */
-    public function birthProvinceCode(): ?string
+    /** Positional code only. The edition and place of birth cannot be established. */
+    public function provinceCode(): ?string
     {
         return $this->usesModernLayout() ? substr($this->value(), 0, 2) : null;
     }
 
-    /** Field code only. Foreign and onboard births use a local fallback. */
-    public function birthDistrictCode(): ?string
+    /** Positional code only. The edition and place of birth cannot be established. */
+    public function districtCode(): ?string
     {
         return $this->usesModernLayout() ? substr($this->value(), 2, 2) : null;
     }

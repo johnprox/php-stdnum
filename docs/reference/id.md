@@ -148,7 +148,7 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `[A-Z]{1,2}[0-9]{6,
 
 `id.nik` · `Stdnum\ID\Nik`
 
-**Encoded fields.** `registrationCode(): string` preserves the domestic area or mission field at first registration. `dateCode(): string` returns six raw positions including offsets and migrated values. [PP 40/2019, arts. 31–32](https://disdukcapil.endekab.go.id/dukcapil/download-formulir/send/2-regulasi/64-pp-nomor-40-tahun-2019) specifies “6 (enam) digit pertama merupakan kode wilayah” and “6 (enam) digit kedua merupakan tanggal, bulan”. Neither implies current residence, an exact birthday or a reliable sex marker across all periods.
+**Encoded fields.** `registrationCode(): string` preserves the domestic area or mission field at first registration. `dateCode(): string` returns six raw positions including offsets and migrated values. [PP 40/2019, arts. 31–32](https://disdukcapil.endekab.go.id/dukcapil/download-formulir/send/2-regulasi/64-pp-nomor-40-tahun-2019) specifies “6 (enam) digit pertama merupakan kode wilayah” and “6 (enam) digit kedua merupakan tanggal, bulan”. Neither implies current residence, an exact birthday or a reliable sex marker across all periods. The [civil registrar’s NIK explanation](https://dukcapil.klaten.go.id/arti-16-digit-nomor-induk-kependudukan-nik) calls the last four digits “Nomor Urut”. `sequenceNumber(): string` preserves this issuance sequence, including leading zeros.
 
 Civil-register NIK including domestic and overseas coding; municipal legacy date exceptions. Activated resident NIK also serves as NPWP.
 

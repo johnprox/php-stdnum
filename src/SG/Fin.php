@@ -111,6 +111,12 @@ final readonly class Fin implements SemanticExtractor, Detectable, SensitiveIden
         return $value;
     }
 
+    /** Supplied character. The parser does not verify its calculation. */
+    public function controlLetter(): string
+    {
+        return $this->value()[8];
+    }
+
     public function compact(): string
     {
         return $this->value();

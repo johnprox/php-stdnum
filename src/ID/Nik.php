@@ -127,6 +127,11 @@ final readonly class Nik implements SemanticExtractor, Fakeable, Detectable, Sen
         return substr($this->value(), 6, 6);
     }
 
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 12, 4);
+    }
+
     public function compact(): string
     {
         return $this->value();
