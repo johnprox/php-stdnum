@@ -42,13 +42,10 @@ use Stringable;
  *
  * The first digit must be `1`–`8`: it names the century (`7,8` → 2100s), so every
  * asmens kodas carries a resolvable birth date and corroborates both the checksum and
- * that embedded date. No Lithuanian legal act lists the first digit's values — the
- * Law on the Population Register (art. 8(2)) says it *"atitinka lytį ir gimimo
- * šimtmetį"* and the Regulations (point 25) defer to the standard LST 1185-91, which
- * is only partly available: its first page, reproduced by the issuer, was read
- * for ordinary1..6 generation (docs/reference/lt.md#lt-asmens-kodas-provenance). The 2100s reading of `7`/`8` remains
- * [UNSOURCED:lt-asmens-century-7-8]; at any real date it is a future date, and only
- * the OECD TIN sheet's "1 to 6" (secondary) argues for rejecting it outright. A leading `0` names no century; a leading `9` is the separately
+ * that embedded date. Registrų centras reproduces the first page of
+ * RST 1185-91 (p. 10, fig. 6), giving six entries. The OECD sheet also gives
+ * 1–6. The 2100s reading of `7`/`8` remains [UNSOURCED:lt-asmens-century-7-8].
+ * A leading `0` names no century; a leading `9` is the separately
  * defined **ILTU** foreigner code — a **distinct, real, issued identifier**, not
  * an asmens kodas, whose control-digit rule this library cannot primary-source —
  * so both are rejected as `InvalidComponent` (docs/reference/lt.md#lt-asmens-kodas-provenance). This is a
