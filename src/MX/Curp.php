@@ -15,6 +15,7 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
@@ -33,7 +34,7 @@ use Stringable;
 
 /** RENAPO personal registration key (docs/reference/mx.md#mx-curp-provenance). The assigned final digit is opaque. */
 #[NumberType(iso: Iso::MX, kind: Kind::Person, name: 'Mexican population registration code', localName: 'Clave Única de Registro de Población', abbreviation: 'CURP', id: 'mx.curp')]
-final readonly class Curp implements EncodesSex, TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Curp implements EncodesBirthDate, EncodesSex, TemporalDetectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -132,6 +133,26 @@ final readonly class Curp implements EncodesSex, TemporalDetectable, Fakeable, S
         }
 
         return $value;
+    }
+
+    /** A–J is common to the historical and current tables. Only an explicit day bounds the set. */
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        if (! str_contains('ABCDEFGHIJ', $this->value()[16])) {
+            return null;
+        }
+        $reference = self::restoredReference(['day' => $this->validationDay]);
+        if ($reference === null) {
+            return null;
+        }
+
+        // Native validation already established a real 20YY date through this day.
+        // 2100, 2200 and 2300 all skip 29 February.
+        $code = $this->dateCode();
+        $first = new DateTimeImmutable('20'.$code.' UTC');
+        $next = $first->modify($code === '000229' ? '+400 years' : '+100 years');
+
+        return $reference < $next ? $first : null;
     }
 
     /** YYMMDD. Neither differentiator band supplies an exact century. */

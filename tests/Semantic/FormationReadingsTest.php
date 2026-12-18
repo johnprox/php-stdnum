@@ -14,7 +14,9 @@ use Stdnum\Detection\Scope;
 use Stdnum\GB\Vat;
 use Stdnum\Global\Meid;
 use Stdnum\Iso;
+use Stdnum\MX\Curp;
 use Stdnum\RU\Ogrn;
+use Stdnum\Semantic\CivilAge;
 use Stdnum\Stdnum;
 use Stdnum\TH\Moa;
 use Stdnum\TH\MoaVariant;
@@ -93,4 +95,27 @@ it('retains the two credible Thai year overlaps without storing presentation', f
                 ->and(unserialize(serialize($id))->variant())->toBeNull();
         }
     }
+});
+
+it('bounds CURP candidates by the recorded civil reference without assuming a permanent century', function (): void {
+    // RENAPO Reglas p. 14 distinguishes A–J from 0–9. No outside allocation lookup.
+    $day = new DateTimeImmutable('2026-03-14');
+    foreach (range('A', 'Z') as $letter) {
+        $input = 'XAXX010203HDFXXX'.$letter.'0';
+        $number = Curp::parse($input, $day);
+        $expected = $letter <= 'J' ? '2001-02-03' : null;
+        expect($number instanceof EncodesBirthDate)->toBeTrue()
+            ->and($number->encodedBirthDate()?->format('Y-m-d'))->toBe($expected)
+            ->and(unserialize(serialize($number))->encodedBirthDate()?->format('Y-m-d'))->toBe($expected)
+            ->and(Curp::parse($input)->encodedBirthDate())->toBeNull()
+            ->and(Curp::parse($input, new DateTimeImmutable('2101-02-03'))->encodedBirthDate())->toBeNull();
+    }
+    foreach (range(0, 9) as $digit) {
+        expect(Curp::parse('XAXX010203HDFXXX'.$digit.'0', $day)->encodedBirthDate())->toBeNull();
+    }
+    $leap = 'XAXX000229HDFXXXA0';
+    $before = new DateTimeImmutable('2400-02-28');
+    expect(CivilAge::years(Curp::parse($leap, $before), $day))->toBe(26)
+        ->and(Curp::parse($leap, new DateTimeImmutable('2400-02-29'))->encodedBirthDate())->toBeNull()
+        ->and(Curp::parse('XAXX010203HDFXXXJ0', new DateTimeImmutable('2101-02-02'))->encodedBirthDate()?->format('Y'))->toBe('2001');
 });

@@ -84,7 +84,9 @@ it('preserves all three CURP sex markers, place and period without inventing a c
         ->and($x->sexCode())->toBe('X')
         ->and($x->encodedSex())->toBeNull()
         ->and($x->usesPre2000Band())->toBeFalse()
-        ->and($x)->not->toBeInstanceOf(EncodesBirthDate::class)
+        ->and($x)->toBeInstanceOf(EncodesBirthDate::class)
+        ->and($x->encodedBirthDate())->toBeNull()
+        ->and($modern->encodedBirthDate())->toBeNull()
         ->and(Curp::fake(seed: 1)->encodedSex())->toBe(EncodedSex::Female)
         ->and(Curp::check('VERL000229XZZLCNZ0'))->toBe(GenericInvalidReason::InvalidComponent);
 });

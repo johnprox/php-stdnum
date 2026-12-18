@@ -388,7 +388,7 @@ Use the stable ID or registered class with `Registry::resolve()`. Detection cand
 | `mw.postcode` | `Stdnum\MW\Postcode` | Malawian postcode · Postcode | postal_routing | Faker |
 | `mx.clabe` | `Stdnum\MX\Clabe` | Mexican CLABE · Clave Bancaria Estandarizada · CLABE | bank | Faker, Semantics |
 | `mx.codigo_postal` | `Stdnum\MX\CodigoPostal` | Mexican postal code · Código postal | postal_routing | Faker |
-| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker, Semantics, Encoded sex |
+| `mx.curp` | `Stdnum\MX\Curp` | Mexican population registration code · Clave Única de Registro de Población · CURP | person | Faker, Semantics, Encoded sex, Birth date |
 | `mx.passport` | `Stdnum\MX\Passport` | Mexican passport number (qualified modern and historical lexical representations) · Passport | document, person | Faker |
 | `mx.rfc` | `Stdnum\MX\Rfc` | Mexican taxpayer identifier (structure only) · Registro Federal de Contribuyentes · RFC | tax, person, company | Faker, Semantics |
 | `my.nric` | `Stdnum\MY\Nric` | Malaysian National Registration Identity Card number · Nombor Kad Pengenalan · NRIC | person, tax | Faker, Semantics |
