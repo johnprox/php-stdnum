@@ -476,7 +476,7 @@ the particular rule and document family, rather than to the whole country.
    the Basque Government site returned HTTP 404 on 19 December 2026.
 
    - Edition 027, 9 January 2025, p. 94 (`Manual_Usuario_DICIREG_SP33_P01_V1.pdf`).
-   - Edition 030, 15 June 2025, p. 96 (`manual-usuario-dicireg-01.pdf`).
+   - Edition 030, 15 June 2025, p. 95 (`manual-usuario-dicireg-01.pdf`).
 
    The indexed registration guidance provides context only. The original
    files and the complete 2015 serial rules remain unverified.
