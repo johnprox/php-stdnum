@@ -112,7 +112,7 @@ use Stdnum\Global\Isbn10;
 echo Isbn10::fake(seed: 42)->compact(), PHP_EOL; // 064861526X
 ```
 
-For FakerPHP, install `composer require --dev fakerphp/faker` and register the provider on your generator. The formatter returns the same native object type.
+For FakerPHP, install `composer require --dev fakerphp/faker` and register php-stdnum’s provider on your generator. The formatter returns the same native object type.
 
 ```php
 use Faker\Factory;
@@ -157,13 +157,16 @@ In Laravel, select a bundled application locale and configure the translator’s
 
 English (`en`) and Romanian (`ro`) are the reference languages. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review is pending in every locale. [Suggest a correction by pull request](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections).
 
-## Framework integrations
+<a id="framework-integrations"></a>
 
-| Guide | What it provides |
+## Optional integrations
+
+| Setup and examples | When to use it |
 | --- | --- |
-| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Form Request rules, Eloquent casts and HTTP resources with optional masking |
-| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | Validator constraints, editable Form fields and opt-in Serializer support |
-| [Doctrine](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/doctrine.md) | Named DBAL types, ORM field mappings and optional DoctrineBundle configuration |
+| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Validate form fields and personal requirements, cast Eloquent attributes and mask HTTP resources. |
+| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | Apply Validator constraints and validation groups, build editable Form fields and configure Serializer output. |
+| [Doctrine](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/doctrine.md) | Persist canonical text using DBAL types, ORM mappings and optional DoctrineBundle configuration. |
+| [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#install-and-register) | Generate typed fixtures by selector in tests and factories. Register the provider supplied by php-stdnum explicitly on each Faker generator. |
 
 ## Validation and privacy
 

@@ -14,12 +14,14 @@ Start with the [installation and quick start](../README.md#installation). To fin
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
 | [Performance and memory](guide/performance.md) | Compare direct validation, detection and streaming costs on v0.1.0 |
 
-## Integrations
+<a id="integrations"></a>
+
+## Optional integrations
 
 - [Laravel](integrations/laravel.md) covers validation rules, Eloquent casts, HTTP resources and factories.
 - [Symfony](integrations/symfony.md) covers standalone validation, bundle configuration, forms and serialization.
 - [Doctrine](integrations/doctrine.md) covers DBAL type registration, ORM mappings, DoctrineBundle and schema changes.
-- [FakerPHP](integrations/fakerphp.md) covers provider registration, selectors, seeds and return types.
+- [FakerPHP](integrations/fakerphp.md) shows how to register php-stdnum’s provider explicitly, select a generator and reproduce a fixture.
 
 ## Reference
 

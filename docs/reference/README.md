@@ -5,7 +5,7 @@ Start with the [identifier catalogue](../../IDENTIFIERS.md) to find a selector o
 - [Common API and validation results](api.md)
 - [Known limitations](limitations.md) and [individual rule grades](../../PROVENANCE.md)
 - [Generation guarantees by selector](faker-quality.md)
-- [Consumer guides and framework integrations](../README.md)
+- [Consumer guides and optional integrations](../README.md)
 
 ## Usage guides
 

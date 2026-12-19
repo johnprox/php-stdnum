@@ -1,10 +1,10 @@
 # FakerPHP
 
-Use the provider to call php-stdnum's native identifier generators through a FakerPHP generator. A canonical selector such as `global.isbn10` picks the same class as the native PHP call. If all you need is a standalone fixture, call the native generator directly. [Native generation](../guide/generation.md)
+php-stdnum supplies an optional provider for [FakerPHP](https://fakerphp.org/). Register it explicitly on each generator that needs identifier fixtures. A canonical selector such as `global.isbn10` picks the same class as the native PHP call. If all you need is a standalone fixture, call the native generator directly. [Native generation](../guide/generation.md)
 
 ## Install and register
 
-In an application with php-stdnum installed, add FakerPHP as a development dependency. Versions 1.24.0 and 1.24.1 are tested.
+After [installing php-stdnum](../guide/compatibility.md), add FakerPHP as a development dependency. Versions 1.24.0 and 1.24.1 are tested.
 
 ```sh
 composer require --dev fakerphp/faker
@@ -26,7 +26,7 @@ var_dump($shipNumber->compact() === $native->compact()); // bool(true)
 
 ## Select a generator
 
-`stdnumIdentifier($selector, ?int $seed = null, ?DateTimeImmutable $now = null)` returns a native `Fakeable` object. Use the exact canonical selector from the inventory. Unknown IDs, case variants, class names, non-string selectors and validator-only types raise a redacted `InvalidArgumentException` before a random draw. Native generation errors propagate. Type-specific options are available on the native method. For instance, the `eu.vat` formatter uses the native German default. [Selector inventory](../../IDENTIFIERS.md) · [Generation domains](../reference/faker-quality.md#registered-generation-domains)
+`stdnumIdentifier($selector, ?int $seed = null, ?DateTimeImmutable $now = null)` returns a native `Fakeable` object. Choose one of the 594 native generators by its exact canonical selector from the inventory. The other 12 types support validation without generation. For example, requesting `ch.ahv` throws `InvalidArgumentException`. Unknown IDs, case variants, class names, non-string selectors and validator-only types raise a redacted `InvalidArgumentException` before a random draw. Native generation errors propagate. For a type-specific option, call the native method directly. For instance, the `eu.vat` formatter uses the native German default. [Selector inventory](../../IDENTIFIERS.md) · [Generation domains](../reference/faker-quality.md#registered-generation-domains)
 
 An explicit seed preserves PHP's global MT state. Omitting it, or passing null, consumes one global draw per successful call, even for a fixed-value generator. FakerPHP's `seed()` affects that same stream. Pass a fixed `now` for date-dependent fixtures. FakerPHP locale selection has no effect on the chosen identifier type.
 
@@ -51,4 +51,4 @@ $factory = static function (Faker\Generator $faker, DateTimeImmutable $day): arr
 };
 ```
 
-Here the explicit seed makes the personal code reproducible for a fixed day. The display name still comes from FakerPHP. With no native seed, PHP’s shared MT stream supplies one draw, so seeding FakerPHP or changing call order can change the code. The Estonian, Chinese and South African generators use `EncodedSex`. See [native option types](../guide/generation.md#encoded-sex-options) for other schemes.
+With the generator and clock from [the setup](#install-and-register), `$factory($faker, $now)` returns a name and a canonical `personal_code` encoding female and an age from 21 to 30 inclusive. The explicit seed makes the personal code reproducible for a fixed day. The display name still comes from FakerPHP. With no native seed, PHP’s shared MT stream supplies one draw, so seeding FakerPHP or changing call order can change the code. The Estonian, Chinese and South African generators use `EncodedSex`. See [native option types](../guide/generation.md#encoded-sex-options) for other schemes.
