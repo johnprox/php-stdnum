@@ -155,7 +155,7 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-The 74 additional translations were AI-drafted and independently AI-reviewed. The two contextual messages received AI review in all locales. Fluent human review is pending. [Suggest a correction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections) with the locale, message ID, intended meaning and a synthetic example.
+English (`en`) and Romanian (`ro`) are the reference languages. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review is pending in every locale. [Suggest a correction by pull request](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections).
 
 ## Framework integrations
 
