@@ -50,7 +50,7 @@ final readonly class CitizenCard implements SemanticExtractor, Detectable, Fakea
         if (preg_match('/\A[0-9]{8} [0-9] [A-Za-z0-9]{2}[0-9]\z/D', $value) === 1) {
             $value = str_replace(' ', '', $value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidCitizenCardException::invalidFormat($value);
         }
         if (strlen($value) !== 12) {

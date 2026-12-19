@@ -42,7 +42,7 @@ final readonly class Nric implements SemanticExtractor, Detectable, SensitiveIde
         if (InputBound::exceeds($value)) {
             throw InvalidNricException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidNricException::invalidFormat($value);
         }
         if (strlen($value) !== 9) {

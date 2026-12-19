@@ -41,7 +41,7 @@ final readonly class Tan implements Detectable, Fakeable, SemanticExtractor, Sen
         if (InputBound::exceeds($value)) {
             throw InvalidTanException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidTanException::invalidFormat($value);
         }
         if (strlen($value) !== 10) {

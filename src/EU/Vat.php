@@ -99,7 +99,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
 
             $normalized = VatSeparators::strip($value);
 
-            if (strlen($normalized) < 2 || ! ctype_alpha(substr($normalized, 0, 2))) {
+            if (preg_match('/\A[A-Z]{2}/', $normalized) !== 1) {
                 throw InvalidVatException::invalidFormat($value);
             }
 

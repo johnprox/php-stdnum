@@ -42,7 +42,7 @@ final readonly class Upn implements SemanticExtractor, Detectable, Fakeable, Sen
         if (InputBound::exceeds($value)) {
             throw InvalidUpnException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidUpnException::invalidFormat($value);
         }
         if (strlen($value) !== 13) {

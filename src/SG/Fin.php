@@ -42,7 +42,7 @@ final readonly class Fin implements SemanticExtractor, Detectable, SensitiveIden
         if (InputBound::exceeds($value)) {
             throw InvalidFinException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidFinException::invalidFormat($value);
         }
         if (strlen($value) !== 9) {

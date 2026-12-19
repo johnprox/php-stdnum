@@ -46,7 +46,7 @@ final readonly class Epic implements Detectable, Fakeable, SemanticExtractor, Se
         if (InputBound::exceeds($value)) {
             throw InvalidEpicException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidEpicException::invalidFormat($value);
         }
         if (strlen($value) !== 10) {
