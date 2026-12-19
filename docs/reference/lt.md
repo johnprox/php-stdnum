@@ -221,7 +221,7 @@ Lithuania’s Population Register Act, arts. 2(3) and 8, identifies the personal
 
 `lt.vat` · `Stdnum\LT\Vat`
 
-9 historical or 12 current national digits,PVM index 1 in penultimate position,and existing two-pass control.
+9 historical or 12 current national digits, PVM index 1 in penultimate position, and existing two-pass control.
 
 **Generation.** Twelve-digit form only: ten drawn sequence digits, PVM index 1, two-pass control.
 

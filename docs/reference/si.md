@@ -367,7 +367,7 @@ shared core remain separate and unchanged.
    placements, rather than an EMŠO, identity-card number or MRZ check digit.
    This primary wording says nine alphanumeric characters and illustrates class
    forms; it does **not** state an exhaustive `P[A-Z][0-9]{7}` issuing rule.
-   Neither the letterB nor its replacement byL is invented as an exclusive
+   Neither the letter B nor its replacement by L is invented as an exclusive
    allocating-series rule.
 
 2. **2026 generation and document structure — SOURCED; universal serial
