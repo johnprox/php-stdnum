@@ -27,6 +27,7 @@ use Stdnum\Scheme;
  *   - {@see kind()}       → {@see Registry::byKind()}
  *   - {@see region()}     → {@see Registry::byRegion()}
  *   - {@see country()}    → {@see Registry::byIso()}
+ *   - {@see global()}     → {@see Registry::byScheme()} for international schemes
  *   - {@see of()}         → byKind ∩ region
  *   - {@see everything()} → {@see Registry::all()} (explicit, opt-in, noisy)
  *
@@ -100,7 +101,7 @@ final class Scope
 
     /**
      * The kind facet this scope filtered on — `kind()` and `of()` — or null for a
-     * scope that is not facet-specific (`country()`, `region()`, `everything()`).
+     * scope that is not facet-specific (`country()`, `region()`, `global()`, `everything()`).
      * The detector records it on each {@see Candidate} so a caller can tell which
      * advertised facet answered its query, rather than reading the type's primary
      * kind.
@@ -111,7 +112,7 @@ final class Scope
     }
 
     /**
-     * Whether this is the opt-in global scan (its matches are flagged noisy).
+     * Whether this is the opt-in all-types scan (its matches are flagged noisy).
      */
     public function isEverything(): bool
     {

@@ -35,7 +35,7 @@ final readonly class Candidate
      * @param  string                    $name           Display name from the registry.
      * @param  Kind                      $kind           The type's primary/display facet (declaration order); not evidence.
      * @param  list<Kind>                $kinds          Every facet the type advertises (a personal ID that is also the tax number, or a VAT that is also a personal ID).
-     * @param  Kind|null                 $matchedFacet   The facet the scope filtered on (kind()/of()); null for country/region/everything.
+     * @param  Kind|null                 $matchedFacet   The facet the scope filtered on (kind()/of()) or null for other scopes.
      * @param  list<Corroboration>       $corroborations What this match corroborated.
      * @param  Detectable|null           $parsed         The validated value object, if available.
      * @param  bool                      $broadScan      From an everything() scan → inherently low-confidence.

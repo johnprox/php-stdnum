@@ -48,10 +48,8 @@ final class Detector
         }
 
         // Resolve the reference instant ONCE for the whole scan. Every date-bearing
-        // candidate is judged against this SAME moment, so a detect() call cannot
-        // read the wall clock up to eleven times and have two candidates — or two
-        // calls a millisecond apart across midnight — disagree about the same
-        // input. A time-independent type is told nothing.
+        // candidate is judged against this SAME moment, so a scan crossing
+        // midnight cannot use different days for different candidates.
         $reference = $now ?? new ImplicitReference('now', new DateTimeZone('UTC'));
 
         $candidates = [];
