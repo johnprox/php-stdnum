@@ -59,6 +59,8 @@ echo $messages->message(RequirementFailure::Unavailable->value);
 // Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.
 ```
 
+[Combine a policy with French error messages](personal-requirements.md#localize-a-comparison-failure) for a working example of both outcomes.
+
 ## Application overrides
 
 Pass a partial map of locale to ID to trusted plain text. You may define a locale with no bundled file. Each message resolves independently. Use UTF-8 and keep the exact age placeholder, including spaces, once. Avoid markup, control characters and unrelated interpolation tokens. Malformed locales, duplicate normalized locale keys, invalid templates, unknown override IDs and invalid parameter lists raise `InvalidArgumentException`.

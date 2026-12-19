@@ -38,6 +38,8 @@ For code that crosses an application boundary, select the presentation explicitl
 
 ## Discover encoded components
 
+[Look up a capability, extract a bank code or read historical registration fields](../guide/components.md).
+
 The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtractor` implementations. This marker signals type-specific access. Call component methods explicitly, for example `$number->dateCode()` where supported. The marker alone promises no common method names. Use the individual reference for a concrete class or check `instanceof EncodesBirthDate` and `instanceof EncodesSex` for the typed capabilities below. A class can narrow the nullable return type when every supported layout has a reading.
 
 | Reading | Interpretation |
@@ -53,6 +55,8 @@ The [inventory](../../IDENTIFIERS.md) identifies `Stdnum\Contract\SemanticExtrac
 | `countryCode()`, `jurisdictionCode()` | Use the code system of the specific register. For EU excise and EORI the jurisdiction is a two-letter prefix such as EL or XI. For OSS it consists of three digits, including 900 in the Northern Ireland import scheme. Do not treat every jurisdiction as an ISO country code. |
 
 ## Comparing personal fields
+
+[Calculate age, compare fields and handle insufficient evidence](../guide/personal-requirements.md).
 
 `Stdnum\Contract\EncodesBirthDate::encodedBirthDate(): ?DateTimeImmutable` exposes a complete civil birth date at midnight UTC when available.
 `Stdnum\Contract\EncodesSex::encodedSex(): ?Stdnum\Semantic\EncodedSex` reads a supported binary field (`Male` or `Female`).

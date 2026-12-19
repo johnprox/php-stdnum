@@ -7,6 +7,8 @@ Start with the [installation and quick start](../README.md#installation). To fin
 | Guide | Use it to |
 | --- | --- |
 | [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), [read encoded fields](guide/usage.md#read-an-encoded-field) and handle ambiguous matches |
+| [Read encoded components](guide/components.md) | Extract [bank and branch codes](guide/components.md#extract-a-bank-or-branch-code-from-an-iban), company, document and historical fields |
+| [Birth dates, civil age and personal requirements](guide/personal-requirements.md) | Compare a known date, age range or encoded sex and [handle an uncertain century](guide/personal-requirements.md#handle-an-ambiguous-century) |
 | [Localized validation messages](guide/localization.md) | Display typed reasons, choose a [locale](development/translations.md#bundled-locales) and override application text |
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |

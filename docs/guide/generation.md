@@ -13,7 +13,7 @@ Without an explicit seed, each native call obtains a random starting seed. Withi
 
 ## Reproduce a failed fixture
 
-Pin the package to the version that produced the fixture (for this example, `composer require php-stdnum/php-stdnum:0.1.0`). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.
+Pin the package to the version that produced the fixture (for this example, `composer require php-stdnum/php-stdnum:0.4.0`). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.
 
 Record the selector, native options, seed and, for date-dependent generators, the reference date **with its timezone** alongside the failed assertion. The same instant can fall on different civil dates in different timezones. These two fixtures can be recreated independently of the order in which the tests run.
 
@@ -76,6 +76,8 @@ $at = new DateTimeImmutable('2026-03-01 UTC');
 $code = Hetu::fake(sex: 'female', seed: 42, now: $at, minAge: 24, maxAge: 24);
 assert(CivilAge::years($code, $at) === 24);
 ```
+
+For a boundary test that checks the generated reading, see [generate an age-constrained fixture](personal-requirements.md#generate-an-age-constrained-fixture).
 
 ## What a fixture guarantees
 

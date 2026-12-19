@@ -3,6 +3,7 @@
 Start with the [identifier catalogue](../../IDENTIFIERS.md) to find a selector or PHP class by country, local name, abbreviation or purpose. The country and scheme records below give the rules, issuing authorities and limits of each identifier.
 
 - [Common API and validation results](api.md)
+- [Reading encoded components](../guide/components.md) and [comparing personal fields](../guide/personal-requirements.md)
 - [Known limitations](limitations.md) and [individual rule grades](../../PROVENANCE.md)
 - [Generation guarantees by selector](faker-quality.md)
 - [Consumer guides and optional integrations](../README.md)
