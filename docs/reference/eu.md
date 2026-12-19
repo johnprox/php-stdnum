@@ -13,7 +13,7 @@
 
 <a id="national-civil-number-rules"></a>
 
-## National civil number rules
+## National civil number rules by issuing register
 
 A birth number's date, control or presentation rules depend on its own issuing register. These are national fields with distinct selectors.
 

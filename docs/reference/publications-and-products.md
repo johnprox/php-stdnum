@@ -187,7 +187,7 @@ The Faker fixes the A1 scheme and the five-character issuer code 2425G from the 
 
 <a id="gs1-element-strings"></a>
 
-## GS1 element strings
+## Parsing and encoding GS1 element strings
 
 `Stdnum\Gs1\ElementString` parses and encodes an ordered sequence of AI/field pairs. An AI identifies a field in a carrier. It does not identify the complete carrier as one scalar number. The public object therefore has no scalar Registry, detection, Faker, ORM, serializer or framework registration. [Usage and representations](product-examples.md#structured-element-strings)
 
