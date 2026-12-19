@@ -25,7 +25,7 @@ enum Corroboration: string
     /** A check digit / control character over the number (e.g. Luhn, mod-11). */
     case Checksum = 'checksum';
 
-    /** An embedded birth date that must be a valid, non-future calendar date. */
+    /** A date checked under the identifier's rules, including a BIS creation date. */
     case EmbeddedDate = 'embedded_date';
 
     /** A field validated against an external membership table (county, Belfiore). */

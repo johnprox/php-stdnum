@@ -282,8 +282,8 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
     /**
      * Corroboration surface (MAXIMAL): the union of what any branch validates — a
      * check digit (IČO and 10-digit RČ) and an embedded birth date (both RČ forms).
-     * This is the deepest match in `detect()` (docs/development/architecture.md#registry-and-detection); each branch corroborates a
-     * subset, reported per value by {@see corroborations()}. `EmbeddedDate` is part
+     * Each branch corroborates a subset of these checks, reported per value by
+     * {@see corroborations()} (docs/development/architecture.md#registry-and-detection). `EmbeddedDate` is part
      * of the surface because the RČ forms validate the birth date.
      *
      * @return list<Corroboration>

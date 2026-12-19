@@ -250,8 +250,8 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
     /**
      * Corroboration surface (MAXIMAL): a check digit (legal, EGN, PNF or "other")
      * and — on its deepest branch, the 10-digit EGN — the embedded birth date. Each
-     * branch corroborates a subset, reported per value by {@see corroborations()};
-     * this is the deepest match in `detect()` (docs/development/architecture.md#registry-and-detection).
+     * branch corroborates a subset, reported per value by {@see corroborations()}
+     * (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>
      */

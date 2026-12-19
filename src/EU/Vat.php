@@ -328,16 +328,15 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     }
 
     /**
-     * Branch-level facets (Registry and detection, Registry and detection): the facade advertises exactly what its
+     * Branch-level facets (Registry and detection): the facade advertises exactly what its
      * routed delegate is. A dispatcher has **no identity of its own** — it
      * validates a member state's national number, not an identifier of the
      * Union — so it carries the
      * per-value facets the delegate reports (its `kinds()` when the national type
      * refines per value, e.g. `ES\Vat` K-form → `{vat, tax, person}`, else the
-     * national type's class-level facets). This is the exact analogue of
-     * {@see corroborations()}: `detect('ESK0000000T', country(EU))` now labels the
-     * candidate a person/tax number rather than dropping every delegate facet down
-     * to the bare `{vat}` of the facade's own `#[NumberType]`.
+     * national type's class-level facets). For example,
+     * `Stdnum::detect('ESK0000000T', Scope::country(Iso::EU))` labels the EU VAT
+     * candidate with the Spanish number's person, tax and VAT facets.
      *
      * The facade's `#[NumberType]` stays `{vat}` on purpose (widening it would index
      * the dispatcher under every national facet in the registry), so its advertised

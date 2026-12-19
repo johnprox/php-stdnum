@@ -60,7 +60,7 @@ use Stringable;
  * person's tax ID, a company's, and the VAT number — so it registers under both
  * {@see Kind::Vat} and {@see Kind::Tax} (docs/development/architecture.md#registry-and-detection). It is the **only** type that
  * accepts the K/L/M personal NIFs ({@see \Stdnum\ES\Dni} rejects them), so this
- * facet is what lets `detect(kind: Tax)` surface a real K/L/M tax ID.
+ * facet lets `Stdnum::detect($value, Scope::kind(Kind::Tax))` find K/L/M tax IDs.
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `ES`
  * prefix; all are stripped/upper-cased to the canonical 9-character form.
@@ -191,8 +191,8 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
      * {@see Kind::Person}. RD 1065/2007 arts. 19–20 name K/L/M as the *"número de
      * identificación fiscal de las personas físicas"*, and this class is the only
      * type that accepts them ({@see \Stdnum\ES\Dni} does not), so without this
-     * `Scope::kind(Person)` would return nothing at all for a real natural person's
-     * NIF. Every other leading letter is the NIF *"de las personas
+     * `Scope::kind(Kind::Person)` would miss these Spanish NIFs.
+     * Every other leading letter is the NIF *"de las personas
      * jurídicas y entidades sin personalidad jurídica"* (RD 1065/2007 art. 22;
      * Orden EHA/451/2008 art. 2) and gets {@see Kind::Company} — a holder that is
      * not a natural person — so no company is reported as a person.
@@ -272,8 +272,8 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
     }
 
     /**
-     * Corroboration surface: the checksum only — the shallowest match in
-     * `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the checksum only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

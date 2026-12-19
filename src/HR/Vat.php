@@ -44,7 +44,7 @@ use Stringable;
  * Zakon o OIB-u čl. 3–4 states **by statute** that the digits *"ne sadrže
  * informacije … s obveznikom"* and are *"nekazujući"*: no holder class is derivable
  * from the value. Reporting every OIB as `person` is therefore a **false positive**
- * — a published legal-entity OIB is returned under `Scope::kind(Person)`.
+ * — a published legal-entity OIB is returned under `Scope::kind(Kind::Person)`.
  * Registry and detection put `Kind::Person` in the maximal set because the authority issues the OIB
  * to natural persons, so that false positive is the declared cost: the facet is a
  * possibility, [UNSOURCED:hr-vat-person-possibility], never a per-value fact and never
@@ -168,8 +168,8 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     }
 
     /**
-     * Corroboration surface: the ISO 7064 Mod 11,10 checksum only — the shallowest
-     * match in `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the ISO 7064 Mod 11,10 checksum only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

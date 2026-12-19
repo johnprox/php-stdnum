@@ -22,8 +22,8 @@ final class VatSeparators
     private const PATTERN = '/[\s\-.\/,:]+/';
 
     /**
-     * Strip separators and upper-case — the shared first step of every VAT
-     * validator's constructor.
+     * Strip separators and uppercase ASCII letters for the EU dispatcher
+     * and participating national validators.
      */
     public static function strip(#[\SensitiveParameter] string $value): string
     {
