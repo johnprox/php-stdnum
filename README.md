@@ -1,10 +1,12 @@
 # php-stdnum
 
-Validate and normalize identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
+Validate, normalize and format identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
 
-The core works offline with typed validation failures and no third-party runtime dependencies. Read encoded fields explicitly, detect possible types within a scope or generate synthetic fixtures for **594 types**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
+The core works offline with no third-party runtime dependencies. Detect possible types, generate synthetic fixtures for **594 types**, extract encoded fields from **189 types** and display validation errors in **76 locales**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
 
 [Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
+
+[PHP recipes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/recipes.md) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 ## Installation
 
@@ -46,11 +48,13 @@ Use the PHP class for the field you expect. The inventory pairs each class with 
 | The first failed check | `Isbn10::check($input)` | A typed reason, or `null` on success |
 | Canonical text or a display form | `$book->compact()`, `$book->format($format)` | String, preserving significant zeros |
 
-The following examples assume Composer’s autoloader is loaded.
+[Normalize and mask a value](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/recipes.md#normalize-before-storage-and-mask-for-display) · [Import a CSV](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#import-identifiers-from-a-csv) · [Handle typed errors](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-invalid-input)
+
+Run the following examples separately with Composer’s autoloader loaded.
 
 ## Read encoded fields
 
-Each type documents what its fields mean. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
+Use [semantic extraction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/components.md) to read bank, company, personal or document fields. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
 
 ```php
 use Stdnum\CZ\BankAccount;
@@ -59,7 +63,7 @@ $account = BankAccount::parse('27/0071');
 echo $account->paymentSystemCode(), PHP_EOL; // 0071
 ```
 
-A form can require a minimum age after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
+For [30 personal identifier types](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields), you can compare a date, age or sex marker after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
 
 ```php
 use Stdnum\IT\CodiceFiscale\CodiceFiscale;
@@ -86,7 +90,7 @@ $italian = CodiceFiscale::fake(seed: 42, now: $day);
 var_dump($policy->failure($italian) === RequirementFailure::Unavailable); // bool(true)
 ```
 
-A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [More field examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#read-an-encoded-field)
+A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [Handling ambiguous dates](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md#handle-an-ambiguous-century)
 
 ## Detect possible types
 
@@ -172,11 +176,13 @@ English (`en`) and Romanian (`ro`) are the reference languages. The original 50 
 
 Tests use authoritative specifications and published examples where available. For some types, they also check issued organization identifiers from official registers.
 
-A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client checks online whether an eligible VAT number is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client sends an eligible VAT number to the European Commission to check whether it is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 
 ## Documentation and project policies
+
+For general questions, contact [contact@php-stdnum.org](mailto:contact@php-stdnum.org). [Report a validation problem](https://github.com/php-stdnum/php-stdnum/issues/new/choose) with a synthetic example. Keep personal identifiers out of reports.
 
 - [Documentation contents](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md) · [Installation and compatibility](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md)
 - [Identifier rules and sources](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/README.md) · [API reference](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [Rules with incomplete evidence](https://github.com/php-stdnum/php-stdnum/blob/main/PROVENANCE.md)

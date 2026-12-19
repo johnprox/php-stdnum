@@ -2,6 +2,8 @@
 
 Start with the [installation and quick start](../README.md#installation). To find the right PHP class or framework selector for a field, search the [identifier inventory](../IDENTIFIERS.md) by country, local name, abbreviation or purpose.
 
+For copyable examples, open [PHP identifier recipes](guide/recipes.md). Try [validating EU VAT](guide/recipes.md#validate-an-eu-vat-number), [normalizing and masking](guide/recipes.md#normalize-before-storage-and-mask-for-display), [checking a Romanian CNP](guide/recipes.md#check-a-romanian-cnp) or [showing an error in French](guide/recipes.md#display-a-validation-error-in-french).
+
 ## Guides
 
 | Guide | Use it to |
