@@ -39,3 +39,30 @@ it('keeps registration and supplier fields distinct while expanding abbreviated 
         expect(Outcome::of(fn () => Mf::parse($input)->compact()))->toBe($canonical);
     }
 });
+
+it('preserves every full supplier MF field and zero-padded establishment', function (string $input, string $establishment): void {
+    // Finance Ministry purchase-order specification p. 8. Separate X1, X2 and X3.
+    $supplier = Mf::parse($input);
+    expect($supplier->registrationNumber())->toBe('0000037')
+        ->and($supplier->fiscalKey())->toBe('B')
+        ->and($supplier->vatCode())->toBe('C')
+        ->and($supplier->categoryCode())->toBe('D')
+        ->and($supplier->establishmentNumber())->toBe($establishment)
+        ->and($supplier->compact())->toBe('0000037BCD'.$establishment);
+})->with([
+    ['37/b/c/d/000', '000'],
+    ['0000037 B c D 021', '021'],
+    ['37BcD012', '012'],
+]);
+
+it('does not fill supplier fields from the Tunisian banking registration core', function (): void {
+    // 2023 initial account-file specification, seven digits plus fiscal key.
+    $core = Mf::parse('37b');
+    expect($core->registrationNumber())->toBe('0000037')
+        ->and($core->fiscalKey())->toBe('B')
+        ->and($core->vatCode())->toBeNull()
+        ->and($core->categoryCode())->toBeNull()
+        ->and($core->establishmentNumber())->toBeNull()
+        ->and(Mf::fake(seed: 42)->establishmentNumber())->toBeNull()
+        ->and(Mf::check('0000037BD021'))->toBe(GenericInvalidReason::InvalidFormat);
+});

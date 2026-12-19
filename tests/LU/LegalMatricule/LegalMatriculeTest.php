@@ -141,3 +141,13 @@ it('rejects sequence 0000, which the ordinary scheme excludes', function (string
     // here (see Registry\UnsupportedIdentifiers).
     expect(LegalMatricule::isValid($value))->toBeFalse();
 })->with(TestVectors::SEQUENCE_ZERO);
+
+it('credits the ordinary legal-person series on either side of the excluded remainder', function (string $number): void {
+    // RGD of 16 March 1994, Art. 1. Form 20 cannot take the second series.
+    $matricule = LegalMatricule::parse($number);
+    expect($matricule->series)->toBe(LegalMatriculeSeries::Ordinary)
+        ->and($matricule->corroborations())->toBe([Corroboration::Checksum]);
+})->with([
+    'sum 44, remainder 0, digit 0' => ['20242000030'],
+    'sum 46, remainder 2, digit 9' => ['20242000049'],
+]);

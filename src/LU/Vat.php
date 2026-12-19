@@ -157,8 +157,8 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     }
 
     /**
-     * Corroboration surface: the mod-89 checksum only — the shallowest match in
-     * `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the mod-89 checksum only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

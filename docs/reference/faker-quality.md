@@ -578,7 +578,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `tw.ubn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | One seven-position body draw from 100000 through 9999999, padded to seven digits, then smallest ordinary-branch control. | [Source](tw.md#tw-ubn-provenance) |
 | `tw.ui` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use the modern A90 prefix with six serial digits and the standard control. | [Source](tw.md#tw-ui-provenance) |
 | `tw.zip_code` | LEXICAL_ONLY | NONE | One inclusive integer 100000..999999, left padded to 6 digits | [Source](tw.md#tw-zip-code-provenance) |
-| `tz.nin` | SOURCE_CONSTRAINED | UNKNOWN | BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits. | [Source](tz.md#tz-nin-provenance) |
+| `tz.nin` | SOURCE_CONSTRAINED | UNKNOWN | February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position. | [Source](tz.md#tz-nin-provenance) |
 | `tz.passport` | LEXICAL_ONLY | UNKNOWN | TZZ + six decimal draws | [Source](tz.md#tz-passport-provenance) |
 | `tz.postcode` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 11101 through 11199, rendered with %05d. | [Source](tz.md#tz-postcode-provenance) |
 | `ua.edrpou` | LEXICAL_ONLY | UNKNOWN | Eight decimal positions in the Ukrainian legal-entity EDRPOU field, preserving initial zeroes. | [Source](ua.md#ua-edrpou-provenance) |

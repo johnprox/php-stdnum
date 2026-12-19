@@ -8,6 +8,8 @@
 
 `bo.ci` · `Stdnum\BO\Ci`
 
+**Encoded fields.** `root(): string` returns the complete numeric root including any leading zeros. `complement(): ?string` returns the two characters after the hyphen or `null` if absent. For example, a suffix `-00` supplies the string `00`. The [SIGEP guide, p. 6](https://portal.sigep.gob.bo/wp-content/uploads/2021/12/guiaOperativa_RUPE_servicioWebSegip.pdf) separates “Número Raíz” from “Complemento”. Keep the full CI for identification. The complement does not supply an issuing department.
+
 Decimal identity number, optionally followed by a hyphen and two uppercase alphanumeric complement positions.
 
 **Generation.** Draw a six-digit positive root from 100000 through 999999 for the SIGEP CI field. The optional duplicate complement and issuing-department extension are separate fields.

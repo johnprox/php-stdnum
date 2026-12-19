@@ -19,23 +19,22 @@ use Stdnum\Support\Redact;
 /**
  * Base class every per-number exception extends.
  *
- * Carries the offending input and a typed {@see InvalidReason} discriminant
- * (typed validation results) instead of a per-cause exception hierarchy.
+ * Carries a bounded or redacted input label and a typed {@see InvalidReason}.
  *
- * **`$value` is the caller's argument.** An exception thrown by a type's public
- * entry point — its constructor, `parse()`, or a national VAT number's
- * `fromNationalNumber()` — carries `Redact::label($argument)`, where `$argument`
+ * **Input retention depends on the type.** By default, an exception from a
+ * constructor, `parse()`, or a national VAT number's `fromNationalNumber()`
+ * carries `Redact::label($argument)`, where `$argument`
  * is the exact string the caller passed to that entry point: not the
  * whitespace-stripped, upper-cased, prefix-stripped, zero-padded or re-separated
  * form the type went on to examine. `DE\Vat::parse(' de 135792461 ')` and
  * `EU\Vat::parse(' de 135792461 ')` both carry `' de 135792461 '` (docs/development/architecture.md#privacy-and-disclosure).
- * An exception built directly from a factory carries the factory's argument.
+ * The same retention rules apply to the factory's argument for direct factory calls.
  *
  * **The message never contains the input** — not as written, not normalised, not
  * as a preview of its first or last bytes: it names the type and the reason, e.g.
  * `German VAT has an invalid ISO 7064 Mod 11,10 check digit.` Consumer
  * applications log exception messages, and these inputs are personal identifiers.
- * The input is in `$value`, which callers should treat as personal data.
+ * Treat `$value` as personal data.
  *
  * The public property retains a length-bounded label. Ordinary short inputs may
  * be retained verbatim. Oversized inputs have a bounded preview, and types
@@ -50,8 +49,7 @@ use Stdnum\Support\Redact;
 abstract class InvalidNumberException extends DomainException
 {
     /**
-     * The argument the caller passed to the entry point that threw, as
-     * {@see Redact::label} bounds it (never the raw 10 MB string).
+     * The input label, bounded by {@see Redact::label} or redacted by the type.
      */
     public readonly string $value;
 

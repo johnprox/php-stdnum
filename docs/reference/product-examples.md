@@ -105,7 +105,9 @@ Before 2003 the first eight places combined a six-digit Type Approval Code and a
 
 ### Mobile Equipment Identifier
 
-`global.meid` (`Stdnum\Global\Meid`) validates the separate TIA equipment identifier. Fourteen uppercase hexadecimal positions encode manufacturer and serial. The parser accepts the qualified decimal-only multimode ranges, two-field decimal rendering and RFC 8464 URN. It verifies an optional printed control in the appropriate radix and removes it from canonical text. String conversion and JSON return canonical text. Select the masked format for display. `compact()` discloses the field. MEID is validator-only. [MEID ranges and privacy](international.md#global-meid-provenance)
+`global.meid` (`Stdnum\Global\Meid`) validates the separate TIA equipment identifier. Fourteen uppercase hexadecimal positions form the body. The parser accepts the qualified decimal-only multimode ranges, two-field decimal rendering and RFC 8464 URN. It verifies an optional printed control in the appropriate radix and removes it from canonical text. String conversion and JSON return canonical text. Select the masked format for display. `compact()` discloses the field. MEID is validator-only. [MEID ranges and privacy](international.md#global-meid-provenance)
+
+For an already parsed MEID, `$meid->urnManufacturerCode()` returns the first eight hexadecimal positions and `$meid->urnSerialNumber()` returns the last six. These URN fields retain leading zeros. A segmented allocation uses a 9/5 split, so the URN split cannot identify a manufacturer. Keep these fields out of logs.
 
 ## IMO ship identification
 

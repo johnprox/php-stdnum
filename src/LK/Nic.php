@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Sri Lankan legacy and smart-card National Identity Card numbers (docs/reference/lk.md#lk-nic-provenance). */
 #[NumberType(iso: Iso::LK, kind: Kind::Person, name: 'Sri Lankan National Identity Card number', abbreviation: 'NIC', id: 'lk.nic')]
-final readonly class Nic implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nic implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -103,6 +104,41 @@ final readonly class Nic implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Only the ten-position NICN has a documented layout here. */
+    private function legacyField(#[\SensitiveParameter] int $offset, #[\SensitiveParameter] int $length): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? substr($value, $offset, $length) : null;
+    }
+
+    public function birthYearDigits(): ?string
+    {
+        return $this->legacyField(0, 2);
+    }
+
+    /** Three supplied positions, without interpreting a day offset. */
+    public function dayCode(): ?string
+    {
+        return $this->legacyField(2, 3);
+    }
+
+    public function serialNumber(): ?string
+    {
+        return $this->legacyField(5, 3);
+    }
+
+    public function checkDigit(): ?string
+    {
+        return $this->legacyField(8, 1);
+    }
+
+    /** Final letter only. It does not establish voting rights. */
+    public function voterCode(): ?string
+    {
+        return $this->legacyField(9, 1);
     }
 
     public function compact(): string

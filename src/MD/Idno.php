@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/moldova-tin.pdf
  */
 #[NumberType(iso: Iso::MD, kind: Kind::Company, name: 'Moldovan state identification number of a legal unit', localName: 'Numărul de identificare de stat al unității de drept', abbreviation: 'IDNO', additionalKinds: [Kind::Tax], id: 'md.idno')]
-final readonly class Idno implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Idno implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,27 @@ final readonly class Idno implements Detectable, Fakeable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
 
         return new static(sprintf('1012001%05d%d', $rng->nextInt(0, 99_999), $rng->nextInt(0, 9)));
+    }
+
+    public function allocationYearDigits(): string
+    {
+        return substr($this->value(), 1, 3);
+    }
+
+    public function registrationOfficeCode(): string
+    {
+        return substr($this->value(), 4, 3);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 7, 5);
+    }
+
+    /** Supplied K field without arithmetic verification. */
+    public function checkDigit(): string
+    {
+        return $this->value()[12];
     }
 
     public function value(): string

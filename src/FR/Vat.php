@@ -268,8 +268,8 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     }
 
     /**
-     * Corroboration surface (maximal): the checksum — the shallowest match in
-     * `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection). The per-value
+     * Corroboration surface (maximal): the checksum.
+     * See docs/development/architecture.md#registry-and-detection. The per-value
      * {@see corroborations()} refines this to `[]` for the one structure-only
      * branch (000-prefixed pseudo-SIREN with an alphanumeric key).
      *

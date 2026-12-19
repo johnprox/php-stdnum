@@ -14,6 +14,7 @@ use JsonSerializable;
 use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -21,6 +22,7 @@ use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\SE\Internal\PersonnummerFaker;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -78,7 +80,7 @@ use Stringable;
     abbreviation: 'PIN',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Personnummer implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Personnummer implements EncodesSex, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -233,6 +235,23 @@ final readonly class Personnummer implements TemporalDetectable, Formattable, Fa
         ?DateTimeImmutable $now = null,
     ): static {
         return PersonnummerFaker::build($birthDate, $sex, $seed, $now);
+    }
+
+    /** YYYYMMDD, using the century fixed by parsing. */
+    public function dateCode(): string
+    {
+        return substr($this->value, 0, 8);
+    }
+
+    /** The register permits a nearby day in the same month. */
+    public function resolvedDate(): DateTimeImmutable
+    {
+        return new DateTimeImmutable($this->dateCode().' UTC');
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return (int) $this->value[10] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function value(): string

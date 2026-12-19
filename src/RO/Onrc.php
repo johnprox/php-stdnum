@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://www.onrc.ro/index.php/ro/
  */
 #[NumberType(iso: Iso::RO, kind: Kind::Company, name: 'Romanian trade register number', localName: 'Număr de ordine în registrul comerțului', abbreviation: 'ONRC', additionalKinds: [Kind::Person], id: 'ro.onrc')]
-final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -57,7 +58,7 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Sensit
             if ($national[2] === '000000' || ($year < 2024 && $nationalOffice) || ($year > 2024 && ! $nationalOffice)) {
                 throw InvalidOnrcException::invalidComponent($value);
             }
-            if (self::checkDigit(substr($canonical, 0, -1)) !== (int) $national[4]) {
+            if (self::computeCheckDigit(substr($canonical, 0, -1)) !== (int) $national[4]) {
                 throw InvalidOnrcException::invalidChecksum($value);
             }
         } else {
@@ -67,7 +68,7 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Sensit
         $this->number = new SensitiveParameterValue($canonical);
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $body): int
+    private static function computeCheckDigit(#[\SensitiveParameter] string $body): int
     {
         return (ord($body[0]) + array_sum(str_split(substr($body, 1)))) % 10;
     }
@@ -120,7 +121,46 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Sensit
     ): static {
         $body = sprintf('J2025%06d00', Fake::rng($seed)->nextInt(1, 999_999));
 
-        return new static($body.self::checkDigit($body));
+        return new static($body.self::computeCheckDigit($body));
+    }
+
+    /** Only the national layout carries a control. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return str_contains($value, '/') ? null : $value[-1];
+    }
+
+    public function registerCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function countyCode(): string
+    {
+        return $this->registrationParts()[0];
+    }
+
+    public function sequenceNumber(): string
+    {
+        return $this->registrationParts()[1];
+    }
+
+    public function registrationYearDigits(): string
+    {
+        return $this->registrationParts()[2];
+    }
+
+    /** @return list<string> County, sequence and registration year as written. */
+    private function registrationParts(): array
+    {
+        $value = $this->value();
+        if (str_contains($value, '/')) {
+            return explode('/', substr($value, 1));
+        }
+
+        return [substr($value, 11, 2), substr($value, 5, 6), substr($value, 1, 4)];
     }
 
     public function value(): string

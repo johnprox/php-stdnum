@@ -33,7 +33,7 @@ for births before the rename. [Liguria Regional Law 1/2026, art. 1](https://lrv.
 - Month letter: position 9 must be one of A B C D E H L M P R S T (January to December), else InvalidFormat. **Sourced**.
 - Control character: position 16 must equal the letter A-Z indexed by (sum over positions 1-15 of the odd-position table value at odd 1-indexed positions and the plain value at even positions) mod 26, digits and letters sharing one value space, else InvalidChecksum. **Sourced**.
 - Birth date: after reversing omocodia, the day field is 01-31 (male) or 41-71 (female, day + 40), the month comes from the month letter, and the triple must be a real calendar date, else InvalidDate. **Sourced**.
-- Century: the two-digit year carries no century; it is read as 2000+YY when that is a real date not after the reference date, else 1900+YY. The choice never rejects a value; centuryIsInferred is always true and getBirthDateCandidates() lists the readings. **Corroborated**.
+- Century: the two-digit year carries no century; it is read as 2000+YY when that is a real date not after the reference date, else 1900+YY. The choice never rejects a value; centuryIsInferred is always true and `getBirthDateCandidates()` lists only valid 20YY and 19YY readings through the reference date. It omits earlier centuries, so even one result cannot establish an exact date. Use `encodedSex()` for the shared marker and `getSex()` for the Italian enum. **Corroborated**.
 - future birth date policy: a decoded birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - NOT enforced: membership of the Belfiore place code (positions 12-15) in the bundled place table is not a validity gate -- an absent code is accepted with placeOfBirth null and no RegionTable corroboration. **No separate grade**.
 
@@ -70,7 +70,7 @@ for births before the rename. [Liguria Regional Law 1/2026, art. 1](https://lrv.
 
 - [Carta dei servizi — 1 Area identificazione del contribuente, 1.2 Partita IVA][source-1]. Agenzia delle Entrate (Italy). Current, accessed 2026-07-23. `S3`. «La partita IVA è un codice di 11 cifre che identifica univocamente gli operatori che intendono svolgere un'attività economica nel territorio dello Stato.»
 
-- **provisional numeric codice fiscale (natural person)** (`it-provisional-cf`, it.codice_fiscale): declared, not recognised offline (no published shape to match). The 11-digit all-numeric codice fiscale the Agenzia delle Entrate issues to a **natural person** when the alphabetic CF cannot be formed (its VerificaCF service verifies the "codice fiscale provvisorio numerico"). `IT\CodiceFiscale` models the 16-character alphanumeric form, so the 11-digit numeric provisional CF is `InvalidLength` — note it shares …
+- **Provisional numeric codice fiscale** (`it-provisional-cf`). The Agenzia delle Entrate can issue an eleven-digit provisional code to a natural person. `it.codice_fiscale` requires the sixteen-character alphanumeric form and reports `InvalidLength` for eleven digits. The width alone cannot distinguish the provisional code from a Partita IVA.
 
 **Open questions**
 

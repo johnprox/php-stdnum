@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/ae.md#ae-emirates-id-provenance
  */
 #[NumberType(iso: Iso::AE, kind: Kind::Person, name: 'Emirates ID number', abbreviation: 'EID', id: 'ae.emirates_id')]
-final readonly class EmiratesId implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class EmiratesId implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -109,6 +110,30 @@ final readonly class EmiratesId implements Detectable, Fakeable, SensitiveIdenti
         }
 
         return $value;
+    }
+
+    /** Four opaque positions on the documented 784 layout. They need not equal a birth year. */
+    public function yearCode(): ?string
+    {
+        $value = $this->value();
+
+        return str_starts_with($value, '784') ? substr($value, 3, 4) : null;
+    }
+
+    /** Seven random positions in the issuer's 784 layout. */
+    public function serialNumber(): ?string
+    {
+        $value = $this->value();
+
+        return str_starts_with($value, '784') ? substr($value, 7, 7) : null;
+    }
+
+    /** Supplied only. No checksum equation is applied. */
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return str_starts_with($value, '784') ? $value[14] : null;
     }
 
     public function compact(): string

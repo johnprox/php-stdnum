@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\Validator;
 use Stdnum\DK\Cpr;
@@ -16,6 +18,7 @@ use Stdnum\DK\InvalidCprException;
 use Stdnum\GenericInvalidReason;
 use Stdnum\Kind;
 use Stdnum\Registry\Registry;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Tests\DK\Cpr\TestVectors;
 
 $now = new DateTimeImmutable('2026-06-15', new DateTimeZone('UTC'));
@@ -163,3 +166,35 @@ it('uses the full birth year from the CPR century table for the future-date boun
     ['0101364001', '2036-01-01'],
     ['0101374001', '1937-01-01'],
 ]);
+
+// Synthetic CPR-office allocation table boundaries (July 2008, pp. 5–7).
+// The 1900-01-01 row satisfies mod 11. All other rows fail that legacy test.
+it('reads CPR centuries and sex with or without a historical control digit', function (string $input, string $date, bool $male): void {
+    $reference = new DateTimeImmutable($date.' 00:01 +14:00');
+    $number = Cpr::parse($input, $reference);
+    $sex = $male ? EncodedSex::Male : EncodedSex::Female;
+    $generated = Cpr::fake(birthDate: $reference, sex: $male ? 'male' : 'female', seed: 11, now: $reference);
+
+    expect($number->encodedBirthDate()->format('Y-m-d H:i:s e'))->toBe($date.' 00:00:00 UTC')
+        ->and($number)->toBeInstanceOf(EncodesBirthDate::class)
+        ->and($number)->toBeInstanceOf(EncodesSex::class)
+        ->and($number->encodedSex())->toBe($sex)
+        ->and(unserialize(serialize($number))->encodedBirthDate())->toEqual($number->encodedBirthDate())
+        ->and($generated->encodedBirthDate())->toEqual($number->encodedBirthDate())
+        ->and($generated->encodedSex())->toBe($sex);
+})->with([
+    ['010100-0001', '1900-01-01', true],
+    ['1301633001', '1963-01-13', true],
+    ['3112364002', '2036-12-31', false],
+    ['0101374001', '1937-01-01', true],
+    ['3112369002', '2036-12-31', false],
+    ['0101379001', '1937-01-01', true],
+    ['3112575001', '2057-12-31', true],
+    ['0101588002', '1858-01-01', false],
+    ['2902006001', '2000-02-29', true],
+]);
+
+it('does not interpret Danish replacement numbers as ordinary CPR', function () use ($now): void {
+    expect(Cpr::check('6101374001', $now))->toBe(GenericInvalidReason::InvalidDate)
+        ->and(Cpr::check('0101371AA1', $now))->toBe(GenericInvalidReason::UnsupportedIdentifierClass);
+});

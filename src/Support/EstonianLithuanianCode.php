@@ -10,6 +10,7 @@ namespace Stdnum\Support;
 
 use DateTimeImmutable;
 use Stdnum\Algorithm\Weighted;
+use Stdnum\Semantic\EncodedSex;
 
 /**
  * The shared Estonian / Lithuanian personal-code decode + check digit.
@@ -23,10 +24,9 @@ use Stdnum\Algorithm\Weighted;
  *
  * The two countries differ on `7` and `8`. Estonia's regulation in force (RT I,
  * 19.11.2025, 3, § 4) lists the meanings `1`–`6` itself, so for Estonia `7` and `8`
- * name no century (docs/reference/ee.md#ee-isikukood-provenance). Lithuania's legal acts give no values: the Law on the
- * Population Register says the first digit "corresponds to sex and century of birth"
- * and the Regulations leave the structure to the standard LST 1185-91, which was not
- * read; "1 to 6" is only the OECD TIN sheet's. So for Lithuania `7` and `8` keep the
+ * name no century (docs/reference/ee.md#ee-isikukood-provenance). The Lithuanian
+ * RST 1185-91 extract and OECD TIN sheet give only 1–6. For Lithuania, the
+ * parser keeps the `7` and `8`
  * 2100s reading of the century pairs — an unsourced extrapolation, declared as
  * `lt-asmens-century-7-8` (docs/reference/lt.md#lt-asmens-kodas-provenance).
  *
@@ -101,6 +101,20 @@ final class EstonianLithuanianCode
             '7', '8' => $sevenEightAre2100s ? 2100 : null,
             default => null,
         };
+    }
+
+    /** Already validated ordinary code (leading digit 1–6). */
+    public static function ordinaryBirthDate(#[\SensitiveParameter] string $digits): DateTimeImmutable
+    {
+        $year = self::centuryFor($digits[0]) + (int) substr($digits, 1, 2);
+
+        return (new DateTimeImmutable('1970-01-01 UTC'))->setDate($year, (int) substr($digits, 3, 2), (int) substr($digits, 5, 2));
+    }
+
+    /** Already validated ordinary code (leading digit 1–6). */
+    public static function ordinarySex(#[\SensitiveParameter] string $digits): EncodedSex
+    {
+        return (int) $digits[0] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     /**

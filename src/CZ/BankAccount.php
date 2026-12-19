@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/cz.md#cz-bank-account-provenance
  */
 #[NumberType(iso: Iso::CZ, kind: Kind::Bank, name: 'Czech domestic bank account number', localName: 'Číslo účtu', id: 'cz.bank_account')]
-final readonly class BankAccount implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class BankAccount implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -141,6 +142,21 @@ final readonly class BankAccount implements Detectable, Fakeable, SensitiveIdent
         }
 
         return $value;
+    }
+
+    public function accountPrefix(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    public function mainAccountNumber(): string
+    {
+        return substr($this->value(), 6, 10);
+    }
+
+    public function paymentSystemCode(): string
+    {
+        return substr($this->value(), 16, 4);
     }
 
     public function compact(): string

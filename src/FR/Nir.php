@@ -12,12 +12,14 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\FR\Internal\NirFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\Mod97Complement;
@@ -38,13 +40,11 @@ use Stringable;
  * separate number, so unlike the ES/NL/BE/SE personal IDs the NIR is not
  * dual-faceted (docs/development/architecture.md#privacy-and-disclosure).
  *
- * **Scope — the RNIPP NIR, not the NIA.** A leading `7`/`8` value is the
- * *numéro d'identification d'attente* (NIA) — the provisional waiting number
- * Cnav/SANDIA assign to persons born abroad before their definitive NIR. It is a
- * **distinct, real identifier** sharing this structure and check key, so it is a
- * declared **coverage gap** ({@see \Stdnum\Registry\UnsupportedIdentifiers}), not
- * merely an invalid NIR (out-of-scope ≠ invalid, Validation and typed failures) — refused here because
- * this class models the RNIPP NIR (sex digit `1`/`2`) only.
+ * The RNIPP NIR begins with `1` or `2`. SNDS nomenclature IR_NIR_V, code 04,
+ * identifies provisional health-insurance numbers by a leading `7` or `8`.
+ * Their full layout and control remain unverified. A NIA with the ordinary
+ * NIR structure cannot be distinguished from a NIR by this parser.
+ * See {@see \Stdnum\Registry\UnsupportedIdentifiers}.
  *
  * The NIR encodes no century and admits administrative non-calendar month codes,
  * so its "date" does not resolve to a strict calendar date; **no calendar or
@@ -73,7 +73,7 @@ use Stringable;
     localName: "Numéro d'inscription au répertoire (n° de sécurité sociale)",
     abbreviation: 'NIR',
 )]
-final readonly class Nir implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Nir implements EncodesSex, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -111,15 +111,7 @@ final readonly class Nir implements Detectable, Fakeable, Formattable, JsonSeria
                 throw InvalidNirException::invalidFormat($normalized);
             }
 
-            // INSEE fixes the sex digit (position 1) to 1 (male) or 2 (female); no
-            // other value is assignable for the RNIPP NIR (docs/reference/fr.md#fr-nir-provenance). A leading 7 (men)
-            // or 8 (women) is the provisional NIA — a distinct, real identifier
-            // (Cnav/SANDIA, pending the definitive NIR), declared as a coverage gap
-            // ({@see \Stdnum\Registry\UnsupportedIdentifiers}, Validation and typed failures), not this
-            // RNIPP NIR. A leading 3/4 is out of scope (uncited: a 1941 colonial-era
-            // origin is attested only by Wikipedia, which lists 3/4 among today's
-            // "en cours d'immatriculation" provisional markers — no primary INSEE/Cnav
-            // source located either way; treated as non-RNIPP-NIR).
+            // Only the two RNIPP markers support an encoded sex reading.
             if ($normalized[0] !== '1' && $normalized[0] !== '2') {
                 throw InvalidNirException::invalidComponent($normalized);
             }
@@ -200,6 +192,23 @@ final readonly class Nir implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** YYMM including administrative month codes. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 1, 4);
+    }
+
+    /** All five place positions, including any Corsican letter. */
+    public function birthplaceCode(): string
+    {
+        return substr($this->value(), 5, 5);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return $this->value()[0] === '1' ? EncodedSex::Male : EncodedSex::Female;
     }
 
     /**

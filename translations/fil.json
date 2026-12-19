@@ -50,6 +50,8 @@
         "cnp.invalid": "Hindi masuri kung wasto ang CNP.",
         "cnp.gender_mismatch": "Hindi nakasaad sa CNP ang kinakailangang kasarian.",
         "cnp.min_age": "Dapat na hindi bababa sa {{ min_age }} taon ang edad na kinuwenta batay sa CNP.",
-        "cnp.max_age": "Dapat na hindi lalampas sa {{ max_age }} taon ang edad na kinuwenta batay sa CNP."
+        "cnp.max_age": "Dapat na hindi lalampas sa {{ max_age }} taon ang edad na kinuwenta batay sa CNP.",
+        "requirement_mismatch": "Hindi natutugunan ng identifier ang kinakailangan.",
+        "requirement_unavailable": "Kulang ang impormasyon sa identifier para masuri kung natutugunan ang kinakailangan."
     }
 }

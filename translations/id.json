@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP tidak dapat divalidasi.",
         "cnp.gender_mismatch": "CNP tidak menunjukkan jenis kelamin yang dipersyaratkan.",
         "cnp.min_age": "Usia yang dihitung dari CNP harus minimal {{ min_age }} tahun.",
-        "cnp.max_age": "Usia yang dihitung dari CNP harus maksimal {{ max_age }} tahun."
+        "cnp.max_age": "Usia yang dihitung dari CNP harus maksimal {{ max_age }} tahun.",
+        "requirement_mismatch": "Pengenal tidak memenuhi persyaratan.",
+        "requirement_unavailable": "Pengenal tidak memuat cukup informasi untuk memeriksa apakah persyaratan terpenuhi."
     }
 }

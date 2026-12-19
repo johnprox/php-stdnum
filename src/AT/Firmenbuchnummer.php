@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://edikte.justiz.gv.at/edikte/ex/edparm3.nsf/hb/oz_fn
  */
 #[NumberType(iso: Iso::AT, kind: Kind::Company, name: 'Austrian business register number', localName: 'Firmenbuchnummer', abbreviation: 'FN', additionalKinds: [Kind::Person], id: 'at.businessid')]
-final readonly class Firmenbuchnummer implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Firmenbuchnummer implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -108,6 +109,16 @@ final readonly class Firmenbuchnummer implements Detectable, Fakeable, Sensitive
         $serial = Fake::rng($seed)->nextInt(1, 999_999);
 
         return new static($serial.self::checkLetter($serial));
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 0, -1);
+    }
+
+    public function controlLetter(): string
+    {
+        return substr($this->value(), -1);
     }
 
     public function value(): string

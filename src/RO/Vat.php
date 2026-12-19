@@ -192,8 +192,8 @@ final readonly class Vat implements Detectable, Fakeable, NationalVatNumber, For
     }
 
     /**
-     * Corroboration surface: the checksum only — the shallowest match in
-     * `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the checksum only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

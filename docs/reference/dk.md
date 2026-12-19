@@ -132,11 +132,24 @@ network/existence capability.
 
 `dk.cpr` · `Stdnum\DK\Cpr`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 Structural checks use the documented CPR rules and exceptions. No personal-register check establishes coverage across all issued CPR numbers.
 
 10 digits,official seventh-digit/YY century interpretation,real nonfuture date, nonzero serial; no modulo 11 requirement.
 
 **Generation.** Complete dates 1858..2057, official century-table seventh digit, positive serial, sex parity.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil
+date at midnight UTC. `encodedSex(): Stdnum\Semantic\EncodedSex` reads digit ten.
+The [CPR Office][source-1] specifies “10. position i personnummeret angiver personens køn”.
+Its [1 July 2008 allocation guide, pp. 2–7][source-2] states “ulige ciffer = mænd”
+and “lige ciffer = kvinder”. The same date and sex interpretation applies
+with or without the historical modulus-11 control. The birth year does
+not reveal the allocation date. Use these readings only for an ordinary CPR.
+The recommended raised-day replacement and the health service's eCPR
+are outside this parser. Another organisation's replacement may be
+indistinguishable from an ordinary CPR by shape alone.
 
 ### Validation rules
 
@@ -158,7 +171,7 @@ Structural checks use the documented CPR rules and exceptions. No personal-regis
 
 ### Limits of the evidence
 
-- **CORROBORATED.** The rejection of sequence 0000 (`dk-cpr-reject-0000`). CPR-kontoret's "Personnummeret i CPR-systemet" tabulates every allocation interval against the century digit (0001-0999 plus the round thousands) and its series start at "forst benyttes 0001"/"0002", so 0000 falls in no interval — but the document states NO prohibition; the string 0000 does not occur in it. The rule is derived from an exhaustive table, not published, and python-stdnum imposes none … **Open question.** A CPR-kontoret statement that sequence 0000 is not allocated.
+- **CORROBORATED.** The parser rejects sequence `0000`. It falls outside the allocation intervals in CPR-kontoret’s *Personnummeret i CPR-systemet*. The table supports this inference without an express prohibition. [Evidence and open question](../../PROVENANCE.md#dk-cpr-reject-0000)
 
 [CPR-kontoret, structure of the CPR number](https://www.cpr.dk/cpr-systemet/opbygning-af-cpr-nummeret)
 
@@ -251,7 +264,7 @@ validator; generation cannot establish holder identity.
 
 - **UNSOURCED.** The acceptance of an eight-digit number with a leading zero (including 00000000) that passes the mod-11 check (`dk-vat-leading-zero`). BMF p. 4 now publishes C1 > 0 for Danish VAT; a Danish issuer original covering all relevant periods was not obtained. The generation subset follows BMF while the validator retains its broader domain. Skattestyrelsen's lookup refuses values not above 10000000. Cost: all leading-zero mod-11-valid values remain accepted offline (about one in eleven of the 10,000,000 below 10000000); VIES decides existence. **Open question.** A Danish publication saying whether a CVR- or SE-nummer can start with 0.
 
-- **CORROBORATED.** The weighted mod-11 check (weights 2,7,6,5,4,3,2,1) applied to the SE-nummer branch of the Danish VAT number (`dk-vat-se-checkdigit`). Momsbekendtgørelsen § 102 makes the Danish VAT number DK + the CVR- or SE-nummer; Erhvervsstyrelsen's "Modulus 11 kontrol" (now 404, archived) states the check for CVR numbers only. BMF p. 4 documents the full VAT checksum, but no national issuer original specifically defining the SE check was obtained. Previously searched the OECD and EU TIN sheets for Denmark, skat.dk and Den juridiske vejledning 2026-2, Danmarks Statistik's SENR variable, momsbekendtgørelsen and its amendments, momsloven … **Open question.** A Skattestyrelsen publication of the SE-nummer check digit.
+- **CORROBORATED.** For the SE-nummer VAT branch the parser applies mod 11 with weights 2, 7, 6, 5, 4, 3, 2, 1. BMF p. 4 provides the Danish VAT calculation. The national CVR instruction covers a different field, and a specific Skattestyrelsen instruction for SE numbers remains unverified. [Evidence and open question](../../PROVENANCE.md#dk-vat-se-checkdigit)
 
 - **UNSOURCED.** The `tax` facet on the momsregistreringsnummer as a per-value possibility, not a fact (`dk-vat-tax-possibility`). Den juridiske vejledning 2026-2 makes the CVR or SE number an entity's tax registration number and its VAT number, but makes a natural person's tax registration number the CPR number; no published rule maps a CVR or SE number to its holder class. Cost: a sole proprietor's VAT number is reported tax; the reality corpora hold organisations only, so the over-claim is unmeasured. **Open question.** A Skatteforvaltningen or Erhvervsstyrelsen publication of a structural rule separating a natural person's CVR or SE number from an entity's.
 

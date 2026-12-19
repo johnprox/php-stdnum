@@ -16,6 +16,7 @@ use Stdnum\MissingResourceException;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
 use Stdnum\RO\Cnp\Exception\InvalidCnpException;
+use Stdnum\Tests\Contract\CharacterLocales;
 use Stdnum\TravelDocument\Td3\InvalidTd3Reason;
 use Symfony\Component\Process\Process;
 
@@ -60,6 +61,8 @@ it('routes all typed failures by case with separate overrides for sensitive CNP 
         'invalid_sequence' => [InvalidCnpReason::InvalidSequence],
         'unsupported_identifier_class' => [GenericInvalidReason::UnsupportedIdentifierClass],
         'input_too_large' => [InputRejection::TooLarge],
+        'requirement_mismatch' => [],
+        'requirement_unavailable' => [],
         'cnp.invalid' => [],
         'cnp.gender_mismatch' => [],
     ];
@@ -113,6 +116,8 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
         'invalid_date' => ['The identifier has an invalid date.', 'Identificatorul conține o dată incorectă.'],
         'unsupported_identifier_class' => ['This identifier is not supported here.', 'Acest identificator nu este acceptat aici.'],
         'input_too_large' => ['The input is too long to check.', 'Valoarea introdusă este prea lungă pentru a fi verificată.'],
+        'requirement_mismatch' => ['The identifier does not meet the requirement.', 'Identificatorul nu îndeplinește cerința.'],
+        'requirement_unavailable' => ['The identifier does not provide enough information to determine whether the requirement is met.', 'Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.'],
         'cnp.invalid' => ['The CNP could not be validated.', 'CNP-ul nu a putut fi validat.'],
         'cnp.gender_mismatch' => ['The CNP does not indicate the required sex.', 'CNP-ul nu îndeplinește cerința privind sexul.'],
     ] as $id => [$en, $ro]) {
@@ -129,6 +134,16 @@ it('keeps verdicts, non-verdicts and application policy separate in the referenc
             ->and($english->message('cnp.max_age', ['max_age' => $age]))->toBe("The age calculated from the CNP must be at most $age.")
             ->and($romanian->message('cnp.min_age', ['min_age' => $age]))->toBe("Vârsta minimă admisă (în ani) este $age.")
             ->and($romanian->message('cnp.max_age', ['max_age' => $age]))->toBe("Vârsta maximă admisă (în ani) este $age.");
+    }
+});
+
+it('uses neutral requirement messages with fallback and rejects additional personal details', function (): void {
+    $messages = new ValidationMessages('xx-YY', ['xx' => ['requirement_mismatch' => 'Check the details.']]);
+    expect($messages->message('requirement_mismatch'))->toBe('Check the details.')
+        ->and($messages->message('requirement_unavailable'))->toBe('The identifier does not provide enough information to determine whether the requirement is met.');
+    foreach (['requirement_mismatch', 'requirement_unavailable'] as $id) {
+        expect(fn () => $messages->message($id, ['min_age' => 17]))->toThrow(InvalidArgumentException::class)
+            ->and(fn () => new ValidationMessages('en', ['en' => [$id => 'Given {{ value }}.']]))->toThrow(InvalidArgumentException::class);
     }
 });
 
@@ -292,6 +307,24 @@ it('rejects placeholders disguised as suffixes or added to a bound', function ()
         expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.min_age' => $bad]]))
             ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
     }
+});
+
+it('recognizes reserved override tokens independently of the character locale', function (): void {
+    CharacterLocales::exercise(static function (): void {
+        foreach ([
+            'CNP:INPUT', 'CNP:InputValue', 'CNP:INDEx', 'CNP:POSITION', 'CNP:ATTRIbute', 'CNP:REQUIREMENT',
+            "CNP:I\u{200d}nput", "CNP:rea\u{017f}on", "CNP:\u{212a}_id",
+        ] as $bad) {
+            expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.invalid' => $bad]]))
+                ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+        }
+
+        // U+00DD is Ý, even where the single byte DD represents a dotted capital I.
+        foreach (['CNP:n', 'CNP:tä', 'CNP:Ýnput'] as $literal) {
+            $messages = new ValidationMessages('fi', ['fi' => ['cnp.invalid' => $literal]]);
+            expect($messages->message('cnp.invalid'))->toBe($literal);
+        }
+    });
 });
 
 it('keeps token boundaries after age parameters and join controls', function (string $text): void {

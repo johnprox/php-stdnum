@@ -6,13 +6,13 @@ Start with the [installation and quick start](../README.md#installation). To fin
 
 | Guide | Use it to |
 | --- | --- |
-| [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), preserve leading zeros and handle ambiguous matches |
+| [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), [read encoded fields](guide/usage.md#read-an-encoded-field) and handle ambiguous matches |
 | [Localized validation messages](guide/localization.md) | Display typed reasons, choose a [locale](development/translations.md#bundled-locales) and override application text |
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
-| [Performance and memory](guide/performance.md) | Compare direct validation, detection and streaming costs on the published release |
+| [Performance and memory](guide/performance.md) | Compare direct validation, detection and streaming costs on v0.1.0 |
 
 ## Integrations
 
@@ -24,7 +24,7 @@ Start with the [installation and quick start](../README.md#installation). To fin
 ## Reference
 
 - [Identifier rules and authoritative sources](reference/README.md) by jurisdiction and subject
-- [API contracts](reference/api.md) for parsing, formatting, detection and typed failures
+- [API contracts](reference/api.md) for parsing, [personal comparisons by selector](reference/api.md#comparing-personal-fields), formatting, detection and typed failures
 - [Generation by identifier](reference/faker-quality.md) for what each native generator constructs
 - [Known limitations](reference/limitations.md) and the [register of rules with incomplete evidence](../PROVENANCE.md)
 - [Identifier catalogue and known unsupported types](../IDENTIFIERS.md)

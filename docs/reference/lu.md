@@ -34,6 +34,13 @@ The parser accepts a structurally valid number with an unmatched control as `Leg
 
 `lu.legal_matricule` · `Stdnum\LU\LegalMatricule`
 
+**Encoded fields.** `encodedYear(): ?int` reads the constitution year
+or the first entry on the applicable Luxembourg roster for foreign entities.
+It returns null for 0000. `legalFormCode(): string` preserves the two
+digits (“la forme juridique codifiée exprimée par 2 chiffres”, art. 1(2)(b)
+below). These positions remain readable with an unverified control series.
+A code alone cannot establish the entity's present legal form.
+
 **Ordinary-series SARL Faker subset.**
 
 `fake(?int $year = null, ?int $seed = null, ?DateTimeImmutable $now = null)`
@@ -108,7 +115,7 @@ remain unchanged and no new validator rejection is introduced.
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The acceptance of a matricule whose check digit matches no published series (`lu-legalmatricule-unverified-series`). Both published series are implemented (RGD 21.12.1987 as replaced 16.03.1994; AM 30.03.2022 for legal form 24). Art. 1(3) allows the CTIE to allocate on alternative criteria approved by the Minister — approval, not publication — and an exhaustive Legilux SPARQL sweep of every act based on or modifying the 1987 RGD found no further published series. Reality: 2 of the 414 matricules on the governmen … **Open question.** CTIE publication of the Art. 1(3) alternative criteria, or a rule that decides membership offline.
+- **UNSOURCED.** Two of the 414 matricules examined on the government e-invoicing roster matched neither published check series. Article 1(3) allows alternative allocation criteria with ministerial approval. An otherwise acceptable value outside both series receives no checksum credit. [Evidence and open question](../../PROVENANCE.md#lu-legalmatricule-unverified-series)
 
 ### Issuance and scope
 
@@ -139,7 +146,7 @@ remain unchanged and no new validator rejection is introduced.
 
 - **`LU.NUMERO-DOSSIER` — Numéro de dossier** (Administration des contributions directes (ACD)). The authority issues it for: person, tax. Sources: [Administration des contributions directes (ACD), Luxembourg][source-1], [Guichet.lu / AED][source-3].
 
-- **legal matricule allocated under exceptional criteria (RGD Art. 1(3))** (`lu-exceptional-matricule`, Legal-entity matricule check series): declared, not recognised offline (no published shape to match). Art. 1(3) of the Grand-Ducal Regulation of 21 December 1987 (as replaced 16 March 1994) provides that where allocation under the ordinary rules proves impossible, the Centre Informatique de l'Etat allocates *"un numéro d'après des critères alternatifs qu'il détermine et qui sont à approuver par le Ministre"*. Ministerial approval is required; **pub …
+- **Exceptional legal matricules** (`lu-exceptional-matricule`). Article 1(3) of the Grand-Ducal Regulation of 21 December 1987, as replaced on 16 March 1994, permits alternative criteria approved by the Minister. The library cannot identify those allocations offline.
 
 **Open questions**
 
@@ -150,6 +157,13 @@ remain unchanged and no new validator rejection is introduced.
 ## Matricule
 
 `lu.matricule` · `Stdnum\LU\Matricule`
+
+**Encoded fields.** `encodedYear(): int` can represent the birth year
+or the year of entry under art. 1 of the 2013 regulation below.
+`birthMonth(): ?int` and `birthDay(): ?int` each return null for 00.
+Even when all three fields are present, combining them can yield an
+impossible date, such as 29 February in a common year. No full birth
+date or age follows from this number alone. [Article 1(d)–(f)](https://data.legilux.public.lu/eli/etat/leg/rgd/2013/11/28/n1/jo/fr/xml) defines the three-digit “plage séquentielle” and two controls. `sequenceNumber(): string` preserves positions 9–11 and `checkDigits(): string` returns the Luhn and Verhoeff digits in that order.
 
 ### Validation rules
 
@@ -197,7 +211,7 @@ remain unchanged and no new validator rejection is introduced.
 
 - [Inscription à la TVA][source-3]. Guichet.lu (Luxembourg government portal), on behalf of the AED. Current, accessed 2026-07-23. `S4`. Exact quotation unverified.
 
-- **historical 11-digit natural-person matricule (before 1 July 2014)** (`lu-historical-matricule`, lu.matricule): recognised offline and reported as `unsupported_identifier_class`. Eleven digits `AAAA MM JJ NN C`, month 00–12, day 00–31, check digit in either series of RGD 16 mars 1994 Art. 1er, which applied to natural persons until 2013-12-06 (RGD 28 novembre 2013, Art. 8). Collides with the ACD's 11-digit numéro de dossier, which no published check separates; not reality-tested (personal identifier). See §"Declared class: the historical 11-digit matricule".
+- **historical 11-digit natural-person matricule (before 1 July 2014)** (`lu-historical-matricule`, lu.matricule): recognised offline and reported as `unsupported_identifier_class`. Eleven digits `AAAA MM JJ NN C`, month 00–12, day 00–31, check digit in either series of RGD 16 mars 1994 Art. 1er, which applied to natural persons until 2013-12-06 (RGD 28 novembre 2013, Art. 8). Collides with the ACD's 11-digit numéro de dossier, which no published check separates; not reality-tested (personal identifier).
 
 - **personal tax dossier number** (`lu-numero-dossier`, related type `Stdnum\LU\Matricule`): declared, not recognised offline. Sources (retrieved 2026-10-25): [Numéro de dossier - Matricule - NIF ou TIN][source-1] — Administration des contributions directes, last updated 22/08/2022. The eleven-digit file number the Administration des contributions directes gives every taxable natural person — distinct from the thirteen-digit matricule `LU\Matricule` models. ACD, *Numéro de dossier - Matricule - NIF ou TIN* (impotsdirects.public.lu, last updated 22/08/2022): «Afin d'optimiser la gestion des dossiers fiscaux et le traitement des paiements, l'Administration des contributions directes (ACD) attribue des numéros de dossier pour toutes les personnes physiques imposables au Luxembourg.» «Les personnes physiques imposables individuellement sont immatriculées avec un numéro de dossier individuel à 11 chiffres de la forme xxxx 01xx xxx.» and «Les personnes imposables collectivement (conjoints ou partenaires) se voient également attribuer un numéro de dossier commun à 11 chiffres de la forme xxxx 00xx xxx» `LU\Matricule` refuses it as `InvalidLength`. No `matches` predicate: the 00/01 pair in positions 5–6 is the only published feature and there is no check digit, so about 2 in 100 random eleven-digit values would be claimed; a dossier number whose positions 7–8 read 00–31 already satisfies the `lu-historical-matricule` matcher 2 times in 11 and is labelled that class (its residual (a)).
 

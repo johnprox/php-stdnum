@@ -16,12 +16,14 @@ use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -30,7 +32,7 @@ use Stringable;
 
 /** Taiwanese National Identification Card number in its current ten-position form (docs/reference/tw.md#tw-natid-provenance). */
 #[NumberType(iso: Iso::TW, kind: Kind::Person, name: 'Taiwan national identification number', localName: '國民身分證統一編號', abbreviation: 'National ID', additionalKinds: [Kind::Tax], id: 'tw.natid')]
-final readonly class Natid implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Natid implements EncodesSex, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -99,6 +101,26 @@ final readonly class Natid implements Detectable, SensitiveIdentifier, Fakeable,
         $sum = 8 + 2 * 7 + Weighted::sum($serial, [6, 5, 4, 3, 2, 1]);
 
         return new static('B12'.$serial.((10 - $sum % 10) % 10));
+    }
+
+    public function regionCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return $this->value()[1] === '1' ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    public function categoryCode(): string
+    {
+        return $this->value()[2];
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 3, 6);
     }
 
     public function value(): string

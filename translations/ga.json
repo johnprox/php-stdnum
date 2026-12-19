@@ -50,6 +50,8 @@
         "cnp.invalid": "Níorbh fhéidir an CNP a bhailíochtú.",
         "cnp.gender_mismatch": "Ní léiríonn an CNP an gnéas a éilítear.",
         "cnp.min_age": "Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ min_age }} nó níos mó.",
-        "cnp.max_age": "Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ max_age }} nó níos lú."
+        "cnp.max_age": "Ní mór don aois a ríomhtar ón CNP (i mblianta) a bheith cothrom le {{ max_age }} nó níos lú.",
+        "requirement_mismatch": "Ní chomhlíonann an t-aitheantóir an riachtanas.",
+        "requirement_unavailable": "Níl dóthain eolais san aitheantóir lena sheiceáil an bhfuil an riachtanas á chomhlíonadh."
     }
 }

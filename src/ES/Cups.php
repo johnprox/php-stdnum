@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,11 +36,13 @@ use Stringable;
  * @see docs/reference/es.md#es-cups-provenance
  */
 #[NumberType(iso: Iso::ES, kind: Kind::Object, name: 'Spanish universal supply point code', localName: 'Código Universal del Punto de Suministro', abbreviation: 'CUPS', id: 'es.cups')]
-final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
     private const string CONTROL_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+
+    private const string ELECTRICITY_EXTENSION = '/[0-9][FPRCXYZ]\z/D';
 
     private SensitiveParameterValue $number;
 
@@ -48,7 +51,7 @@ final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, 
         if (InputBound::exceeds($value)) {
             throw InvalidCupsException::inputTooLarge($value);
         }
-        if (preg_match('/\AES [0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4} [A-Z]{2}(?: [A-Z0-9] [A-Z0-9])?\z/iD', $value) === 1) {
+        if (preg_match('/\A[Ee][Ss] [0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4} [A-Za-z]{2}(?: [A-Za-z0-9] [A-Za-z0-9])?\z/D', $value) === 1) {
             $value = str_replace(' ', '', $value);
         }
         if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
@@ -62,10 +65,10 @@ final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, 
             throw InvalidCupsException::invalidFormat($value);
         }
         if ($profile === CupsProfile::Electricity) {
-            if (strlen($canonical) === 22 && preg_match('/[0-9][FPRCXYZ]\z/D', $canonical) !== 1) {
+            if (strlen($canonical) === 22 && preg_match(self::ELECTRICITY_EXTENSION, $canonical) !== 1) {
                 throw InvalidCupsException::invalidComponent($value);
             }
-            if (substr($canonical, 18, 2) !== self::controlLetters(substr($canonical, 2, 16))) {
+            if (substr($canonical, 18, 2) !== self::computeControlLetters(substr($canonical, 2, 16))) {
                 throw InvalidCupsException::invalidChecksum($value);
             }
         }
@@ -115,10 +118,10 @@ final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
         $digits = sprintf('0987%06d%06d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 999_999));
 
-        return new static('ES'.$digits.self::controlLetters($digits), CupsProfile::Electricity);
+        return new static('ES'.$digits.self::computeControlLetters($digits), CupsProfile::Electricity);
     }
 
-    private static function controlLetters(#[\SensitiveParameter] string $digits): string
+    private static function computeControlLetters(#[\SensitiveParameter] string $digits): string
     {
         $residue = DecimalString::mod($digits, 529);
 
@@ -133,6 +136,48 @@ final readonly class Cups implements Detectable, Fakeable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    public function distributorCode(): string
+    {
+        return substr($this->value(), 2, 4);
+    }
+
+    public function supplyPointNumber(): string
+    {
+        return substr($this->value(), 6, 12);
+    }
+
+    public function controlLetters(): string
+    {
+        return substr($this->value(), 18, 2);
+    }
+
+    /** No sector or electricity-specific role is inferred from this pair. */
+    public function extension(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 22 ? substr($value, 20) : null;
+    }
+
+    /** N position when the extension fits the electricity syntax. */
+    public function pointIndex(): ?string
+    {
+        return $this->electricityExtension()[0] ?? null;
+    }
+
+    /** T position when the extension fits the electricity syntax. */
+    public function roleCode(): ?string
+    {
+        return $this->electricityExtension()[1] ?? null;
+    }
+
+    private function electricityExtension(): ?string
+    {
+        $extension = $this->extension();
+
+        return $extension !== null && preg_match(self::ELECTRICITY_EXTENSION, $extension) === 1 ? $extension : null;
     }
 
     public function compact(): string

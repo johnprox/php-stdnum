@@ -13,12 +13,15 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\SK\Internal\RcFaker;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\CzechoslovakBirthNumber;
@@ -65,7 +68,7 @@ use Stringable;
     abbreviation: 'RČ',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Rc implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -192,8 +195,20 @@ final readonly class Rc implements BranchCorroborated, TemporalDetectable, Forma
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return RcFaker::build($birthDate, $sex, $seed, $now);
+        return RcFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
+    }
+
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        return CzechoslovakBirthNumber::birthDate($this->value, (int) substr($this->value, 2, 2) % 50);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return $this->value[2] >= '5' ? EncodedSex::Female : EncodedSex::Male;
     }
 
     public function value(): string

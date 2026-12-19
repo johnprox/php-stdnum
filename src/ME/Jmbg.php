@@ -17,6 +17,7 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -26,6 +27,7 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+use Stdnum\Support\PersonalRegisterFields;
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -35,8 +37,9 @@ use Stringable;
  * @see https://wapi.gov.me/download/2f73d3b5-ff9e-4818-bf67-0c9550f8d7ae?version=1.0
  */
 #[NumberType(iso: Iso::ME, kind: Kind::Person, name: 'Montenegrin personal master number', localName: 'Jedinstveni matični broj lica', abbreviation: 'JMBG', additionalKinds: [Kind::Tax], id: 'me.jmbg')]
-final readonly class Jmbg implements Fakeable, Detectable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Jmbg implements EncodesSex, Fakeable, Detectable, BranchCorroborated, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
+    use PersonalRegisterFields;
     use SerializesIdentifier;
 
     private SensitiveParameterValue $number;

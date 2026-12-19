@@ -74,7 +74,7 @@ it('anchors SK width, century and strict divisibility with independently constru
 it('exposes SK complete-date and sex options under Fakeable', function (): void {
     expect(is_subclass_of(Rc::class, Fakeable::class))->toBeTrue();
     $parameters = (new ReflectionMethod(Rc::class, 'fake'))->getParameters();
-    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
     foreach ($parameters as $parameter) {
         expect($parameter->isOptional())->toBeTrue()->and($parameter->getDefaultValue())->toBeNull();
     }
@@ -206,7 +206,7 @@ it('preserves SK uint32 determinism and leaves the global RNG alone when seeded'
 it('keeps SK strict argument and unsupported option failures before random draws', function (): void {
     foreach ([
         [static fn () => Rc::fake(serial: 0), Error::class],
-        [static fn () => Rc::fake(minAge: 18), Error::class],
+        [static fn () => Rc::fake(minAge: '18'), TypeError::class],
         [static fn () => Rc::fake(sex: 1), TypeError::class],
         [static fn () => Rc::fake(birthDate: '2000-01-01'), TypeError::class],
         [static fn () => Rc::fake(seed: '42'), TypeError::class],

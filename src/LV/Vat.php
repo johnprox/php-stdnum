@@ -243,8 +243,8 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
     /**
      * Corroboration surface (MAXIMAL): the union across branches — a check digit
      * (legal or old-personal form) and, on the old dated personal form, the embedded
-     * birth date. This is the deepest positive match in `detect()` (docs/development/architecture.md#registry-and-detection); each
-     * branch corroborates a subset, reported per value by {@see corroborations()}.
+     * birth date. Each branch corroborates a subset, reported per value by
+     * {@see corroborations()} (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>
      */

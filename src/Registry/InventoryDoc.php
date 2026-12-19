@@ -8,6 +8,9 @@ declare(strict_types=1);
 
 namespace Stdnum\Registry;
 
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesBirthDateCandidates;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\NationalVatNumber;
 use Stdnum\Contract\SemanticExtractor;
@@ -107,7 +110,7 @@ final class InventoryDoc
         $lines[] = '';
         $lines[] = '## Stable integration IDs';
         $lines[] = '';
-        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them.';
+        $lines[] = 'Use the stable ID or registered class with `Registry::resolve()`. Detection candidates use the fully qualified class name. The names column includes the local name and abbreviation when the registry supplies them. Encoded sex and Birth date identify comparison capabilities. An individual layout may still lack the field. See [personal requirements](docs/reference/api.md#comparing-personal-fields).';
         foreach (['National and EU identifiers', 'Global schemes'] as $group) {
             $lines[] = '';
             $lines[] = '### '.$group;
@@ -126,6 +129,15 @@ final class InventoryDoc
                 }
                 if (is_a($class, SemanticExtractor::class, true)) {
                     $capabilities[] = 'Semantics';
+                }
+                if (is_a($class, EncodesSex::class, true)) {
+                    $capabilities[] = 'Encoded sex';
+                }
+                if (is_a($class, EncodesBirthDate::class, true)) {
+                    $capabilities[] = 'Birth date';
+                }
+                if (is_a($class, EncodesBirthDateCandidates::class, true)) {
+                    $capabilities[] = 'Birth date candidates';
                 }
                 $lines[] = sprintf(
                     '| `%s` | `%s` | %s | %s | %s |',

@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Global\Internal\IsinChecksum;
 use Stdnum\Global\Internal\IsinFaker;
 use Stdnum\Global\Internal\IsinPrefixes;
@@ -37,7 +38,7 @@ use Stringable;
  * @link https://www.wmdatenservice.com/de/wkn-isin/ German NNA formation
  */
 #[GlobalNumberType(kind: Kind::Security, name: 'International Securities Identification Number', abbreviation: 'ISIN', id: 'global.isin')]
-final readonly class Isin implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Isin implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -120,6 +121,23 @@ final readonly class Isin implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** Assignment namespace, including non-national prefixes. */
+    public function assignmentPrefix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    /** The national securities identifying number, including padding. */
+    public function nsin(): string
+    {
+        return substr($this->value(), 2, 9);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[11];
     }
 
     public function compact(): string

@@ -17,26 +17,50 @@
 
 `be.bis` · `Stdnum\BE\Bis`
 
-11 digits in the BIS month+20/+40 scope, two-digit 97 complement, date/partial-date and century policies.
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the complete
+20xx birth reading only for the +20 and +40 bands. It withholds ambiguous
+pre-2000 years, unknown month or day, exhaustion tails and creation dates.
+`birthDateCandidates()` lists complete readings newest first, with both 19xx
+and 18xx for the older control convention. The +20 and +40 bands carry
+birth fields. An incomplete field or a +60 creation date gives an empty list.
+The [KSZ manual, pp. 8 and 16–17](https://www.ksz-bcss.fgov.be/sites/default/files/assets/diensten_en_support/cbss_manual_nl.pdf)
+describes the shared numbering structure and century conventions.
+A [comparison](api.md#comparing-personal-fields) can decide a requirement
+when the complete readings agree on its outcome.
+`birthYearSuffix(): ?string` returns YY except on the creation branch or
+where a zero year and unknown month may signal an unknown year.
+`encodedSex(): ?Stdnum\Semantic\EncodedSex` reads parity only in the +40 band.
+`creationDate(): ?DateTimeImmutable` reads only the +60 branch under
+either control convention. Both dates use midnight UTC.
 
-**Generation.** Complete dates 1900..2099; known-sex month+40; male odd 001..999/female even 000..998 counter; century-specific97 complement.
+The [Royal Decree of 8 February 1991, arts. 1–5/1](https://www.ejustice.just.fgov.be/eli/arrete/1991/02/08/1991022467/justel)
+distinguishes “geboortedatum” from “aanmaakdatum”. Article 5's incomplete
+month markers are 20 or 40 even when the last date digit advances. Readings
+describe the original encoding. A subsequent correction to the register can
+leave that encoding unchanged (art. 9).
+
+The eleven digits include a +20 or +40 birth field or a +60 creation field, a three-digit order number and two check digits.
+
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
+
+**Generation.** The generator uses complete dates in 1900–2099, adds 40 to the month and calculates the applicable mod-97 control. The counter is odd (001–999) for male and even (000–998) for female.
 
 ### Validation rules
 
 - Whitespace, dots and hyphens are stripped (no other separator is accepted). **No separate grade**.
 - Alphabet: digits only; an empty value or any non-digit is InvalidFormat. **Sourced**.
-- Length: exactly 11 digits — six for the (adapted) birth date, three for the order number, two for the check number. **Sourced**.
+- The eleven digits comprise a six-digit date field, a three-digit order number and two check digits. **Sourced**.
 - The all-zero value `00000000000` is InvalidFormat (a label guard; the value is rejected either way). **No separate grade**.
-- Check number: the last two digits equal 97 − (first nine digits mod 97), the nine digits including the +20/+40-adjusted month; no match under either century convention is InvalidChecksum. **Sourced**.
-- Century: for a birth in or after 2000 the nine digits are prefixed with `2` before the mod-97, so the check number selects the century (1900 or 2000); the two conventions never both match. **Sourced**.
-- Month field (positions 3-4) must lie in 20..32 (sex unknown at assignment, +20) or 40..52 (sex known, +40); 00..12 (an RRN) or any other value is InvalidComponent. The real month is `field mod 20` (0 = unknown). **Sourced**.
+- The check number is 97 minus the remainder modulo 97 of the first nine digits, optionally prefixed with `2` under the later convention. If neither convention matches, the result is `InvalidChecksum`. **Sourced**.
+- For births from 2000, the check includes the prefix `2`. The unprefixed convention covers both 18xx and 19xx. Validation uses 19xx for that convention while extraction retains both complete readings. **Sourced** for the check conventions.
+- For birth fields, positions 3–4 lie in 20–32 (sex unknown at assignment) or 40–52 (sex known). Subtract the offset to obtain the month, with zero meaning unknown. Values outside those bands and the creation band below give `InvalidComponent`. **Sourced**.
 - Creation-date form (Art. 5/1, since 14-07-2010): a month field of 61..72 marks a number assigned with no basic identification element; the first six digits are its creation date (month = field - 60), which must be a real date, not after the reference date and not before 2010-07-14, else InvalidDate; no counter parity; either Art. 4 check convention. **Sourced**.
 - A known month (field mod 20 ≥ 1) with day 00 is InvalidDate: an unknown day or month zeroes both, so no known-month/unknown-day form exists. **Sourced**. No public BIS existence check is available.
 - A known month with a known day must be a real calendar date in the resolved century (e.g. 30 February, field 42 day 30, is InvalidDate). **Sourced**.
 - With the month unknown (field 20 or 40) the day field is not restricted: day 00, the order-number exhaustion overflow `YY 40 01`, `YY 40 02`, … and the unknown-year form `00 40 01` / `00 20 01` are accepted (`be-bis-month-unknown-day-tail`). **Unsourced**.
 - future birth date policy: the resolved birth date must not be after the reference date (`now`, default current UTC); an incomplete date is lower-bounded at the 1st of the known month, or 1 January. **Library policy**.
 - NOT enforced: a year floor — pre-1921 birth years are accepted (pre-1921 assignment by KSZ is an assignment-authority rule, not a validity rule). **Sourced**.
-- NOT enforced: an order-number range — the order number (positions 7-9) is accepted across 000..999 in both bands; the RRN's 001..998 bound is not applied. **Corroborated**.
+- The parser accepts order numbers 000–999, including the two endpoints excluded by the RRN. **Unsourced** for the full range. [Counter evidence](../../PROVENANCE.md#be-bis-counter-range)
 - NOT enforced: counter parity in the +20 (sex-unknown) band — even counters are accepted although BCSS's current register page says the counter is odd when the sex is unknown (`be-bis-counter-parity`). **Unsourced**.
 - Facets: the BIS number is registered as Person only; the Tax facet is NOT asserted (the authority record is ambiguous on whether a BIS is a tax identifier) (`be-bis-tax-ambiguous`). **Unsourced**.
 
@@ -58,9 +82,9 @@
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The `tax` facet on the BIS number, not added because the authority record is ambiguous — recorded in both directions rather than asserted away as a definite "not a TIN" (`be-bis-tax-ambiguous`). OECD/BE names the National Register number (RRN) as the Belgian TIN, while an FPS Finance / SPF Finances page mentions the "bis number" alongside it in a tax context — so whether the BIS is itself a tax identifier is genuinely AMBIGUOUS in the authority record. The BIS stays Person-only (Registry and detection adds only stated-true facets); the ambiguity is recorded in both directions rather than settled by a gu … **Open question.** An FPS Finance / OECD statement settling whether the BIS number is a tax identifier in its own right, resolving the Kind::Tax facet either way.
+- **UNSOURCED.** The Belgian TIN sheet identifies the National Register number. FPS Finance also requests the BIS number in a tax context. Whether the BIS itself serves as a TIN remains unclear, so the registry lists only `Kind::Person`. [Evidence and open question](../../PROVENANCE.md#be-bis-tax-ambiguous)
 
-- **UNSOURCED.** The non-enforcement of an odd creation counter in the +20 (sex-unknown) band (`be-bis-counter-parity`). BCSS's current register page says the counter is "oneven... als het geslacht niet gekend is", but the governing Royal Decree of 8 February 1991 conditions the parity rule on "Si le sexe de la personne est connu" (Art. 3) and prescribes only the "rang d'inscription" otherwise. The BCSS sentence is undated and describes present creation practice; the manual dates its rules elsewhere ("sinds...") a … **Open question.** A dated BCSS or decree statement of the counter parity for the sex-unknown band.
+- **UNSOURCED.** The BCSS register page describes an odd counter when sex is unknown. Article 3 of the 1991 decree specifies parity when sex is known. The parser accepts both parities in the +20 band. See [the period and scope limits](#be-bis-partial-date-and-counter-parity). [Evidence and open question](../../PROVENANCE.md#be-bis-counter-parity)
 
 ### Issuance and scope
 
@@ -93,7 +117,7 @@
 **Generation**
 
 `Bis::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` constructs the
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` constructs the
 complete-date, known-sex form only. Art. 1 names the identifier as the
 «numéro d'identification des personnes physiques qui ne sont pas inscrites au
 Registre national»; art. 11 assigns it to the Banque-carrefour. This is the BIS,
@@ -102,7 +126,7 @@ and the BCSS reproduction are the primary formation sources (**SOURCED**).
 
 - Dates are 1900-01-01..2099-12-31, intersected with the civil reference day of
   `now`; a supplied date is preserved exactly. This finite subset follows the
-  parser's two unambiguous checksum centuries, not a claim about every issued BIS.
+  library's conventional century selection. A pre-2000 control does not uniquely encode the century.
 - Art. 2's known-sex month+40 branch is always selected; art. 3's three-digit order
   number is odd male/even female. Generation covers 000..998 even and 001..999 odd.
   Neither the decree nor the BCSS reproduction states the RRN 000/999 exclusion;
@@ -144,9 +168,29 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 
 `be.rrn` · `Stdnum\BE\Rrn`
 
-11 digits in ordinary RRN month 00..12 scope,97 complement, partial-date and century policies.
+**Encoded fields.** `birthDateCandidates(): array` lists complete
+`DateTimeImmutable` readings newest first at midnight UTC. The prefixed
+control yields one 20xx date. The earlier series yields both 19xx and
+18xx. Incomplete dates yield an empty list. `encodedBirthDate(): ?DateTimeImmutable`
+returns only a unique reading. Even a synthetic 19xx input loses its century.
+`birthYearSuffix(): ?string` returns YY, withholding a zero year with
+zero month because the year can be unknown. Never read an overflow digit
+as a day. The [original decree, pp. 5252–53](https://www.ejustice.just.fgov.be/mopdf/1984/04/21_1.pdf)
+uses a zero month for an unknown day or month, with an exhaustion
+increment in the last position. It does not identify a known month with
+day 01 as an incomplete date. `encodedSex(): Stdnum\Semantic\EncodedSex` reads serial parity.
 
-**Generation.** Complete dates 1900..2099; male odd 001..997/female even 002..998 counters; century-specific97 complement.
+[TI000, pp. 1, 3–4](https://www.ibz.rrn.fgov.be/sites/default/files/documents/nl/rijksregister/onderrichtingen/IT-lijst/IT000_Rijksregisternummer.pdf)
+identifies the Rijksregisternummer and states “Voor de dossiers 18xx en 19xx
+wordt het controlegetal uit dezelfde reeks getrokken.” See also the
+[Royal Decree of 3 April 1984, arts. 1–5](https://www.ejustice.just.fgov.be/eli/arrete/1984/04/03/1984021129/justel)
+for parity, incomplete dates and counter exhaustion.
+
+The eleven digits include an ordinary month field of 00–12 and a two-digit mod-97 control. The parser also accepts partial dates.
+
+**Age-constrained generation.** The optional `?int $minAge` and `?int $maxAge` follow `now`. Either one selects [inclusive age draws](../guide/generation.md#optional-age-bounds) within 2000–2099 only. Explicit birth dates retain precedence after bounds validation, including earlier dates for which an exact age remains unavailable. Without bounds, seeded draws retain their original domain.
+
+**Generation.** The generator uses complete dates in 1900–2099 and calculates the applicable mod-97 control. The counter is odd (001–997) for male and even (002–998) for female.
 
 ### Validation rules
 
@@ -154,12 +198,12 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 - Alphabet: digits only; an empty value or any non-digit is InvalidFormat. **Sourced**.
 - Length: exactly 11 digits (`YYMMDD` + 3-digit counter + 2 check digits). **Sourced**.
 - The all-zero value `00000000000` is InvalidFormat (a label guard; the value is rejected either way). **No separate grade**.
-- Check number: the last two digits equal 97 − (first nine digits mod 97) for a 1900s birth; neither convention matching is InvalidChecksum. **Sourced**.
-- Century: for a birth from 2000 on, a `2` is prepended to the nine digits before the mod-97, so the check number itself selects the century (1900 or 2000); the two conventions never both match. **Sourced**.
+- For the older convention, the check number equals 97 minus the remainder of the first nine digits modulo 97. If neither convention matches, the result is `InvalidChecksum`. **Sourced**.
+- For births from 2000 the check includes a leading `2`. The checks distinguish the two conventions. For the unprefixed convention validation uses 19xx, while extraction retains the possible 18xx reading as well. **Sourced** for the check conventions.
 - Month field must be 00..12 (00 = unknown month); a field above 12 (the BIS register's +20/+40 form) is InvalidComponent. **Corroborated**.
 - Order number (positions 7-9): 000 and 999 are never assignable and are InvalidComponent (001..998 accepted). **Sourced**.
 - NOT enforced: counter parity (odd = male, even = female) — without an external sex claim it is not a validity predicate, so only the two never-assignable endpoints are rejected. **Sourced**.
-- Incomplete dates are accepted: an unknown month (`MM=00`) and/or unknown day (`DD=00`) is a legitimate form (`be-rrn-known-month-day-00`). **Sourced**.
+- The parser accepts an unknown month (`MM=00`). It also accepts a known month with day `00`, an **unsourced** extension beyond the decree. This yields no complete birth date. [Partial-date evidence](../../PROVENANCE.md#be-rrn-known-month-day-00)
 - A known (non-zero) month with a known (non-zero) day must be a real calendar date in the resolved century (e.g. 30 February is InvalidDate). **Sourced**.
 - With month 00 (unknown), the day field is not range-checked: any day 00..99 passes the date step. **No separate grade**.
 - future birth date policy: the resolved birth date must not be after the reference date (`now`, default current UTC); an incomplete date is lower-bounded at the 1st of the known month, or 1 January. **Library policy**.
@@ -172,7 +216,7 @@ Further source material: [Justel decree](https://www.ejustice.just.fgov.be/eli/a
 - python-stdnum (oracle) `0 ≤ MM ≤ 12`; base YYMMDD encoding. «**Month component.** The month field must be `00..12` (`00` = unknown month at issuance)…»
 - TI000 / CBSS manual: "de 001 à 997 pour un homme et de 002 à 998 pour une femme" — IBZ — Rijksregister; Crossroads Bank for Social Security (CBSS/KSZ). «**Order number (counter, SOURCED).** TI000 and the CBSS manual assign the 3-digit *numéro d'ordre / reeksnummer* verbatim *"de 001 à 997 pour un homme et de 002 à 998 pour une femme"*…»
 - TI000 (IBZ / Rijksregister); CBSS manual — be.rrn grade table, "counter parity" — IBZ — Rijksregister; Crossroads Bank for Social Security (CBSS/KSZ). «Parity alone is not a validity predicate without an external sex claim…»
-- TI000 / CBSS manual: "2 of 4 nullen"; fictitious dates `01 00 1900` / `01 00 2000` — IBZ — Rijksregister; Crossroads Bank for Social Security (CBSS/KSZ). «Both TI000 and the CBSS manual encode an unknown component with **zeros**: *"bij een onvolledige of onbekende geboortedag en/of -maand worden er 2 of 4 nullen vermeld"*…»
+- Article 5 of the Royal Decree of 3 April 1984 zeroes the month and day when either is unknown. The BCSS manual’s “2 of 4 nullen” passage concerns the separate eight-digit birth-date field of IT 100. It cannot establish the known-month, zero-day spelling for an RRN.
 - TI000 / CBSS manual: an unknown day is encoded 00, never as an impossible in-range day — IBZ — Rijksregister; Crossroads Bank for Social Security (CBSS/KSZ). «But a **known** (non-zero) month with a **known** (non-zero) day must be a real calendar date…»
 
 ### Issuance and scope
@@ -264,7 +308,7 @@ The Royal Decree of 3 April 1984, as consolidated, describes the Belgian Nationa
 
 - **`BE.ENTERPRISE_NUMBER` — Numero d'entreprise / Ondernemingsnummer** (Banque-Carrefour des Entreprises / Kruispuntbank van Ondernemingen (CBE/KBO-BCE), FPS Economy). The authority issues it for: tax, vat, company. ⚠ The quote behind vat, company does not name the identifier. Sources: [OECD (jurisdiction-supplied by Belgium)][source-1], [FPS Finance (SPF Finances / FOD Financien), Belgium][source-3], [European Commission, DG TAXUD - European TIN Portal][source-2].
 
-- **establishment-unit number (vestigingseenheidsnummer)** (`be-establishment-unit`, be.vat): recognised offline and reported as `unsupported_identifier_class`. Ten digits, first digit 2–8 (RSZ DmfA zone 00042), last two the enterprise number's mod-97 complement (KBO cookbook R011.00 §2.6.1: «de test ‘delen door 97’»). 1,113 real numbers pass; the complement is stated by reference, and a leading 9 (the unofficial branch Id) stays `invalid_component`. See §"Declared class: the establishment-unit number".
+- **establishment-unit number (vestigingseenheidsnummer)** (`be-establishment-unit`, be.vat): recognised offline and reported as `unsupported_identifier_class`. Ten digits, first digit 2–8 (RSZ DmfA zone 00042), last two the enterprise number's mod-97 complement (KBO cookbook R011.00 §2.6.1: «de test ‘delen door 97’»). 1,113 real numbers pass; the complement is stated by reference, and a leading 9 (the unofficial branch Id) stays `invalid_component`.
 
 Further source material: [*UID construction rules*, November 2020, p. 2](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf)
 
@@ -273,6 +317,8 @@ The Royal Decree of 24 June 2003 identifies the enterprise number and its compon
 <a id="be-eid-provenance"></a>
 
 ## Belgian citizen electronic identity card number
+
+**Production and control fields.** [IT195 type 0000][source-4] names “Identiteitsbewijs van Belg” and “nummer van 12 cijfers beginnend met 59x”. `seriesCode(): string` returns this three-digit group as printed. A 595 prefix alone cannot distinguish every card edition. For the citizen eID, INAMI record 52 field 16 identifies the “check digit (les deux derniers chiffres)”. `checkDigits(): string` preserves that supplied pair without asserting arithmetic or authenticity.
 
 `be.eid` · `Stdnum\BE\Eid`
 

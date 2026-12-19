@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** British Columbia Personal Health Number (docs/reference/ca.md#ca-bc-phn-provenance). */
 #[NumberType(iso: Iso::CA, kind: Kind::Person, name: 'British Columbia Personal Health Number', abbreviation: 'PHN', id: 'ca.bc_phn')]
-final readonly class BcPhn implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class BcPhn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -122,6 +123,16 @@ final readonly class BcPhn implements Detectable, Fakeable, SensitiveIdentifier,
         }
 
         return $value;
+    }
+
+    public function body(): string
+    {
+        return substr($this->value(), 0, 9);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function compact(): string

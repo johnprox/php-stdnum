@@ -69,14 +69,16 @@ authorization or fiscal standing. An unassigned checksum-valid value can pass;
 that exposure is inherent to a local structural validator.
 
 CPF is separately registered as `br.cpf`; no generic Brazilian VAT/TIN alias or
-dispatcher is introduced. No demographic, region, registration status or holder
-inference is added.
+dispatcher is introduced. The CPF fiscal region field is discussed below. No demographic,
+residence, registration status or holder inference follows.
 
 <a id="br-cpf-provenance"></a>
 
 ## Brazilian CPF: structure, controls and synthetic generation
 
 `br.cpf` · `Stdnum\BR\Cpf`
+
+**Encoded fields.** [Receita Federal’s CPF guide](https://www.gov.br/receitafederal/pt-br/assuntos/educacao-fiscal/educacao-fiscal/publicacoes/folhetos/cpf.pdf) associates “O nono dígito do seu CPF” with the “Região Fiscal do endereço informado no cadastramento inicial”. `fiscalRegionCode(): string` reads this ninth digit. It cannot establish current residence, place of birth or a current tax office. The original `getBody()` and `getCheckDigits()` retain all nine and two digits respectively.
 
 - **CPF identity, Person and Tax purposes.** **SOURCED**: IN 2.172, articles 1/4, and Brazil's jurisdiction-supplied TIN description. A purpose is not a holder/status inference.
 

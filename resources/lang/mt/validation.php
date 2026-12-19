@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Il-kodiċi CNP ma jindikax is-sess meħtieġ.',
     'plain_cnp_min_age' => 'L-età fi snin ikkalkulata mill-kodiċi CNP trid tkun mill-inqas {{ min_age }}.',
     'plain_cnp_max_age' => 'L-età fi snin ikkalkulata mill-kodiċi CNP ma tistax taqbeż {{ max_age }}.',
+    'plain_requirement_mismatch' => 'L-identifikatur ma jissodisfax ir-rekwiżit.',
+    'plain_requirement_unavailable' => 'L-identifikatur ma fihx biżżejjed informazzjoni biex jiġi vverifikat jekk ir-rekwiżit huwiex sodisfatt.',
+    'requirement_mismatch' => ':attribute — L-identifikatur ma jissodisfax ir-rekwiżit.',
+    'requirement_unavailable' => ':attribute — L-identifikatur ma fihx biżżejjed informazzjoni biex jiġi vverifikat jekk ir-rekwiżit huwiex sodisfatt.',
 ];

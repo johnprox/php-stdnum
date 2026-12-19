@@ -90,6 +90,8 @@ Board resolution 395/2025 distinguishes public postal-code data from the Código
 
 `uy.rut` · `Stdnum\UY\Rut`
 
+**Encoded fields.** `registrationPrefix(): string` and `sequenceNumber(): string` read the first two and following six digits. The DGI IT annex at folio 43 states “La serie de seis dígitos es un número secuencial”. `checkDigit(): string` reads the final digit after the fixed `001`, without verifying its arithmetic. The [October 2024 transition](https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/nueva-numeracion-del-rut) preserves older registrations and introduces nationwide 22. The prefix alone cannot establish a registration office or date.
+
 Twelve decimal digits with 001 in positions nine through eleven, including historic office prefixes and the nationwide 22 series.
 
 **PARTIAL.** The Dirección General Impositiva (DGI) assigns the RUT to legal entities and certain natural persons who conduct business. Uruguay's jurisdiction sheet calls it the “Single Register of Tax Payers Number (RUT for its acronym in Spanish)”. The civil identity card and the foreign-person NIE can serve other identification purposes and have different issuing rules. Tax, Person and Company are maximal purposes. [Uruguay jurisdiction sheet, 27 June 2025, §§ I–II][source-1]

@@ -40,7 +40,7 @@ The named Landau paper examples establish a useful historical presentation. They
 
 Prefer a scalar containing a source-qualified court identity, HRA/HRB, unchanged sheet digits and the exact required locality. Reopen on dated court instructions or extracts that establish the key/alias namespace, suffix presence or permissible omission and treatment of padded digits **for the proposed subset**, with independently witnessed references on both sides of the historical collision. Preserve old and successor references separately. A bounded edition-specific exchange profile would describe only that exchange.
 
-If callers must supply a court independently, a structured alternative would carry its code system and edition (or documented historical court identity), division, literal sheet digits and locality, with the source period when needed. This admits URV-style inputs, but requires a defined interface for a multi-field constructor, comparison and persistence. String detection could only identify an explicitly serialized form. String conversion and JSON return canonical text. Select the masked format for display. A court-register reference alone establishes neither assignment nor company status. Defer that API until a source-qualified use requires it. [Framework contracts](../development/architecture.md#framework-adapters)
+If callers must supply a court independently, a structured alternative would carry its code system and edition (or documented historical court identity), division, literal sheet digits and locality, with the source period when needed. This admits URV-style inputs, but requires a defined interface for a multi-field constructor, comparison and persistence. String detection would require an explicitly serialized form. The library currently provides no such API. A court-register reference alone establishes neither assignment nor company status. Defer that API until a source-qualified use requires it. [Framework contracts](../development/architecture.md#framework-adapters)
 
 <a id="de-idnr-provenance"></a>
 
@@ -108,6 +108,8 @@ The standalone [pension insurance number](de.md#de-svnr-provenance) has its own 
 
 `de.personalausweis` · `Stdnum\DE\Personalausweis`
 
+**Encoded fields.** `issuingAuthorityCode(): ?string` reads the four-character Behördenkennzahl on both historical numeric and modern alphanumeric ordinary serials. [PAuswG §2(8)](https://www.gesetze-im-internet.de/pauswg/__2.html) distinguishes the shorter temporary and replacement serials, for which this returns `null`. No office, address or issue date is established.
+
 Nine digits on the older ordinary card, nine restricted alphanumerics on modern ordinary cards, or one uppercase letter and seven digits on temporary and replacement cards.
 
 **PARTIAL.** PAuswG §2(8) says “Jeder Ausweis erhält eine neue Seriennummer.” It identifies the ordinary Personalausweis serial as a four-position issuing-authority identifier followed by five randomly assigned positions. The temporary and replacement documents have their own eight-position serial formation. The Document facet covers the bare identity-card serial. The issue authority, holder, citizenship, validity and authenticity cannot be established from its syntax. [PAuswG §2](https://www.gesetze-im-internet.de/pauswg/__2.html)
@@ -131,6 +133,19 @@ Ordinary modern Personalausweis with the four-character LZ63 authority field fro
 ## German Leitweg-ID
 
 `de.leitweg_id` · `Stdnum\DE\LeitwegId`
+
+For KoSIT v2, `jurisdictionCode(): string` returns the two Land or Bund digits and `coarseAddress(): string` the entire Grobadressierung including those digits. `fineAddress(): ?string` preserves the case of the optional Feinadressierung or returns `null` when absent. The recipient’s internal routing remains opaque.
+
+[KoSIT v2.0.2, table 1 and §§2.2.2–4](https://xeinkauf.de/app/uploads/2022/11/Leitweg-ID-Formatspezifikation-v2-0-2-1.pdf) defines the optional parts of the coarse address. Each method returns `null` when the address omits that part. For federal `99`, §2.2.2 permits an “Ordnungskennzahl des Bundes” in element 2. The remaining digits are available in `coarseAddress()`. District, municipal association and municipality readings all return `null` for federal addresses.
+
+| Method | Coarse widths | Supplied positions |
+| --- | --- | --- |
+| `regionOrFederalCode(): ?string` | 3, 5, 8, 9, 12 | 3, the Regierungsbezirk or the federal order code for Bund (`99`) |
+| `districtCode(): ?string` | 5, 8, 9, 12 | 4–5, Landkreis. Returns `null` for federal `99`. |
+| `municipalAssociationCode(): ?string` | 9, 12 | 6–9, Gemeindeverband. Returns `null` for federal `99`. |
+| `municipalityCode(): ?string` | 8, 12 | Last three, Gemeindekennzahl. Returns `null` for federal `99`. |
+
+`checkDigits(): string` returns the two digits after the final hyphen. The checksum covers the address, including any fine component. No lookup confirms an allocation.
 
 **PARTIAL, version 2.** The federal interior ministry identifies the field as “Die Leitweg-ID ist eine Identifikationsnummer zur eindeutigen Adressierung des Auftraggebers.” Federal and Land authorities allocate these addresses to route electronic invoices to the responsible public-sector receiving unit. The Registry Object facet denotes that routing destination. A recipient can use several destinations. XRechnung carries the business address in buyer reference BT-10. A Peppol receiver ID using scheme 0204 adds a scheme prefix and colon. Ordinary German B2B XRechnung permits other buyer references. A Leitweg-ID identifies neither a company register entry, a tax registration nor an individual invoice. [Federal interior ministry, Appendix 3](https://www.parlament-berlin.de/ados/18/IIIPlen/vorgang/d18-1569.pdf), [KoSIT XRechnung FAQ](https://xeinkauf.de/xrechnung/faq/), [federal portal FAQ](https://e-rechnung-bund.de/en/faq/)
 
@@ -310,6 +325,8 @@ Canonical text and presentation preserve all five ASCII digits. No case conversi
 
 `de.svnr` · `Stdnum\DE\Svnr`
 
+**Encoded fields.** `areaCode(): string` returns two digits for the issuing pension carrier area. `dateCode(): string` returns all six date positions, including administrative substitutions. Under [VKVV §2][source-3] “Die Bereichsnummer des vergebenden Rentenversicherungsträgers” occupies positions 1–2 and the ordinary birth fragment “die Stellen drei bis acht”. Neither code establishes geography, a century or an exact age. Paragraphs 4–6 define the birth-name initial, serial and control. Read them with `nameInitial(): string` at position 9, `serialNumber(): string` at 10–11 and `checkDigit(): string` at 12. The encoded letter cannot recover the original spelling, and the serial does not establish a current sex.
+
 **PARTIAL.** `de.svnr` (`Stdnum\DE\Svnr`, Person) covers the permanent Versicherungsnummer, also called Sozialversicherungsnummer or Rentenversicherungsnummer. The Datenstelle der Rentenversicherung assigns it under SGB VI §147. The statute introduces its components with “Die Versicherungsnummer einer Person setzt sich zusammen aus”. The health insurer membership number, interim exchange reference, tax ID and local tax-office reference each identify something else. [SGB VI §147](https://www.gesetze-im-internet.de/sgb_6/__147.html)
 
 - **Representation.** **SOURCED.** VKVV §2 specifies the two area digits, six date positions, one initial, two serial digits and final check digit. The initial is an uppercase ASCII letter after conversion at assignment. The input retains that letter and every decimal zero. The parser accepts compact text, or the 2–6–1–3 and 2–6–1–2–1 space groupings illustrated by DRV. Arbitrary punctuation and lowercase transcriptions fail. [VKVV §2][source-3], [DRV FAQ](https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wissenswertes-zur-Rente/FAQs/Versicherung/Versicherungsunterlagen_liste.html), [DRV glossary](https://www.deutsche-rentenversicherung.de/SharedDocs/Glossareintraege/DE/V/versicherungsnummer.html).
@@ -329,6 +346,29 @@ The 2027 DSME is corroborative only. The cited 2026 DSME was read through its in
 ## German Steuernummer in the federal ELSTER representation
 
 `de.steuernummer` · `Stdnum\DE\Steuernummer`
+
+**Federal fields.** `taxOfficeNumber(): string` returns the four-digit
+Bundesfinanzamtsnummer. `checkDigit(): string` returns the last digit as
+supplied, even under the default structural policy. Reading it does not
+perform the optional checksum test.
+
+`districtNumber(): ?string` and `distinguishingNumber(): ?string` read
+the seven digits after the fixed zero. [ELSTER §3, 2 September 2026][source-2]
+distinguishes “FFFF0BBBUUUUP” from “FFFF0BBBBUUUP”. Applying the
+[official federal layouts](https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer)
+gives the following split under either validation policy.
+
+| Federal prefix | District digits | Distinguishing digits |
+| --- | --- | --- |
+| 5 | 4 | 3 |
+| 1, 21–24, 26–28, 3, 4, 9 | 3 | 4 |
+| Other | null | null |
+
+For example, the table 4-1 training number
+`Steuernummer::parse('2497012301233')->distinguishingNumber()` yields
+`'0123'`. Prefixes can share a layout across Länder. An office can have
+a known field layout even when no checksum procedure is available.
+These readings identify no current office or taxpayer.
 
 **PARTIAL.** A local Finanzamt assigns a Steuernummer to a tax case. A taxpayer may have several, or receive a new number after moving. `de.steuernummer` (`Stdnum\DE\Steuernummer`, Tax) models its nationwide ELSTER representation. The eleven-digit personal IdNr, USt-IdNr and property-tax Aktenzeichen have independent identities. ELSTER distinguishes the tax number on an assessment from its federal representation. [ELSTER identity and state schemas](https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer), [ELSTER technical specification, 2 September 2026, §§2–4][source-2]
 
@@ -449,6 +489,14 @@ not the source of the formation rules.
 ## German Wirtschafts-Identifikationsnummer
 
 `de.w_idnr` · `Stdnum\DE\WIdNr`
+
+**Economic actor and activity fields.** `baseNumber(): string` returns
+`DE` and all nine base digits. `activityDiscriminator(): ?string` returns
+the five supplied digits for an activity, business or permanent establishment,
+or null on the base alone. For example, `WIdNr::parse('DE000000097-00000')`
+returns `'00000'` from the second method. Neither that value nor any other
+five digits establish an allocation. Compact and printed forms have the same
+readings under WIdV §1 and AO §139c(5a) below. No VAT number is derived.
 
 Uppercase DE and nine digits, alone or with a five-digit discriminator in compact or hyphenated form.
 

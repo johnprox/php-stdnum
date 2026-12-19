@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @link https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=24691C25985C1073D3A7C85629378AC0
  */
 #[NumberType(iso: Iso::CN, kind: Kind::Company, name: 'Unified Social Credit Code', localName: '统一社会信用代码', abbreviation: 'USCC', additionalKinds: [Kind::Tax], id: 'cn.uscc')]
-final readonly class Uscc implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Uscc implements Detectable, SemanticExtractor, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -137,6 +138,31 @@ final readonly class Uscc implements Detectable, SensitiveIdentifier, Fakeable, 
         }
 
         return substr(self::ALPHABET, (31 - $sum % 31) % 31, 1);
+    }
+
+    public function registrationDepartmentCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function categoryCode(): string
+    {
+        return $this->value()[1];
+    }
+
+    public function registrationAreaCode(): string
+    {
+        return substr($this->value(), 2, 6);
+    }
+
+    public function organizationCode(): string
+    {
+        return substr($this->value(), 8, 9);
+    }
+
+    public function checkCharacter(): string
+    {
+        return $this->value()[17];
     }
 
     public function value(): string

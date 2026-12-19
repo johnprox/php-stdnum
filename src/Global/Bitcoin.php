@@ -16,6 +16,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
@@ -25,7 +26,7 @@ use Stringable;
 
 /** Bitcoin mainnet and testnet payment destination encodings (docs/reference/banking-and-securities.md#global-bitcoin-provenance). */
 #[GlobalNumberType(kind: Kind::Object, name: 'Bitcoin payment address', id: 'global.bitcoin')]
-final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formattable, SemanticExtractor, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -184,6 +185,41 @@ final readonly class Bitcoin implements Detectable, SensitiveIdentifier, Formatt
     public function compact(): string
     {
         return $this->value();
+    }
+
+    /** Classify the validated address without decoding the Base58 payload again. */
+    public function addressProfile(): BitcoinAddressProfile
+    {
+        // At exactly 25 decoded bytes, each accepted legacy version has a disjoint initial.
+        return match ($this->value()[0]) {
+            '1' => BitcoinAddressProfile::MainnetP2pkh,
+            '3' => BitcoinAddressProfile::MainnetP2sh,
+            'm', 'n' => BitcoinAddressProfile::TestnetP2pkh,
+            '2' => BitcoinAddressProfile::TestnetP2sh,
+            'b' => BitcoinAddressProfile::MainnetSegwit,
+            't' => BitcoinAddressProfile::TestnetSegwit,
+            default => throw new LogicException('Unexpected Bitcoin address prefix after validation.'),
+        };
+    }
+
+    /** Native SegWit versions 0–16. A legacy address carries no witness version. */
+    public function witnessVersion(): ?int
+    {
+        return match ($this->addressProfile()) {
+            BitcoinAddressProfile::MainnetSegwit, BitcoinAddressProfile::TestnetSegwit => (int) strpos(self::BECH32, $this->value()[3]),
+            default => null,
+        };
+    }
+
+    /** Program size in bytes for native witness addresses. */
+    public function witnessProgramLength(): ?int
+    {
+        if ($this->witnessVersion() === null) {
+            return null;
+        }
+
+        // Exclude bc1/tb1, the version and six checksum symbols. Discard validated padding.
+        return intdiv((strlen($this->value()) - 10) * 5, 8);
     }
 
     public function format(#[\SensitiveParameter] BitcoinFormat $format = BitcoinFormat::Raw): string

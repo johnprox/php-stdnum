@@ -50,6 +50,8 @@
         "cnp.invalid": "Nije bilo moguće proveriti kod CNP.",
         "cnp.gender_mismatch": "Kod CNP ne označava traženi pol.",
         "cnp.min_age": "Starost u godinama izračunata na osnovu koda CNP mora biti najmanje {{ min_age }}.",
-        "cnp.max_age": "Starost u godinama izračunata na osnovu koda CNP može biti najviše {{ max_age }}."
+        "cnp.max_age": "Starost u godinama izračunata na osnovu koda CNP može biti najviše {{ max_age }}.",
+        "requirement_mismatch": "Identifikator ne ispunjava uslov.",
+        "requirement_unavailable": "Identifikator ne sadrži dovoljno podataka da bi se proverilo da li je uslov ispunjen."
     }
 }

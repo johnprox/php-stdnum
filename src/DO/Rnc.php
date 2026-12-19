@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://ayuda.dgii.gov.do/conversations/registro-nacional-de-contribuyentes-rnc/ca3762-qu-es-el-registro-nacional-de-contribuyentes-rnc/5f3c17668cd858ce879ba489
  */
 #[NumberType(iso: Iso::DO, kind: Kind::Tax, name: 'Dominican nine-digit taxpayer registration number', localName: 'Registro Nacional de Contribuyentes', abbreviation: 'RNC', additionalKinds: [Kind::Company, Kind::Person], id: 'do.rnc')]
-final readonly class Rnc implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Rnc implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -96,6 +97,21 @@ final readonly class Rnc implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('1%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function holderTypeCode(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 1, 7);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[8];
     }
 
     public function value(): string

@@ -35,3 +35,6 @@
 /auth.json              export-ignore
 /.env                   export-ignore
 /.env.*                 export-ignore
+
+# Linked worktrees store a plain-text pointer here. Composer walks it as a file.
+/.git                   export-ignore

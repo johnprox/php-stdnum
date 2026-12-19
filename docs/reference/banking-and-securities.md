@@ -175,6 +175,16 @@ the unavailable IMANOR file or protected complete 2017 standard.
 
 Mainnet and testnet P2PKH/P2SH Base58Check, and native SegWit v0–16 with the network, program length, padding and Bech32/Bech32m rules.
 
+**Encoded fields.** `addressProfile(): BitcoinAddressProfile` distinguishes the six supported combinations in `Stdnum\Global`. The testnet cases describe an encoding shared by multiple test chains. `witnessVersion(): ?int` returns the native witness version, including zero, or `null` on either legacy format. `witnessProgramLength(): ?int` returns the program size in bytes after removing padding, or `null` on a legacy address. For version zero, the [BIP-173 examples](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0173.mediawiki) distinguish P2WPKH (20 bytes) from P2WSH (32 bytes). This distinction applies only to version zero. These fields cannot identify the receiving party or establish spendability. In particular P2SH does not reveal the underlying script.
+
+| Encoding | Mainnet case | Testnet case | Witness version |
+| --- | --- | --- | --- |
+| Base58Check P2PKH | `MainnetP2pkh` | `TestnetP2pkh` | `null` |
+| Base58Check P2SH | `MainnetP2sh` | `TestnetP2sh` | `null` |
+| Native SegWit | `MainnetSegwit` | `TestnetSegwit` | 0–16 |
+
+The [Bitcoin Developer Reference](https://developer.bitcoin.org/reference/transactions.html#address-conversion) specifies “0x05 for P2SH addresses on mainnet” alongside the three other version bytes. After full validation the first Base58 character suffices. Version zero contributes a leading `1`. For version `v` above zero, the entire 25-byte integer lies between `v × 256²⁴` inclusive and `(v + 1) × 256²⁴` exclusive. In base 58 those bounds give leading `3` for 5, `m` or `n` for 111, and `2` for 196. [BIP-173, Segwit address format](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0173.mediawiki) places “the witness version” in the first data character after `bc1` or `tb1`. See the BIP-350 update below.
+
 **Validation only.** The reviewed sources establish no independently qualified safe generation domain for this identity.
 
 **PASS for mainnet and testnet P2PKH, P2SH and native SegWit address encodings. Validator-only.** BIP-13 describes a Bitcoin address representing the encoded hash of a script. BIP-385 specifies that the `addr(ADDR)` descriptor produces the output script for that address. The Object facet therefore covers an encoded payment destination. The canonical text retains its version and network encoding. No wallet, payee, bank, account or transaction is identified by this contract. [BIP-13, address format](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0013.mediawiki) · [BIP-385, addr()](https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0385.mediawiki)
@@ -496,6 +506,19 @@ lookup or registration request occurs.
 
 `global.lei` · `Stdnum\Global\Lei`
 
+**Encoded fields.** `prefix(): string` reads the four leading characters.
+The [Regulatory Oversight Committee](https://www.leiroc.org/lei.htm) describes
+“The LEI Code” and “A four character prefix allocated uniquely to each Local
+Operating Unit (LOU) issuing LEIs.” The prefix may lack this meaning before
+30 November 2012. A later transfer can change the managing LOU.
+`usesModernLayout(): bool` checks the reserved 00 field and control range
+02–98 against the modern structure below. A match cannot establish an issue
+date or issuer. A mismatch leaves the existing compatibility checks intact.
+`entityCode(): ?string` returns positions 7–18, the ROC’s “Entity-specific part”,
+only when `usesModernLayout()` is true. Other layouts return `null`.
+`checkDigits(): string` preserves positions 19–20 in all accepted layouts,
+including the compatibility pairs `00`, `01` and `99`.
+
 - **Global identifier, entity eligibility and Company purpose facet.** [ISO catalogue](https://www.iso.org/standard/78829.html),2020 edition 1/current confirmation 2026; title “Legal entity identifier (LEI)”; public scope covers financial-transaction legal entities and eligible business individuals. SOURCED purpose; never holder classification.
 
 - **Twenty uppercase ASCII characters, first 18 alphanumeric/final 2 decimal, no separators.** [ISO 2020 public preview](https://cdn.standards.iteh.ai/samples/78829/91dbf00ce17b4b4293a06e5e1312c6a8/ISO-17442-1-2020.pdf),§4, actual ISO17442-1:2020(E), first edition 2020-08; representation `18!c2!n`. SOURCED; lowercase/outer whitespace tolerance is library input policy.
@@ -690,7 +713,9 @@ the corresponding `XXX` form, that does not require a parser to rewrite input.
 
 `global.iban` · `Stdnum\Global\Iban`
 
-Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
+Use `countryCode()` for the two-letter prefix and `bban()` for the national component, including leading zeros. Use `bankIdentifier(): string` to read the bank field in any of the 89 profiles. `branchIdentifier(): ?string` reads the branch field in the 32 profiles that give a separate range. It returns `null` in the other 57, including the Falkland Islands (`FK`) where the range is marked `N/A`. A missing range tells you nothing about whether an account has a branch. Both methods preserve significant zeros and letters. Neither performs a directory lookup.
+
+The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
 
 ```php
 use Stdnum\Global\Iban;
@@ -700,6 +725,8 @@ use Stdnum\Global\IbanFormat;
 $iban = Iban::parse('RO82 PLWR 6I9M VH8V QB7I OL0G');
 assert($iban->countryCode() === 'RO');
 assert($iban->bban() === 'PLWR6I9MVH8VQB7IOL0G');
+assert($iban->bankIdentifier() === 'PLWR');
+assert($iban->branchIdentifier() === null);
 assert($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G');
 assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G');
 ```
@@ -713,8 +740,11 @@ assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G')
 | IBAN identity, account purpose | ISO §3.4 names “international bank account number (IBAN)”; SWIFT §1.1 identifies the same scheme. | SOURCED |
 | Two letters, two check digits, ASCII BBAN | ISO §§4–5; SWIFT conventions and §1.2, about the IBAN itself. | SOURCED |
 | 89 registrations, fixed lengths and BBAN patterns | SWIFT Release 103, country pages 8–96; e.g. DE `8!n10!n`, RO `4!a16!c`, BR `8!c5!n10!n1!c1!c`. | SOURCED |
+| Bank and branch fields | [SWIFT Release 103, §§1.1–1.2](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=7) states “IBAN stands for International Bank Account Number.” The country profiles specify “Bank identifier position within the BBAN” and “Branch identifier position within the BBAN”. | SOURCED for the supplied fields only |
 | International MOD97 validation and check construction | ISO §§6.2–6.3; SWIFT §1.2 identifies MOD97-10. No domestic control is inferred. | SOURCED |
 | DE/RO local Faker dimensions and outer controls | The same qualified format facts and ISO construction procedure; subset/distribution and default are library policy. | SOURCED |
+
+Positions start at one within the BBAN and include both endpoints. In Italy and San Marino the bank occupies positions 2–6 and the branch 7–11. The PDF and TXT agree on all ranges and widths. The registry gives separate illustrations that can use different values. After removing display spaces, the Monaco and Russian branch examples match their BBAN slices. Sweden’s bank example differs from its BBAN slice. Poland leaves the bank example blank and shows eight digits as a branch example without defining a branch range. For Bosnia and Herzegovina the bank and branch examples agree with the standalone BBAN, while the electronic IBAN illustrates a different bank and branch. Extraction follows the named ranges.
 
 The fixture builder verifies a format illustration for each of the 89 profiles against the original registry downloads. Public test vectors independently construct the BBAN and check digits for each profile. The 2,008 Faker seed rows use independent Python arithmetic. These controls cover format and checksum behavior. No bank or account existence service is consulted.
 
@@ -741,7 +771,7 @@ has no internal version header. All 89 profiles' dimensions, component positions
 and specimens were compared with that PDF. The older `iban_registry.pdf` URL
 still serves Release 102 and is not the source of this inventory.
 
-The ISO 13616 Registration Procedures identify the country code, IBAN length and BBAN structure as information supplied by each national authority (§3.3). SWIFT undertakes to make the registry available for use (§3.2) and to provide its records freely online (§5.1). Each authority retains any rights it holds and licenses third parties to use its published information without royalties (§5.2). This supports distributing a validator that implements the national formats. The source fixture records the BBAN notation with project-generated examples. The runtime uses the length and an equivalent regular expression keyed by country. [Registration Procedures, §§3.2–3.3](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=2) · [§§5.1–5.2](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=4)
+The ISO 13616 Registration Procedures identify the country code, IBAN length and BBAN structure as information supplied by each national authority (§3.3). SWIFT undertakes to make the registry available for use (§3.2) and to provide its records freely online (§5.1). Each authority retains any rights it holds and licenses third parties to use its published information without royalties (§5.2). This supports distributing a validator that implements the national formats. The source fixture records BBAN notation and identifier positions with project-generated examples. The runtime uses the length, equivalent regular expression and field offsets and widths keyed by country. [Registration Procedures, §§3.2–3.3](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=2) · [§§5.1–5.2](https://www.swift.com/sites/default/files/files/swift_standards_guidelines_ibanregitrationprocedures-1.pdf#page=4)
 
 SWIFT's general website terms permit sharing unaltered site materials within the user's organisation. Release 103 reserves rights in the publication. The registrants' licence addresses their contributions. [SWIFT website terms](https://www.swift.com/about-us/legal/online-services/swift-website-terms-use) · [Release 103 legal notices, p. 97](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=97)
 
@@ -757,6 +787,8 @@ allocation, account formation or domestic checksum layer.
 ## International Securities Identification Number
 
 `global.isin` · `Stdnum\Global\Isin`
+
+**Encoded fields.** `assignmentPrefix(): string` returns the two letters, including non-national namespaces such as XS. `nsin(): string` returns the nine local positions including padding. [ANNA, The structure of an ISIN](https://anna-web.org/identifiers/) specifies “The next nine characters are taken up by the local numbering code”. `checkDigit(): string` returns position 12, which ANNA calls the “final character”. These fields establish neither issuer domicile nor assignment.
 
 Two ASCII assignment-prefix letters, nine alphanumeric NSIN characters, one decimal international control; qualified finite prefix policy.
 
@@ -1029,6 +1061,19 @@ conversion or equivalence inferred.
 ## SEPA Direct Debit Creditor Identifier
 
 `global.sepa_creditor_identifier` · `Stdnum\Global\SepaCreditorIdentifier`
+
+**Encoded fields.** `countryCode(): string` returns the issuing-country letters.
+`checkDigits(): string` reads positions 3–4. `nationalIdentifier(): string`
+returns the entire national component, including punctuation excluded from
+the control calculation.
+
+[EPC262-08 v12.0 §§3–4][source-1] specifies “Position 5-7 filled with the
+Creditor Business Code, if not used then filled with ZZZ”.
+`businessCode(): ?string` returns `null` for `ZZZ` and the three characters
+otherwise. The code can change without changing the creditor identity.
+To compare the identity fields, use the country, check digits and national
+component together. `value()` and `compact()` preserve all three business
+positions, including `ZZZ`. No mandate or creditor is verified.
 
 **PARTIAL.** The European Payments Council (EPC) names the scheme attribute “The Identifier of the Creditor” (AT-E005). It identifies a creditor independently of its PSP account. The unique mandate reference is a different field. The combination identifies a mandate. A single CI can cover multiple business units. The German issuer accepts natural persons as well as legal entities. The international scheme includes Switzerland and other countries outside the EU, so the registry uses the existing global scheme and banking purpose. [EPC262-08 v12.0 §§2–4, 8][source-1], [Bundesbank][source-2]
 

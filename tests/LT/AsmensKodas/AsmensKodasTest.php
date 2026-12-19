@@ -97,12 +97,8 @@ it('reports a 9-led ILTU code as a declared unsupported class (Validation and ty
 
 it('reads a leading 7 or 8 as the 2100s, so today it is a future date', function (string $code) use ($now): void {
     // Issuer evidence for leading 7 or 8 is incomplete.
-    // The Law on the Population Register (art. 8(2)) says only that the first digit
-    // "atitinka lytį ir gimimo šimtmetį", and the Regulations (point 25) leave the
-    // structure to the standard LST 1185-91, which was not read. "Can only take the
-    // value 1 to 6" is the OECD TIN sheet's, a secondary source, so the 2100s
-    // reading the library had before 2026-10-25 is kept: a correct check digit and a
-    // real date make the code valid once the reference date is past it.
+    // The reproduced RST 1185-91 table and the OECD TIN sheet give 1–6.
+    // Pin the existing extrapolation once the reference day permits it.
     $after2100 = new DateTimeImmutable('2100-06-01', new DateTimeZone('UTC'));
 
     expect(AsmensKodas::check($code, $now))->toBe(GenericInvalidReason::InvalidDate)

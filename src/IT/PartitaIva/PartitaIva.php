@@ -178,7 +178,7 @@ final readonly class PartitaIva implements Detectable, NationalVatNumber, Format
 
     /**
      * Corroboration surface: the Luhn check digit only. No embedded date, no
-     * table, no cross-field rule — hence the shallowest match in `detect()`
+     * table, no cross-field rule. This gives one check in `detect()`
      * (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>

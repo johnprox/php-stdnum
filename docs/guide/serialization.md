@@ -2,6 +2,8 @@
 
 Registered identifiers provide canonical text for string conversion, JSON and the framework-neutral presenter. Select the scheme’s mask before displaying a value to an audience that should see only part of it.
 
+General-purpose getter discovery can expose derived information, including birth dates. A scalar JSON contract only governs encoders that honor it. For Symfony DTOs, [select the identifier normalizer ahead of object traversal](../integrations/symfony.md#serializer). In custom resources, return only the fields your application intends to disclose.
+
 ```php
 use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\RO\Vat;
@@ -33,6 +35,14 @@ The presenter accepts the exact native enum or its lowercase case name, such as 
 Selecting `masked` uses the type’s native mask. A type without a mask, such as EU VAT, gets one asterisk per canonical byte. A failing native mask raises an error. Masks can retain distinguishing information. For example, the PAN mask reveals up to the last four digits. Keep masked output out of storage and editing paths that need the original value.
 
 `fromString($type, $value, representation: 'canonical', options: [], now: null)` uses the selected type’s parser. Invalid input raises `PresentationException` with a safe reason and, when available, the type. This includes the scalar input bound, reported as `input_too_large`. Invalid selectors or parser configuration raise `InvalidArgumentException`. Use `nullable()` to preserve null.
+
+## Choose the normalizer deliberately
+
+The new semantic methods use explicit names such as `encodedSex()`, `birthDateCandidates()` and `addressCode()`. Ordinary Symfony `ObjectNormalizer` discovery gains no keys from these methods. It can still expose existing getters, public properties, nested dates and enum data. A custom extractor, template, reflection tool or resource that calls every public method can disclose the new readings. Allowlist the response fields and inspect nested objects and collections too.
+
+For DTOs, register `IdentifierNormalizer` before `ObjectNormalizer` and `JsonSerializableNormalizer` to apply the selected representation. With `JsonSerializableNormalizer` first, a registered identifier takes its canonical JSON path and skips the identifier mask. Check the actual service priorities after enabling or disabling the bundle. [Standalone and bundled examples](../integrations/symfony.md#serializer)
+
+Canonical strings may themselves encode personal details. Keep both canonical and masked responses within the authorized audience. Laravel resources should select the intended representation explicitly. Eloquent casts and Doctrine persist the canonical string, so hydrate the object before calling a component method.
 
 ## Include public metadata
 

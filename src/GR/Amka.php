@@ -17,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\GR\Internal\AmkaFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,26 +31,20 @@ use Stringable;
  * Greek AMKA (Αριθμός Μητρώου Κοινωνικής Ασφάλισης, social security number) value
  * object — the personal identifier every resident and worker in Greece must hold.
  *
- * Eleven digits `DDMMYY SSSS C`: a `DDMMYY` birth date, a **four-digit serial**
- * whose last digit's parity encodes sex (odd = male, even = female), and a
- * **Luhn** check digit over all eleven digits. The AMKA is the **social-security**
- * number, distinct from the Greek tax number (ΑΦΜ / AFM, the 9-digit number behind
- * {@see Vat}); it registers as {@see Kind::Person} alone.
+ * The eleven digits `DDMMYY SSSS C` hold a birth-date fragment, a four-digit
+ * serial and a Luhn check digit. Decision 24/2013 §11 of the Greek Data
+ * Protection Authority describes the serial as the order of registration
+ * within a shared date of birth. It does not establish a sex marker.
+ * AMKA is the social-security number. The separate Greek tax number
+ * (ΑΦΜ / AFM) is the nine-digit identifier behind {@see Vat}.
  *
- * The two-digit year carries **no century marker**, so the birth date does not
- * resolve to one century — it is validated only as a real calendar date in *some*
- * century (the 1900s, falling back to the 2000s only for `290200` → 2000-02-29),
- * matching python-stdnum `gr/amka`. Because the century does not resolve,
- * **the future-date check does not apply** (docs/reference/gr.md#gr-amka-provenance): there is no unambiguous year to compare
- * against `now`, and the corroborated heuristic always yields a past date, so no
- * future case exists to reject. For the same reason the birth date is not exposed
- * as reliable semantics (no {@see \Stdnum\Contract\SemanticExtractor}).
+ * The two-digit year carries no century marker. Validation checks whether
+ * the date is possible in the 1900s or, for `290200`, in 2000. It applies
+ * no future-date check. {@see dateCode()} preserves these six digits
+ * without resolving a birth date or an age.
  *
- * Input may carry whitespace and `-` separators; both are stripped.
+ * Input may carry whitespace and `-` separators. Both are stripped.
  *
- * Provenance: the 11-digit structure, the `DDMMYY` prefix, the sex digit and the
- * Luhn check are [SOURCED] (amka.gr) and corroborated by python-stdnum `gr/amka`.
- * See gr.amka.
  * The Luhn check digit is [SOURCED] (gr.amka, upgraded 2026-07-21): a Region of
  * Attica government operational manual for a live state platform names *"Αριθμός
  * κοινωνικής ασφάλισης (AMKA)"* and states that the application validates it *"με
@@ -58,12 +53,12 @@ use Stringable;
  * published.
  *
  * Generation uses a complete-date projection and positive serial, without a sex
- * selector or recoverable-century promise. DPA decision24/2013 §11 and Attica's
+ * selector or recoverable-century promise. DPA decision 24/2013 §11 and Attica's
  * 2024 operational manual source that narrower domain (docs/reference/gr.md#gr-amka-provenance).
  *
  * Rules, sources and grades: docs/reference/gr.md#gr-amka-provenance
  *
- * @link https://www.dpa.gr/sites/default/files/2019-10/24_2013_2_-_12_12a_14.pdf Hellenic DPA decision24/2013 §11 — AMKA formation
+ * @link https://www.dpa.gr/sites/default/files/2019-10/24_2013_2_-_12_12a_14.pdf Hellenic DPA decision 24/2013 §11 — AMKA formation
  * @link https://www.socialattica.gr/sites/default/files/field/file/apps/paradoteo_iii_egheiridio_hrisis_-stelehi_domon_1.pdf Region of Attica operational manual, 13 June 2024 pp.11–12 — AMKA Luhn
  * @link https://diavgeia.gov.gr/doc/%CE%A8%CE%92%CE%A6%CE%A046%CE%9D%CE%9B%CE%94%CE%93-%CE%A0%CE%A7%CE%96?inline=true Υπουργείο Εργασίας και Κοινωνικής Ασφάλισης, Γενική Γραμματε… — Εγκύκλιος «Οδηγίες για την απόδοση και τη λειτουργία του Αριθμού Μητρώου Κοινωνικής Ασφάλι…
  * @link https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%88%CE%BA%CE%B4%CE%BF%CF%83%CE%B7_%CE%91%CE%9C%CE%9A%CE%91_%CF%83%CE%B5_%CE%88%CE%BB%CE%BB%CE%B7%CE%BD%CE%B5%CF%82_%CF%80%CE%BF%CE%BB%CE%AF%CF%84%CE%B5%CF%82_%CE%BA%CE%B1%CE%B9_%CE%BF%CE%BC%CE%BF%CE%B3%CE%B5%CE%BD%CE%B5%CE%AF%CF%82_(%CE%B5%CE%BD%CE%AE%CE%BB%CE%B9%CE%BA%CE%BF%CE%B9) Εθνικό Μητρώο Διοικητικών Διαδικασιών (mitos.gov.gr), θεσμικ… — ΔΔ: Έκδοση ΑΜΚΑ σε Έλληνες πολίτες και ομογενείς (ενήλικοι)
@@ -77,7 +72,7 @@ use Stringable;
     localName: 'Αριθμός Μητρώου Κοινωνικής Ασφάλισης',
     abbreviation: 'AMKA',
 )]
-final readonly class Amka implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Amka implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -178,6 +173,22 @@ final readonly class Amka implements Detectable, Fakeable, Formattable, JsonSeri
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** DDMMYY with no century. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 6, 4);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[10];
     }
 
     /**

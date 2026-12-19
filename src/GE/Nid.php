@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://sda.gov.ge/wp-content/uploads/2024/11/N98.pdf
  */
 #[NumberType(iso: Iso::GE, kind: Kind::Person, name: 'Georgian personal number', localName: 'პირადი ნომერი', additionalKinds: [Kind::Tax], id: 'ge.nid')]
-final readonly class Nid implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nid implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -94,6 +95,16 @@ final readonly class Nid implements Detectable, Fakeable, SensitiveIdentifier, F
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('01001%06d', Fake::rng($seed)->nextInt(1, 999_999)));
+    }
+
+    public function assignmentPrefix(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), -6);
     }
 
     public function value(): string

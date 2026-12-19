@@ -54,6 +54,8 @@ assert(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates())
     === ['2001-02-03', '1901-02-03']);
 ```
 
+`encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date.
+
 `getBirthDate()` returns the selected birth date. `getAge(at: $now)` calculates years, months and days using the local calendar date in `$now`. With no reference, it uses the current UTC day. `getAgeInYears()` and age-based checks such as `isAdult()` give the same result throughout the local birthday.
 
 For presentation, `Stdnum\RO\Cnp\Enum\CnpFormat` offers `Raw` (default), `Separated` and `Masked`. A parsing failure throws `Stdnum\RO\Cnp\Exception\InvalidCnpException`. Inputs within the size limit receive a reason from `Stdnum\RO\Cnp\Enum\InvalidCnpReason`, as described below.
@@ -144,7 +146,7 @@ Review synthetic fixtures that explicitly request a foreign-resident birth in co
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The `person` facet on the CIF/CUI (a per-value possibility in the maximal facet set) (a company CUI must not surface under a person scope) and recorded as a possibility only (`ro-vat-person-possibility`). Codul fiscal art. 316-317 assigns a VAT registration code (cod de înregistrare în scopuri de TVA) to a natural person carrying on independent activity (PFA) as well as to entities (authority person=T), but publishes no structural rule separating the two — the CUI is a plain sequence, so the value cannot prove a natural-person holder, and Person is withheld from the maximal set to avoid surfacing e … **Open question.** An ANAF publication of a structural rule distinguishing a PFA/natural-person CUI from a company CUI — at which point Person could be modelled as a per-value BranchFaceted fact.
+- **UNSOURCED.** Under Codul fiscal arts. 316–317, a natural person carrying on independent activity can receive a VAT registration code. `Kind::Person` is in the registry, so a person-scoped search can also return a company CUI. The number cannot establish the holder class. [Evidence and open question](../../PROVENANCE.md#ro-vat-person-possibility)
 
 ### Issuance and scope
 
@@ -390,6 +392,8 @@ never strips a digit or compares documents automatically.
 ## Romanian trade register number
 
 `ro.onrc` · `Stdnum\RO\Onrc`
+
+Both layouts expose `registerCode(): string`, `countyCode(): string`, `sequenceNumber(): string` and `registrationYearDigits(): string`. The uppercase register code preserves the J, F or C distinction. The other fields retain all digits, including a two-digit legacy year or a one-digit county. `checkDigit(): ?string` reads the verified final C position of the [ONRC national layout](https://www.onrc.ro/index.php/ro/). It returns `null` on legacy numbers with slashes. No century is supplied. Under the national format `00` marks a national allocation. A county retained at conversion does not establish a current address.
 
 **PARTIAL.** The Oficiul Național al Registrului Comerțului (ONRC) assigns this number to a professional entered in the trade register. Article 7 distinguishes the three registers. Articles 88(b) and 89(1)(a) list the trade register number, CUI and EUID separately. A fiscal code, VAT identification, EUID, company name or sequence alone cannot represent this field. [Law 265/2022][source-5]
 

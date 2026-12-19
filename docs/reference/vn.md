@@ -103,6 +103,8 @@ identity, current status, expiry or travel eligibility.
 
 ## Vietnamese taxpayer identification number (mã số thuế)
 
+**Tax assignment fields.** Circular 90/2026, article 5, pp. 5–6, names “Cấu trúc mã số thuế” and defines the first two positions as “số phân khoảng của mã số thuế”. `allocationRangeCode(): ?string` reads that range on the ten- and thirteen-digit layouts. `serialNumber(): ?string` returns the next seven digits, retaining zeros. `checkDigit(): ?string` returns N10 as supplied, without arithmetic verification. `suffix(): ?string` reads the three-digit ordinal only when present. Its presence alone cannot establish a branch relationship. The historical groupings below preserve the same positions. All four return null for the twelve-digit personal number. No conversion or demographic interpretation is attempted.
+
 `vn.mst` · `Stdnum\VN\Mst`
 
 **PARTIAL, historical-profile Faker.** `vn.mst` represents the tax identifier in registration with the Vietnamese tax administration. Tax Administration Law 108/2025/QH15, art. 11, names “Mã số thuế”. Its first two paragraphs equate it for specified holders with their personal identity number or their enterprise, cooperative or dependent-unit registration code. Other taxpayers receive a tax-administration number. The primary facet is Tax, with Person and Company facets for those statutory identities. Width or a syntactic match cannot determine the holder, issuing pathway or linkage. [Law 108/2025/QH15, art. 11](https://vanban.chinhphu.vn/?classid=1&docid=216541&pageid=27160&typegroupid=3).

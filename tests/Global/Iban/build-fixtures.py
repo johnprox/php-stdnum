@@ -82,6 +82,8 @@ def get_sources(txt_path: Path, pdf_path: Path) -> list[dict]:
             "country": country,
             "length": int(cell("IBAN length")),
             "bban": cell("BBAN structure"),
+            "bank": cell("Bank identifier position within the BBAN"),
+            "branch": cell("Branch identifier position within the BBAN") or None,
         }
         sample = cell("IBAN electronic format example")
         assert sample[:2] == country and len(sample) == profile["length"]
@@ -97,16 +99,30 @@ def get_sources(txt_path: Path, pdf_path: Path) -> list[dict]:
         # Read BOTH actual downloads. PDF layout differs for BY's example and
         # LC's heading; check dimensions/positions and specimen independently.
         page = pages[index + 7]
-        for key in ["BBAN structure", "BBAN length", "IBAN length", "Bank identifier position within the BBAN", "Branch identifier position within the BBAN"]:
+
+        def pdf_field(key: str) -> str:
             found = re.search(r"^ *" + re.escape(key) + r"(?: +([^\n]+))?$", page, re.M)
             assert found is not None, (country, key, "PDF field absent")
-            actual = (found.group(1) or "").strip()
-            expected = cell(key)
-            assert actual == expected, (country, key, actual, expected)
+            return (found.group(1) or "").strip()
+
+        for key in ["BBAN structure", "BBAN length", "IBAN length", "Bank identifier position within the BBAN", "Branch identifier position within the BBAN"]:
+            assert pdf_field(key) == cell(key), (country, key, "PDF/TXT mismatch")
+        for field in ("Bank", "Branch"):
+            pattern = cell(f"{field} identifier pattern").strip()
+            assert pdf_field(f"{field} identifier length") == pattern, (country, field, "PDF/TXT pattern mismatch")
+            positions = profile[field.lower()]
+            if positions in (None, "N/A"):
+                assert field == "Branch" and pattern in ("", "N/A")
+                continue
+            start, end = map(int, positions.split("-"))
+            assert 1 <= start <= end <= profile["length"] - 4
+            assert len(position_classes(pattern)) == end - start + 1, (country, field, "width mismatch")
         assert sample in page, (country, "PDF/TXT specimen mismatch")
         profile["synthetic"] = construct(country, synthetic_bban(country, profile["bban"]))
         assert profile["synthetic"] != sample
         result.append(profile)
+    assert all(p["bank"] for p in result)
+    assert sum(p["branch"] not in (None, "N/A") for p in result) == 32
     assert result[10]["bban"] == "8!c5!n10!n1!c1!c", "Release 103 Brazilian structure"
     return result
 

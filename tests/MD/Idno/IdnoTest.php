@@ -33,3 +33,16 @@ it('preserves the Idno field under explicit disclosure and redacts diagnostic su
     $properties = array_values((array) Idno::parse('1012001123456'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('retains the Moldovan IDNO allocation-year suffix and annual office sequence', function (): void {
+    // State Tax Service, §II, synthetic 1 / 007 / 012 / 00045 / 6.
+    $unit = Idno::parse('1007012000456');
+    expect($unit->allocationYearDigits())->toBe('007')
+        ->and($unit->registrationOfficeCode())->toBe('012')
+        ->and($unit->sequenceNumber())->toBe('00045')
+        ->and(Idno::parse('1999000000000')->allocationYearDigits())->toBe('999')
+        ->and(Idno::check('2007012000456'))->toBe(GenericInvalidReason::InvalidComponent);
+    $generated = Idno::fake(seed: 42);
+    expect($generated->allocationYearDigits())->toBe('012')
+        ->and($generated->registrationOfficeCode())->toBe('001');
+});

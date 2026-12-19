@@ -169,6 +169,8 @@ GTIN-12 storage.
 
 `global.grid` · `Stdnum\Global\Grid`
 
+**Encoded fields.** `issuerCode(): string` preserves the five characters after A1. `releaseNumber(): string` returns the next ten. [IFPI GRid 2.2 §5][source-3] states “A GRid consists of 18 characters” and distinguishes “Issuer Code element (5 characters)” and “Release Number element (10 characters)”. `checkCharacter(): string` returns the “Check Character element” in position 18. Actual assignment or ownership needs separate evidence.
+
 **PARTIAL.** IFPI’s GRid identifies a release, an abstract bundle of digital resources compiled for distribution. The Object facet describes that bundle. Different encodings or commercial products can carry the same release. ISRC identifies a recording, ISWC a musical work, ISAN an audiovisual work and ISNI a public identity. IFPI’s site links the 2007 v2.1 standard and a second document whose cover names Standard v2.2, last reviewed May 2022. Both prescribe the same formation and control. [IFPI registration authority](https://www.ifpi.org/resource/grid/), [v2.1](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Standard_v2_1.pdf), [v2.2 §§4–7, Annexes C/D][source-3].
 
 - **Identity and fields.** **SOURCED.** Section 5 introduces the layout with “A GRid consists of 18 characters” and specifies “The GRid Identification Scheme shall be ‘A1’.” Five base-36 positions identify the issuer, ten the release, and one carries the control. The IFPI handbook §6 makes letter case insignificant. Preserve all zeros and canonicalize ASCII letters to uppercase. Annex D permits I and O even when individual issuers avoid them. Excluding either would lose permitted issuer, release and check characters. [IFPI handbook §6](https://www.ifpi.org/wp-content/uploads/2020/08/GRid_Handbook_V2_0_final.pdf).
@@ -473,6 +475,8 @@ attributed facts do not relicense GS1's protected standard or third-party data.
 
 `global.sscc` · `Stdnum\Global\Sscc`
 
+**Encoded fields.** `extensionDigit(): string` returns the single leading digit. The [GS1 General Specifications 26.0.0, glossary and §3.3.1][source-1] identify “The first digit within the Serial Shipping Container Code (SSCC)” and explain “The extension digit ranges from 0-9.” `checkDigit(): string` returns the GS1 check digit in position 18. Separating the company prefix and serial reference requires additional information.
+
 Citation of record: GS1 AISBL,
 [General Specifications 26.0.0][source-1],
 release 26.0, Ratified January 2026;579 pages/12,175,796 bytes, SHA256
@@ -580,7 +584,17 @@ standard; it does not supersede it. <a id="global-isil-provenance"></a>
 
 `global.isil` · `Stdnum\Global\Isil`
 
-**PARTIAL.** ISO 15511 identifies a library, museum, archive, related organization or one of its units. The Danish registration authority appoints allocation agencies for country and non-country prefixes. A local code can distinguish two units within the same organization. ISNI identifies a public identity, and ISAN identifies an audiovisual work. This contract uses the PublicIdentity facet for the public organizational identifier. Local validation does not establish registration or continued operation. ISO confirmed the corrected 2019 fourth edition in 2024. [ISO 15511:2019](https://www.iso.org/standard/77849.html), [ISIL registration authority](https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies).
+**Encoded fields.** [ISO 15511:2019 §4.1][source-4] states “An ISIL shall consist of three components” and names “a prefix” and “a unit identifier”. `prefix(): string` returns the uppercase allocation prefix. `unitIdentifier(): string` preserves everything after the first hyphen, including local case, zeros and further hyphens. The prefix alone cannot establish that an agency assigned the unit.
+
+The [National Library of Korea](https://www.nl.go.kr/LI/contents/L10405020000.do) identifies its “8 characters ISIL code” and “16 characters ISIL code” and labels “Organization type”, “Area code” and “Serial number” in both. The following positions count only digits after `KR-`. All three methods return `null` for other prefixes and other unit shapes. These are raw codes. No local allocation, type or current address is verified.
+
+| Method | Six-digit unit | Fourteen-digit unit |
+| --- | --- | --- |
+| `koreanOrganizationTypeCode(): ?string` | 1 | 2 |
+| `koreanAreaCode(): ?string` | 2–3 | 3–5 |
+| `koreanSerialNumber(): ?string` | 4–6 | 12–14 |
+
+**PARTIAL.** ISO 15511 identifies a library, museum, archive, related organization or one of its units. The Danish ISIL Registration Authority registers the agencies responsible for country and non-country prefixes. A local code can distinguish two units within the same organization. ISNI identifies a public identity, and ISAN identifies an audiovisual work. This contract uses the PublicIdentity facet for the public organizational identifier. Local validation does not establish registration or continued operation. ISO confirmed the corrected 2019 fourth edition in 2024. [ISO 15511:2019](https://www.iso.org/standard/77849.html), [Registration Allocation Agencies, archived 12 March 2026](https://web.archive.org/web/20260312025613id_/https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies).
 
 - **Syntax and display.** **SOURCED.** ISO 15511:2019 §4.1 and HAEU specify the prefix, mandatory ASCII hyphen and nonempty unit. The allocation agency says “The hyphen-minus is a mandatory character in the ISIL string.” Two ASCII letters represent the country-prefix form. Registered non-country prefixes have one, three or four ASCII letters or digits. Standard units use ASCII letters, digits, slash, hyphen and colon. Accept the code alone or preceded by uppercase ISIL and one ASCII space as prescribed for display. Raw format omits the display label. Ordinary typography outside this repertoire fails. [ISO public preview §4.1][source-4], [HAEU non-country ISIL allocation agency](https://www.eui.eu/en/academic-units/historical-archives-of-the-european-union/services-for-users/haeu-non-national-isil-allocation-agency), [ISO 15511:2011 §§4.2–4.3][source-5].
 
@@ -590,7 +604,7 @@ standard; it does not supersede it. <a id="global-isil-provenance"></a>
 
 - **Korean extended form.** **SOURCED.** The National Library of Korea explicitly labels and illustrates a long ISIL with the country prefix KR followed by a 14-digit unit. Its displayed spelling occupies 17 characters including the hyphen. The agency counts the prefix and digits in its description of a 16-character code. Accept this exact Korean numeric envelope in addition to the ordinary structural form. Extending that exception to all countries or all alphabets would accept unrelated long codes. The national diagram's allocation fields remain unchecked. [National Library of Korea, short and extended forms](https://www.nl.go.kr/LI/contents/L10405020000.do).
 
-- **Allocation and controls.** **UNSOURCED** for a global historical allocation table, locally valid unit sequence or universal control. Country prefixes take their shape from ISO 3166-1 alpha-2, and the Danish authority registers non-country prefixes. The syntax also accepts unused prefix and unit combinations. No directory query, checksum inference or normalization of internal punctuation is performed. [Danish ISIL registration authority](https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies), [HAEU EUR allocation](https://www.eui.eu/en/academic-units/historical-archives-of-the-european-union/services-for-users/haeu-non-national-isil-allocation-agency).
+- **Allocation and controls.** **UNSOURCED** for a global historical allocation table, locally valid unit sequence or universal control. Country prefixes take their shape from ISO 3166-1 alpha-2, and the Danish authority registers non-country prefixes. The syntax also accepts unused prefix and unit combinations. No directory query, checksum inference or normalization of internal punctuation is performed. [Danish ISIL registration authority, archived 12 March 2026](https://web.archive.org/web/20260312025613id_/https://slks.dk/english/work-areas/libraries-and-literature/library-standards/registration-allocation-agencies), [HAEU EUR allocation](https://www.eui.eu/en/academic-units/historical-archives-of-the-european-union/services-for-users/haeu-non-national-isil-allocation-agency).
 
 Examples come from standards and assigning agencies, supplemented with independent synthetics. Raw output discloses the public organizational code. An explicit masked format is available.  A generated prefix and arbitrary unit could identify an existing institution.
 
@@ -661,6 +675,8 @@ outside Git.
 ## International Standard Recording Code
 
 `global.isrc` · `Stdnum\Global\Isrc`
+
+**Encoded fields.** `prefixCode(): string`, `referenceYearCode(): string` and `designationCode(): string` preserve the five-character prefix, two-digit assignment year and five-digit designation. [IFPI’s ISRC Handbook, fourth edition §§3.3.2–3.3.4](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf) names “Prefix Code” and “Year of Reference” and states “The Designation Code consists of five digits”. No recording date, country of origin or rights holder follows.
 
 Twelve ASCII characters: prefix 2 letters+3alphanumeric, reference-year 2 digits, designation 5 digits; October 2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.
 
@@ -826,6 +842,8 @@ The Agency's worked example is `978-92-95055-12-4`. Its manual specifies width, 
 ## ISWC musical-work identity and source
 
 `global.iswc` · `Stdnum\Global\Iswc`
+
+**Encoded fields.** The [ISWC Registration Authority](https://www.iswc.org/iswc) describes the “International Standard Musical Work Code (ISWC)” and specifies “nine digits (the "work identifier"), and a numeric check digit.” On the ordinary T profile, `workIdentifier(): string` preserves all nine digits and `checkDigit(): string` returns the final digit. The fields cannot establish registration, rights or relationships to recordings. The existing arithmetic grade below is unchanged.
 
 Identifier-naming quotation from ISO section 1: “The International Standard Musical
 Work Code (ISWC) identifies musical works as intangible creations.”
@@ -999,6 +1017,12 @@ the conflicting grouped forms are not endorsed as component-aware presentation.
 ## Open Researcher and Contributor ID
 
 `global.orcid` · `Stdnum\Global\Orcid`
+
+**Encoded fields.** `body(): string` returns the first 15 digits, retaining
+leading zeros. `checkCharacter(): string` returns the final digit or `X`.
+[ORCID’s structure guide](https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier)
+states “The last character in the ORCID iD is a checksum.” The body is opaque.
+Neither field establishes registration or the holder’s identity.
 
 | Rule | Source and scope | Grade |
 | --- | --- | --- |

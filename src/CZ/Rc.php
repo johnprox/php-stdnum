@@ -13,6 +13,8 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -21,6 +23,7 @@ use Stdnum\CZ\Internal\RcFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\CzechoslovakBirthNumber;
 use Stdnum\Support\InputBound;
@@ -79,7 +82,7 @@ use Stringable;
     abbreviation: 'RČ',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Rc implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -234,9 +237,15 @@ final readonly class Rc implements BranchCorroborated, TemporalDetectable, Forma
      * Ordinary complete dates1854..2053, female month+50; no overflow, EČP or
      * exceptional remainder10 branch. Does not establish actual allocation.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return RcFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): static {
+        return RcFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null): ?self
@@ -288,6 +297,18 @@ final readonly class Rc implements BranchCorroborated, TemporalDetectable, Forma
     public function corroborations(): array
     {
         return $this->branchCorroborations;
+    }
+
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        $month = (int) substr($this->value, 2, 2) % 50;
+
+        return CzechoslovakBirthNumber::birthDate($this->value, $month > 20 ? $month - 20 : $month);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return $this->value[2] >= '5' ? EncodedSex::Female : EncodedSex::Male;
     }
 
     public function value(): string

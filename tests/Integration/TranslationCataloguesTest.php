@@ -7,7 +7,9 @@ declare(strict_types=1);
  */
 
 use Stdnum\Localization\BundledLocales;
+use Stdnum\Localization\ValidationMessages;
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
+use Stdnum\Semantic\RequirementFailure;
 use Stdnum\Symfony\Serializer\Messages;
 use Stdnum\Symfony\Validator\IdentifierValidator;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
@@ -19,6 +21,8 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
         'invalid_county', 'defunct_county', 'invalid_sequence', 'invalid_type', 'wrong_identifier_type',
     ];
     $presentation = ['unsupported_representation', 'invalid_target', 'invalid_context', 'presentation_failed', 'serializer_unavailable'];
+    $english = new ValidationMessages('en');
+    $requirements = array_column(RequirementFailure::cases(), 'value');
     $phrases = [
         'The value is not a valid identifier.', 'The identifier has an invalid format.',
         'The identifier has an invalid length.', 'The identifier has an invalid checksum.',
@@ -41,14 +45,18 @@ it('preserves all named validator keys and the effective legacy phrase IDs in na
         $php = require $path;
         $xlf = dirname(__DIR__, 2)."/src/Symfony/translations/validators.$locale.xlf";
         $messages = (new XliffFileLoader())->load($xlf, $locale, 'validators')->all('validators');
-        expect($php)->toHaveCount(52)->and($messages)->toHaveCount(33);
-        foreach (array_merge($reasons, $presentation) as $key) {
+        foreach ($requirements as $key) {
+            expect($messages[$english->message($key)])->toBe($php['plain_'.$key]);
+        }
+        expect($php)->toHaveCount(56)->and($messages)->toHaveCount(37);
+        foreach (array_merge($reasons, $presentation, $requirements) as $key) {
             $target = $messages["stdnum.$key"];
             expect($target)->not->toBeEmpty()->and($php[$key])->not->toBeEmpty();
             if (isset($legacy[$key])) {
                 expect($messages[$legacy[$key]])->toBe($target);
             } else {
-                expect($php[$key])->toBe($target);
+                $slot = in_array($key, $requirements, true) ? 'plain_'.$key : $key;
+                expect($php[$slot])->toBe($target);
             }
             if ($locale === 'en') {
                 expect(Messages::text(null, $key))->toBe($target);

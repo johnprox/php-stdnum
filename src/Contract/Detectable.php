@@ -25,9 +25,9 @@ namespace Stdnum\Contract;
 interface Detectable extends Validator
 {
     /**
-     * The independent structural dimensions this number type corroborates,
-     * tied to what its constructor validates. Detection confidence is the depth
-     * (count) of this set.
+     * The structural checks this type can corroborate. Detection counts this
+     * set unless the value implements {@see BranchCorroborated}, in which case
+     * only the checks reported for that value contribute to confidence.
      *
      * @return list<Corroboration>
      */

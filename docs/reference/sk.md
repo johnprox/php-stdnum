@@ -15,6 +15,15 @@
 
 `sk.rc` · `Stdnum\SK\Rc`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day
+at midnight UTC within the supported width-based interpretation, 1854–1953
+for nine digits and 1954–2053 for ten. The year stays fixed across reference
+changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+Only the +50 female offset applies. A ten-digit number beginning in 54
+continues to read as 1954 even under a 2054 reference.
+
 9/10 digits,historical width/century,female month+50,nonfuture calendar;ten-digit strict divisibility 11 only.
 
 **Generation.** Complete dates 1854..2053;female month+50;nine digits through 1953,ten from 1954 with divisibility 11.
@@ -65,12 +74,13 @@
 **Complete-date synthetic generation.**
 
 `Rc::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` generates the exact
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` generates the exact
 birth-date domain `1854-01-01..2053-12-31`, clipped at `now`. An explicit date
 keeps its civil day, discarding its time and zone. `sex` accepts exactly `male`
-or `female`; null draws either. No age, allocation, serial, Czech overflow or
-exceptional-control option exists. A default date is drawn directly from the
-finite representable domain, with no retry loop.
+or `female`. With null the generator draws either. Supplied age bounds narrow
+the date draw. An explicit birth date takes precedence after the bounds are
+validated. The generator offers no allocation, serial, Czech overflow or
+exceptional-control option. It draws directly from the supported dates without retries.
 
 The [official Act 301/1995 text, version effective from 2024-07-15][source-2],
 retrieved again 2026-11-06, names the identifier in §2: «Rodné číslo sa tvorí z
@@ -137,7 +147,7 @@ Exactly 10 national ASCII digits after existing normalization;parser has no chec
 
 - **UNSOURCED OUTSIDE THE DOCUMENTED HISTORICAL SUBSET.** ACCEPTANCE: any ten-digit body remains structurally valid (`sk-vat-no-checkdigit`). Fresh BMF November 2020 p29 supplies mod11 and positional ranges. Current issuer schema/e-forms fix width; e-kasa prints an incompatible control example. No exhaustive applicability rule was established. **Open question.** Issuer clarification of current/historical exceptions and the e-kasa illustration before a validation change. Cost: roughly eleven times the mod11 subset, plus values outside historical position ranges, remains accepted.
 
-- **UNSOURCED.** The `person` possibility on the IČ DPH (a per-value possibility in the maximal facet set) (the authority is SILENT on the IČ DPH as a tax id and the structure is SILENT) and recorded here rather than over-modelled (`sk-vat-person-possibility`). A natural person can be an IČ DPH VAT payer (§4 zákona č. 222/2004 Z. z.; authority person=T), but the Slovakia TIN sheet does not name the IČ DPH as a TIN (authority tax=SILENT) and no source states any structural rule on the ten-digit form — so nothing in the value distinguishes a natural-person payer from an entity, and Person is left out of the maximal set rather than asserted class-wide on a … **Open question.** A Finančná správa SR publication of a structural rule separating a natural-person IČ DPH from an entity's, or of the IČ DPH's status as a personal TIN.
+- **UNSOURCED.** Section 4 of Act 222/2004 allows a natural person to be a VAT payer. The registry includes `Kind::Person` as a possibility. A person-scoped search can also return an entity’s IČ DPH. The digits alone establish neither the holder class nor use as a personal TIN. [Evidence and open question](../../PROVENANCE.md#sk-vat-person-possibility)
 
 ### Issuance and scope
 
@@ -175,6 +185,10 @@ Further source material: [*Konstruktionsregeln der Umsatzsteuer-Identifikationsn
 ## Slovak IČO
 
 `sk.ico` · `Stdnum\SK\Ico`
+
+**Encoded fields.** `baseNumber(): string` returns the eight canonical base digits, including any padding applied to six-digit input. `unitReference(): ?string` returns the four remaining digits on the twelve-digit layout and `null` otherwise. The [Finance Ministry’s 2016 form MF/015696/2016-721, p. 20](https://www.finance.gov.sk/files/archiv/priloha-stranky/3541/82/Poucenie-DP-FO-typ-B.pdf#page=20) and [Financial Administration guidance 2/PO/2026/IM, p. 1](https://www.financnasprava.sk/_img/pfsedit/Dokumenty_PFS/Zverejnovanie_dok/Aktualne/DP/DPPO/2026/2026.01.15_002_PO_2026_IM_poukaz_podiel_dane.pdf#page=1) describe the association-unit form. “Organizačné jednotky občianskych združení môžu mať 8 alebo 12 miestne IČO.” The last four positions are distinguishing characters (“po starom SID, po novom poradové čísla”). A missing suffix therefore cannot rule out a unit. Retain the complete IČO for filing. The base alone cannot verify a parent relationship.
+
+The [Financial Statements Register glossary](https://registeruz.sk/cruz-public/content/Manual-verejny.pdf) describes the ordinary base as seven sequence digits and one control. `sequenceNumber(): string` and `checkDigit(): string` return these positions of the canonical base, including any leading padding. They never use the four-digit unit reference for the split. The parser cannot verify the control across historical and unit forms.
 
 Six historical digits padded to eight, eight-digit organization or twelve-digit organizational-unit field. Documented grouping accepted on eight-digit forms.
 

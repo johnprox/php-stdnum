@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Stdnum\Contract\Fakeable;
 use Stdnum\GenericInvalidReason;
 use Stdnum\SG\Uen;
+use Stdnum\SG\UenVariant;
 use Stdnum\Tests\CompanyTaxIdentifiers\Disclosure;
 
 it('recognizes sourced Singaporean UEN representations and retains canonical text', function (): void {
@@ -31,3 +32,34 @@ it('distinguishes Singaporean UEN grammar, width and qualified component failure
 it('protects all native Singaporean UEN disclosure surfaces', function (): void {
     Disclosure::verify(Uen::class, 'T09LL0001B', 'T09LL0001B', 'T09LL00011', GenericInvalidReason::InvalidFormat);
 });
+
+it('distinguishes existing ACRA business and local-company UENs without inventing a year', function (): void {
+    // LTA VRL/02/2020 types A and B. The first four digits coincide.
+    $business = Uen::parse('19990001A');
+    $company = Uen::parse('199900001B');
+    expect($business->variant())->toBe(UenVariant::Business)
+        ->and($business->yearDigits())->toBeNull()
+        ->and($business->entityTypeCode())->toBeNull()
+        ->and($business->controlLetter())->toBe('A')
+        ->and($company->variant())->toBe(UenVariant::LocalCompany)
+        ->and($company->yearDigits())->toBe('1999')
+        ->and($company->entityTypeCode())->toBeNull()
+        ->and($company->controlLetter())->toBe('B')
+        ->and(Uen::parse('000000009Z')->yearDigits())->toBe('0000')
+        ->and(Uen::fake(seed: 42)->variant())->toBe(UenVariant::Business);
+});
+
+it('applies the LTA UEN year table only to the other-entity branch', function (string $input, string $year, string $type): void {
+    // VRL/02/2020 type C and note 3, including the numeric Q position.
+    $number = Uen::parse($input);
+    expect($number->variant())->toBe(UenVariant::OtherEntity)
+        ->and($number->yearDigits())->toBe($year)
+        ->and($number->entityTypeCode())->toBe($type)
+        ->and($number->controlLetter())->toBe('X')
+        ->and(Uen::check('U09LL0001X'))->toBe(GenericInvalidReason::InvalidFormat);
+})->with([
+    ['R00A90042X', '1800', 'A9'],
+    ['S99BC0001X', '1999', 'BC'],
+    ['T00D00123X', '2000', 'D0'],
+    ['T09LL0001X', '2009', 'LL'],
+]);

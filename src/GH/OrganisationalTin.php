@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/gh.md#gh-organisational-tin-provenance
  */
 #[NumberType(iso: Iso::GH, kind: Kind::Tax, name: 'Ghanaian organisational taxpayer identification number', abbreviation: 'TIN', additionalKinds: [Kind::Company], id: 'gh.organisational_tin')]
-final readonly class OrganisationalTin implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class OrganisationalTin implements SemanticExtractor, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -50,7 +51,7 @@ final readonly class OrganisationalTin implements Fakeable, Detectable, Sensitiv
         if (InputBound::exceeds($value)) {
             throw InvalidOrganisationalTinException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidOrganisationalTinException::invalidFormat($value);
         }
         if (strlen($value) !== 11) {
@@ -107,6 +108,11 @@ final readonly class OrganisationalTin implements Fakeable, Detectable, Sensitiv
         }
 
         return $value;
+    }
+
+    public function seriesCode(): string
+    {
+        return $this->value()[0];
     }
 
     public function compact(): string

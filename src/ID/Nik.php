@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * The register accepts migrated birth-date codes. See id.nik.
  */
 #[NumberType(iso: Iso::ID, kind: Kind::Person, name: 'Indonesian population identification number', localName: 'Nomor Induk Kependudukan', abbreviation: 'NIK', additionalKinds: [Kind::Tax], id: 'id.nik')]
-final readonly class Nik implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nik implements SemanticExtractor, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -112,6 +113,23 @@ final readonly class Nik implements Fakeable, Detectable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Initial registration area or mission field. */
+    public function registrationCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    /** Raw, including day offsets and non-calendar legacy codes. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 6, 6);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 12, 4);
     }
 
     public function compact(): string

@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP-koden anger inte det kön som krävs.',
     'plain_cnp_min_age' => 'Åldern som beräknas utifrån CNP-koden måste vara minst {{ min_age }} år.',
     'plain_cnp_max_age' => 'Åldern som beräknas utifrån CNP-koden får vara högst {{ max_age }} år.',
+    'plain_requirement_mismatch' => 'Identifieraren uppfyller inte kravet.',
+    'plain_requirement_unavailable' => 'Identifieraren innehåller inte tillräckligt med information för att kontrollera om kravet är uppfyllt.',
+    'requirement_mismatch' => ':attribute — Identifieraren uppfyller inte kravet.',
+    'requirement_unavailable' => ':attribute — Identifieraren innehåller inte tillräckligt med information för att kontrollera om kravet är uppfyllt.',
 ];

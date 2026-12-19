@@ -247,8 +247,8 @@ final readonly class Vat implements BranchFaceted, Detectable, Fakeable, Nationa
     }
 
     /**
-     * Corroboration surface: the mod-26 check letter only — the shallowest match
-     * in `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the mod-26 check letter only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

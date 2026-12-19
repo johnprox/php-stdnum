@@ -13,6 +13,17 @@
 
 `mz.bi` · `Stdnum\MZ\Bi`
 
+**BI layout.** `usesModernLayout(): bool` identifies the thirteen-character
+form, also seen on the 2008–2018 model.
+`provinceCode(): ?string`, `districtCode(): ?string`,
+`sequenceNumber(): ?string` and `controlCharacter(): ?string` read
+two, two, eight and one characters respectively. All four return `null`
+for both shorter forms. The control is unverified. These are positional
+readings. Law 6/2022 art. 24 and Decree 34/2026 art. 28 describe birth
+province and district, with Maputo city and KaMpfumo district codes for
+births abroad or aboard. Width alone cannot date a card, establish the
+assignment rules for earlier models or prove a birthplace.
+
 **PARTIAL.** The Serviços de Identificação Civil issue the national citizen's Bilhete de Identidade. Law 6/2022 art. 24 names “um número de identificação civil, constituído por 13 caracteres” under which successive cards are issued. Decree 34/2026, published and effective on 16 July 2026, repeats the structure in art. 28 of its annex. The Person facet describes the continuing identification number. The decree is printed in the complete official issue made available by the communications regulator, beginning at Gazette p. 1151. [Law 6/2022, art. 24, p. 969](https://archive.gazettes.africa/archive/mz/2022/mz-government-gazette-series-i-dated-2022-06-20-no-117.pdf) · [Decree 34/2026, annex art. 28, p. 1154](https://www.incm.gov.mz/wp-content/uploads/2026/08/Decreto-no-362026-Regulamento-de-Licenciamento-de-Telecomunicacoes-e-de-Recursos-Escassos.pdf) · [Imprensa Nacional issue index](https://inm.gov.mz/pt-br/content/br-n%C2%BA-134-de-160726-boletim-da-rep%C3%BAblica-i-serie)
 
 - **Current components.** **SOURCED** for two birth-province positions, two birth-district positions, eight sequence positions and one control. Art. 28(2) assigns the Maputo city and KaMpfumo district codes for births outside the country or aboard. The issuer's training cards show twelve digits plus an uppercase character in the numbered field. The numeric geographical spelling is **CORROBORATED** by these cards and the separate NUIC register's numeric codes. The latter decree names the place of civil registration and includes a foreign-person route. Those class and allocation rules cannot be transferred to the BI. Accept twelve decimal digits followed by an uppercase ASCII letter or digit. Leading zeros remain significant. [2026 decree, art. 28](https://www.incm.gov.mz/wp-content/uploads/2026/08/Decreto-no-362026-Regulamento-de-Licenciamento-de-Telecomunicacoes-e-de-Recursos-Escassos.pdf) · [DNIC, slides 8 and 15][source-1] · [Decree 44/2010, arts. 2–6, 9–10](https://archive.gazettes.africa/archive/mz/2010/mz-government-gazette-series-i-supplement-no-5-dated-2010-11-02-no-43.pdf).
@@ -32,6 +43,13 @@ Modern Mozambican BI with the observed province/district spelling 11/01, eight s
 ## Mozambican Número Único de Identificação Tributária
 
 `mz.nuit` · `Stdnum\MZ\Nuit`
+
+**Tax registration fields.** Both [the 2003 decree, art. 1][source-2]
+and [its 2012 successor, art. 4][source-3] define the same fields.
+`entityTypeCode(): string` returns the first digit,
+`sequenceNumber(): string` the next seven and `checkDigit(): string`
+the last. Both compact and spaced inputs preserve all zeros. The library
+neither identifies an entity from the code nor verifies the check.
 
 Nine decimal digits, compact or in three groups of three separated by single spaces.
 

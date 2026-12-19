@@ -122,6 +122,16 @@ NIPOST’s National Addressing Standard §8.2 specifies the Nigerian Postcode Sy
 
 `ng.tax_id` · `Stdnum\NG\TaxId`
 
+**Tax ID fields.** The NRS diagram labels the opening fields “YY”,
+“SRC” and “SC”. `issueYearSuffix(): string`, `sourceCode(): string`
+and `stateCode(): string` return two, one and two digits respectively.
+These encode the year suffix, source category and registration location.
+No century, taxpayer class or place name is inferred.
+`hashFragment(): string` reads the next seven digits exactly.
+`checkDigit(): string` returns the Luhn digit. Treat the fragment as
+sensitive. It cannot verify a NIN or CAC record. This type remains
+validation-only with no generator.
+
 The thirteen-digit NRS/JRB Tax ID effective in 2026 with a Luhn control.
 
 **Validation only.** Construction would require an independently established synthetic source record and allocation context.

@@ -16,6 +16,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -52,7 +53,7 @@ use Stringable;
     abbreviation: 'CRN',
     id: 'gb.company_number',
 )]
-final readonly class CompanyNumber implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class CompanyNumber implements Detectable, SemanticExtractor, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -132,6 +133,19 @@ final readonly class CompanyNumber implements Detectable, Fakeable, Formattable,
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%08d', $rng->nextInt(0, 9_999_999)));
+    }
+
+    /** Supplied prefix spelling only, including the historical R, R0 and NILLP forms. */
+    public function registerPrefix(): ?string
+    {
+        if (ctype_digit($this->value[0])) {
+            return null;
+        }
+        if (ctype_digit($this->value[1])) {
+            return $this->value[1] === '0' ? 'R0' : 'R';
+        }
+
+        return str_starts_with($this->value, 'NILLP') ? 'NILLP' : substr($this->value, 0, 2);
     }
 
     public function value(): string

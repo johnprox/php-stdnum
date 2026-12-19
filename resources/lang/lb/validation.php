@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'D’Geschlecht, dat am CNP uginn ass, entsprécht net der Ufuerderung.',
     'plain_cnp_min_age' => 'Den Alter, deen aus dem CNP berechent gëtt, muss op d’mannst {{ min_age }} Joer sinn.',
     'plain_cnp_max_age' => 'Den Alter, deen aus dem CNP berechent gëtt, däerf maximal {{ max_age }} Joer sinn.',
+    'plain_requirement_mismatch' => 'Den Identifikatiounscode entsprécht net der Ufuerderung.',
+    'plain_requirement_unavailable' => 'Den Identifikatiounscode enthält net genuch Informatioune fir ze iwwerpréiwen, ob d’Ufuerderung erfëllt ass.',
+    'requirement_mismatch' => ':attribute — Den Identifikatiounscode entsprécht net der Ufuerderung.',
+    'requirement_unavailable' => ':attribute — Den Identifikatiounscode enthält net genuch Informatioune fir ze iwwerpréiwen, ob d’Ufuerderung erfëllt ass.',
 ];

@@ -23,6 +23,10 @@
 
 `cn.ric` · `Stdnum\CN\Ric`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `addressCode(): string` preserves the six registration digits. Their historical definition varies. They establish neither current residence nor an allocated district. `dateCode(): string` returns YYMMDD for 15 digits and YYYYMMDD for 18 positions. Only the latter supplies a full date at UTC midnight. `encodedBirthDate(): ?DateTimeImmutable` returns null for the earlier spelling. `encodedSex(): EncodedSex` reads the parity of the three-digit sequence on either layout. [GB 11643-1999 §§5.1–5.1.3][source-1] names “公民身份号码”, defines “八位数字出生日期码” and specifies “顺序码的奇数分配给男性，偶数分配给女性” (odd sequence male, even female). For the first-generation 15-digit number the [Beijing Public Security Bureau, 2 October 2024](https://gaj.beijing.gov.cn/xxfb/jwbd/202410/t20241002_3911265.html) identifies the three digits after the date (“一代身份证出生日期后的三位数”) and describes “男单女双”. This CORROBORATED historical reading is independent of the missing century. The 1989 standard was unavailable for direct comparison.
+
 Both the current compact 18-position citizen number and its historical 15-digit representation preserve the original generation.
 
 **PARTIAL.** `cn.ric` (`CN\Ric`) covers the citizen identification number associated with the mainland Resident Identity Card and the earlier fifteen-digit card number. Person and Tax apply. The public-security authorities administer the number. Article 3 of the Resident Identity Card Law names the field “公民身份号码”. State Taxation Administration announcement 59 of 2018, section II, identifies this same number as the tax identifier for a person who has one. [Resident Identity Card Law](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/201110/t20111001_444437.html), [State Council decision](https://www.ningchengxian.gov.cn/jczwgk/jczwgk_zfbm/jczwgk_gaj/jczwgk_gaj_hjgl/jczwgk_gaj_hjgl_ssqk/202411/t20241104_2450315.html), [tax notice](https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3963416/content.html)
@@ -39,15 +43,17 @@ Both the current compact 18-position citizen number and its historical 15-digit 
 
 String conversion and JSON return canonical text. Select the masked format for display. Canonical text is available through the ordinary value accessors. The fifteen-digit profile supplies neither a checksum nor a fully resolved birth date, so detection advertises no common corroboration. The fixtures use synthetic bodies. An assigned-person reality check remains open. GB 11643's encoding examples do not define a test allocation domain across registration districts and issuance dates.
 
-**Native generation.**
+**Native generation.** Pass `birthDate: DateTimeImmutable` and `sex: Stdnum\Semantic\EncodedSex` independently or together. They follow `seed` and `now` in the signature. Dates outside the range fail before seeding. Both supplied fields read back exactly.
 
-Current 18-position GB 11643 spelling with Annex A.1 address 110105, full nonfuture birth date, positive three-digit sequence and a MOD 11-2 control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw a sequence from 1 through 999 and pad to three digits. MOD 11-2 control represented by 0–9 or X. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
+Current 18-position GB 11643 spelling with Annex A.1 address 110105, full nonfuture birth date, positive three-digit sequence and a MOD 11-2 control. Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. An explicit birthDate replaces that draw. Draw a three-digit sequence from 001 through 999, restricted to odd for EncodedSex::Male or even for EncodedSex::Female when requested. MOD 11-2 control represented by 0–9 or X. These locally constructed fixtures exercise input handling and formatting. They may coincide with assigned values.
 
 <a id="cn-uscc-provenance"></a>
 
 ## Chinese Unified Social Credit Code
 
 `cn.uscc` · `Stdnum\CN\Uscc`
+
+The GB 32100-2015 fields are available as `registrationDepartmentCode(): string`, `categoryCode(): string`, `registrationAreaCode(): string` and `organizationCode(): string`. The area is the registering authority’s code (登记管理机关行政区划码). The nine-character organization code includes its own control. `checkCharacter(): string` reads the separate outer control in position 18. Parsing verifies both controls. The methods preserve the fields without assigning labels, validating allocations or locating the organization.
 
 **PARTIAL, 24 November 2026.** `cn.uscc` validates the 18-character 统一社会信用代码 assigned to legal entities and other organizations. Registration departments issue the code. The national code centre coordinates allocation. The Company and Tax facets describe its organizational and taxpayer-register uses. Individuals' personal TINs, pre-reform 15-digit TINs, separate tax-office numbers and the stand-alone nine-character organization code have different identities. The State Taxation Administration states “实体的纳税人识别号即统一社会信用代码。” [Management measures, articles 3–10](https://www.sac.gov.cn/xxgk/flfg/art/2026/art_d346959a589f40f6a60a30baee5a8f3d.html), [SAT taxpayer identification guide, pp. 4–5](https://www.chinatax.gov.cn/download/ssxxjhzt/china.pdf), [China's jurisdiction sheet](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/china-tin.pdf).
 

@@ -21,8 +21,15 @@ final class RcFaker
      * The personal DIČ subset starts at1900 to avoid the national VAT parser's
      * nine-digit leading6 VČP branch. The RČ subset itself starts at1854.
      */
-    public static function build(?DateTimeImmutable $birthDate, ?string $sex, ?int $seed, ?DateTimeImmutable $now, bool $forVat = false): Rc
-    {
+    public static function build(
+        ?DateTimeImmutable $birthDate,
+        ?string $sex,
+        ?int $seed,
+        ?DateTimeImmutable $now,
+        bool $forVat = false,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): Rc {
         if ($sex !== null && $sex !== 'male' && $sex !== 'female') {
             throw new InvalidArgumentException('Czech RČ Faker sex must be male or female.');
         }
@@ -43,6 +50,9 @@ final class RcFaker
         }
 
         // Fixed draw order: sex, date, suffix; supplied options skip their draw.
+        if ($minAge !== null || $maxAge !== null) {
+            [$from, $until] = Fake::constrainDates($from, $until, $now, $birthDate, $minAge, $maxAge);
+        }
         $rng = Fake::rng($seed);
         $sex ??= $rng->nextInt(0, 1) === 0 ? 'male' : 'female';
         $birthDate ??= $from->modify('+'.$rng->nextInt(0, (int) $from->diff($until)->days).' days');

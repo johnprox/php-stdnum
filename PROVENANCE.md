@@ -4,7 +4,7 @@ Use the rule ID or PHP class to find an accepting or rejecting rule with incompl
 
 <!-- BEGIN GENERATED: provenance (composer generate-provenance) -->
 
-This register covers 555 rules that affect acceptance or rejection. For 175 **corroborated** rules, an example or implementation supports the rule while issuer evidence remains incomplete. The other 380 are **unsourced**. Each record describes the available evidence, consequences, and what would settle the question.
+This register covers 556 rules that affect acceptance or rejection. For 176 **corroborated** rules, an example or implementation supports the rule while issuer evidence remains incomplete. The other 380 are **unsourced**. Each record describes the available evidence, consequences, and what would settle the question.
 
 
 ## `Global\Bic`
@@ -2797,6 +2797,14 @@ This register covers 555 rules that affect acceptance or rejection. For 175 **co
 
 ## `IN\Cin`
 
+### in-cin-layout
+
+**CORROBORATED.** CIN requires L or U followed by five digits, two uppercase letters, four digits, three uppercase letters and six digits.
+
+**Evidence.** MoSPI §9.3, FIU FINGate p. 70 and Registrar notices agree on the profile. MCA V3 SPICe+ Part A FAQ 14(e)–(f) establishes five-digit NIC selection and the primary code designation only.
+
+**Open question.** An issuer specification of the complete layout across periods. Exceptional forms may fail and unissued combinations can pass. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/in.md#in-cin-provenance)
+
 ### in-cin-allocation
 
 **UNSOURCED.** The five-digit industry, jurisdiction, year, class and serial retain their published widths without period-specific allocation checks.
@@ -3115,7 +3123,7 @@ This register covers 555 rules that affect acceptance or rejection. For 175 **co
 
 **UNSOURCED.** ACCEPTANCE: one-letter/eight-decimal envelope without inferred allocated prefix, serial minimum, national checksum or class inference.
 
-**Evidence.** Actual 2008/2013/2023 primary ordinary descriptions independently qualify composition. Pre-2008 Resolution 429/1994 https://old.adilet.zan.kz/rus/docs/P940000429_ identifies the number field but not its complete composition; ID/IIN and diplomatic/service rules are separate. Current actual Figure 3 and independent SCAT receiving guidance support fixed N lexical Faker only.
+**Evidence.** Actual 2008/2013/2023 primary ordinary descriptions independently qualify composition. Pre-2008 Resolution 429/1994 <https://old.adilet.zan.kz/rus/docs/P940000429_> identifies the number field but not its complete composition; ID/IIN and diplomatic/service rules are separate. Current actual Figure 3 and independent SCAT receiving guidance support fixed N lexical Faker only.
 
 **Open question.** Complete earlier generations, serial ranges, exceptional classes and allocated alphabet. COST: all-zero and unallocated values remain accepted while genuine other historical forms may be refused; no issued-population reality oracle was obtained. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/kz.md#kz-passport-provenance)
 
@@ -3199,9 +3207,9 @@ This register covers 555 rules that affect acceptance or rejection. For 175 **co
 
 ### lt-asmens-century-7-8
 
-**UNSOURCED.** A leading 7 or 8 read as the 2100s (7 male, 8 female), continuing the century pairs 1/2, 3/4, 5/6
+**UNSOURCED.** Validation extrapolates the 2100s for a leading 7 or 8. Both `encodedBirthDate()` and `encodedSex()` return `null` for these digits.
 
-**Evidence.** The Law on the Population Register (consolidated text from 2025-06-01), art. 8(2): the first digit "atitinka lytį ir gimimo šimtmetį" — the meaning, no values; the Population Register Regulations (Government Resolution No 1495, point 25) set the structure by art. 8 and the standard LST 1185-91, which is in force, paid and was not read; the 2024-05-25 consolidated Regulations could not be read (bot check). Only secondary sources give values: the OECD TIN sheet (17 January 2025) and DG TAXUD FS-TIN v7.00, "C1 Can only take the value 1 to 6". python-stdnum (lt/asmens imports ee/ik) reads 7/8 as the 2100s, one lineage. Cost: before 2100 a leading 7/8 code is InvalidDate (a future birth date) instead of InvalidComponent — the reason only; with a reference date after 2100 one with a real date and a correct check digit is accepted.
+**Evidence.** The reproduced RST 1185-91 §§2–2.1 table (Registrų centras, p. 10, fig. 6) gives six entries. The OECD Lithuania TIN sheet, §II, says “Can only take the value 1 to 6”. Neither establishes 7 or 8. The full LST 1185-91 cited by the Regulations remains unverified. python-stdnum (lt/asmens imports ee/ik) reads 7/8 as the 2100s, one lineage. Before 2100 the extrapolation gives InvalidDate instead of InvalidComponent. An otherwise valid value passes from its extrapolated date onwards, even if the register never assigns that series.
 
 **Open question.** The text of LST 1185-91, or a current Lithuanian legal act that lists the first digit's values. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/lt.md#lt-asmens-kodas-provenance)
 

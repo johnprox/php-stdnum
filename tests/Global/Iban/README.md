@@ -22,6 +22,6 @@ python3 tests/Global/Iban/build-fixtures.py \
 
 The builder checks source digests, internal PDF release, all 89 country keys,
 country lengths/classes and original MOD97 examples. Wrong/missing/corrupt/stale
-sources fail before fixtures can be accepted. The runtime table contains the length and derived character constraints for each country code. See
+sources fail before fixtures can be accepted. For each bank and branch field, the builder compares the position rows and checks that the PDF length and TXT pattern agree with the reported width. The registry fixture retains one-based inclusive ranges. The runtime table contains the length, derived character constraints and zero-based BBAN offsets with field lengths. [Field tests](../../Semantic/BankFieldsTest.php) use independent expected values for the same synthetic controls. See
 [global iban provenance](../../../docs/reference/banking-and-securities.md#global-iban-provenance) for exact source scopes,
 local test-generation qualification, issuer limits and unverified domestic checks.

@@ -6,7 +6,7 @@
     "tests/Differential/CommonSet/bank-inputs.generated.json": "47f0065eed91b71ede0bf0858a28e908d8c82eeceaee22f78dd2bf39a8c23cc4",
     "tests/Global/Lei/native.generated.json": "4a6fcb3324a3648ae3bf3cf75f4ef039acd460c6b0be8ac879f704e50154e174",
     "tests/Global/Lei/faker.generated.json": "31d10fd1180aeee344a8d0ef77d6a44856fc070b9c31180d9d557f3d0cb6da75",
-    "tests/Global/Iban/registry-103.json": "dadacaf60f0434c7018be1fe35391925f76a4c703b094886b6185dfbed92c174"
+    "tests/Global/Iban/registry-103.json": "0965c66448d8f759225aff339850990ac02354433fc331d15e508842902a9f52"
   },
   "inputs": [
     "",

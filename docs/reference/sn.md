@@ -12,6 +12,12 @@
 
 `sn.ninea` · `Stdnum\SN\Ninea`
 
+**Layout and key.** `usesModernLayout(): bool` identifies the nine-digit
+2012 layout. It returns false for the seven-digit 1995 layout. Each
+decree's article 8 places the key at the right edge. `checkDigit(): string`
+returns that digit as supplied. No padding, key verification, establishment
+code, category or actual issuance date follows.
+
 Seven decimal digits in the 1995 edition or nine in the 2012 edition. Leading zeros remain significant. The final digit is a key. Separate COFI and NINET fields are outside this profile.
 
 **PARTIAL.** Senegal’s national statistical agency (ANSD) administers the national enterprise and association register through the Centre national d'identification. Decree 2012-886 calls the identifier “numéro d’identification national des entreprises et associations”. Articles 1–2 include natural persons carrying on business, associations, public bodies and other economic units. The Company and Tax facets cover economic registration and the use of this identifier by the tax administration. No incorporated status is inferred from either facet. [Decree 2012-886, Journal officiel 6686, pp. 1151–1153](https://www.archives.sn/docs/journal-officiel/JO-6686-du-15-septembre-2012), [DGID registration form](https://monespaceperso.dgid.sn/create_account).

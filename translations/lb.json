@@ -50,6 +50,8 @@
         "cnp.invalid": "De CNP konnt net iwwerpréift ginn.",
         "cnp.gender_mismatch": "D’Geschlecht, dat am CNP uginn ass, entsprécht net der Ufuerderung.",
         "cnp.min_age": "Den Alter, deen aus dem CNP berechent gëtt, muss op d’mannst {{ min_age }} Joer sinn.",
-        "cnp.max_age": "Den Alter, deen aus dem CNP berechent gëtt, däerf maximal {{ max_age }} Joer sinn."
+        "cnp.max_age": "Den Alter, deen aus dem CNP berechent gëtt, däerf maximal {{ max_age }} Joer sinn.",
+        "requirement_mismatch": "Den Identifikatiounscode entsprécht net der Ufuerderung.",
+        "requirement_unavailable": "Den Identifikatiounscode enthält net genuch Informatioune fir ze iwwerpréiwen, ob d’Ufuerderung erfëllt ass."
     }
 }

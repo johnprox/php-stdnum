@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Japanese Corporate Number (docs/reference/jp.md#jp-corporate-number-provenance). */
 #[NumberType(iso: Iso::JP, kind: Kind::Company, name: 'Japanese Corporate Number', localName: '法人番号', abbreviation: 'JCN', additionalKinds: [Kind::Tax], id: 'jp.corporate_number')]
-final readonly class CorporateNumber implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class CorporateNumber implements SemanticExtractor, Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -47,7 +48,7 @@ final readonly class CorporateNumber implements Detectable, SensitiveIdentifier,
         if (strlen($value) !== 13) {
             throw InvalidCorporateNumberException::invalidLength($value);
         }
-        if ($value[0] !== self::checkDigit(substr($value, 1))) {
+        if ($value[0] !== self::computeCheckDigit(substr($value, 1))) {
             throw InvalidCorporateNumberException::invalidChecksum($value);
         }
         $this->number = new SensitiveParameterValue($value);
@@ -97,14 +98,58 @@ final readonly class CorporateNumber implements Detectable, SensitiveIdentifier,
         $serial = str_pad((string) Fake::rng($seed)->nextInt(0, 999_999), 6, '0', STR_PAD_LEFT);
         $base = '700000'.$serial;
 
-        return new static(self::checkDigit($base).$base);
+        return new static(self::computeCheckDigit($base).$base);
     }
 
-    private static function checkDigit(#[\SensitiveParameter] string $base): string
+    private static function computeCheckDigit(#[\SensitiveParameter] string $base): string
     {
         $sum = Weighted::sum($base, [2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1]);
 
         return (string) (9 - $sum % 9);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[0];
+    }
+
+    /** Twelve digits after the leading control. */
+    public function baseNumber(): string
+    {
+        return substr($this->value(), 1);
+    }
+
+    /** Category of the published series. Unmapped and unused prefixes give null. */
+    public function category(): ?CorporateNumberCategory
+    {
+        $base = $this->baseNumber();
+        if ($base[0] === '7') {
+            return CorporateNumberCategory::OtherOrganization;
+        }
+        $office = (int) substr($base, 0, 4);
+        if ($office >= 100 && $office <= 5000) {
+            return CorporateNumberCategory::RegisteredCorporation;
+        }
+
+        return match (substr($base, 0, 6)) {
+            '000011' => CorporateNumberCategory::LegislativeBody,
+            '000012' => CorporateNumberCategory::AdministrativeBody,
+            '000013' => CorporateNumberCategory::JudicialBody,
+            '000020', '000030' => CorporateNumberCategory::LocalPublicBody,
+            default => null,
+        };
+    }
+
+    public function registryOfficeCode(): ?string
+    {
+        return $this->category() === CorporateNumberCategory::RegisteredCorporation
+            ? substr($this->value(), 1, 4) : null;
+    }
+
+    public function organizationCode(): ?string
+    {
+        return $this->category() === CorporateNumberCategory::RegisteredCorporation
+            ? substr($this->value(), 5, 2) : null;
     }
 
     public function value(): string

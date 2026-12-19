@@ -33,3 +33,16 @@ it('preserves the Personalausweis field under explicit disclosure and redacts di
     $properties = array_values((array) Personalausweis::parse('L7C4MN2RX'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('reads the ordinary card authority code only on nine-position German serials', function (string $input, ?string $authority): void {
+    // PAuswG §2(8) and the historical Saxony-Anhalt four-position rule.
+    $card = Personalausweis::parse($input);
+    expect($card->issuingAuthorityCode())->toBe($authority)
+        ->and($card->jsonSerialize())->toBe($input);
+})->with([
+    ['001234567', '0012'],
+    ['L09CJ5678', 'L09C'],
+    ['XYCFGHJKL', 'XYCF'],
+    ['L0000001', null],
+    ['A1234567', null],
+]);

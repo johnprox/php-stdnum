@@ -23,8 +23,7 @@ namespace Stdnum\Contract;
  * `?\DateTimeImmutable $now = null` — on every implementation, including one that
  * encodes no date (it accepts `now` and ignores it). `fake()` is therefore always
  * callable with no arguments, which is the only form this interface can declare:
- * each type's options come first and differ, so `seed` and `now` sit at different
- * positions, and a PHP interface cannot require named parameters. The
+ * the options and the positions of `seed` and `now` vary by type. The
  * registry-driven contract test (tests/Contract/FakeableContractTest.php)
  * enforces the convention on every registered implementation instead.
  *
@@ -37,10 +36,10 @@ namespace Stdnum\Contract;
  * a faker computes with outside the dates PHP reads back as themselves,
  * -292277022657-01-28 to 9999-12-31 (docs/development/architecture.md#deterministic-generation-and-time).
  *
- * The complete-date personal generators document their finite generation
- * subsets separately from the broader parser domains. They accept an explicit
- * `birthDate` and, where encoded, an exact `male`/`female` sex selector. They do
- * not imply age-window support: only the existing CNP and PESEL take ages.
+ * The personal generators document their finite generation subsets separately
+ * from the broader parser domains. Options for birth date, age bounds and sex
+ * vary by type. Some generators accept sex as a string, others require an enum.
+ * Check the concrete fake() signature and the tables in docs/guide/generation.md.
  * Modern Latvian personal codes carry no date and ignore `now`.
  * Luxembourg legal matricules take a constitution/first-entry `year`, defaulting
  * to the reference year; an explicit year ignores `now`. Maltese identity cards

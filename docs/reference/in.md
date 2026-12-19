@@ -232,11 +232,15 @@ Python 2.2 and JavaScript 1.16.0 both check sixteen digits and Verhoeff after cl
 
 `in.cin` · `Stdnum\IN\Cin`
 
+Read the six fields in MoSPI §9.3 with `listingCode(): string`, `industryCode(): string`, `registrarCode(): string`, `incorporationYearDigits(): string`, `ownershipCode(): string` and `registrationNumber(): string`. Positions 7–8 give the registration jurisdiction. The [Registrar’s February 2024 Gazette](https://egazette.gov.in/WriteReadData/2024/252181.pdf) includes PN and TZ, so a table of state abbreviations alone cannot interpret this field. The last field is the six-digit ROC serial. Leading zeros, unknown codes and even impossible four-digit years survive. Neither listing nor ownership information establishes current status.
+
 **PARTIAL.** `in.cin` validates the compact 21-character company identifier. Section 7(3) of the Companies Act says the Registrar “shall allot to the company a corporate identity number”. The Registrar includes it on the incorporation certificate. PAN and GSTIN identify tax registrations. LLPIN identifies an LLP, FCRN a foreign company registered in India and the ROC's local registration serial occupies only the last six places of the CIN. Domestic incorporation with foreign ownership can still produce a CIN. [Companies Act 2013, §7](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf), [RBI, MCA21 §§VII.41–42](https://www.rbi.org.in/scripts/PublicationReportDetails.aspx?ID=542)
 
-- **Listing and layout.** **SOURCED.** MoSPI calls this the “Corporate Identity Number (CIN)” and describes listing, industry, jurisdiction, incorporation year, ownership and ROC number in order. FIU's reporting manual states “CIN: 21 character Alphanumeric” and gives the letter/digit pattern. Accept L or U, five decimal digits, two uppercase letters, four digits, three uppercase letters and six digits. Use compact ASCII throughout, preserving zeros and permitting neither grouping nor case folding. [MoSPI instructions, §9.3][source-2], [FIU-IND FINGate manual, p. 70](https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf).
+- **Industry selection.** **SOURCED** for the Ministry of Corporate Affairs’ V3 SPICe+ Part A procedure. The ministry required V3 filing for incorporation forms from 23 January 2023. Applicants “Select 5-digit NIC codes” (up to three). When selecting several, they designate a “primary NIC code (i.e. the identifier for CIN number)”. This describes the registration step. It establishes neither current business activity nor the codes used in earlier procedures. The FAQ does not specify field positions or the full CIN layout. [MCA V3 FAQs, questions 1 and 14(e)–(f), pp. 1 and 4](https://www.mca.gov.in/content/dam/mca/pdf/SPICEplus-and-linked-filings-FAQs-V3-20230122.pdf#page=4), [HTML question 11(e)–(f)](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html).
 
-- **Incorporation year.** **SOURCED** as four positions. The rollout began for new registrations from 1 November 2000 and subsequently included older companies. A February 2024 Registrar notice contains a 1936 year. The validator accepts all four-digit years, including values that could never represent an incorporation. No migration-date cutoff applies to the embedded year. [MoSPI, Corporate Sector Statistics, p. 96](https://mospi.gov.in/sites/default/files/committee_reports/finalreportonDatamanagement01082011.pdf), [Registrar, Gazette of India, 17 February 2024](https://egazette.gov.in/WriteReadData/2024/252181.pdf).
+- **Listing and layout.** **CORROBORATED.** The six-field interpretation rests on the MoSPI and FIU government manuals. A definition of the full layout from the issuing ministry (MCA) remains unverified. MoSPI calls this the “Corporate Identity Number (CIN)” and describes listing, industry, jurisdiction, incorporation year, ownership and ROC number in order. FIU's reporting manual states “CIN: 21 character Alphanumeric” and gives the letter/digit pattern. Accept L or U, five decimal digits, two uppercase letters, four digits, three uppercase letters and six digits. Use compact ASCII throughout, preserving zeros and permitting neither grouping nor case folding. [MoSPI instructions, §9.3][source-2], [FIU-IND FINGate manual, p. 70](https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf).
+
+- **Incorporation year.** **CORROBORATED** as four positions. The rollout began for new registrations from 1 November 2000 and subsequently included older companies. A February 2024 Registrar notice contains a 1936 year. The validator accepts all four-digit years, including values that could never represent an incorporation. This reading cannot show whether a particular year survives reassignment of a CIN. No migration-date cutoff applies to the embedded year. [MoSPI, Corporate Sector Statistics, p. 96](https://mospi.gov.in/sites/default/files/committee_reports/finalreportonDatamanagement01082011.pdf), [Registrar, Gazette of India, 17 February 2024](https://egazette.gov.in/WriteReadData/2024/252181.pdf).
 
 - **Class, office and industry allocation.** **SOURCED** examples include GOI, SGC, PLC, PTC, FLC and FTC, the unlimited and guarantee classes ULL, ULT, GAP and GAT, and NPL. The Registrar's Gazette also includes OPC and PLN, and a PN jurisdiction field. **UNSOURCED** for a single exhaustive cross-period table. An allow-list from the survey would reject issued values. Unknown classes, industry codes and office combinations can pass. [MoSPI ownership table][source-2], [Registrar's notices](https://egazette.gov.in/WriteReadData/2024/252181.pdf).
 
@@ -274,6 +278,8 @@ The Comptroller and Auditor General’s 2021 MCA21 audit, Annex XVIII, shows twe
 
 `in.epic` · `Stdnum\IN\Epic`
 
+**Encoded fields.** In the [ECI Manual §14.4.1][source-3] standard layout, `fusnCode(): string` reads the three-letter constituency code in uppercase, `serialNumber(): string` the six running digits and `checkDigit(): string` the final supplied digit. A retained number can outlive constituency changes. The code cannot establish current electoral registration, and the final digit is not arithmetically checked.
+
 Three Latin letters and seven ASCII digits in the standard FUSN series. Letter case normalizes to uppercase. Every serial zero is preserved.
 
 **PARTIAL.** An Electoral Registration Officer issues an Elector Photo Identity Card under issued-example 8 of the Registration of Electors Rules. The number on the card identifies the elector for electoral purposes. The roll part, serial within that part and form acknowledgement have separate fields. Aadhaar, PAN and passport numbers have separate issuers and purposes. [ECI, Manual on Electoral Rolls, March 2023, chapter 14][source-3], [ECI Form 6](https://ceomanipur.nic.in/Documents/Form/Form_6_eng.pdf)
@@ -295,6 +301,8 @@ Standard EPIC with illustrative FUSN prefix ABC, six decimal serial positions an
 ## Indian Financial System Code
 
 `in.ifsc` · `Stdnum\IN\Ifsc`
+
+**Encoded fields.** `bankCode(): string` returns the four uppercase letters. `branchCode(): string` preserves all six branch characters after the fixed zero. [RBI NEFT FAQ 4](https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=274) defines “Indian Financial System Code (IFSC)” with “first 4 alpha characters representing the bank” and “last 6 characters representing the branch”. These codes do not establish participation or reachability.
 
 Four ASCII letters, 0, and six ASCII alphanumerics. Canonical spelling is uppercase.
 
@@ -475,6 +483,8 @@ Three uppercase series letters, company class C, synthetic initial A, a four-pla
 ## Indian Tax Deduction and Collection Account Number
 
 `in.tan` · `Stdnum\IN\Tan`
+
+**Encoded fields.** For the current TAN, `jurisdictionCode(): string` reads the three-letter code, `nameInitial(): string` the following letter, `serialNumber(): string` the five digits including leading zeros, and `controlLetter(): string` the final letter. The [Income Tax Department, Meaning of TAN](https://www.incometaxindia.gov.in/en/tax-deductor) describes the fourth letter as “the initial of the name of the TAN holder”. Letters use canonical uppercase. Reading these fields verifies neither a name nor the control calculation.
 
 Four ASCII letters, serial 00001–99999 and one letter. Case folds to uppercase.
 

@@ -297,7 +297,8 @@ Public government material was inspected on 13 November 2026. No real-holder
 passport dataset, existence submission or status query was used.
 
 1. **Identifier identity and 2022 width — SOURCED, acquisition limit explicit.**
-   The Swiss government's [New Swiss Passport FAQ, 31 October 2022](https://www.eda.admin.ch/content/dam/countries/countries-content/south-africa/en/2022-rcc/New-Swiss-Passport-FAQ_EN.pdf)
+   The Swiss government's *New Swiss Passport* FAQ (31 October 2022,
+   p. 2, “Personalisation”)
    asks “Where is the passport number located ?”. Its answer puts that number
    on the personal-data page and in the first eight characters of MRZ line 2;
    it also describes the same number perforated through the book. The following
@@ -305,11 +306,12 @@ passport dataset, existence submission or status query was used.
    document includes standard passports in the new family. This identifies the
    exact passport number, rather than a booklet reference, a Swiss personal
    insurance number, an identity-card number or an MRZ check digit.
-   The actual official-URL PDF text was read through the web extraction
-   identified as *Contient les traductions finales*; direct original-byte
-   acquisition returned 403, or an error-page redirect, and its alternate
-   `/dam/` path returned 404. Original-byte acquisition therefore remains open;
-   the text reading is not misreported as a locally acquired original PDF.
+   This reading relies on the indexed text titled *Contient les traductions
+   finales*. Initial PDF requests returned HTTP 403 or an error-page redirect.
+   The former address on the Swiss representation’s South Africa site
+   (`https://www.eda.admin.ch/content/dam/countries/countries-content/south-africa/en/2022-rcc/New-Swiss-Passport-FAQ_EN.pdf`)
+   returned HTTP 404 on 19 December 2026. The alternate `/dam/` path also
+   returned HTTP 404. The original PDF remains unavailable.
 
 2. **Letter exclusions and zero — SOURCED.** The issuing authority fedpol's
    current [passport and identity-card guidance](https://www.fedpol.admin.ch/en/passport-and-identity-card)

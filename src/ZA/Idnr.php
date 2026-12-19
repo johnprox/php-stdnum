@@ -17,12 +17,14 @@ use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -31,14 +33,17 @@ use Stringable;
 
 /** South African population-register identity number (docs/reference/za.md#za-idnr-provenance). */
 #[NumberType(iso: Iso::ZA, kind: Kind::Person, name: 'South African population-register identity number', localName: 'Identity number', abbreviation: 'ID', id: 'za.idnr')]
-final readonly class Idnr implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Idnr implements EncodesSex, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
     private SensitiveParameterValue $number;
 
-    public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
-    {
+    public static function fake(
+        #[\SensitiveParameter] ?int $seed = null,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+        #[\SensitiveParameter] ?EncodedSex $sex = null,
+    ): static {
         $today = Fake::today($now);
         $first = new DateTimeImmutable('1800-01-01 UTC');
         if ($today < $first) {
@@ -48,7 +53,13 @@ final readonly class Idnr implements Fakeable, Detectable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
         $offset = $rng->nextInt(0, (int) $first->diff($last)->days);
         $date = $first->modify(sprintf('%d days', $offset));
-        $body = $date->format('ymd').sprintf('%04d08', $rng->nextInt(0, 9999));
+        // SARS Appendix L puts the sex digit before the three-digit sequence.
+        $sequence = match ($sex) {
+            EncodedSex::Female => $rng->nextInt(0, 4999),
+            EncodedSex::Male => $rng->nextInt(5000, 9999),
+            null => $rng->nextInt(0, 9999),
+        };
+        $body = $date->format('ymd').sprintf('%04d08', $sequence);
 
         return new self($body.Luhn::checkDigit($body));
     }
@@ -125,6 +136,23 @@ final readonly class Idnr implements Fakeable, Detectable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    /** YYMMDD with no century. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return (int) $this->value()[6] < 5 ? EncodedSex::Female : EncodedSex::Male;
+    }
+
+    /** Supplied position 11. This does not establish a current legal status. */
+    public function citizenshipCode(): string
+    {
+        return $this->value()[10];
     }
 
     public function compact(): string

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.boe.es/buscar/act.php?id=BOE-A-1995-18266#a41
  */
 #[NumberType(iso: Iso::ES, kind: Kind::Tax, name: 'Spanish excise activity and establishment code', localName: 'Código de actividad y del establecimiento', abbreviation: 'CAE', id: 'es.cae')]
-final readonly class Cae implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Cae implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -114,6 +115,33 @@ final readonly class Cae implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** The ES000 layout, regardless of the original date of registration. */
+    public function usesModernLayout(): bool
+    {
+        return strlen($this->value()) === 13;
+    }
+
+    public function officeCode(): string
+    {
+        return substr($this->value(), -8, 2);
+    }
+
+    public function activityCode(): string
+    {
+        return substr($this->value(), -6, 2);
+    }
+
+    public function registrationSequence(): string
+    {
+        return substr($this->value(), -4, 3);
+    }
+
+    /** The supplied letter. No control arithmetic is applied. */
+    public function controlLetter(): string
+    {
+        return $this->value()[-1];
     }
 
     public function compact(): string

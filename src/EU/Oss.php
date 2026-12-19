@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Non-Union OSS, import scheme and intermediary registrations. See eu.oss. */
 #[NumberType(iso: Iso::EU, kind: Kind::Tax, name: 'EU special-scheme identification number', abbreviation: 'OSS/IOSS', additionalKinds: [Kind::Vat], id: 'eu.oss')]
-final readonly class Oss implements BranchFaceted, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Oss implements SemanticExtractor, BranchFaceted, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -119,6 +120,29 @@ final readonly class Oss implements BranchFaceted, Detectable, Fakeable, Sensiti
         }
 
         return $value;
+    }
+
+    /** EU, IM or IN. */
+    public function schemeCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    /** Numeric issuing code, including leading zeroes. */
+    public function jurisdictionCode(): string
+    {
+        return substr($this->value(), 2, 3);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 5, -1);
+    }
+
+    /** Supplied control without arithmetic verification. */
+    public function checkDigit(): string
+    {
+        return $this->value()[-1];
     }
 
     public function compact(): string

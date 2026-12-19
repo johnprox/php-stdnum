@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://www.bmf.gv.at/themen/steuern/fristen-verfahren/steuerzahlungen.html
  */
 #[NumberType(iso: Iso::AT, kind: Kind::Tax, name: 'Austrian tax account number', localName: 'Steuernummer', abbreviation: 'StNr', additionalKinds: [Kind::Company, Kind::Person], id: 'at.tin')]
-final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tin implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -104,6 +105,21 @@ final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, F
         $body = sprintf('93%06d', Fake::rng($seed)->nextInt(0, 899_999));
 
         return new static($body.Luhn::checkDigit($body));
+    }
+
+    public function taxOfficeCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 2, 6);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[8];
     }
 
     public function value(): string

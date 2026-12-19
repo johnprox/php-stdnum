@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP ትክክል መሆኑን ማረጋገጥ አልተቻለም።",
         "cnp.gender_mismatch": "CNP የሚፈለገውን ጾታ አያመለክትም።",
         "cnp.min_age": "ከCNP የተሰላው ዕድሜ ቢያንስ {{ min_age }} ዓመት መሆን አለበት።",
-        "cnp.max_age": "ከCNP የተሰላው ዕድሜ ከ{{ max_age }} ዓመት መብለጥ የለበትም።"
+        "cnp.max_age": "ከCNP የተሰላው ዕድሜ ከ{{ max_age }} ዓመት መብለጥ የለበትም።",
+        "requirement_mismatch": "መለያው መስፈርቱን አያሟላም።",
+        "requirement_unavailable": "መስፈርቱ መሟላቱን ለማረጋገጥ በመለያው ውስጥ በቂ መረጃ የለም።"
     }
 }

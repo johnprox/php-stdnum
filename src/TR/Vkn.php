@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/turkiye-tin.pdf
  */
 #[NumberType(iso: Iso::TR, kind: Kind::Tax, name: 'Turkish tax identification number', localName: 'Vergi Kimlik Numarası', abbreviation: 'VKN', additionalKinds: [Kind::Company, Kind::Person], id: 'tr.vkn')]
-final readonly class Vkn implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Vkn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -110,6 +111,21 @@ final readonly class Vkn implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    public function alphaGroupCode(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 3, 6);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function compact(): string

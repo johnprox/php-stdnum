@@ -27,9 +27,18 @@ Skatteverket's Navet XML specification v5.2 (10 September 2025) names both field
 
 `se.personnummer` · `Stdnum\SE\Personnummer`
 
-Canonical 12 digits;accepted short/long,+/- presentation resolves current century/date/serial/Luhn rules.
+**Encoded fields.** `dateCode(): string` returns the canonical YYYYMMDD.
+`resolvedDate(): DateTimeImmutable` reads this day at midnight UTC with
+the century fixed when parsing, including inferences from a short spelling.
+Canonical and serialized values retain this resolution without a flag for the original width.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the three-digit serial's parity.
+[Section 18][source-1] specifies “udda för män och jämnt för kvinnor” and
+permits “en närliggande dag i månaden” when serials run out. An application
+cannot rely on the encoded date for birth-date or age requirements.
 
-**Generation.** Twelve digits,complete dates 1800..2099,serial 001..999 with sex parity,Luhn excluding century.
+The canonical form has twelve digits. The parser accepts both short and long spellings with optional `+` or `-`.
+
+**Generation.** The twelve-digit form uses a complete date in 1800–2099, a parity-constrained serial of 001–999 and Luhn excluding the century.
 
 ### Validation rules
 
@@ -39,12 +48,12 @@ Canonical 12 digits;accepted short/long,+/- presentation resolves current centur
 - Length: 11 or 13 characters including the separator (a 10-digit short form or a 12-digit long form), else InvalidLength. **Sourced**.
 - The fifth character from the end must be the '-' or '+' separator (between the birth date and the birth number) and every other character a digit, else InvalidFormat. **Sourced**.
 - Birth number (födelsenummer, the three digits before the check digit) 000 -> InvalidComponent; the allocated series is 001-999. **Sourced**.
-- 12-digit form only: the century prefix must be 18, 19 or 20, else InvalidDate (`se-personnummer-separators`). **Sourced**.
+- In the twelve-digit form the century prefix must be 18, 19 or 20, otherwise the result is `InvalidDate`. **Sourced**.
 - The encoded birth date (YYMMDD, or YYYYMMDD in the long form) must be a real Gregorian date — month 01-12, day valid for that month and year — else InvalidDate; no month-00 / day-00 forms are admitted (unlike the samordningsnummer). **No separate grade**.
 - Short-form century: the most recent non-future reading — 20YY if that date is a real date not after the reference date, else 19YY; if neither is usable -> InvalidDate (the 12-digit form's explicit century is used as given) (`se-personnummer-century`). **Corroborated**.
 - '+' separator on the short form (holder aged 100 or more): the century is read at year granularity — year = floor((referenceYear - 100) / 100) * 100 + YY, stepped back 100 years if it exceeds referenceYear - 100 — and that date must still be real and not after the reference date, else InvalidDate. **Sourced**.
 - future birth date policy: the resolved birth date may not be later than the reference date (calendar dates compared; now injectable, default the current UTC instant) -> InvalidDate. An explicit 12-digit future date is rejected; the short form is resolved to a non-future century, so it never fails on this rule alone. **Library policy**.
-- Checksum: Luhn (modulus 10, weights 1 and 2) over the ten-digit core — for a 12-digit input the two century digits are dropped first — else InvalidChecksum (`se-personnummer-century`). **Sourced**.
+- The Luhn check uses the ten-digit core, excluding any explicit century. Failure gives `InvalidChecksum`. **Sourced**.
 - NOT enforced: a '-' / '+' separator inside the 12-digit form is accepted, and there the '+' carries no century meaning (the explicit century is used) (`se-personnummer-separators`). **Unsourced**.
 
 **Rule sources**
@@ -59,7 +68,7 @@ Canonical 12 digits;accepted short/long,+/- presentation resolves current centur
 
 ### Limits of the evidence
 
-- **CORROBORATED.** The "most recent non-future century" resolution of a 2-digit year (short form), and the inheritance of the personnummer `+`/`-` centenarian marker by the samordningsnummer (`se-personnummer-century`). The Luhn rule is SOURCED — SKV 704 has a "Beräkning av kontrollsiffra" section stating "Kontrollsiffran bestäms enligt den s.k. modulus-10-metoden med vikterna 1 och 2", with the full worked calculation, and se.personnummer already said so. What remains unsourced is the ce … **Open question.** A Skatteverket statement of the short-form century resolution, and of whether the `+` marker applies to a samordningsnummer.
+- **CORROBORATED.** For the ordinary short spelling the parser tries 20YY and then 19YY. The century is inferred. SKV 704 separately establishes the Luhn control. The effect of `+` on coordination numbers remains an interpretation. [Evidence and open question](../../PROVENANCE.md#se-personnummer-century)
 
 - **UNSOURCED.** The acceptance of `+`/`-` separators inside the 12-digit form (`se-personnummer-separators`). SKV 704 and SKV 707 show the 12-digit form as digits only in every example but state no rule; neither contains a sentence forbidding a separator there. Inferring a prohibition from an example is precisely the failure these rules exist to prevent, so the input relaxation is DECLARED rather than converted into a rejecting rule. The documented storage centuries 18/19/20 ARE stated and are enforced. **Open question.** A Skatteverket statement of the permitted characters in the 12-digit storage form.
 
@@ -91,20 +100,28 @@ Canonical 12 digits;accepted short/long,+/- presentation resolves current centur
 
 - [Testpersonnummer som öppen data](https://www.skatteverket.se/omoss/digitalasamarbeten/omvaraoppnadata/testpersonnummersomoppendata.4.5b35a6251761e6914202df9.html). Skatteverket (the Swedish Tax Agency). Current, accessed 2026-07-23. `SE-TEST`. «I dagsläget har vi totalt cirka 40 000 testpersonnummer... Skatteverket spärrar alla nummer som tas fram som testpersonnummer... kommer aldrig att användas till riktiga personer»
 
-- **GD-nummer (Skatteverket tax registration number)** (`se-gd-nummer`, Validation and typed failures): declared, not recognised offline (no published shape to match). A separate ten-digit registration number the Swedish Tax Agency assigns to people who do not live in Sweden but are taxable here — **8,375 issued during 2025** (Skatteverket, *Nationell lägesbild över befolkningen 2026*, p.3: *"8 375 personer hade under året fått ett GD-nummer, som är ett särskilt registreringsnummer för personer som inte bor i Sve …
+- **GD-nummer** (`se-gd-nummer`). Skatteverket’s *Nationell lägesbild över befolkningen 2026*, p. 3, records 8,375 recipients in 2025. This separate tax registration number for non-residents can coexist with a personnummer. The parser cannot identify it reliably offline.
 
 - **organisationsnummer (legal-person identity number)** (`se-organisationsnummer`, related type `Stdnum\SE\Personnummer`): the personal-number validator has no matcher for this neighbouring register. Sources (retrieved 2026-10-25): [Lag (1974:174) om identitetsbeteckning för juridiska personer m.fl.](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1974174-om-identitetsbeteckning-for_sfs-1974-174/) — Sveriges riksdag, amended up to SFS 2019:851; [SKV 709 utgåva 8 (Organisationsnummer)](https://docs.swedenconnect.se/technical-framework/mirror/skv/skv709-8.pdf) — Skatteverket (DIGG mirror), September 2006. The identity number of a legal person — distinct from the personnummer `SE\Personnummer` models, and embedded in the VAT number `SE\Vat` validates (the organisationsnummer followed by `01`). Lag (1974:174) om identitetsbeteckning för juridiska personer m.fl. (riksdagen.se, amended up to SFS 2019:851): «1 § Identitetsbeteckning i numerisk form (organisationsnummer) ska fastställas för» and «4 § Organisationsnummer består av tio siffror av vilka den sista är kontrollsiffra. Tilldelat organisationsnummer får icke ändras eller ånyo användas vid tilldelning av nummer.» Skatteverket's SKV 709 (utgåva 8, September 2006; whether it is still issued was not established): «Organisationsnummer består i likhet med personnummer av tio siffror. Den tredje siffran är alltid lägst en tvåa för att undvika förväxling med personnummer. Den sista siffran är en s.k. kontrollsiffra.» A third digit of 2 or more reads as month 20 or later, so `SE\Personnummer` refuses such a value as `InvalidDate`. The [organisationsnummer validator](#se-orgnr-provenance) implements Skatteverket’s published control. A GD-nummer can share the structure.
 - **healthcare reserve number (reservnummer)** (`se-reservnummer`, related type `Stdnum\SE\Personnummer`): declared, not recognised offline. Sources (retrieved 2026-10-25): [Stöd vid rapportering till patientregistret](https://www.socialstyrelsen.se/globalassets/sharepoint-dokument/dokument-webb/ovrigt/stod-vid-rapportering-till-patientregistret-fran-april2025.pdf) — Socialstyrelsen (the register holder, not the issuer), 2025-12-18. A temporary person identifier regions and care providers issue to link a patient with their records when the personnummer or samordningsnummer is missing or unknown. Socialstyrelsen, *Stöd vid rapportering till patientregistret* (2025-12-18): «Patientens personnummer ska anges vid samtliga vårdtillfällen. Om patienten inte har något personnummer får det ersättas av samordningsnummer eller reservnummer.» and «Reservnummer är ett tillfälligt person-id som huvudsakligen används för att kunna koppla samman patient och dennes vårddokumentation när personnummer eller samordningsnummer saknas eller är okänt. Om det reservnummer som använts är längre än tolv tecken så ska det trunkeras till tolv tecken innan rapportering till patientregistret.» Socialstyrelsen holds the register but does not issue the number, and no national format is published: the formats are regional and the length varies, so no `matches` predicate is given. A letter-bearing reservnummer is `InvalidFormat` at `SE\Personnummer`; a digits-only one gets whatever reason its digits produce.
-
-**Open questions**
-
-- SE: GD-nummer tax registration numbers are reported as malformed personnummer (known limitation)
 
 <a id="se-samordningsnummer-provenance"></a>
 
 ## SE samordningsnummer (coordination number)
 
 `se.samordningsnummer` · `Stdnum\SE\Samordningsnummer`
+
+**Encoded fields.** `dateCode(): string` returns YYYYMMDD with 60 removed
+from the day. The year includes any century inferred during parsing. Zero
+fields and impossible dates survive. `resolvedDate(): ?DateTimeImmutable`
+returns a real calendar day at midnight UTC, otherwise null.
+Canonical and serialized values cannot distinguish an inferred century from an explicit one.
+`encodedSex(): Stdnum\Semantic\EncodedSex` reads the serial parity. This
+includes 000 as even (female), without confirming allocation.
+[Chapter 2 §8][source-5] specifies
+“udda för män och jämnt för kvinnor” and permits “en närliggande dag i
+månaden” on exhaustion. Even a complete date can reflect a substitute day
+and cannot determine age.
 
 **Complete-date Faker subset.**
 
@@ -160,10 +177,10 @@ non-allocation. The personal existence-oracle risk remains open under issued-exa
 - 12-digit form only: the century prefix must be 18, 19 or 20, else InvalidDate. **Sourced**. SKV 270 states the centuries in a technical description for one filing channel; not tested against issued numbers (open risk, issued-example).
 - NOT enforced: a '+' separator on the short form is read as the personnummer's 100-year marker, and a '-' / '+' inside the 12-digit form is accepted and ignored (`se-samordningsnummer-separators`). **Unsourced**.
 - The fifth character from the end must be the '-' or '+' separator and every other character a digit, else InvalidFormat (`se-personnummer-century`). **Corroborated**.
-- Day field (digits 5-6 of the short form) must be 60..91 — the real day plus 60, where 60 is day 00 (day unknown); a 01..31 day field (an ordinary personnummer) or any other value -> InvalidComponent (`se-samordningsnummer-future-year`). **Sourced**.
-- Month field must be 00..12 (00 = month unknown), else InvalidDate (`se-samordningsnummer-future-year`). **Sourced**.
-- Individual number (individnummer): any three digits, `000` included — no allocation series is enforced (`se-samordningsnummer-individnummer-000`). **Sourced (three digits)**.
-- Date domain: a decoded date (month, day - 60) that is a real Gregorian date for the candidate year is checked as a calendar date; otherwise the value is an administrative form — month 00, day 00 (field 60), or an in-range impossible day such as 30 February — accepted on its year alone (no calendar check) (`se-samordningsnummer-future-year`). **Sourced**. residual se-samordningsnummer-future-year: the branch itself is sourced (Navet publishes ranges, not a calendar requirement) and reality-gated — 192 of Skatteverket's 4,088 published test coordination numbers are not real dates (month 00,
+- The day field (digits 5–6 of the short form) must be 60–91. Subtract 60 for the day, with zero meaning unknown. Other values give `InvalidComponent`. **Sourced**.
+- The month field must be 00–12 (00 means unknown), otherwise the result is `InvalidDate`. **Sourced**.
+- The individual number (*individnummer*) has three digits. **Sourced** for the width. [Acceptance of 000](../../PROVENANCE.md#se-samordningsnummer-individnummer-000) remains **unsourced**.
+- A real Gregorian date is checked against the reference day. For zero month, zero day or an in-range impossible date such as 30 February, the parser compares only the year. Skatteverket’s Navet specification supports the ranges. Of its 4,088 test coordination numbers, 192 lack a real calendar date. The [year-only comparison](../../PROVENANCE.md#se-samordningsnummer-future-year) remains **unsourced**.
 - Short-form century: the most recent non-future reading — 20YY if usable, else 19YY, where usable means a real date not after the reference date or, on the administrative branch, a year not after the reference year; if neither is usable -> InvalidDate (the 12-digit form's explicit century is used as given) (`se-personnummer-century`). **Corroborated**.
 - '+' separator on the short form (holder aged 100 or more), mirrored from the personnummer: the century is read at year granularity — year = floor((referenceYear - 100) / 100) * 100 + YY, stepped back 100 years if it exceeds referenceYear - 100 — and must still be usable, else InvalidDate (`se-personnummer-century`). **Corroborated**.
 - future birth date policy, calendar branch: a value that is a real date after the reference date (calendar dates compared; now injectable, default the current UTC instant) is unusable and never falls back to the year comparison -> InvalidDate when no candidate year is usable. **Library policy**.

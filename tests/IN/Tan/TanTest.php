@@ -31,3 +31,17 @@ it('preserves canonical Tan text and masks every implicit disclosure surface', f
     $properties = array_values((array) Tan::parse('mumn12345a'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('separates the Income Tax Department TAN fields after ASCII case folding', function (): void {
+    // Tax Deductor, Meaning of TAN. Use different initial and check letters.
+    $account = Tan::parse('qrxk00003z');
+    expect($account->jurisdictionCode())->toBe('QRX')
+        ->and($account->nameInitial())->toBe('K')
+        ->and($account->serialNumber())->toBe('00003')
+        ->and($account->controlLetter())->toBe('Z')
+        ->and(Tan::parse('ABCD99999E')->serialNumber())->toBe('99999')
+        ->and(Tan::check('QRXK00000Z'))->toBe(GenericInvalidReason::InvalidComponent);
+    $generated = Tan::fake(seed: 42);
+    expect($generated->jurisdictionCode())->toBe('MUM')
+        ->and($generated->nameInitial())->toBe('N');
+});

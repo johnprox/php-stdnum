@@ -16,6 +16,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
@@ -25,7 +26,7 @@ use Stringable;
 
 /** ENTSO-E Energy Identification Code. See global.eic for scope and allocation policy. */
 #[GlobalNumberType(kind: Kind::Object, name: 'Energy Identification Code', abbreviation: 'EIC', id: 'global.eic')]
-final readonly class Eic implements Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Eic implements SemanticExtractor, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -100,6 +101,26 @@ final readonly class Eic implements Detectable, SensitiveIdentifier, Formattable
         }
 
         return $value;
+    }
+
+    public function issuingOfficeCode(): string
+    {
+        return substr($this->value(), 0, 2);
+    }
+
+    public function objectTypeCode(): string
+    {
+        return $this->value()[2];
+    }
+
+    public function localCode(): string
+    {
+        return substr($this->value(), 3, 12);
+    }
+
+    public function checkCharacter(): string
+    {
+        return $this->value()[15];
     }
 
     public function compact(): string

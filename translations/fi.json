@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP-tunnuksen oikeellisuutta ei voitu tarkistaa.",
         "cnp.gender_mismatch": "CNP-tunnuksen ilmaisema sukupuoli ei vastaa vaatimusta.",
         "cnp.min_age": "CNP-tunnuksesta lasketun iän on oltava vuosina vähintään {{ min_age }}.",
-        "cnp.max_age": "CNP-tunnuksesta lasketun iän on oltava vuosina enintään {{ max_age }}."
+        "cnp.max_age": "CNP-tunnuksesta lasketun iän on oltava vuosina enintään {{ max_age }}.",
+        "requirement_mismatch": "Tunniste ei täytä vaatimusta.",
+        "requirement_unavailable": "Tunnisteessa ei ole riittävästi tietoja vaatimuksen täyttymisen tarkistamiseen."
     }
 }

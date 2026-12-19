@@ -9,7 +9,7 @@ Use a named DBAL type for each identifier column. A successful write stores cano
 Install the library and a compatible DBAL version in the application. For an ORM entity, also install a compatible Doctrine ORM 3.
 
 ```sh
-composer require php-stdnum/php-stdnum 'doctrine/dbal:^3.10 || ^4.5'
+composer require "php-stdnum/php-stdnum:^0.4.0" 'doctrine/dbal:^3.10 || ^4.5'
 ```
 
 Register the types once at bootstrap.
@@ -90,3 +90,8 @@ DoctrineBundle 2 works with Symfony 6.4/7.x. On PHP 8.4+, set `doctrine.orm.enab
 DBAL 3 preserves a named type through DC2Type comment hints. With DBAL 4, schema introspection returns ordinary string columns and the entity mapping retains the identifier meaning. Schema comparison and migration SQL depend on the database platform. Reading a formatted legacy value leaves its stored text unchanged. Migrate integer columns or stored values explicitly, accounting for zeros lost to numeric storage or changes to parsing policy.
 
 ORM 3.7.6 compares replacement objects by identity, so an equivalent new object can create a change set. ORM 3.8 compares converted database values and can leave an equal replacement clean. For consistent application behavior, compare the class and `compact()` before assigning the property. [ORM 3.7.6 UnitOfWork](https://github.com/doctrine/orm/blob/3.7.6/src/UnitOfWork.php#L664-L673) · [ORM 3.8 comparison](https://github.com/doctrine/orm/blob/243f25157055d553da52d7c4bbe73c4623dadc61/src/UnitOfWork.php#L1147-L1180)
+
+## Read derived fields after hydration
+
+Use the existing column type to persist canonical text. For example, after loading a non-null `stdnum_pl_pesel` value, call `$record->pesel->ageInYears($reference)` with a civil reference day.
+Keep [personal requirements](../reference/api.md#comparing-personal-fields) at the application boundary. They add no columns or automatic checks to DBAL, and nullable columns still hydrate as null.

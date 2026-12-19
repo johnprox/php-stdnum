@@ -148,11 +148,13 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `[A-Z]{1,2}[0-9]{6,
 
 `id.nik` · `Stdnum\ID\Nik`
 
+**Encoded fields.** `registrationCode(): string` preserves the domestic area or mission field at first registration. `dateCode(): string` returns six raw positions including offsets and migrated values. [PP 40/2019, arts. 31–32](https://disdukcapil.endekab.go.id/dukcapil/download-formulir/send/2-regulasi/64-pp-nomor-40-tahun-2019) specifies “6 (enam) digit pertama merupakan kode wilayah” and “6 (enam) digit kedua merupakan tanggal, bulan”. Neither implies current residence, an exact birthday or a reliable sex marker across all periods. The [civil registrar’s NIK explanation](https://dukcapil.klaten.go.id/arti-16-digit-nomor-induk-kependudukan-nik) calls the last four digits “Nomor Urut”. `sequenceNumber(): string` preserves this issuance sequence, including leading zeros.
+
 Civil-register NIK including domestic and overseas coding; municipal legacy date exceptions. Activated resident NIK also serves as NPWP.
 
 PARTIAL. Register `id.nik` / `Stdnum\ID\Nik` as a person identity with the Tax facet. Preserve
 sixteen contiguous ASCII digits, including significant zeros. The four-digit
-issuance sequence starts at 0001. The other twelve positions remain opaque.
+issuance sequence starts at 0001. The other twelve positions remain unchecked.
 The admission rule offers no corroboration dimension. A NIK can be used in the
 individual tax system. The population register number, a family-card number,
 and other 16-digit tax registrations have different issuing identities. The
@@ -202,6 +204,8 @@ Domestic 327605 region from the Semarang registrar’s hypothetical examples, a 
 ## Indonesian taxpayer identification number
 
 `id.npwp` · `Stdnum\ID\Npwp`
+
+**Encoded fields.** On the historical fifteen-digit layout, `taxpayerCode(): ?string` returns the first nine digits and `taxAdministrationCode(): ?string` the final six under PER-44/PJ/2008 article 1(9). Keep all zeros. Both return `null` on sixteen digits, even when the first digit is zero. No conversion, civil-number extraction or current office lookup is implied.
 
 Historical 15 and current 16 digits. Exact historical card punctuation is accepted.
 

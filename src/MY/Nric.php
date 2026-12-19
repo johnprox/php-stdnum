@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Malaysian 12-digit national identity number (docs/reference/my.md#my-nric-provenance). [UNSOURCED:my-nric-allocation] */
 #[NumberType(iso: Iso::MY, kind: Kind::Person, name: 'Malaysian National Registration Identity Card number', localName: 'Nombor Kad Pengenalan', abbreviation: 'NRIC', additionalKinds: [Kind::Tax], id: 'my.nric')]
-final readonly class Nric implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Nric implements SemanticExtractor, Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -112,6 +113,17 @@ final readonly class Nric implements Fakeable, Detectable, SensitiveIdentifier, 
         }
 
         return $value;
+    }
+
+    /** YYMMDD with no century. */
+    public function dateCode(): string
+    {
+        return substr($this->value(), 0, 6);
+    }
+
+    public function birthplaceCode(): string
+    {
+        return substr($this->value(), 6, 2);
     }
 
     public function compact(): string

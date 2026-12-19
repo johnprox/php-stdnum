@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.finances.gov.tn/
  */
 #[NumberType(iso: Iso::TN, kind: Kind::Tax, name: 'Tunisian fiscal registration number', localName: 'Matricule fiscal', abbreviation: 'MF', additionalKinds: [Kind::Company, Kind::Person], id: 'tn.mf')]
-final readonly class Mf implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Mf implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,33 @@ final readonly class Mf implements Detectable, Fakeable, SensitiveIdentifier, Fo
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%07d', $rng->nextInt(0, 9_999_999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    public function registrationNumber(): string
+    {
+        return substr($this->value(), 0, 7);
+    }
+
+    public function fiscalKey(): string
+    {
+        return $this->value()[7];
+    }
+
+    public function vatCode(): ?string
+    {
+        return $this->value()[8] ?? null;
+    }
+
+    public function categoryCode(): ?string
+    {
+        return $this->value()[9] ?? null;
+    }
+
+    public function establishmentNumber(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 13 ? substr($value, 10) : null;
     }
 
     public function value(): string

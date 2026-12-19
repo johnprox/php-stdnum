@@ -33,3 +33,12 @@ it('preserves the Nif field under explicit disclosure and redacts diagnostic sur
     $properties = array_values((array) Nif::parse('0 000 00 0000001 23'));
     expect($properties)->toHaveCount(1)->and($properties[0])->toBeInstanceOf(SensitiveParameterValue::class);
 });
+
+it('recognizes the twenty-position Algerian subdivision format after input normalization', function (): void {
+    // CNRC NIF guidance. The ONS 15+3 census spelling is a separate reporting field.
+    expect(Nif::parse('0 001 02 0000003 04')->usesSubdivisionFormat())->toBeFalse()
+        ->and(Nif::parse('0001.0200.00003.04')->usesSubdivisionFormat())->toBeFalse()
+        ->and(Nif::parse('00010200000030400000')->usesSubdivisionFormat())->toBeTrue()
+        ->and(Nif::fake(seed: 42)->usesSubdivisionFormat())->toBeFalse()
+        ->and(Nif::check('000102000000304001'))->toBe(GenericInvalidReason::InvalidLength);
+});

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.registrocivil.gob.ec/informativo/
  */
 #[NumberType(iso: Iso::EC, kind: Kind::Person, name: 'Ecuadorian personal identity number', localName: 'Número único de identificación', abbreviation: 'NUI', id: 'ec.ci')]
-final readonly class Ci implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ci implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -96,6 +97,20 @@ final readonly class Ci implements Detectable, Fakeable, SensitiveIdentifier, Fo
         $rng = Fake::rng($seed);
 
         return new static(sprintf('30%07d%d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function issuancePrefix(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? substr($value, 0, 2) : null;
+    }
+
+    public function checkDigit(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 10 ? $value[9] : null;
     }
 
     public function value(): string

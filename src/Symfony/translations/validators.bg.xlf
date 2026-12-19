@@ -136,6 +136,22 @@
         <source>The CNP must encode an age of at most {{ max_age }}.</source>
         <target>Възрастта в години, изчислена от кода CNP, трябва да е най-много {{ max_age }}.</target>
       </trans-unit>
+      <trans-unit id="requirement_mismatch" resname="stdnum.requirement_mismatch">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Идентификаторът не отговаря на изискването.</target>
+      </trans-unit>
+      <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Идентификаторът не съдържа достатъчно информация, за да се провери дали изискването е изпълнено.</target>
+      </trans-unit>
+      <trans-unit id="standalone_10">
+        <source>The identifier does not meet the requirement.</source>
+        <target>Идентификаторът не отговаря на изискването.</target>
+      </trans-unit>
+      <trans-unit id="standalone_11">
+        <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
+        <target>Идентификаторът не съдържа достатъчно информация, за да се провери дали изискването е изпълнено.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

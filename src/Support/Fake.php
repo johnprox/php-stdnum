@@ -131,6 +131,29 @@ final class Fake
     }
 
     /**
+     * Clip an existing contiguous synthetic date range only on explicit age selection.
+     * Each day of the range must round-trip. Explicit dates retain precedence.
+     *
+     * @return array{DateTimeImmutable, DateTimeImmutable}
+     */
+    public static function constrainDates(
+        DateTimeImmutable $first,
+        DateTimeImmutable $last,
+        DateTimeImmutable $now,
+        #[\SensitiveParameter] ?DateTimeImmutable $birthDate,
+        ?int $minAge,
+        ?int $maxAge,
+    ): array {
+        [$minAge, $maxAge] = self::resolveAgeRange($minAge, $maxAge);
+        if ($birthDate !== null) {
+            return [$first, $last];
+        }
+
+        return self::carriedAgeWindow($now, $minAge, $maxAge, $first, $last, static fn (): bool => true)
+            ?? throw new InvalidArgumentException('No supported birth date satisfies the age bounds.');
+    }
+
+    /**
      * An explicit birth date as a faker uses it: pinned to midnight UTC (its civil
      * date kept, {@see toUtcMidnight()}) and refused when it is after `$now`. No
      * identifier carries a birth that has not happened (future-date check, Deterministic generation and time), so the

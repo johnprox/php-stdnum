@@ -18,18 +18,16 @@ use DateTimeImmutable;
  *
  * This interface lets {@see \Stdnum\Detection\Detector}
  * resolve ONE reference instant per `detect()` call and thread it to every
- * date-bearing candidate. Without it the detector calls the plain
- * `Detectable::tryParse(string)` and each candidate reads the wall clock on its
- * own — up to eleven reads in a single `detect()`, which two calls a millisecond
- * apart across midnight can disagree on. A type that does not implement this is
- * time-independent, so the detector needs to tell it nothing.
+ * time-dependent candidate. Separate clock reads could disagree across
+ * midnight. The detector calls the plain `Detectable::tryParse(string)`
+ * for time-independent candidates.
  */
 interface TemporalDetectable extends Detectable
 {
     /**
      * Parse for detection at an explicit reference instant: the validated value
      * object, or null when the input is not a valid instance of this number type
-     * as of $now (defaulting to the current time when the detector passes null).
+     * as of $now (defaulting to the current time when a caller passes null).
      */
     public static function tryParse(string $value, ?DateTimeImmutable $now = null): ?self;
 }

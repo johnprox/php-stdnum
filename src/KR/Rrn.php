@@ -14,12 +14,15 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Contract\TemporalDetectable;
 use Stdnum\Iso;
 use Stdnum\Kind;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -28,7 +31,7 @@ use Stringable;
 
 /** Korean resident registration number (docs/reference/kr.md#kr-rrn-provenance). */
 #[NumberType(iso: Iso::KR, kind: Kind::Person, name: 'Korean resident registration number', localName: '주민등록번호', abbreviation: 'RRN', additionalKinds: [Kind::Tax], id: 'kr.rrn')]
-final readonly class Rrn implements TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Rrn implements EncodesBirthDate, EncodesSex, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -48,12 +51,7 @@ final readonly class Rrn implements TemporalDetectable, SensitiveIdentifier, For
         if (strlen($value) !== 13) {
             throw InvalidRrnException::invalidLength($value);
         }
-        $century = match ($value[6]) {
-            '9', '0' => 1800,
-            '1', '2' => 1900,
-            '3', '4' => 2000,
-            default => throw InvalidRrnException::invalidComponent($value),
-        };
+        $century = self::century($value);
         $date = BirthDate::check(
             $century + (int) substr($value, 0, 2),
             (int) substr($value, 2, 2),
@@ -111,6 +109,28 @@ final readonly class Rrn implements TemporalDetectable, SensitiveIdentifier, For
         }
 
         return $value;
+    }
+
+    private static function century(#[\SensitiveParameter] string $value): int
+    {
+        return match ($value[6]) {
+            '9', '0' => 1800,
+            '1', '2' => 1900,
+            '3', '4' => 2000,
+            default => throw InvalidRrnException::invalidComponent($value),
+        };
+    }
+
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        $value = $this->value();
+
+        return new DateTimeImmutable((self::century($value) + (int) substr($value, 0, 2)).substr($value, 2, 4).' UTC');
+    }
+
+    public function encodedSex(): EncodedSex
+    {
+        return (int) $this->value()[6] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function compact(): string

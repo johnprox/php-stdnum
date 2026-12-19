@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @see docs/reference/in.md#in-epic-provenance
  */
 #[NumberType(iso: Iso::IN, kind: Kind::Person, name: 'Indian Elector Photo Identity Card number (standard FUSN series)', abbreviation: 'EPIC', additionalKinds: [Kind::Document], id: 'in.epic')]
-final readonly class Epic implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Epic implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -45,7 +46,7 @@ final readonly class Epic implements Detectable, Fakeable, SensitiveIdentifier, 
         if (InputBound::exceeds($value)) {
             throw InvalidEpicException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidEpicException::invalidFormat($value);
         }
         if (strlen($value) !== 10) {
@@ -100,6 +101,21 @@ final readonly class Epic implements Detectable, Fakeable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
 
         return new static(sprintf('ABC%06d%d', $rng->nextInt(0, 999_999), $rng->nextInt(0, 9)));
+    }
+
+    public function fusnCode(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 3, 6);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function value(): string

@@ -9,9 +9,12 @@ declare(strict_types=1);
 namespace Stdnum\DK;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -20,6 +23,7 @@ use Stdnum\DK\Internal\CprFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -77,7 +81,7 @@ use Stringable;
     abbreviation: 'CPR',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -205,8 +209,25 @@ final readonly class Cpr implements TemporalDetectable, Formattable, Fakeable, J
         ?string $sex = null,
         ?int $seed = null,
         ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
     ): static {
-        return CprFaker::build($birthDate, $sex, $seed, $now);
+        return CprFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
+    }
+
+    /** Encoded CPR date at midnight UTC, independent of the allocation era. */
+    public function encodedBirthDate(): DateTimeImmutable
+    {
+        $year = self::resolveYear((int) substr($this->value, 4, 2), $this->value[6]);
+
+        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))
+            ->setDate($year, (int) substr($this->value, 2, 2), (int) substr($this->value, 0, 2));
+    }
+
+    /** The last digit carries sex even when the sequence has no mod-11 control. */
+    public function encodedSex(): EncodedSex
+    {
+        return (int) $this->value[9] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
     public function value(): string

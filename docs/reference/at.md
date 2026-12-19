@@ -70,6 +70,8 @@ Further source material: [*Information über die Konstruktionsregeln der Umsatzs
 
 `at.vnr` · `Stdnum\AT\Vnr`
 
+**Encoded fields.** `dateCode(): string` returns positions 5–10 unchanged. The [Dachverband](https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.820902) states “Die Versicherungsnummer hat immer zehn Ziffern” and “üblicherweise das Geburtsdatum (aber nicht immer, siehe auch dazu weiter unten)”. These can be DDMMYY, artificial months or placeholders. Do not calculate age from them. The same source identifies the “Laufnummer” at positions 1–3 and a “Prüfziffer” at position 4. Read them with `sequenceNumber(): string` and `checkDigit(): string` respectively.
+
 10 digits, serial 100..999, control in position 4; remaining DDMMYY field is not calendar-restricted by the parser.
 
 **Generation.** Serial 100..999, control at position 4, DDMMYY projected from complete date 1800..2099.
@@ -125,6 +127,8 @@ Further source material: [Dachverband formation publication](https://www.sozialv
 <a id="at-businessid-provenance"></a>
 
 ## Austrian Firmenbuchnummer
+
+**Register fields.** The federal ZG transfer specification below distinguishes “FIRMENBUCHNUMMER” and “PRÜFBUCHSTABE”. `serialNumber(): string` reads the unpadded canonical serial. `controlLetter(): string` returns the verified lowercase letter. An optional FN label, input padding and original case cannot be recovered. Neither field identifies the register court.
 
 `at.businessid` · `Stdnum\AT\Firmenbuchnummer`
 
@@ -267,6 +271,8 @@ The pinned Python 2.2 directory omits the UPU box example 1011 and the operator 
 ## Austrian Steuernummer
 
 `at.tin` · `Stdnum\AT\Tin`
+
+**Encoded fields.** [PSA EBICS §3.1](https://zv.psa.at/download/send/3-ebics/160-ebics-fa-zahlung-v1001) defines the first two positions as “Nummer des FA, das die Steuernummer ausgestellt hat”. `taxOfficeCode(): string` reads that issuing-office code, `serialNumber(): string` the next six digits and `checkDigit(): string` the verified final digit. All spellings preserve leading zeros. The office code alone cannot establish the current office or a payment destination.
 
 **PARTIAL.** Austria issues this tax-office number to persons and entities with tax accounts. BMF connects its “neunstelligen Steuernummer” directly to assignment of the account (“Vergabe eines Abgabenkontos”). UID, the social insurance VNR, the company register, the tax office's IBAN and the remittance instruction identify other things. [BMF payment and assignment guidance][source-5], [Austria's TIN sheet][source-3]
 

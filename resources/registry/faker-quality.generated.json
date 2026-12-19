@@ -2993,6 +2993,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -3004,7 +3014,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw"
+                "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw"
             },
             "assignment": {
                 "issued": false,
@@ -3298,6 +3308,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -3309,7 +3329,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity counter draw"
+                "local_draws": "one date draw unless explicit (age bounds restrict the draw to 2000–2099); one sex draw unless explicit; one parity counter draw"
             },
             "assignment": {
                 "issued": false,
@@ -3490,6 +3510,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -3501,7 +3531,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw"
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation. The age draw starts in 1900."
             },
             "assignment": {
                 "issued": false,
@@ -6098,18 +6128,38 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "birthDate",
+                    "type": "?DateTimeImmutable",
+                    "optional": true
+                },
+                {
+                    "name": "sex",
+                    "type": "?Stdnum\\Semantic\\EncodedSex",
+                    "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
-                "policy": "CIVIL_DATE_DRAW",
-                "details": "The written reference day bounds the generated date. Omitted now uses the current UTC day."
+                "policy": "CIVIL_DATE",
+                "details": "Written civil date is normalized to UTC midnight; nonfuture supported dates only. Omitted now uses current UTC day; explicit birthDate skips its draw."
             },
             "rng": {
                 "algorithm": "mulberry32",
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw a sequence from 1 through 999 and pad to three digits."
+                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. An explicit birthDate replaces that draw. Draw a three-digit sequence from 001 through 999, restricted to odd for EncodedSex::Male or even for EncodedSex::Female when requested. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -7447,6 +7497,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -7458,7 +7518,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set. Age bounds restrict the date draw to completed years. When either bound is supplied, the missing minimum defaults to 0 or the missing maximum to 100. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -7534,7 +7594,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; finite suffix candidate draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set."
             },
             "assignment": {
                 "issued": false,
@@ -8252,6 +8312,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -8263,7 +8333,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "sex draw unless explicit; date draw unless explicit;seventh-digit table draw; parity tail draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw the seventh digit from its table, then the parity tail. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -9190,18 +9260,38 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "birthDate",
+                    "type": "?DateTimeImmutable",
+                    "optional": true
+                },
+                {
+                    "name": "sex",
+                    "type": "?Stdnum\\Semantic\\EncodedSex",
+                    "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
-                "policy": "CIVIL_DATE_DRAW",
-                "details": "The written reference day bounds the generated date. Omitted now uses the current UTC day."
+                "policy": "CIVIL_DATE",
+                "details": "Written civil date is normalized to UTC midnight; nonfuture supported dates only. Omitted now uses current UTC day; explicit birthDate skips its draw."
             },
             "rng": {
                 "algorithm": "mulberry32",
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw sex offset 0 or 1 and a serial from 1 through 710."
+                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw sex offset 0 or 1 and a serial from 1 through 710. An explicit birthDate or sex replaces that draw. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -11092,6 +11182,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -11103,7 +11203,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one parity serial draw"
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial of the selected parity. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -17131,6 +17231,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -17142,7 +17252,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "date draw unless explicit;two-digit serial prefix draw;finite final-digit candidate draw"
+                "local_draws": "Draw the date unless supplied. Draw a two-digit serial prefix, then select the final serial digit from the admissible set. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -21196,6 +21306,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -21207,7 +21327,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit; one sex draw unless explicit; one serial draw"
+                "local_draws": "Draw date, then sex, skipping each supplied option. Draw one serial. Explicit age bounds clip the date draw to completed years. Missing bounds default to 0 and 100 when selected. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -28951,7 +29071,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity."
             },
             "assignment": {
                 "issued": false,
@@ -29091,7 +29211,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit;one sex draw unless explicit;one parity serial draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one serial of the selected parity."
             },
             "assignment": {
                 "issued": false,
@@ -29941,6 +30061,16 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "minAge",
+                    "type": "?int",
+                    "optional": true
+                },
+                {
+                    "name": "maxAge",
+                    "type": "?int",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -29952,7 +30082,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "one date draw unless explicit;one sex draw unless explicit;finite suffix candidate selection and one draw"
+                "local_draws": "Draw sex, then date, skipping each supplied option. Draw one suffix from the admissible set. Age bounds restrict the date draw to completed years. When either bound is supplied, the missing minimum defaults to 0 or the missing maximum to 100. An explicit date takes precedence after range validation."
             },
             "assignment": {
                 "issued": false,
@@ -31975,7 +32105,7 @@
                 "SOURCE_CONSTRAINED"
             ],
             "parser_acceptance": "Twenty decimal digits, compact or hyphenated in groups of eight, five, five and two. Parser acceptance concerns local checks, never actual issuer assignment or status.",
-            "construction_subset": "BRELA layout with a February 1984 birthday, Msasani postcode 14111, five sequence positions and two terminal digits.",
+            "construction_subset": "February 1984 date, then Msasani postcode 14111, five sequence positions and two terminal digits. The library chooses the postcode position.",
             "source_reference": "docs/reference/tz.md#tz-nin-provenance",
             "formation_rules": [
                 {
@@ -34377,6 +34507,11 @@
                     "name": "now",
                     "type": "?DateTimeImmutable",
                     "optional": true
+                },
+                {
+                    "name": "sex",
+                    "type": "?Stdnum\\Semantic\\EncodedSex",
+                    "optional": true
                 }
             ],
             "clock": {
@@ -34388,7 +34523,7 @@
                 "seed_normalization": "uint32",
                 "explicit_seed_global_draws": 0,
                 "null_seed_global_draws": 1,
-                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw 0 through 9999 and pad to four digits."
+                "local_draws": "Draw a day offset from 1800-01-01 through the earlier of the written civil day and 2099-12-31, inclusive. Then draw and pad four digits from 0 to 9999, restricted to 0–4999 for Female or 5000–9999 for Male when sex is supplied."
             },
             "assignment": {
                 "issued": false,

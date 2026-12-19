@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -34,7 +35,7 @@ use Stringable;
  * @link https://www.sars.gov.za/wp-content/uploads/Docs/AEOI/SARS_External_BRS_2025_Automatic_Exchange_of_Information_v_3_0_0-8.pdf
  */
 #[NumberType(iso: Iso::ZA, kind: Kind::Tax, name: 'South African income tax reference number', abbreviation: 'TIN', additionalKinds: [Kind::Person, Kind::Company], id: 'za.tin')]
-final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Tin implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -113,6 +114,16 @@ final readonly class Tin implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    public function body(): string
+    {
+        return substr($this->value(), 0, 9);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[9];
     }
 
     public function compact(): string

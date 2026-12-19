@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Complete Dirección General del Catastro property reference. See es.referencia_catastral. */
 #[NumberType(iso: Iso::ES, kind: Kind::Object, name: 'Spanish cadastral property reference', localName: 'Referencia catastral', abbreviation: 'RC', id: 'es.referencia_catastral')]
-final readonly class ReferenciaCatastral implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class ReferenciaCatastral implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,21 @@ final readonly class ReferenciaCatastral implements Detectable, Fakeable, Sensit
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('13077A018%05d0000--', Fake::rng($seed)->nextInt(1, 99_999)));
+    }
+
+    public function parcelReference(): string
+    {
+        return substr($this->value(), 0, 14);
+    }
+
+    public function propertyCode(): string
+    {
+        return substr($this->value(), 14, 4);
+    }
+
+    public function controlCharacters(): string
+    {
+        return substr($this->value(), 18);
     }
 
     public function value(): string

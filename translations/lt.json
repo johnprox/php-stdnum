@@ -50,6 +50,8 @@
         "cnp.invalid": "Nepavyko patikrinti CNP kodo.",
         "cnp.gender_mismatch": "CNP kode nurodyta lytis neatitinka reikalavimo.",
         "cnp.min_age": "Pagal CNP kodą apskaičiuotas amžius metais turi būti ne mažesnis kaip {{ min_age }}.",
-        "cnp.max_age": "Pagal CNP kodą apskaičiuotas amžius metais turi būti ne didesnis kaip {{ max_age }}."
+        "cnp.max_age": "Pagal CNP kodą apskaičiuotas amžius metais turi būti ne didesnis kaip {{ max_age }}.",
+        "requirement_mismatch": "Identifikatorius neatitinka reikalavimo.",
+        "requirement_unavailable": "Identifikatoriuje nepakanka duomenų patikrinti, ar reikalavimas įvykdytas."
     }
 }

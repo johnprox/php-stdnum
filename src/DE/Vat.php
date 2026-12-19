@@ -171,8 +171,8 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     }
 
     /**
-     * Corroboration surface: the ISO 7064 Mod 11,10 check digit only — the
-     * shallowest match in `detect()`, like every VAT number (docs/development/architecture.md#registry-and-detection).
+     * Corroboration surface: the ISO 7064 Mod 11,10 check digit only.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */

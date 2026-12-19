@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 /** Hong Kong identity card identifier with optional processing character (docs/reference/hk.md#hk-hkid-provenance).
  * [UNSOURCED:hk-hkid-control] [UNSOURCED:hk-hkid-allocation] */
 #[NumberType(iso: Iso::HK, kind: Kind::Person, name: 'Hong Kong identity card number', localName: '香港身份證號碼', abbreviation: 'HKID', additionalKinds: [Kind::Tax], id: 'hk.hkid')]
-final readonly class Hkid implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Hkid implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -100,6 +101,18 @@ final readonly class Hkid implements Detectable, Fakeable, SensitiveIdentifier, 
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%s%06d', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)], $rng->nextInt(0, 999_999)));
+    }
+
+    public function civilNumber(): string
+    {
+        $value = $this->value();
+
+        return substr($value, 0, ctype_alpha($value[1]) ? 8 : 7);
+    }
+
+    public function checkCharacter(): ?string
+    {
+        return $this->value()[strlen($this->civilNumber())] ?? null;
     }
 
     public function value(): string

@@ -83,7 +83,7 @@ use Stringable;
  *
  * Rules, sources and grades: docs/reference/cz.md#cz-vat-provenance
  *
- * @link https://mf.gov.cz/assets/attachments/2026-06-12_Katalog-datovych-prvku-1pol-2026.pdf Ministerstvo financí ČR — Katalog datových prvků a dalších položek používaných v Informačních systémech o platu a služebním příjmu (ISPSP), verze 2026-06, data element AA0017 (IČO)
+ * @link https://web.archive.org/web/20261004201334id_/https://mf.gov.cz/assets/attachments/2026-06-12_Katalog-datovych-prvku-1pol-2026.pdf#page=7 Ministerstvo financí ČR (archived) — Katalog datových prvků a dalších položek používaných v Informačních systémech o platu a služebním příjmu (ISPSP), verze 2026-06, data element AA0017 (IČO)
  * @link https://taxation-customs.ec.europa.eu/document/download/f11bcabd-0b94-4e33-98d3-1d678daa2ee8_en?filename=vat_in_ec_annexii.pdf European Commission, DG TAXUD — ANNEX 2: VAT IDENTIFICATION NUMBER (vat_in_ec_annexii.pdf, linked from 'VAT identification…
  * @link https://financnisprava.gov.cz/assets/cs/prilohy/d-sprava-dani-a-poplatku/79651_20_MP_ke_zmene_DIC_na_zadost_subjektu.pdf General Financial Directorate (Generalni financni reditelstv… — Metodicky pokyn ke zmene danoveho identifikacniho cisla na zadost danoveho subjektu, c. j.…
  * @link https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/czechia-tin.pdf OECD (jurisdiction-supplied by Czechia) — Czechia - Information on Tax Identification Numbers
@@ -282,8 +282,8 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
     /**
      * Corroboration surface (MAXIMAL): the union of what any branch validates — a
      * check digit (IČO and 10-digit RČ) and an embedded birth date (both RČ forms).
-     * This is the deepest match in `detect()` (docs/development/architecture.md#registry-and-detection); each branch corroborates a
-     * subset, reported per value by {@see corroborations()}. `EmbeddedDate` is part
+     * Each branch corroborates a subset of these checks, reported per value by
+     * {@see corroborations()} (docs/development/architecture.md#registry-and-detection). `EmbeddedDate` is part
      * of the surface because the RČ forms validate the birth date.
      *
      * @return list<Corroboration>

@@ -15,6 +15,7 @@ use Stdnum\Contract\Corroboration;
 use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -23,7 +24,7 @@ use Stringable;
 
 /** CAS Registry Number. See global.cas_rn for its source and scope. */
 #[GlobalNumberType(kind: Kind::Object, name: 'CAS Registry Number', abbreviation: 'CAS RN', id: 'global.cas_rn')]
-final readonly class CasRn implements Detectable, Formattable, JsonSerializable, Stringable
+final readonly class CasRn implements SemanticExtractor, Detectable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -91,6 +92,17 @@ final readonly class CasRn implements Detectable, Formattable, JsonSerializable,
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** First two groups in sequence, including any leading zeroes. */
+    public function sequenceNumber(): string
+    {
+        return str_replace('-', '', substr($this->value, 0, -2));
+    }
+
+    public function checkDigit(): string
+    {
+        return substr($this->value, -1);
     }
 
     public function compact(): string

@@ -1,22 +1,20 @@
 # php-stdnum
 
-php-stdnum is a PHP library for validating, normalizing, formatting and detecting standardized identifiers, including personal identification numbers, tax and VAT numbers, company registration numbers, IBANs, payment card numbers, passport numbers, ISBNs and postal codes.
+Validate and normalize identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
 
-It supports 606 identifier types and provides deterministic test-data generators for 594 of them. The core works offline with documented validation rules, typed errors and no third-party runtime dependencies.
+The core works offline with typed validation failures and no third-party runtime dependencies. Read encoded fields explicitly, detect possible types within a scope or generate synthetic fixtures for **594 types**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
 
-Optional integrations are available for Laravel, Symfony, Doctrine and FakerPHP.
-
-[Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](IDENTIFIERS.md)
+[Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
 
 ## Installation
 
 Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.3.0"
+composer require "php-stdnum/php-stdnum:^0.4.0"
 ```
 
-Upgrading from `^0.2` requires changing the constraint. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
+Composer keeps `^0.3` below 0.4.0. [Upgrading from v0.3.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030) covers stored values and Symfony validator caches. Moving from `^0.2` also requires a constraint change. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
 ## Quick start
 
@@ -48,6 +46,48 @@ Use the PHP class for the field you expect. The inventory pairs each class with 
 | The first failed check | `Isbn10::check($input)` | A typed reason, or `null` on success |
 | Canonical text or a display form | `$book->compact()`, `$book->format($format)` | String, preserving significant zeros |
 
+The following examples assume Composer’s autoloader is loaded.
+
+## Read encoded fields
+
+Each type documents what its fields mean. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
+
+```php
+use Stdnum\CZ\BankAccount;
+
+$account = BankAccount::parse('27/0071');
+echo $account->paymentSystemCode(), PHP_EOL; // 0071
+```
+
+A form can require a minimum age after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
+
+```php
+use Stdnum\IT\CodiceFiscale\CodiceFiscale;
+use Stdnum\Localization\ValidationMessages;
+use Stdnum\PL\Pesel\Pesel;
+use Stdnum\Semantic\CivilAge;
+use Stdnum\Semantic\PersonalRequirements;
+use Stdnum\Semantic\RequirementFailure;
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+$code = Pesel::fake(birthDate: new DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day);
+echo $code->encodedBirthDate()->format('Y-m-d'), PHP_EOL; // 2006-03-02
+echo CivilAge::years($code, $day), PHP_EOL;              // 19
+
+$policy = new PersonalRequirements(at: $day, minAge: 20);
+$failure = $policy->failure($code);
+if ($failure !== null) {
+    echo (new ValidationMessages('ro'))->message($failure->value), PHP_EOL;
+    // Identificatorul nu îndeplinește cerința.
+}
+
+// The Italian code leaves the century uncertain.
+$italian = CodiceFiscale::fake(seed: 42, now: $day);
+var_dump($policy->failure($italian) === RequirementFailure::Unavailable); // bool(true)
+```
+
+A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [More field examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#read-an-encoded-field)
+
 ## Detect possible types
 
 If an import mixes several identifier types, supply the scope you expect. Here the field contains an international publication identifier.
@@ -64,7 +104,7 @@ echo $matches->best()?->id, PHP_EOL; // Stdnum\Global\Isbn10
 
 ## Generate test data
 
-A fixed seed reproduces the same native value. For date-dependent types, also supply a fixed `now`.
+Within a package version, a fixed seed and the same options reproduce the same native value. For date-dependent types, also supply a fixed `now`.
 
 ```php
 use Stdnum\Global\Isbn10;
@@ -87,7 +127,23 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 
 ## Localized validation messages
 
-Version 0.3.0 includes 76 locales across 73 primary language codes, covering all 24 official EU languages. [Plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md) needs no additional dependencies. Laravel and Symfony use their native translators.
+Choose from **76 locales across 73 primary language codes**. [See the complete language and locale list](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales), including both Portuguese regions, Chinese in Simplified and Traditional scripts, and Serbian in Cyrillic and Latin scripts.
+
+<details>
+<summary>All supported languages and locale codes</summary>
+
+- **A–B** Albanian `sq`, Amharic `am`, Arabic `ar`, Armenian `hy`, Azerbaijani `az`, Belarusian `be`, Bengali `bn`, Bosnian `bs`, Bulgarian `bg`, Burmese `my`.
+- **C–D** Catalan `ca`, Chinese (Simplified) `zh_CN`, Chinese (Traditional) `zh_TW`, Croatian `hr`, Czech `cs`, Danish `da`, Dhivehi `dv`, Dutch `nl`, Dzongkha `dz`.
+- **E–G** English `en`, Estonian `et`, Faroese `fo`, Filipino `fil`, Finnish `fi`, French `fr`, Georgian `ka`, German `de`, Greek `el`.
+- **H–J** Haitian Creole `ht`, Hebrew `he`, Hindi `hi`, Hungarian `hu`, Icelandic `is`, Indonesian `id`, Irish `ga`, Italian `it`, Japanese `ja`.
+- **K–L** Kazakh `kk`, Khmer `km`, Korean `ko`, Kyrgyz `ky`, Lao `lo`, Latvian `lv`, Lithuanian `lt`, Luxembourgish `lb`.
+- **M–P** Macedonian `mk`, Malay `ms`, Maltese `mt`, Mongolian `mn`, Nepali `ne`, Norwegian Bokmål `nb`, Norwegian Nynorsk `nn`, Pashto `ps`, Persian `fa`, Polish `pl`, Portuguese (Brazil) `pt_BR`, Portuguese (Portugal) `pt`.
+- **R–S** Romanian `ro`, Russian `ru`, Serbian (Cyrillic) `sr`, Serbian (Latin) `sr_Latn`, Sinhala `si`, Slovak `sk`, Slovenian `sl`, Spanish `es`, Swahili `sw`, Swedish `sv`.
+- **T–Z** Tajik `tg`, Tamil `ta`, Thai `th`, Turkish `tr`, Turkmen `tk`, Ukrainian `uk`, Urdu `ur`, Uzbek `uz`, Vietnamese `vi`.
+
+</details>
+
+In [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md), pass a typed reason to `ValidationMessages`. Locale lookup accounts for compatible scripts and regions and falls back to English. For Chinese, specify a script or region such as `zh_CN` or `zh_TW`.
 
 ```php
 $reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
@@ -97,7 +153,9 @@ if ($reason !== null) {
 }
 ```
 
-The additional translations were AI-drafted and independently AI-reviewed. Fluent human review remains outstanding, and [corrections are welcome](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md).
+In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
+
+English (`en`) and Romanian (`ro`) are the reference languages. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review is pending in every locale. [Suggest a correction by pull request](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections).
 
 ## Framework integrations
 
@@ -118,7 +176,7 @@ Registered identifiers expose their canonical text through string conversion, JS
 ## Documentation and project policies
 
 - [Documentation contents](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md) · [Installation and compatibility](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md)
-- [Identifier rules and sources](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/README.md) · [API reference](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [Rules with incomplete evidence](PROVENANCE.md)
-- [Contributing](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md) · [Security reporting](https://github.com/php-stdnum/php-stdnum/blob/main/SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](NOTICE.md)
+- [Identifier rules and sources](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/README.md) · [API reference](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [Rules with incomplete evidence](https://github.com/php-stdnum/php-stdnum/blob/main/PROVENANCE.md)
+- [Contributing](https://github.com/php-stdnum/php-stdnum/blob/main/CONTRIBUTING.md) · [Security reporting](https://github.com/php-stdnum/php-stdnum/blob/main/SECURITY.md) · [MIT license](https://github.com/php-stdnum/php-stdnum/blob/main/LICENSE) · [Third-party notices](https://github.com/php-stdnum/php-stdnum/blob/main/NOTICE.md)
 
-Project-owned code is licensed under MIT. Bundled third-party data retain their source-specific terms and attribution. [Notices](NOTICE.md) · [File-level licenses](REUSE.toml)
+Project-owned code is licensed under MIT. Bundled third-party data retain their source-specific terms and attribution. [Notices](https://github.com/php-stdnum/php-stdnum/blob/main/NOTICE.md) · [File-level licenses](https://github.com/php-stdnum/php-stdnum/blob/main/REUSE.toml)

@@ -10,6 +10,10 @@ Registered scalar identifiers are immutable value objects. Construction validate
 
 The shared scalar guard checks 128 bytes before normalization. Exceeding it returns `InputRejection::TooLarge`. Structured interfaces define their own bounds. For ordinary scalar types, the character and empty-input checks generally precede length, component, date and checksum checks. Check each identifier's exact order when editing it. [Contract tests](../../tests/Contract)
 
+A validator can report `UnsupportedIdentifierClass` when it recognises a different identifier. A declared gap without a reliable matcher still goes through ordinary validation. For example, the [Swedish personnummer validator](../reference/se.md#se-personnummer-provenance) cannot reliably distinguish a GD-nummer from other registrations.
+
+Use `SemanticExtractor` for explicitly requested, type-specific fields. Prefer a method such as `serialNumber()` to a new getter that an object normalizer could discover automatically. Implement [shared personal capabilities](../reference/api.md#comparing-personal-fields) only for supported interpretations. Missing information must remain distinguishable from a failed comparison. Keep native validation and the civil age reference independent.
+
 ## Portability and shared primitives
 
 The core uses 64-bit PHP, ctype and JSON. Composer autoloads the public functions with repeat-inclusion guards. Required tables live in the installed package. A missing, unreadable or malformed required resource raises `MissingResourceException`, including through a nullable parser.
@@ -26,7 +30,9 @@ Generators can construct a lexical envelope, satisfy documented controls and com
 
 ## Registry and detection
 
-Each type declares its jurisdiction, kind and local names through an attribute. The generated registry supplies stable selectors and class mappings. Kinds represent purposes recognized by the issuer. A branch can expose additional purposes or corroboration. Romanian CNP credits the checksum and embedded date on every branch. An authority-listed district such as 47 also earns region-table evidence. The library admits 48 for compatibility, so that branch has depth two. [Romanian CNP](../reference/ro.md#ro-cnp-provenance)
+Each type declares its jurisdiction, kind and local names through an attribute. The generated registry supplies stable selectors and class mappings. Registry kinds describe possible uses of a type. The kinds and evidence for a particular value can depend on its branch or the national validator selected by the EU VAT dispatcher. Romanian CNP credits the checksum and embedded date on every branch. An authority-listed district such as 47 also earns region-table evidence. The library admits 48 for compatibility, so that branch has depth two. [Romanian CNP](../reference/ro.md#ro-cnp-provenance)
+
+A person match does not establish a natural-person holder. Greek, Croatian, Polish, Romanian, Slovenian and Slovak VAT numbers can match a person scope even for company registrations. [Cyprus](../reference/cy.md#cy-vat-provenance) limits that possibility to initial digits 0, 6 and 9 using a TIN rule whose applicability to VAT is uncertain. [Belgian BIS](../reference/be.md#be-bis-provenance) has only the person kind because its status as a tax identifier remains unresolved. [Evidence by rule](../../PROVENANCE.md)
 
 Detection inspects only the requested scope and ranks matches by the checks that succeeded on the actual input branch. Equal ranks and matches in unrelated schemes are possible. Preserve candidate ordering, ties and the low-confidence behavior of `Scope::everything()` across registry changes. [Usage guide](../guide/usage.md)
 
@@ -41,6 +47,8 @@ Adapters resolve the configured selector to a native type and translate validati
 ## VAT and online verification
 
 EU VAT routes the national portion by VAT prefix. The optional verifier receives an existence-verifiable identifier, a PSR HTTP client and request factory. Keep local parsing independent of service availability. A positive service result requires consistent affirmative evidence. A negative requires the explicit invalid service code and a false validity flag. Contradictions, service failures, timeouts and rate limits yield an undetermined result. Count optional cache read and write failures separately from the verification outcome. [Online verification](../guide/online-verification.md)
+
+For example, the [German VAT validator](../reference/eu.md#eu-vat-provenance-and-dispatch) accepts nine digits with a valid control even when the first digit is zero. The cited format table gives no first-digit restriction. Which leading-zero numbers, if any, are assigned remains unresolved.
 
 ## Authority and scope
 

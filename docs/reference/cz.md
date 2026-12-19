@@ -15,6 +15,15 @@
 
 `cz.rc` · `Stdnum\CZ\Rc`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day
+at midnight UTC within the supported width-based interpretation, 1854–1953
+for nine digits and 1954–2053 for ten. The year stays fixed across reference
+changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
+These readings include RČ+ offsets 20 and 70 and the admitted historical
+control exception. The separate EČP identifier remains outside scope.
+
 ### Validation rules
 
 - Whitespace and the slash separator (written `YYMMDD/SSS(S)`) are stripped; no other separator is accepted. **No separate grade**.
@@ -41,7 +50,7 @@
 
 ### Limits of the evidence
 
-- **CORROBORATED.** The remainder-10 exception with no upper year bound (`cz-rc-remainder10-no-year-bound`). MZ CR DASTA states the rule and its provenance (FSU CVK 2898/1985, ~1000 assigned) and then refuses an upper bound: "neni vyloučeno, ze se v minimalnim poctu vyskytly i po tomto roce". CSSZ's published standard check contains no such exception and would reject the cohort outright — a direct conflict between two Czech authorities, resolved toward the one that describes issuance. The FSU circular it … **Open question.** FSU circular CVK 2898/1985, or an MV CR statement of how many post-1985 exceptions exist.
+- **CORROBORATED.** The parser allows a final zero for remainder 10 without an upper year limit. The Ministry of Health’s DASTA account leaves open a small number of cases after 1985. The ordinary ČSSZ check would reject them. The original FSÚ circular CVK 2898/1985 remains unverified. [Evidence and open question](../../PROVENANCE.md#cz-rc-remainder10-no-year-bound)
 
 ### Issuance and scope
 
@@ -84,7 +93,8 @@ validator:
 - **[Standardní kontrola Rodného čísla a Evidenčního čísla pojištěnce][source-1], ČSSZ, retrieved 2026-11-06.** SOURCED (published administration check; no new grade for existing residuals). The named RČ/EČP check describes the width/YY53–54 century interpretation, the nine-digit 000 refusal, and EČP's day+40. Used for exact parser representation and distinguishing the neighbouring identifier.
 
 The public signature is `fake(?DateTimeImmutable $birthDate = null,
-?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static`.
+?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null,
+?int $minAge = null, ?int $maxAge = null): static`.
 `sex` is exactly `male` or `female`, or randomly drawn if null. An explicit civil
 date preserves its written calendar date; unsupported or future dates, invalid
 sex and out-of-range clocks fail with `InvalidArgumentException` before RNG
@@ -144,8 +154,8 @@ The Ministry of the Interior’s May 2011 specification for the birth-number reg
 - [Metodicky pokyn ke zmene danoveho identifikacniho cisla na zadost danoveho subjektu, c. j. 79651/20/7700-10123-010450][source-3] — General Financial Directorate (Generalni financni reditelstvi), Financial Administration of the Czech Republic, retrieved 2026-07-23 (table). «V rámci registračního řízení podle § 125 a násl. daňového řádu je daňovému subjektu přiděleno DIČ, které je složeno z kódu „CZ“ a kmenové části…» «V rámci registračního řízení podle § 125 a násl. daňového řádu je daňovému subjektu přiděleno DIČ…»
 - [Czechia - Information on Tax Identification Numbers][source-2] — OECD (jurisdiction-supplied by Czechia), retrieved 2026-07-23 (table), for the digits; [§ 130 odst. 1 zák. č. 280/2009 Sb., daňový řád][source-4] — e-Sbírka, version in force from 2026-01-01, retrieved 2026-11-02, for the composition; [zák. č. 111/2009 Sb., § 24 písm. c)](https://e-sbirka.gov.cz/eli/cz/sb/2009/111/2026-01-01) — e-Sbírka, version in force from 2026-01-01, retrieved 2026-11-03, for the IČO as a numeric code. «…Tax Identification Number (TIN) consisted of the country code CZ followed by either…999999999 9 digits…9999999999 10 digits…699999999 9 digits (first digit is 6)…99999999 8 digits Business Identification Number» … «Daňové identifikační číslo obsahuje kód „CZ“ a kmenovou část, kterou tvoří obecný identifikátor, nebo vlastní identifikátor správce daně.»
 - [Czechia - Information on Tax Identification Numbers][source-2] — OECD (jurisdiction-supplied by Czechia), retrieved 2026-07-23 (table). «…Tax Identification Number (TIN) consisted of the country code CZ followed by either…999999999 9 digits…9999999999 10 digits…699999999 9 digits (first digit is 6)…99999999 8 digits Business Identification Number»
-- [Katalog datových prvků a dalších položek používaných v Informačních systémech o platu a služebním příjmu (ISPSP), verze 2026-06 — data element AA0017][source-5] — Ministerstvo financí ČR, dated 2026-06-12, current edition, retrieved 2026-10-25. «NÁZEV IDENTIFIKAČNÍ ČÍSLO OSOBY (IČO) DEFINICE Identifikační číslo (IČO) poskytovatele dat.» … «Výpočet kontrolního čísla: jednotlivé číslice pořadového čísla se násobí zprava čísly 2, 3, 4, 5, 6, 7, 8 a součiny se sečtou. Výsledek součtu dělíme číslem 11 a celočíselný zbytek odečteme od čísla 11. Rozdíl tvoří kontrolní číslici. Je-li zbytkem nula, pak kontrolní číslice je 1. Je-li zbytkem číslo 10, pak kontrolní číslice je 1, je-li zbytek po dělení 1, pak kontrolní číslice je 0.»
-- [Katalog datových prvků (ISPSP), verze 2026-06 — data element AA0017][source-5] — Ministerstvo financí ČR, dated 2026-06-12, retrieved 2026-10-25. «PŘÍPUSTNÉ HODNOTY 00000001–99999994»
+- [Katalog datových prvků a dalších položek používaných v Informačních systémech o platu a služebním příjmu (ISPSP), verze 2026-06 — data element AA0017][source-5] — Ministerstvo financí ČR, dated 2026-06-12, retrieved 2026-10-25 (link to 4 October archive). «NÁZEV IDENTIFIKAČNÍ ČÍSLO OSOBY (IČO) DEFINICE Identifikační číslo (IČO) poskytovatele dat.» … «Výpočet kontrolního čísla: jednotlivé číslice pořadového čísla se násobí zprava čísly 2, 3, 4, 5, 6, 7, 8 a součiny se sečtou. Výsledek součtu dělíme číslem 11 a celočíselný zbytek odečteme od čísla 11. Rozdíl tvoří kontrolní číslici. Je-li zbytkem nula, pak kontrolní číslice je 1. Je-li zbytkem číslo 10, pak kontrolní číslice je 1, je-li zbytek po dělení 1, pak kontrolní číslice je 0.»
+- [Katalog datových prvků (ISPSP), verze 2026-06 — data element AA0017][source-5] — Ministerstvo financí ČR, dated 2026-06-12, retrieved 2026-10-25 (link to 4 October archive). «PŘÍPUSTNÉ HODNOTY 00000001–99999994»
 - [Czechia - Information on Tax Identification Numbers][source-2] — OECD (jurisdiction-supplied by Czechia), retrieved 2026-07-23 (table), for the leading 6; [§ 130 odst. 4 zák. č. 280/2009 Sb., daňový řád][source-4] — e-Sbírka, version in force from 2026-01-01, retrieved 2026-11-02, for when the tax administrator assigns its own identifier. «699999999 9 digits (first digit is 6) Special (generated) Identification Number is issued to individuals who do not have a Personal Identification Number and to legal entities that do not have a Business Identification Number.» … «Správce daně rozhodnutím přidělí daňovému subjektu vlastní identifikátor v případě, že» … «a) není daňovému subjektu přidělen obecný identifikátor, nebo» … «b) o jeho přidělení daňový subjekt, který je fyzickou osobou a který jej dosud nemá přidělen, požádá; takto přidělený vlastní identifikátor tvoří kmenovou část daňového identifikačního čísla.»
 - [ČSSZ, Standardní kontrola rodného čísla a evidenčního čísla pojištěnce (via Stdnum\CZ\Rc, cz.rc)][source-1] — Czech Social Security Administration (ČSSZ), retrieved 2026-07-13. «**RČ** — the existence of the birth number is zák. č. 133/2000 Sb. §13; its **validation rule** (month decode, `000` serial, century seam, whole-number mod-11) is the ČSSZ *Standardní kontrola*, quoted and graded in [Czech birth-number rules](cz.md#cz-rc-provenance).» «„4 … délka RČ = 9 znaků a zároveň kocovka je "000" … Koncovka rodného čísla 000 je nepřípustná.“» «„Pokud MESIC > 50 … MESIC = MESIC – 50; … Pokud MESIC > 20 … RC+ = TRUE; MESIC = MESIC – 20.“ … „7 Kontrola hodnoty měsíc … Hodnota měsíc musí být 1-12.“» «„12 Dělitelnost 11 … délka RČ = 10 a zároveň RČ není dělitelné 11 … Rodné číslo není dělitelné 11.“»
 - [MZ ČR NZIS/DASTA, Struktura rodného čísla (DSBET), citing FSÚ ČVK 2898/1985; with MV ČR, Zadání funkcionalit aplikace registru rodných čísel (květen 2011) — via Stdnum\CZ\Rc](https://dastacr.cz/dasta/hypertext/DSBET.htm) — Czech Ministry of Health (MZ ČR); Ministry of the Interior (MV ČR), re-verified 2026-07-14. «**Residual, stated:** from 1986 on, a ten-digit number whose first nine digits leave remainder 10 and which ends `0` is accepted where the ordinary rule would refuse it…»
@@ -206,13 +216,13 @@ The Financial Administration's [current guidance](https://financnisprava.gov.cz/
 repeats this composition, and its [19 January 2026 answer](https://app.fs.gov.cz/dotazy-verejnosti/dotaz/jak-zjistit-dic-obcan-cr-2282)
 explicitly identifies DIČ as assigned to VAT registrants (and, until April 2026,
 employers). The [GFŘ methodological instruction 79651/20][source-3],
-articleI, independently repeats the RČ attachment and explains the optional
+article I, independently repeats the RČ attachment and explains the optional
 separate VČP identifier. All were retrieved 2026-11-06. The current guidance's
 other registration/turnover statements are not formation evidence for this Faker.
 
 `fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` returns the national
-nine or ten digits, withoutCZ. `sex` is exactly `male`/`female` or randomly drawn.
+?int $seed = null, ?DateTimeImmutable $now = null): static` returns a `Vat` object.
+Its compact form has nine or ten digits without `CZ`. `sex` is exactly `male`/`female` or randomly drawn.
 Its formation is the ordinary RČ subset in [Czech birth-number rules](cz.md#cz-rc-provenance):
 nine-digit serial 001..999 through 1953; ten-digit nonzero suffix 0001..9999 making
 the entire number divisible by 11 thereafter; complete nonfuture date and female
@@ -244,6 +254,15 @@ Czech Registr osob open data for 1 October 2026 contains legacy IČOs that fail 
 
 `cz.bank_account` · `Stdnum\CZ\BankAccount`
 
+**Domestic fields.** `accountPrefix(): string` returns the six-digit padded prefix and
+`mainAccountNumber(): string` the ten-digit padded main field.
+`paymentSystemCode(): string` returns the four-digit provider code.
+For example, `BankAccount::parse('27/0071')->accountPrefix()` returns `'000000'`.
+The same value results from an explicit zero prefix. The original printed width
+and presence of that prefix cannot be recovered. The fields follow ČNB Decree
+169/2011 arts. 3, 5 and 6 below, which define the national format and specify
+“The payment system code shall contain 4 digits”. No provider lookup is performed.
+
 **PARTIAL.** The Czech National Bank (ČNB) regulates the national client account number and assigns payment system codes to providers. Article 3 defines the national number as “a client account identifier (Article 5) and a payment system code (Article 6)”. Article 4 places the bank code before the client identifier in the separate 24-character IBAN. The domestic contract covers the account maintained by the provider, including its four-digit routing code. [ČNB Decree 169/2011, arts. 2–6 and Annex](https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_169_2011.pdf)
 
 - **Decimal fields and display.** **SOURCED.** Article 5 allows an optional prefix of up to six digits and a main field of two to ten digits containing at least two nonzero digits. Leading zeros on either client field have no numerical significance. Article 6 requires four payment-code digits. ECBS illustrates both `prefix-main/bank` and `main/bank`. Its electronic field order is prefix, main, bank. The library pads these three fields to 6+10+4 and joins them for canonical disclosure. It also accepts that fixed-width encoding. Padding preserves the bank code in full and gives one spelling to absent and all-zero prefixes. [ECBS TR201 v3.23, Czech Republic pp. 39–40](https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/iban/download/TR201.pdf).
@@ -268,7 +287,7 @@ The *identifikační číslo osoby* (IČO) identifies a registered legal person,
 
 **Parsing.** The ROS specification states “IČO je osmimístné číslo”. Supply exactly eight ASCII digits, including any leading zero. The parser trims surrounding ASCII whitespace and preserves the digits. After the input bound, empty or nondecimal text gives `InvalidFormat` and another width gives `InvalidLength`. The ten-digit IČP identifies a premises. Czech VAT and birth numbers also have separate selectors. [ČSÚ ROS connection specification, §§2.1.1 and 2.1.5](https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf)
 
-**Ordinary check digit.** Multiply the seven body digits by 8, 7, 6, 5, 4, 3 and 2. If the sum leaves remainder `r` modulo 11, the last digit is `(11 - r) % 10`. The Finance Ministry names the field “IDENTIFIKAČNÍ ČÍSLO OSOBY (IČO)”. The ordinary arithmetic and width are **SOURCED**. The ROS worked example is `47117061`, and its publisher's own number on the cover is `00025593`. `hasValidChecksum()` exposes this arithmetic independently of parsing. The generator draws seven digits and appends that control. [Finance Ministry catalogue, first half of 2026, AA0017 p. 7 and ICOpředkladatele p. 95][source-5] · [Ministry catalogue index](https://mf.gov.cz/cs/ministerstvo/informacni-systemy/is-o-platech)
+**Ordinary check digit.** Multiply the seven body digits by 8, 7, 6, 5, 4, 3 and 2. If the sum leaves remainder `r` modulo 11, the last digit is `(11 - r) % 10`. The Finance Ministry names the field “IDENTIFIKAČNÍ ČÍSLO OSOBY (IČO)”. The ordinary arithmetic and width are **SOURCED**. The ROS worked example is `47117061`, and its publisher's own number on the cover is `00025593`. `hasValidChecksum()` exposes this arithmetic independently of parsing. The generator draws seven digits and appends that control. The [archived June 2026 Finance Ministry catalogue][source-5] and the [December 2026 edition](https://mf.gov.cz/assets/attachments/2026-12-10_Katalog-datovych-prvku-2026.pdf#page=7) agree on the width and calculation for `AA0017` (p. 7) and `ICOpredkladatele` (p. 95). [Ministry catalogue index](https://mf.gov.cz/cs/ministerstvo/informacni-systemy/is-o-platech)
 
 **Historical exceptions.** ROS explicitly records assignments outside the ordinary calculation: “V minulosti došlo v některých agendách k přidělení identifikátoru, který tomuto algoritmu nevyhovuje.” DIA's insert service enforces ADDO11 for new records. There is no published value-based test for all older exceptions. The parser therefore accepts the full eight-digit domain, including the 90,000,000 strings outside the ordinary check. The six strings outside the Ministry field's ordinary range `00000001`–`99999994` are part of that exposure. **UNSOURCED** (`cz-ico-historical-shapes`): no complete census or issued nonconforming example establishes which of these strings were assigned. A failed diagnostic is compatible with both a typo and a historic assignment. Parsing does not establish registration or current status. [ROS, §2.1.5](https://www.szrcr.cz/images/dokumenty/ROS/Pr%CC%8Cipojeni%CC%81_Ais_editoru%CC%8A_ROS_k_syste%CC%81mu_za%CC%81kladni%CC%81ch_registru%CC%8A.pdf) · [DIA E253 v01.01, p. 10](https://www.szrcr.cz/images/dokumenty/v%C3%BDvoj%C3%A1%C5%99i/detailn%C3%AD_popisy_eGon_slu%C5%BEeb/NovePopisy/DIA_popis_eGON_sluzeb_E253_rosVlozOsobu2.pdf)
 
@@ -396,4 +415,4 @@ eight-digit subset with a nonzero first digit is currently sourced; comprehensiv
 [source-2]: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/czechia-tin.pdf
 [source-3]: https://financnisprava.gov.cz/assets/cs/prilohy/d-sprava-dani-a-poplatku/79651_20_MP_ke_zmene_DIC_na_zadost_subjektu.pdf
 [source-4]: https://e-sbirka.gov.cz/eli/cz/sb/2009/280/2026-01-01
-[source-5]: https://mf.gov.cz/assets/attachments/2026-06-12_Katalog-datovych-prvku-1pol-2026.pdf
+[source-5]: https://web.archive.org/web/20261004201334id_/https://mf.gov.cz/assets/attachments/2026-06-12_Katalog-datovych-prvku-1pol-2026.pdf#page=7

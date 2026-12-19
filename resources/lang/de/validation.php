@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'Das im CNP angegebene Geschlecht entspricht nicht der Vorgabe.',
     'plain_cnp_min_age' => 'Das aus dem CNP berechnete Alter in Jahren muss mindestens {{ min_age }} betragen.',
     'plain_cnp_max_age' => 'Das aus dem CNP berechnete Alter in Jahren darf höchstens {{ max_age }} betragen.',
+    'plain_requirement_mismatch' => 'Die Kennung erfüllt die Vorgabe nicht.',
+    'plain_requirement_unavailable' => 'Die Kennung enthält zu wenige Angaben, um zu prüfen, ob die Vorgabe erfüllt ist.',
+    'requirement_mismatch' => ':attribute — Die Kennung erfüllt die Vorgabe nicht.',
+    'requirement_unavailable' => ':attribute — Die Kennung enthält zu wenige Angaben, um zu prüfen, ob die Vorgabe erfüllt ist.',
 ];

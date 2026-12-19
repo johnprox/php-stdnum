@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP የሚፈለገውን ጾታ አያመለክትም።',
     'plain_cnp_min_age' => 'ከCNP የተሰላው ዕድሜ ቢያንስ {{ min_age }} ዓመት መሆን አለበት።',
     'plain_cnp_max_age' => 'ከCNP የተሰላው ዕድሜ ከ{{ max_age }} ዓመት መብለጥ የለበትም።',
+    'plain_requirement_mismatch' => 'መለያው መስፈርቱን አያሟላም።',
+    'plain_requirement_unavailable' => 'መስፈርቱ መሟላቱን ለማረጋገጥ በመለያው ውስጥ በቂ መረጃ የለም።',
+    'requirement_mismatch' => ':attribute — መለያው መስፈርቱን አያሟላም።',
+    'requirement_unavailable' => ':attribute — መስፈርቱ መሟላቱን ለማረጋገጥ በመለያው ውስጥ በቂ መረጃ የለም።',
 ];

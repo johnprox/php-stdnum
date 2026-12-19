@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Bolivian civil identity number (docs/reference/bo.md#bo-ci-provenance). */
 #[NumberType(iso: Iso::BO, kind: Kind::Person, name: 'Bolivian civil identity number', localName: 'Cédula de Identidad', abbreviation: 'CI', id: 'bo.ci')]
-final readonly class Ci implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ci implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -86,6 +87,16 @@ final readonly class Ci implements Detectable, Fakeable, SensitiveIdentifier, Fo
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static((string) Fake::rng($seed)->nextInt(100_000, 999_999));
+    }
+
+    public function root(): string
+    {
+        return explode('-', $this->value())[0];
+    }
+
+    public function complement(): ?string
+    {
+        return explode('-', $this->value())[1] ?? null;
     }
 
     public function value(): string

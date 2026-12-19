@@ -73,3 +73,5 @@ each intended registry addition.
 ```sh
 python3 tests/Differential/CommonSet/compare-scopes.py --base="$STDNUM_VERIFY_WORKSPACE/base" --head="$STDNUM_VERIFY_WORKSPACE/candidate" --inputs=tests/Differential/CommonSet/base-inputs.json --out="$STDNUM_VERIFY_WORKSPACE/scopes"
 ```
+
+For semantic additions to an unchanged registry, append `--unchanged-registry --additive-semantics` to the increment command. This explicit mode preserves every existing interface and method signature, permitting new field accessors, semantic interfaces and trailing nullable native generation options. The mode refuses new automatic getters and checks existing interfaces and signatures. Extended generators may update draw descriptions and allow a supplied date. For unchanged signatures the only metadata exceptions are the exact sex-before-date corrections on Czech VAT and both Swedish types and the clarified Tanzanian NIN postcode position. Review the exact additions and run the independent Faker sweep. The default comparison still requires identical contracts.

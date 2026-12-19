@@ -13,9 +13,20 @@
 
 `hu.adoazonosito` · `Stdnum\HU\Adoazonosito`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 10 digits,initial 8,5-digit elapsed day count, 3 serial digits,weighted modulo 11 control and current future-date policy.
 
 **Generation.** Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.
+
+**Encoded date.** `encodedBirthDate(): DateTimeImmutable` reads digits 2–6 as
+elapsed calendar days. It returns midnight UTC for day zero (1867-01-01)
+through day 99999 (2140-10-15), subject to the parser's reference day.
+[Act XX of 1996, Annex 1, points 1 and 2(b)–(c)][source-1] identifies the
+ten-digit field (“Az adóazonosító jel tízjegyű szám.”) and specifies
+“a 2–6. számjegyek a személy születési időpontja és az 1867. január 1. között eltelt napok száma”.
+The remaining serial distinguishes same-day births. It supplies no sex or
+regional information. No individual issuance check underpins this reading.
 
 ### Validation rules
 
@@ -128,7 +139,7 @@
 
 - **`HU.ADOSZAM` — adószám** (Nemzeti Adó- és Vámhivatal (NAV); for companies recorded in the register of companies). The authority issues it for: person, tax, company. ⚠ The quote behind company does not name the identifier. Sources: [OECD (jurisdiction-supplied)][source-2], [Nemzeti Adó- és Vámhivatal (NAV)](https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2022%2F01.-informacios-fuzet---bejelentkezes-a-nav-hoz-adoszam-es-adoazonosito-jel-kivaltasa), [Nemzeti Adó- és Vámhivatal (NAV)][source-3], [Nemzeti Egészségbiztosítási Alapkezelő (NEAK)][source-4].
 
-- **full 11-digit adószám (8-1-2 form)** (`hu-adoszam-full`, hu.vat): recognised offline and reported as `unsupported_identifier_class`. The full Hungarian tax number printed on every invoice: the 8-digit core (törzsszám, whose check `HU\Vat` validates) + 1 VAT-area digit (`y`, áfakód) + 2 county digits (`zz`, megyekód) = 11 digits. `HU\Vat` models the 8-digit közösségi adószám (ANUM), so the 11-digit form is `InvalidLength`. The matcher claims a value only when its first 8 digits a …
+- **Full eleven-digit adószám** (`hu-adoszam-full`). The layout is an eight-digit core (törzsszám), a VAT-area digit (áfakód) and two county digits (megyekód). For eleven digits, `hu.vat` reports `unsupported_identifier_class` when the core passes its checksum and `invalid_length` otherwise. It checks no allocation for the final three digits.
 - **Overlap with the személyi azonosító** (recorded 2026-10-26): the population
   register's eleven-digit code (`hu-szemelyi-azonosito`, hu.adoazonosito) has the full adószám's
   width, so `HU\Vat` labels a személyi azonosító `hu-adoszam-full` whenever its first eight

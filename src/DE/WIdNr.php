@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -33,7 +34,7 @@ use Stringable;
  * @see https://www.gesetze-im-internet.de/widv/__1.html
  */
 #[NumberType(iso: Iso::DE, kind: Kind::Tax, name: 'German business identification number', localName: 'Wirtschafts-Identifikationsnummer', abbreviation: 'W-IdNr.', id: 'de.w_idnr')]
-final readonly class WIdNr implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class WIdNr implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -109,6 +110,18 @@ final readonly class WIdNr implements Detectable, Fakeable, SensitiveIdentifier,
         }
 
         return $value;
+    }
+
+    public function baseNumber(): string
+    {
+        return substr($this->value(), 0, 11);
+    }
+
+    public function activityDiscriminator(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 16 ? substr($value, 11) : null;
     }
 
     public function compact(): string

@@ -27,7 +27,12 @@ it('reads the distributed profiles once across validation, generation and lookup
             $GLOBALS['reads'] = 0;
             $validate = static fn () => Iban::isValid('DE07401814727825685140');
             $generate = static fn () => Iban::fake('RO', 42)->countryCode() === 'RO';
-            $calls = $argv[3] === 'validation' ? [$validate, $generate] : [$generate, $validate];
+            $fields = static function (): bool {
+                $iban = Iban::parse('DE07401814727825685140');
+
+                return $iban->bankIdentifier() === '40181472' && $iban->branchIdentifier() === null;
+            };
+            $calls = $argv[3] === 'validation' ? [$validate, $generate, $fields] : [$generate, $validate, $fields];
             $counts = [$GLOBALS['reads']];
             $outcomes = [];
             foreach ([...$calls, ...$calls, static fn () => IbanProfiles::forCountry('ZZ') === null] as $call) {
@@ -43,7 +48,7 @@ it('reads the distributed profiles once across validation, generation and lookup
         $process->mustRun();
         expect($process->getErrorOutput())->toBe('')
             ->and(json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR))
-            ->toBe([[true, true, true, true, true], [0, 1, 1, 1, 1, 1], 1, 22, false]);
+            ->toBe([[true, true, true, true, true, true, true], [0, 1, 1, 1, 1, 1, 1, 1], 1, 22, false]);
     } finally {
         foreach ([$resource, $source] as $file) {
             if (is_file($temp.$file)) {

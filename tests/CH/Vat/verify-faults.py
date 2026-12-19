@@ -88,8 +88,8 @@ grammar = 'pins Swiss VAT reason identity'
 presentations = 'normalizes official Swiss VAT tax languages'
 faker = 'constructs 2000 marked Swiss VAT specimens'
 faults = [
-    ('missing-marker-accepted', vat, br'/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)\z/iD',
-     br'/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)?\z/iD', grammar, 1),
+    ('missing-marker-accepted', vat, br'/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)\z/D',
+     br'/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)?\z/D', grammar, 1),
     ('english-VAT-accepted', vat, b'MWST|TVA|IVA', b'MWST|TVA|IVA|VAT', grammar, 3),
     ('wrong-numeric-control', checksum, b'[5, 4, 3, 2, 7, 6, 5, 4]',
      b'[6, 4, 3, 2, 7, 6, 5, 4]', equation, 1),

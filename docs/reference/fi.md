@@ -16,9 +16,25 @@
 
 `fi.hetu` · `Stdnum\FI\Hetu`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
 DDMMYY,recognized century marker, 3 individual digits,mod31 character; current date/artificial-series options retained.
 
 **Generation.** Complete dates 1800..2099; classic +,-,A century marker; ordinary 002..899 sex-parity individual number.
+
+**Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the civil
+date at midnight UTC. `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the
+individual number. [Decree 690/2022, §2](https://www.finlex.fi/api/media/statute/17253/mainPdf/main.pdf?timestamp=2022-07-08T00%3A00%3A00.000Z#page=1)
+specifies the HETU formation rule and “miespuolisilla pariton ja naispuolisilla parillinen”
+(odd male, even female). The expanded marker set took effect on 1 January 2023.
+
+`usesArtificialSeries(): bool` identifies the opt-in 900–999 series. Both getters
+return `null` on that series, even with a valid calendar date and control.
+[HE 132/2022, p. 19](https://www.finlex.fi/api/media/government-proposal/692431/mainPdf/main.pdf?timestamp=2022-09-14T21%3A00%3A00.000Z#page=19)
+describes the artificial convention “joiden loppuosa alkaa 9:llä”.
+PHP serialization restores this branch with revalidation. Parsing the
+canonical text again requires `allowArtificial: true`. Ordinary detection
+uses the strict default.
 
 ### Validation rules
 
@@ -79,7 +95,7 @@ DDMMYY,recognized century marker, 3 individual digits,mod31 character; current d
 **Generation**
 
 `Hetu::fake(?DateTimeImmutable $birthDate = null, ?string $sex = null,
-?int $seed = null, ?DateTimeImmutable $now = null): static` constructs only
+?int $seed = null, ?DateTimeImmutable $now = null, ?int $minAge = null, ?int $maxAge = null): static` constructs only
 ordinary personal identity codes. The issuer's current [DVV guidance](https://dvv.fi/en/personal-identity-code),
 retrieved 2026-11-06, names the exact identifier: «A personal identity code is
 issued to a person who is registered in Finland’s Population Information System.»
@@ -97,7 +113,7 @@ other official markers. The individual number is 003..899 odd for male or
 002..898 even for female. The control is the published table entry for the
 nine digits DDMMYYIII modulo 31; the marker is outside that arithmetic.
 
-With no explicit date, the method draws across the entire documented interval;
+With no explicit date or age bounds, the method draws across the entire documented interval;
 no lifespan or current-holder-age promise follows. The draw order is date, sex,
 individual number, skipping supplied options. Invalid sex, unsupported/future
 dates and unusable reference clocks fail before PRNG creation. Civil-date
@@ -116,10 +132,6 @@ all three markers, ordinary endpoints and exact date/sex fidelity.
 - **electronic identification number** (`fi-satu`, related type `Stdnum\FI\Hetu`): recognised offline and reported as `unsupported_identifier_class`. Sources (retrieved 2026-10-25): [Laki väestötietojärjestelmästä ja Digi- ja väestötietoviraston varmennepalveluista (661/2009), 63 §](https://www.finlex.fi/fi/lainsaadanto/2009/661) — Finlex (consolidated text), in force; [Valtioneuvoston asetus väestötietojärjestelmästä (128/2010), 2 § and 3 §](https://www.finlex.fi/fi/lainsaadanto/2010/128) — Finlex (consolidated text), in force, amended to 947/2023. The electronic identification number Digi- ja väestötietovirasto (DVV) forms from a technical identifier in the population information system — distinct from the henkilötunnus `FI\Hetu` models. Laki väestötietojärjestelmästä ja Digi- ja väestötietoviraston varmennepalveluista (661/2009) 63 § (Finlex, in force): «Digi- ja väestötietovirasto muuttaa teknisen tunnistetiedon yksilölliseksi sähköiseksi asiointitunnukseksi, kun:» … «Tekninen tunnistetieto ja sähköinen asiointitunnus muodostuvat kahdeksasta satunnaisesti valitusta numerosta sekä tarkistusmerkistä.» Valtioneuvoston asetus väestötietojärjestelmästä (128/2010) 3 § gives the check: «tarkoitetun teknisen tunnistetiedon ja sähköisen asiointitunnuksen tarkistusmerkki on numero tai kirjain. Tarkistusmerkki saadaan jakamalla kahdeksannumeroinen luku 31:llä, jolloin tarkistusmerkki määräytyy 2 §:n 4 momentin mukaisesti.» — 2 § 4 is the henkilötunnus's own remainder table. `FI\Hetu` refused nine characters as `InvalidLength`, indistinguishable from a typo. The matcher normalises as `FI\Hetu` does (whitespace stripped, upper-cased) and claims eight digits followed by the character that table gives for their value mod 31. It cannot claim a valid HETU, by construction: nine characters against eleven, and `FI\Hetu` consults it only at its length rejection. RESIDUAL: (a) the internal technical identifier has the same shape and is labelled this class; (b) one nine-character string of the shape in 31 passes the check; (c) no public existence service is available for this personal identifier.
 - **temporary personal identifier (Kanta services)** (`fi-kanta-temporary-identifier`, related type `Stdnum\FI\Hetu`): declared, not recognised offline. Sources (retrieved 2026-10-25): [Testimateriaali](https://www.kanta.fi/fi/jarjestelmakehittajat/testimateriaali) — Kela, Kanta-palvelut, last updated 20.10.2026; [Test material](https://www.kanta.fi/en/system-developers/test-material) — Kela, Kanta-palvelut, last updated 20.10.2026. The identifier a health or social-care organisation gives a client whose henkilötunnus is not known; each organisation issues its own. Kela, Kanta-palvelut, *Testimateriaali* (kanta.fi, last updated 20.10.2026): «Tilapäisten yksilöintitunnusten hallinnoinnista vastaa jokainen organisaatio itse, eikä Kela anna niitä asiakkailleen.» and «Tilapäisten yksilöintitunnusten OID-tarkenteet ovat muotoa: 1.2.246.10.y-tunnus.22.vuosi.tilapäinen yksilöintitunnus 1.2.246.10.y-tunnus.10.toimipaikka.22.vuosi.tilapäinen yksilöintitunnus.» — an OID whose last arc the organisation defines. `FI\Hetu` refuses a dotted OID as `InvalidFormat`. No `matches` predicate: only the OID wrapper is published, how the business ID is written in its arc is shown only by examples in the national OID guide of 2007, and the temporary identifier itself has no published shape, so a bare one cannot be recognised.
 - **12-digit tax number** (`fi-veronumero`, related type `Stdnum\FI\Hetu`). Select `fi.veronumero` for the twelve-digit individual tax number used in construction and shipbuilding. Its structural check preserves all zeros. Register membership requires separate evidence. HETU identifies a distinct field. [Standalone qualification](fi.md#fi-veronumero-provenance)
-
-**Open questions**
-
-- FI HETU: values accepted with allowArtificial do not round-trip and are invisible to detect() (known limitation)
 
 <a id="fi-vat-provenance"></a>
 

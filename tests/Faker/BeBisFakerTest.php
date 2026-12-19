@@ -64,7 +64,7 @@ it('anchors BIS offset century and full counter boundaries independently', funct
 it('exposes complete-date BIS generation through Fakeable', function (): void {
     expect(is_subclass_of(Bis::class, Fakeable::class))->toBeTrue();
     $parameters = (new ReflectionMethod(Bis::class, 'fake'))->getParameters();
-    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now']);
+    expect(array_map(static fn ($parameter): string => $parameter->getName(), $parameters))->toBe(['birthDate', 'sex', 'seed', 'now', 'minAge', 'maxAge']);
     foreach ($parameters as $parameter) {
         expect($parameter->isOptional())->toBeTrue()->and($parameter->getDefaultValue())->toBeNull();
     }

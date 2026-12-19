@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Belgian citizen electronic identity card number (docs/reference/be.md#be-eid-provenance). */
 #[NumberType(iso: Iso::BE, kind: Kind::Document, name: 'Belgian citizen electronic identity card number', abbreviation: 'eID', id: 'be.eid')]
-final readonly class Eid implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Eid implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -97,6 +98,16 @@ final readonly class Eid implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('595%07d%02d', $rng->nextInt(0, 9_999_999), $rng->nextInt(0, 99)));
+    }
+
+    public function seriesCode(): string
+    {
+        return substr($this->value(), 0, 3);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), -2);
     }
 
     public function value(): string

@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** German identity card serial number (docs/reference/de.md#de-personalausweis-provenance). */
 #[NumberType(iso: Iso::DE, kind: Kind::Document, name: 'German identity card serial number', localName: 'Seriennummer des Personalausweises', id: 'de.personalausweis')]
-final readonly class Personalausweis implements Fakeable, Detectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Personalausweis implements Fakeable, Detectable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -98,6 +99,13 @@ final readonly class Personalausweis implements Fakeable, Detectable, SensitiveI
     public static function corroboration(): array
     {
         return [];
+    }
+
+    public function issuingAuthorityCode(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 9 ? substr($value, 0, 4) : null;
     }
 
     public function value(): string

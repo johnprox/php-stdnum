@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -29,7 +30,7 @@ use Stringable;
 
 /** Angolan citizen identity card number (docs/reference/ao.md#ao-bi-provenance). */
 #[NumberType(iso: Iso::AO, kind: Kind::Person, name: 'Angolan citizen identity card number', localName: 'Bilhete de Identidade de Cidadão Nacional', abbreviation: 'BI', additionalKinds: [Kind::Document, Kind::Tax], id: 'ao.bi')]
-final readonly class Bi implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Bi implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -106,6 +107,21 @@ final readonly class Bi implements Detectable, Fakeable, SensitiveIdentifier, Fo
         }
 
         return $value;
+    }
+
+    public function sequenceNumber(): string
+    {
+        return substr($this->value(), 0, 9);
+    }
+
+    public function versionCode(): string
+    {
+        return substr($this->value(), 11, 2);
+    }
+
+    public function checkDigit(): string
+    {
+        return $this->value()[13];
     }
 
     public function compact(): string

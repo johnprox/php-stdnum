@@ -9,13 +9,11 @@ declare(strict_types=1);
 namespace Stdnum\Contract;
 
 /**
- * Optional (Tier-1) marker capability: the number encodes recoverable
- * semantics (e.g. birth date, gender, region) exposed via getters.
+ * Marks identifiers with explicitly accessible, type-specific fields.
  *
- * No methods are declared here: the accessor set and its return types vary per
- * number (`getBirthDate()`, `getGender()`, `getCounty()` / `getRegion()`,
- * `getAge()`, ...). Implement the getters that apply and advertise the
- * capability by implementing this interface.
+ * The available methods and return types depend on the identifier. For shared
+ * personal fields, check EncodesBirthDate or EncodesSex. A supported field
+ * can still be unavailable on a particular layout.
  */
 interface SemanticExtractor
 {

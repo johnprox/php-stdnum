@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP kodunda görkezilen jyns talaba laýyk gelmeýär.',
     'plain_cnp_min_age' => 'CNP kody esasynda hasaplanan ýaş azyndan {{ min_age }} bolmaly.',
     'plain_cnp_max_age' => 'CNP kody esasynda hasaplanan ýaş iň köp {{ max_age }} bolmaly.',
+    'plain_requirement_mismatch' => 'Identifikator talaba laýyk gelmeýär.',
+    'plain_requirement_unavailable' => 'Talabyň ýerine ýetirilendigini barlamak üçin identifikatorda ýeterlik maglumat ýok.',
+    'requirement_mismatch' => ':attribute — Identifikator talaba laýyk gelmeýär.',
+    'requirement_unavailable' => ':attribute — Talabyň ýerine ýetirilendigini barlamak üçin identifikatorda ýeterlik maglumat ýok.',
 ];

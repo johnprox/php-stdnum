@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -30,7 +31,7 @@ use Stringable;
 
 /** Unique pupil number (docs/reference/gb.md#gb-upn-provenance). */
 #[NumberType(iso: Iso::GB, kind: Kind::Person, name: 'Unique pupil number', abbreviation: 'UPN', id: 'gb.upn')]
-final readonly class Upn implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Upn implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -41,7 +42,7 @@ final readonly class Upn implements Detectable, Fakeable, SensitiveIdentifier, F
         if (InputBound::exceeds($value)) {
             throw InvalidUpnException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidUpnException::invalidFormat($value);
         }
         if (strlen($value) !== 13) {
@@ -121,6 +122,37 @@ final readonly class Upn implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Temporary UPNs have a letter in the last serial position. */
+    public function usesTemporarySeries(): bool
+    {
+        return ! ctype_digit($this->value()[12]);
+    }
+
+    public function controlLetter(): string
+    {
+        return $this->value()[0];
+    }
+
+    public function localAuthorityCode(): string
+    {
+        return substr($this->value(), 1, 3);
+    }
+
+    public function establishmentNumber(): string
+    {
+        return substr($this->value(), 4, 4);
+    }
+
+    public function allocationYearDigits(): string
+    {
+        return substr($this->value(), 8, 2);
+    }
+
+    public function serialNumber(): string
+    {
+        return substr($this->value(), 10, 3);
     }
 
     public function compact(): string

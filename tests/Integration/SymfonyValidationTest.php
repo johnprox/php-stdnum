@@ -248,3 +248,57 @@ it('rejects the other ASIC register object even when the digits are identical', 
             ->and($validator->validate($other::parse('010000003'), $constraint))->toHaveCount(1);
     }
 });
+
+it('preserves Symfony groups, optional fields and safe reasons with personal requirements', function (): void {
+    $validator = Validation::createValidator();
+    $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
+    $requirements = new Stdnum\Semantic\PersonalRequirements($at, minAge: 23);
+    $rule = new Identifier('pl.pesel', groups: ['review'], requirements: $requirements);
+    $raw = '00222901536';
+    expect($validator->validate($raw, $rule))->toHaveCount(0)
+        ->and(fn () => new Identifier('pl.pesel', options: ['now' => $at], now: $at, requirements: $requirements))->toThrow(InvalidArgumentException::class);
+    foreach ([null, '', '55030148659'] as $allowed) {
+        expect($validator->validate($allowed, $rule, ['review']))->toHaveCount(0);
+    }
+    foreach ([[$raw, 'requirement_mismatch'], ['00222901537', 'invalid_checksum'], ['10410212711', 'invalid_date'], [false, 'invalid_type']] as [$input, $code]) {
+        $violations = $validator->validate($input, $rule, ['review']);
+        expect($violations)->toHaveCount(1)
+            ->and($violations[0]->getCode())->toBe($code)
+            ->and($violations[0]->getInvalidValue())->toBeNull()
+            ->and($violations[0]->getCause())->toBeNull()
+            ->and($violations[0]->getMessage())->not->toContain($raw);
+    }
+    $artificial = new Identifier('fi.hetu', ['allowArtificial' => true], requirements: $requirements);
+    $violation = $validator->validate('131052-900W', $artificial)[0];
+    expect($violation->getCode())->toBe('requirement_unavailable')
+        ->and($violation->getMessage())->toBe('The identifier does not provide enough information to determine whether the requirement is met.');
+    $custom = new Identifier('pl.pesel', message: 'Please review.', requirements: $requirements);
+    expect($validator->validate($raw, $custom)[0]->getMessage())->toBe('Please review.');
+});
+
+it('keeps a fixed reference across metadata restoration and accepts a fresh policy on each call', function (): void {
+    $validator = Validation::createValidator();
+    $constraint = static fn (string $day): Identifier => new Identifier(
+        type: 'pl.pesel',
+        requirements: new Stdnum\Semantic\PersonalRequirements(new DateTimeImmutable($day), minAge: 23),
+    );
+    $before = unserialize(serialize($constraint('2023-02-28 23:59 -10:00')));
+    $on = $constraint('2023-03-01 00:01 +14:00');
+    $raw = Stdnum\Tests\PL\Pesel\TestVectors::LEAP_2000_FEB29;
+
+    expect($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch')
+        ->and($validator->validate($raw, $on))->toHaveCount(0)
+        ->and($validator->validate($raw, $before)[0]->getCode())->toBe('requirement_mismatch');
+});
+
+it('restores cached validation metadata that predates personal requirements', function (): void {
+    // The old constraint has no requirements property in the serialized map.
+    $legacy = new Identifier('ro.vat', groups: ['review']);
+    unset($legacy->requirements);
+    $cached = unserialize(serialize($legacy));
+    $validator = Validation::createValidator();
+
+    expect($cached->requirements)->toBeNull()
+        ->and($validator->validate('11111111', $cached))->toHaveCount(0)
+        ->and($validator->validate('11111111', $cached, ['review'])[0]->getCode())->toBe('invalid_checksum');
+});

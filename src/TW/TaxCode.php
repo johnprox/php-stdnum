@@ -14,6 +14,7 @@ use LogicException;
 use SensitiveParameterValue;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -34,7 +35,7 @@ use Stringable;
  * @see https://www.mof.gov.tw/eng/download/16968
  */
 #[NumberType(iso: Iso::TW, kind: Kind::Tax, name: 'Taiwanese individual Tax Code', localName: '稅籍編號', additionalKinds: [Kind::Person], id: 'tw.tax_code')]
-final readonly class TaxCode implements Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class TaxCode implements EncodesBirthDate, Fakeable, TemporalDetectable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -125,6 +126,21 @@ final readonly class TaxCode implements Fakeable, TemporalDetectable, SensitiveI
         }
 
         return $value;
+    }
+
+    /** YYMMDD after the leading 9, or YYYYMMDD before the name letters. */
+    public function dateCode(): string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 7 ? substr($value, 1) : substr($value, 0, 8);
+    }
+
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        $code = $this->dateCode();
+
+        return strlen($code) === 8 ? new DateTimeImmutable($code.' UTC') : null;
     }
 
     public function compact(): string

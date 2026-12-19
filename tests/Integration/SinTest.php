@@ -84,10 +84,11 @@ it('allows additive nine-digit detection collisions without identity or status e
         ->and($canadian[2]->parsed->compact())->toBe($input);
 });
 
-it('exposes structural SIN purpose only without demographic expiry or existence APIs', function (): void {
+it('reads only the SIN series marker without demographic expiry or existence APIs', function (): void {
     foreach (['000000018', '800000002', '900000001'] as $value) {
         $object = new Sin($value);
-        expect($object)->not->toBeInstanceOf(SemanticExtractor::class)
+        expect($object)->toBeInstanceOf(SemanticExtractor::class)
+            ->and($object->usesTemporarySeries())->toBe($value[0] === '9')
             ->and($object)->not->toBeInstanceOf(NationalVatNumber::class)
             ->and($object)->not->toBeInstanceOf(ExistenceVerifiable::class)
             ->and(VatRealityRouting::viesEligible(Sin::class))->toBeFalse();

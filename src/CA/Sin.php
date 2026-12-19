@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -56,7 +57,7 @@ use Stringable;
     additionalKinds: [Kind::Tax],
     id: 'ca.sin',
 )]
-final readonly class Sin implements Detectable, Fakeable, Formattable, JsonSerializable, Stringable
+final readonly class Sin implements SemanticExtractor, Detectable, Fakeable, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -142,6 +143,12 @@ final readonly class Sin implements Detectable, Fakeable, Formattable, JsonSeria
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** A series marker only. No expiry or work authorization is encoded here. */
+    public function usesTemporarySeries(): bool
+    {
+        return $this->value()[0] === '9';
     }
 
     public function compact(): string

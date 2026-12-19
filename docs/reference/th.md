@@ -11,6 +11,8 @@
 
 ## Thai civil-registration personal identification number
 
+**Register fields.** The [Bureau of Registration Administration, slide 4][source-1] labels the “เลขประจำตัวประชาชน 13 หลัก” fields “ประเภทบุคคล” and “รหัสสำนักทะเบียน”. Read the first digit via `categoryCode(): string` and the following four via `registryOfficeCode(): string`. The same diagram gives `groupCode(): string` at 6–7, `sequenceNumber(): string` at 8–12 and `checkDigit(): string` at 13. These are supplied fields, including zeros. In particular, the first digit alone cannot distinguish the special 00 series. The fields establish neither citizenship nor residence. Generation stays in the existing 1–1001 profile.
+
 `th.pin` · `Stdnum\TH\Pin`
 
 Thirteen decimal digits, compact or consistently separated into 1-4-5-2-1.
@@ -35,7 +37,18 @@ Thai citizen category 1 and registry-office spelling 1001, five and two variable
 
 `th.moa` · `Stdnum\TH\Moa`
 
-Thirteen digits starting with zero, with memorandum class 4 or 6 in the position specified for the registration period.
+**Encoded fields.** `provinceCode(): string` reads the two digits after the leading zero in both DBD notices. This does not establish a current address. `variant(): ?Stdnum\TH\MoaVariant` distinguishes the `Historical` and `Modern` layouts when the **canonical** digits fit exactly one of them. The labels describe the numbering rules. They do not date the registration. `registrationOfficeCode(): ?string` is available only in the historical layout. `registrationYearDigits(): ?string` preserves the final two or three Buddhist year digits and `sequenceNumber(): ?string` the four or five sequence digits respectively.
+
+The [2003 notice, §2](https://lawplayer.com/th/act/pythainlp_9767df3043359b3b) and [2005 notice, §2][source-3] both assign memorandum classes 4 and 6. The two notices differ in how they encode the year and class.
+
+- **Historical.** The predecessor applied to memoranda in B.E. 2547–2548 (2004–2005). The class must be at position six, the year pair must be `47` or `48` and the four-digit ordinal must be positive. The 2546 illustration concerns a different class.
+- **Modern.** The replacement took effect in B.E. 2549 (2006). The class must be at position four and the five-digit ordinal must be positive. Only the last three year digits are present. The library assumes no millennium and imposes no lower bound of `549` on those digits.
+
+Both layouts can fit. Among modern year codes `549`–`569`, overlap requires `564` and an ordinal starting in 7 or 8 whose last four digits are not all zero. In an overlap, `variant()`, office, year and sequence all return `null`. The library assumes no complete office list. `classCode(): ?string` returns the single applicable code or a code shared by both readings. It returns `null` if they disagree.
+
+If neither layout fits, the parser can still accept a structurally valid number. Only the province and closing digit remain readable among these fields. `checkDigit(): string` preserves the closing position, including provisional zero. Grouping can constrain input validation but canonical storage discards spaces. The same compact value always gives the same readings after restoration.
+
+Validation requires thirteen digits starting with zero and a memorandum class of 4 or 6 at the position selected by the grouping, or at either position for compact input.
 
 **PARTIAL.** The Department of Business Development (DBD) registers a private- or public-company memorandum under its own registration number, “เลขทะเบียนหนังสือบริคณห์สนธิ”. The DBD numbering notice separates memoranda from incorporated companies, partnerships, chambers of commerce, trade associations and certain foreign juristic persons. The private company form บอจ.2 has a dedicated memorandum registration field. A stamp's document issue/reference number is a different field. Company is the formation facet. A registered memorandum may precede incorporation, and a company name or filing status cannot be inferred from its number. [DBD notice, 16 May 2005, §§1–5][source-3], [DBD Form บอจ.2 under the February 2023 e-registration regulations](https://www.dbd.go.th/data-storage/attachment/eb8cebf52326b9c5aa507ea1.pdf), [DBD public-company Form บมจ.001](https://s3-dga-info-production.s3.ap-southeast-7.amazonaws.com/storage/media/11560/form_bmj001.pdf).
 

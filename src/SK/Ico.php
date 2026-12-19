@@ -18,6 +18,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -32,7 +33,7 @@ use Stringable;
  * [UNSOURCED:sk-ico-control] No cross-period control predicate (docs/reference/sk.md#sk-ico-provenance).
  */
 #[NumberType(iso: Iso::SK, kind: Kind::Company, name: 'Slovak organization identification number', localName: 'Identifikačné číslo organizácie', abbreviation: 'IČO', additionalKinds: [Kind::Person], id: 'sk.ico')]
-final readonly class Ico implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -99,6 +100,30 @@ final readonly class Ico implements Detectable, Fakeable, SensitiveIdentifier, F
         $rng = Fake::rng($seed);
 
         return new static(sprintf('%08d', $rng->nextInt(0, 99_999_999)));
+    }
+
+    public function baseNumber(): string
+    {
+        return substr($this->value(), 0, 8);
+    }
+
+    /** First seven digits of the normalized eight-digit base, including any padding. */
+    public function sequenceNumber(): string
+    {
+        return substr($this->baseNumber(), 0, 7);
+    }
+
+    /** Position eight of the normalized base. No control arithmetic is applied. */
+    public function checkDigit(): string
+    {
+        return $this->baseNumber()[7];
+    }
+
+    public function unitReference(): ?string
+    {
+        $value = $this->value();
+
+        return strlen($value) === 12 ? substr($value, 8) : null;
     }
 
     public function value(): string

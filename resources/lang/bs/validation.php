@@ -61,4 +61,8 @@ return [
     'plain_cnp_gender_mismatch' => 'CNP ne označava traženi spol.',
     'plain_cnp_min_age' => 'Dob u godinama izračunata na osnovu CNP-a mora biti najmanje {{ min_age }}.',
     'plain_cnp_max_age' => 'Dob u godinama izračunata na osnovu CNP-a može biti najviše {{ max_age }}.',
+    'plain_requirement_mismatch' => 'Identifikator ne ispunjava uslov.',
+    'plain_requirement_unavailable' => 'Identifikator ne sadrži dovoljno podataka za provjeru ispunjenosti uslova.',
+    'requirement_mismatch' => ':attribute — Identifikator ne ispunjava uslov.',
+    'requirement_unavailable' => ':attribute — Identifikator ne sadrži dovoljno podataka za provjeru ispunjenosti uslova.',
 ];

@@ -66,11 +66,11 @@ final readonly class Vat implements Detectable, Fakeable, Formattable, JsonSeria
                 throw InvalidVatException::inputTooLarge($value);
             }
 
-            $normalized = trim($value, " \t\n\r\v\f");
-            if (preg_match('/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)\z/iD', $normalized, $parts) === 1) {
+            $normalized = strtoupper(trim($value, " \t\n\r\v\f"));
+            if (preg_match('/\ACHE([0-9]*) ?(?:MWST|TVA|IVA)\z/D', $normalized, $parts) === 1) {
                 $digits = $parts[1];
-            } elseif (preg_match('/\ACHE-([0-9]+)\.([0-9]+)\.([0-9]+) ?(?:MWST|TVA|IVA)\z/iD', $normalized, $parts) === 1
-                || preg_match('/\ACHE ([0-9]+) ([0-9]+) ([0-9]+) (?:MWST|TVA|IVA)\z/iD', $normalized, $parts) === 1) {
+            } elseif (preg_match('/\ACHE-([0-9]+)\.([0-9]+)\.([0-9]+) ?(?:MWST|TVA|IVA)\z/D', $normalized, $parts) === 1
+                || preg_match('/\ACHE ([0-9]+) ([0-9]+) ([0-9]+) (?:MWST|TVA|IVA)\z/D', $normalized, $parts) === 1) {
                 $digits = $parts[1].$parts[2].$parts[3];
                 if (strlen($digits) === 9 && (strlen($parts[1]) !== 3 || strlen($parts[2]) !== 3 || strlen($parts[3]) !== 3)) {
                     throw InvalidVatException::invalidFormat($normalized);

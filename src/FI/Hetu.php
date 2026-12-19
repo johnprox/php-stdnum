@@ -9,9 +9,12 @@ declare(strict_types=1);
 namespace Stdnum\FI;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
@@ -20,6 +23,7 @@ use Stdnum\FI\Internal\HetuFaker;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Registry\UnsupportedIdentifiers;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -71,7 +75,7 @@ use Stringable;
     abbreviation: 'HETU',
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
+final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, EncodesBirthDate, EncodesSex, JsonSerializable, Stringable
 {
     use SerializesDatedIdentifier;
 
@@ -115,12 +119,7 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
                 throw InvalidHetuException::invalidFormat($normalized);
             }
 
-            $century = match ($normalized[6]) {
-                '+' => 1800,
-                '-', 'Y', 'X', 'W', 'V', 'U' => 1900,
-                default => 2000,   // A-F
-            };
-            $year = $century + (int) substr($normalized, 4, 2);
+            $year = self::year($normalized);
             $month = (int) substr($normalized, 2, 2);
             $day = (int) substr($normalized, 0, 2);
 
@@ -157,9 +156,15 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
      * individual number 002..899. Uses only the century markers +, - and A.
      * Structural only; see fi.hetu and docs/guide/generation.md for scope and limitations.
      */
-    public static function fake(?DateTimeImmutable $birthDate = null, ?string $sex = null, ?int $seed = null, ?DateTimeImmutable $now = null): static
-    {
-        return HetuFaker::build($birthDate, $sex, $seed, $now);
+    public static function fake(
+        ?DateTimeImmutable $birthDate = null,
+        ?string $sex = null,
+        ?int $seed = null,
+        ?DateTimeImmutable $now = null,
+        ?int $minAge = null,
+        ?int $maxAge = null,
+    ): static {
+        return HetuFaker::build($birthDate, $sex, $seed, $now, minAge: $minAge, maxAge: $maxAge);
     }
 
     public static function tryParse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null, bool $allowArtificial = false): ?self
@@ -199,6 +204,43 @@ final readonly class Hetu implements TemporalDetectable, Formattable, Fakeable, 
     public static function corroboration(): array
     {
         return [Corroboration::Checksum, Corroboration::EmbeddedDate];
+    }
+
+    /** Individual numbers 900–999 require explicit opt-in when parsing. */
+    public function usesArtificialSeries(): bool
+    {
+        return $this->value[7] === '9';
+    }
+
+    /** Ordinary HETU birth date at midnight UTC, unavailable for artificial codes. */
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        if ($this->usesArtificialSeries()) {
+            return null;
+        }
+
+        return (new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC')))
+            ->setDate(self::year($this->value), (int) substr($this->value, 2, 2), (int) substr($this->value, 0, 2));
+    }
+
+    public function encodedSex(): ?EncodedSex
+    {
+        if ($this->usesArtificialSeries()) {
+            return null;
+        }
+
+        return (int) $this->value[9] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
+    }
+
+    private static function year(#[\SensitiveParameter] string $code): int
+    {
+        $century = match ($code[6]) {
+            '+' => 1800,
+            '-', 'Y', 'X', 'W', 'V', 'U' => 1900,
+            default => 2000,   // A-F
+        };
+
+        return $century + (int) substr($code, 4, 2);
     }
 
     public function value(): string

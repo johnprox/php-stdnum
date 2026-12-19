@@ -134,3 +134,13 @@ it('uses the twenty-first century for a nonzero CURP birth year with a letter di
     expect(Curp::check($synthetic, now: new DateTimeImmutable('2024-02-28')))->toBe(GenericInvalidReason::InvalidDate)
         ->and(Curp::check($synthetic, now: new DateTimeImmutable('2024-02-29')))->toBeNull();
 });
+
+it('includes the first civil day of the synthetic CURP range', function (): void {
+    $first = new DateTimeImmutable('1984-02-01T00:01:00+14:00');
+    $make = static fn (): Curp => Curp::fake(seed: 42, now: $first);
+
+    expect(fn () => Curp::fake(seed: 42, now: $first->modify('-1 minute -1 second')))
+        ->toThrow(InvalidArgumentException::class)
+        ->and($make)->not->toThrow(InvalidArgumentException::class)
+        ->and($make()->dateCode())->toBe('840201');
+});

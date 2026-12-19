@@ -163,6 +163,8 @@ British passport category.
 
 `gb.company_number` · `Stdnum\GB\CompanyNumber`
 
+**Encoded prefix.** `registerPrefix(): ?string` returns `null` for numeric input, including a short number padded to eight digits. For [Companies House prefixed numbers](https://assets.publishing.service.gov.uk/media/5d08c0f340f0b6094a379078/uniformResourceIdentifiersCustomerGuide.pdf) it reads the first two letters in uppercase, including unfamiliar pairs. The guide’s “List of Company Numbers and Prefixes” (p. 7) gives `R0` for “Northern Ireland Company (pre partition)”. For `R0` followed by six digits the method retains that zero. For other accepted forms with `R` followed by seven digits the method returns `R`. [HMRC COM100](https://www.gov.uk/hmrc-internal-manuals/cotax-manual/com100) lists the historical prefix `R` under “Company Registration Number formats”. The seven-digit width comes from the library’s eight-character profile. [WebFiling help](https://ewf-legacy.companieshouse.gov.uk/help/en/stdwf/NILLP.html) illustrates `NILLP` followed by three digits. The method reports spelling alone. It makes no allocation, status, legal-form or register conversion claim.
+
 | Rule / facet | Source, identity and period | Grade / boundary |
 | --- | --- | --- |
 | Registrar registration-number identity; Company context | Companies Act 2006 s1066, current consolidated section read 2026-11-08; the naming sentence is quoted above | SOURCED. Identity does not prove a particular legal form, active status or tax role. |
@@ -341,13 +343,28 @@ invalid ten-digit UTR. No complete thirteen-digit conversion is claimed.
 
 `gb.vat` · `Stdnum\GB\Vat`
 
+**VAT number series.** `series(): Stdnum\GB\VatSeries` distinguishes
+`Numeric`, `GovernmentDepartment` (GD) and `HealthAuthority` (HA).
+[HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)
+describes the manual records with “a prefix ‘GD’ (for government departments)
+or ‘HA’ (for health authorities)”. These are the number series supported
+by the November 2020 GB construction table below. They do not determine
+an actual holder's status.
+
+For numeric values, `numericCore(): ?string` reads nine digits without
+`GB` and `checkDigits(): ?string` returns the final two digits of that
+core. `suffix(): ?string` returns the three extra digits when supplied.
+`Vat::parse('GB 300 0000 18 000')->suffix()` returns `'000'` and the
+nine-digit form returns null. All three numeric readings return null for
+GD and HA, including GD000. No XI or EORI value is derived.
+
 | Rule / facet | Source and identifier / period | Grade and limit |
 | --- | --- | --- |
 | VAT identity, ordinary nine digits and first-seven/final-two structure | HMRC VATREG03700 and EM3058, current pages read 2026-11-08, naming VAT registration | SOURCED current format; formula details in EM3058 are withheld. |
 | MOD97 weights 8..2, decimal control orientation, +55 alternative and first-nine branch core | BMF November 2020 printed 8–9, exact GB VAT table and worked example | SOURCED for that historical formation; universal all-period applicability is not certified. |
 | GD000–499, HA500–999 and nonzero numeric core | Same exact GB table; current VATREG12450 names GD/HA identity | SOURCED supported historical forms; completeness/current range continuity remains limited. |
 | Accept either congruence without historical allocation exclusions | Structural parsing policy; exclusions accurately recorded above | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
-| Retain suffix 000 | HMRC VAT Notice 700/2 paragraph 2.7 names Group VAT suffix 000 | SOURCED representative context; no EORI or holder inference. |
+| Retain suffix 000 | BMF format 2 requires a positive branch suffix. | UNSOURCED as a VAT allocation. Preserving a supplied 000 can admit an unassigned suffix. |
 | GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15/16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |
 | ASCII grammar, canonicalGB, reason order, masking and separated presentation | Explicit bounded library interface choices above | Library policy, not administrative allocation or universal invoice syntax. |
@@ -355,7 +372,7 @@ invalid ten-digit UTR. No complete thirteen-digit conversion is claimed.
 
 Remaining limitations include complete pre-2020 formation, future/current issuance
 exceptions, special-series reality coverage, broader historical allocation,
-AFRS/non-VAT lexical collisions, branch/group assignment and holder/status
+AFRS/non-VAT lexical collisions, branch assignment and holder/status
 association. A bounded issued corpus cannot prove population-wide absence of
 false negatives or qualify every rejecting special branch. No new issuer
 correspondence, open-ended search, standard purchase or synthetic submission is
@@ -389,12 +406,12 @@ supports arithmetic context but does not establish VAT issuance. The page says
 the 96x series also serves non-VAT purposes and should not be found on VIES.
 No AFRS certificate is used as an issued VAT witness or generated deliberately.
 
-The BMF requires a positive branch suffix. Later [HMRC VAT Notice 700/2,
-paragraph 2.7](https://www.gov.uk/guidance/group-and-divisional-registration-vat-notice-7002)
-(published 8 August 2014, updated 22 July 2026) specifically describes the
-representative's Group VAT number with suffix 000 in an EORI discussion.
-Accordingly 000 is accepted as a supplied national branch/group representation.
-This does not implement EORI or infer which holder a suffix identifies.
+The November 2020 BMF GB VAT table describes format 2 “for Branches”
+with “[C10 C11 C12] >000”. The statement covers positive suffixes only.
+The same table associates the 000–009 range at positions 1–3 with the
+Isle of Man. That historical allocation cannot locate a holder. The
+parser continues to retain a supplied 000 suffix for compatibility.
+An EORI instruction supplies no rule for issuing VAT numbers.
 
 GD000–GD499 and HA500–HA999 are exactly the historical BMF supported series.
 [HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)
@@ -470,6 +487,22 @@ The contract covers the six-position field evidenced in HMRC's historical RTI gu
 
 `gb.upn` · `Stdnum\GB\Upn`
 
+**Allocation fields.** The [DfE guide, Annex A and §6.1][source-1] says
+“The UPN is comprised of 13 characters” and distinguishes a temporary serial
+as “a two-digit serial number plus a letter”. `usesTemporarySeries(): bool` describes
+that spelling, without checking whether a replacement exists.
+
+| Method | Encoded field |
+| --- | --- |
+| `controlLetter(): string` | Initial control letter |
+| `localAuthorityCode(): string` | Three authority digits |
+| `establishmentNumber(): string` | Four digits within that authority |
+| `allocationYearDigits(): string` | Last two digits of the calendar year in which the academic year of allocation began |
+| `serialNumber(): string` | Three characters, including the letter on a temporary UPN |
+
+For example, `Upn::parse('G00100090000H')->serialNumber()` returns
+`'00H'`. No century, birth year, pupil identity or current school follows.
+
 **PARTIAL.** In England, schools and local authorities assign the UPN on entry to state-funded schooling. DfE calls it a “13-character code that identifies each pupil”. Welsh school UPNs transfer into the English system. The guide gives separate procedures for Scottish and Northern Irish pupils. The UK country scope covers the documented English and Welsh UPN. It does not establish a common UK pupil register. The ULN is a separate learner number. [DfE UPN publication](https://www.gov.uk/government/publications/unique-pupil-numbers), [UPN guide §§1, 6.7 and Annex A][source-1], [DfE data-item definitions](https://www.gov.uk/guidance/alternative-provision-ap-census/data-items).
 
 - **Permanent and temporary spellings.** **SOURCED.** The first position is an uppercase check letter. The remaining groups are the three-digit local authority, four-digit departmental establishment, two-digit academic year and three-position school serial. Retain zeros. Permanent serials are decimal. Temporary serials end in a letter from the same 23-letter alphabet. The compact ASCII spelling is the DfE exchange form. Lowercase or punctuated transcriptions fail. The four digits for the establishment alone cannot identify a pupil. [DfE guide §6.1 and Annex A][source-1].
@@ -489,6 +522,8 @@ DfE requires a blind pupil number with limited educational disclosure and contro
 ## United Kingdom National Insurance number
 
 `gb.nino` · `Stdnum\GB\Nino`
+
+**Encoded fields.** `prefix(): string`, `serialNumber(): string` and `suffix(): string` return the two letters, six digits including leading zeros and final A–D in canonical case. [HMRC NIM39110](https://www.gov.uk/hmrc-internal-manuals/national-insurance-manual/nim39110) describes the suffix’s historical use for contribution cards. It does not establish contribution status. Prefixes such as PY and PZ alone cannot establish the reference’s administrative origin.
 
 2 permitted prefix letters, 6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.
 

@@ -50,6 +50,8 @@
         "cnp.invalid": "Nuk mund të verifikohej kodi CNP.",
         "cnp.gender_mismatch": "Kodi CNP nuk tregon seksin e kërkuar.",
         "cnp.min_age": "Mosha në vite e llogaritur nga kodi CNP duhet të jetë të paktën {{ min_age }}.",
-        "cnp.max_age": "Mosha në vite e llogaritur nga kodi CNP duhet të jetë jo më shumë se {{ max_age }}."
+        "cnp.max_age": "Mosha në vite e llogaritur nga kodi CNP duhet të jetë jo më shumë se {{ max_age }}.",
+        "requirement_mismatch": "Identifikuesi nuk e plotëson kushtin.",
+        "requirement_unavailable": "Identifikuesi nuk përmban informacion të mjaftueshëm për të kontrolluar nëse kushti është plotësuar."
     }
 }

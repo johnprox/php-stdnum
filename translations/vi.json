@@ -50,6 +50,8 @@
         "cnp.invalid": "Không thể kiểm tra tính hợp lệ của CNP.",
         "cnp.gender_mismatch": "CNP không thể hiện giới tính theo yêu cầu.",
         "cnp.min_age": "Tuổi tính từ CNP phải từ {{ min_age }} tuổi trở lên.",
-        "cnp.max_age": "Tuổi tính từ CNP không được quá {{ max_age }} tuổi."
+        "cnp.max_age": "Tuổi tính từ CNP không được quá {{ max_age }} tuổi.",
+        "requirement_mismatch": "Mã định danh không đáp ứng yêu cầu.",
+        "requirement_unavailable": "Mã định danh không chứa đủ thông tin để kiểm tra xem yêu cầu có được đáp ứng hay không."
     }
 }

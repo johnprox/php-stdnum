@@ -14,9 +14,20 @@
 
 `ee.isikukood` · `Stdnum\EE\Isikukood`
 
+Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
+
+**Encoded fields.** `encodedBirthDate(): DateTimeImmutable` gives the civil day at
+midnight UTC. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the first digit.
+Both use §4 below, independently of the serial range and control algorithm.
+They describe the code alone.
+
 11 digits with leading 1..6,calendar/nonfuture date,and existing two-pass modulo 11 control.
 
 **Generation.** DG TAXUD Estonian personal TIN profile with one nonfuture date, sex/century digit 1–6, a same-day serial 001–710 and the two-pass control.
+`fake()` accepts optional `birthDate: DateTimeImmutable` and
+`sex: Stdnum\Semantic\EncodedSex` after `seed` and `now`. The written
+calendar day must be between 1800-01-01 and 2099-12-31 and no later than
+`now`. Each explicit option skips its draw in the date, sex, serial sequence.
 
 ### Validation rules
 

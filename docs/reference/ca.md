@@ -20,6 +20,8 @@
 
 `ca.bc_phn` · `Stdnum\CA\BcPhn`
 
+**Encoded fields.** The [BC Ministry of Health PHN check routine, §3.0][source-1] separates the final check digit from the first nine digits of the ten-digit PHN. `body(): string` and `checkDigit(): string` return those supplied fields. Neither indicates insurance coverage or eligibility.
+
 **PARTIAL.** The provincial Ministry of Health administers the Provincial Client Registry. Its application rules say “The PHN is transmitted as a 10-digit number.” The first digit identifies the provincial series. The checked field identifies a person in health systems. This class uses the Canadian Person facet. String conversion and JSON return canonical text. Select the masked format for display. [BC Ministry of Health, Volume 4B, version 3.7, 20 February 2026, §3.0, pp. 37–38][source-1]
 
 - **Width, alphabet and leading digit.** **SOURCED.** The ministry says the first digit is “always 9”. Keep the other nine ASCII digits, including any interior zeros. Extra digits and transcribed separators outside the documented forms fail. [Current PCR specification §3.0][source-1].
@@ -536,6 +538,8 @@ For a nonempty compact value entirely within the field alphabet, wrong width yie
 
 `ca.sin` · `Stdnum\CA\Sin`
 
+**Encoded fields.** [Service Canada’s guidance on temporary residents](https://www.canada.ca/en/employment-social-development/services/sin/receiving-updating.html) says “Your SIN starts with "9"”. `usesTemporarySeries(): bool` reports that leading digit only. The number cannot establish actual expiry, residence or permission to work. A different prefix gives no guarantee of permanent status.
+
 | Rule / facet | Source, issuer and period | Grade and limitation |
 | --- | --- | --- |
 | Exact SIN identity, nine digits and Service Canada issuance | Service Canada SIN page, modified 2026-10-09; SIN Code of Practice, modified 2026-03-24; CRA payroll guidance; exact SIN naming above | SOURCED identity/width. The ASCII input boundary is library policy. |
@@ -619,6 +623,8 @@ retrieved source digests and timing are retained in delivery evidence.
 ## Québec sales tax registration number
 
 `ca.qst` · `Stdnum\CA\Qst`
+
+`variant(): Stdnum\CA\QstVariant` distinguishes the `General` (TQ), `Specified` (NR) and `NineDigit` layouts. The last case alone cannot establish SLFI status. `accountSuffix(): ?string` returns all four digits after TQ, including zeros, or `null` on either other layout. Neither method checks the account with Revenu Québec.
 
 **PARTIAL, FORMAT_ONLY.** Revenu Québec identifies the general Québec sales tax (QST/TVQ) registration number, the specified registration system for certain suppliers outside Québec, and a federal administration exception. The primary facet is VAT with a Tax facet. A QST registration is distinct from a federal GST/HST program account, Québec enterprise number and federal Business Number. One limited QST branch uses the same nine digits as another registration. [Revenu Québec, QST number field][source-4], [registration systems](https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/special-cases-gsthst-and-qst/suppliers-outside-quebec/qst-registration-for-suppliers-outside-quebec/).
 

@@ -18,6 +18,27 @@
 
 `es.cups` · `Stdnum\ES\Cups`
 
+**Supply-point fields.** `distributorCode(): string` reads the four digits
+at assignment. `supplyPointNumber(): string` returns the twelve point digits
+within that namespace. `controlLetters(): string` gives the next two letters
+as supplied, folded to uppercase. `extension(): ?string` returns both final
+characters in canonical case or null for a 20-character code. The grouping
+in [P.O. 10.8 §4.2][source-1] is “LL DDDD CCCC CCCC CCCC EE NT”.
+The [CNMC guide, p. 2](https://www.cnmc.es/sites/default/files/editor_contenidos/Energia/Consumidores/3.1.%20El%20CUPS.pdf)
+covers both electricity and gas.
+
+Under [P.O. 10.8 §4.2][source-1], `pointIndex(): ?string` reads the N digit
+and `roleCode(): ?string` reads T. Both require a decimal digit followed
+by F, P, R, C, X, Y or Z. They return `null` for any other extension or
+none. This is a syntax check. The electricity meanings (boundary point,
+principal, redundant or check meter, and X/Y/Z recorders) apply only if
+the caller independently knows the supply is electrical.
+
+For example, `Cups::parse('es 0023 0001 2347 0010 mf 9 z')->extension()`
+returns `'9Z'`. Neither field access nor the presence of an extension
+determines the sector or the current distributor. Select the electricity
+profile at parse time to check its control letters and permitted extensions.
+
 The default profile accepts electricity and gas supply points. When the sector is known, the electricity profile checks the control letters.
 
 ```php
@@ -49,6 +70,8 @@ The native Faker uses the unextended electricity form. The BOE operating procedu
 ## DNI / NIE
 
 `es.dni` · `Stdnum\ES\Dni`
+
+**Encoded fields.** [Spain’s tax identification guide, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf) distinguishes the two layouts. `niePrefix(): ?string` returns X, Y or Z on the NIE and `null` on the DNI. `registrationDigits(): string` preserves the seven NIE digits or eight DNI digits including leading zeros. `controlLetter(): string` reads the verified final letter. The numerical substitution used for NIE verification is not part of the registration digits. These fields do not establish nationality or residence.
 
 **Deterministic generation.**
 
@@ -191,7 +214,7 @@ round trips prove parser conformance only, not VAT registration.
 - [Ministerio del Interior (DNI/NIE structure); Orden EHA/451/2008, art. 2 (BOE-A-2008-3580)][source-5] — Agencia Estatal Boletín Oficial del Estado (consolidated text), art. 3 as amended by Orden HAP/5/2016; retrieved 2026-07-23. «El número de identificación fiscal de las personas jurídicas y entidades sin personalidad jurídica estará compuesto por nueve caracteres»
 - [Ministerio del Interior (DNI/NIE structure); Orden EHA/451/2008, art. 2 (a 7-digit random number, CIF)](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-3580).
 - [Real Decreto 1065/2007 (RGAT art. 19.2 for K and L, art. 20.2 for M)][source-2]. «Dicho número estará integrado por nueve caracteres con la siguiente composición: una letra inicial, que será la M, destinada a indicar la naturaleza de este número, siete caracteres alfanuméricos y un carácter de verificación alfabético.»
-- Ministerio del Interior (DNI/NIE); RD 1065/2007 art. 19.2 (K/L/M structure); Orden EHA/451/2008 arts. 3-5 (CIF letters). «the Spanish **NIF** (Número de Identificación Fiscal): a single 9-character number whose **leading character selects one of four control schemes**»
+- Ministerio del Interior (DNI/NIE); RD 1065/2007 arts. 19.2 and 20.2 (K/L/M structure); Orden EHA/451/2008 arts. 3-5 (CIF letters). «the Spanish **NIF** (Número de Identificación Fiscal): a single 9-character number whose **leading character selects one of four control schemes**»
 - [python-stdnum lineage (the DNI mod-23 reused); RD 1065/2007 art. 19.2 fixes the K/L/M structure only](https://www.boe.es/buscar/pdf/2007/BOE-A-2007-15984-consolidado.pdf).
 - Ministerio del Interior, "Cálculo del dígito de control del NIF/NIE" — Ministerio del Interior, verified 2026-07-13.
 - [Orden EHA/451/2008, arts. 3-5 (BOE-A-2008-3580)][source-5] — Agencia Estatal Boletín Oficial del Estado (consolidated text), art. 3 as amended by Orden HAP/5/2016, in force 16/01/2016; retrieved 2026-07-23. «Para las entidades españolas, el número de identificación fiscal comenzará con una letra, que incluirá información sobre su forma jurídica de acuerdo con las siguientes claves: A. Sociedades anónimas. B. Sociedades de responsabilidad limitada.…»
@@ -201,7 +224,7 @@ round trips prove parser conformance only, not VAT registration.
 
 - **UNSOURCED.** CIF control arithmetic (the Luhn-variant over the middle 7 digits, accepted as either a digit or its letter form) and the letter-vs-digit-by-org-type rule (`es-vat-cif-control`). Decreto 2423/1975 (Art. 3; repealed since 01/01/2008 by RD 1065/2007, disposición derogatoria única, apartado 1.a), RD 1065/2007 (Art. 22) and Orden EHA/451/2008 (Arts. 2–5) each state only that "un carácter de control" exists — and source the org-type *letter set* — but none publishes the control computation, nor which org-types take a letter vs a digit control. That rule circulates only in community tools with no located authority citation. **Open question.** An AEAT publication of the CIF control-character algorithm and the org-type letter-vs-digit rule.
 
-- **CORROBORATED.** K/L/M special-NIF control (mod-23 "TRWAGMYFPDXBNJZSQVHLCKE" over the middle 7 digits) (`es-vat-klm-control`). SCOPE CORRECTED: the letter-bearing «siete caracteres alfanumericos» middle is granted to THREE natural-person prefixes, not one -- RD 1065/2007 art. 19.2 for K and L, art. 20.2 for M. Earlier text cited art. 20.2 alone and so understated the residual by two prefixes. The code was already right (src/ES/Vat.php names K/L/M); it was the record that was narrow. ORIGINAL SEARCH FOLLOWS … **Open question.** An AEAT / Ministerio del Interior publication of the K/L/M control-character algorithm.
+- **CORROBORATED.** A K, L or M special NIF with seven middle digits uses the mod-23 letter table `TRWAGMYFPDXBNJZSQVHLCKE`. RD 1065/2007 permits seven alphanumeric characters under art. 19.2 for K and L and art. 20.2 for M. The Interior Ministry’s DNI/NIE arithmetic alone cannot establish the control rule for these prefixes. Letter-bearing middle fields remain unsupported. [Evidence and open question](../../PROVENANCE.md#es-vat-klm-control)
 
 ### Issuance and scope
 
@@ -273,7 +296,7 @@ round trips prove parser conformance only, not VAT registration.
 
 - [Solicitar el Número de la Seguridad Social][source-4]. Tesorería General de la Seguridad Social (Import@ss), current, accessed 2026-07-23. `ES-TGSS`. «El Número de la Seguridad Social (NUSS) es el número con el que la Seguridad Social te identifica. También se conoce como Número de Afiliación (NAF).»
 
-- **K/L/M NIF with an alphanumeric middle** (`es-klm-nif`, es.vat): recognised offline and reported as `unsupported_identifier_class`. K, L or M, seven characters from 0–9 and A–Z that are not all digits, and a letter (RD 1065/2007 art. 19.2 for K and L, art. 20.2 for M). No check exists for a letter-bearing middle, so the shape alone decides. See §"Declared class: the K/L/M NIF with a letter in the middle".
+- **K/L/M NIF with an alphanumeric middle** (`es-klm-nif`, es.vat): recognised offline and reported as `unsupported_identifier_class`. K, L or M, seven characters from 0–9 and A–Z that are not all digits, and a letter (RD 1065/2007 art. 19.2 for K and L, art. 20.2 for M). No check exists for a letter-bearing middle, so the shape alone decides.
 
 Further source material: [Interior control publication](https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/)
 
@@ -282,6 +305,8 @@ Further source material: [Interior control publication](https://www.interior.gob
 ## Spanish cadastral property reference
 
 `es.referencia_catastral` · `Stdnum\ES\ReferenciaCatastral`
+
+**Encoded fields.** For the DGC exchange type `rc`, `parcelReference(): string` returns the complete fourteen-character parcel reference, `propertyCode(): string` the four digits identifying the property within it (`car`) and `controlCharacters(): string` the last two characters as supplied in canonical case. Positional hyphens and Ñ survive. This split does not establish urban or rural class, reconstruct a location or verify the controls.
 
 Twenty-character DGC property reference with the four-digit cargo and both control positions.
 
@@ -306,6 +331,13 @@ The DGC describes the reference as “el identificador oficial y obligatorio de 
 ## Spanish Código Cuenta Cliente
 
 `es.ccc` · `Stdnum\ES\Ccc`
+
+**Domestic fields.** `institutionCode(): string`, `officeCode(): string`,
+`checkDigits(): string` and `accountNumber(): string` preserve the 4/4/2/10
+digits in the order of Cuaderno 34-11, Annex 1 §1.1 below. The final field
+is the bank's “Número de Cuenta: (10 dígitos)”. In the worked example on
+p. 8, `Ccc::parse('0012 0345 03 0000067890')->checkDigits()` returns
+`'03'`. These national controls are distinct from the international IBAN pair.
 
 **PASS** for the standard twenty-digit CCC. Banks assign their own customer and office numbers. Banco de España assigns the credit institution code. The banking associations' Cuaderno 34-11 identifies the complete field as “El Código Cuenta Cliente (CCC) está formado por un conjunto de 20 dígitos numéricos”. Annex 1.2 specifies its two local controls. [Cuaderno 34-11, February 2008, Annex 1, pp. 7–8](https://www.caixabank.es/deployedfiles/empresas/Estaticos/pdf/Transferenciasyficheros/Reg34-11Febrero2008.pdf)
 
@@ -340,6 +372,22 @@ Python 2.2 also accepts inputs with embedded or surrounding whitespace and full-
 ## Spanish excise activity and establishment code
 
 `es.cae` · `Stdnum\ES\Cae`
+
+**Registration fields.** `usesModernLayout(): bool` identifies the 13-character
+spelling with `ES000`. Under [Royal Decree 87/2005, transitional provision 3](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-1572)
+existing registrations also took this prefix from 1 April 2005.
+It does not date the original registration.
+
+The [original regulation](https://www.boe.es/buscar/doc.php?id=BOE-A-1995-18266)
+and [consolidated art. 41(2)](https://www.boe.es/buscar/act.php?id=BOE-A-1995-18266#a41)
+give the same fields in the final eight positions. `officeCode(): string`
+reads two digits for the registering office. `activityCode(): string` reads
+the next two characters. `registrationSequence(): string` returns the three
+positions for the “número secuencial de inscripción” within that office and activity.
+These can include letters in the modern profile. For example,
+`Cae::parse('ES00090BC0Z2A')->registrationSequence()` returns `'0Z2'`.
+`controlLetter(): string` reads the supplied final letter without checking
+its arithmetic. No activity lookup is performed.
 
 A historical eight-character activity and establishment field, or the modern ES000 prefix and eight characters. Two office digits, two activity characters, three serial places and a final uppercase letter. Historical serials are decimal. The modern serial uses a bounded alphanumeric envelope.
 
@@ -421,13 +469,17 @@ the particular rule and document family, rather than to the whole country.
    separately identifies the ordinary **PASAPORTE** model first issued 2 January 2015,
    in a record generated 1 July 2021. Its retrieved text does **not** state the
    serial grammar. Direct PRADO image retrieval received HTTP 403, so no 2015
-   specimen number was visually qualified. The Ministry of Justice's DICIREG
-   manual is independently indexed on the Basque Government site describing
-   ordinary/consular passport numbers as three letters plus six digits, but both
-   [indexed manual URLs](https://www.justizia.eus/contenidos/documentacion/jeus_doc_dicireg_manual/es_def/adjuntos/Manual_Usuario_DICIREG_SP33_P01_V1.pdf)
-   ([other version](https://www.justizia.eus/contenidos/documentacion/jeus_doc_dicireg_manual/es_def/adjuntos/manual-usuario-dicireg-01.pdf))
-   returned HTTP 404. That search excerpt is contextual corroboration only; it
-   does not close the missing actual-publication or current-model serial proof.
+   specimen number was visually qualified. The Ministry of Justice's *Manual de usuario
+   DICIREG*, chapter 1, “Iniciación y Recepción”, identifies “Núm.Soporte” as
+   “Pasaporte Nº” for ordinary and consular Spanish passports. Indexed text
+   describes three letters followed by six digits. Both historical files on
+   the Basque Government site returned HTTP 404 on 19 December 2026.
+
+   - Edition 027, 9 January 2025, p. 94 (`Manual_Usuario_DICIREG_SP33_P01_V1.pdf`).
+   - Edition 030, 15 June 2025, p. 95 (`manual-usuario-dicireg-01.pdf`).
+
+   The indexed registration guidance provides context only. The original
+   files and the complete 2015 serial rules remain unverified.
    Continued numbering is not inferred merely from the 2009 rule. This is an
    explicit open current-generation coverage risk, not a universal 2015 claim.
 
@@ -494,6 +546,8 @@ no behavioral-parity claim or national checksum borrowed from an MRZ.
 ## Spanish Social Security number (NSS/NAF)
 
 `es.nss` · `Stdnum\ES\Nss`
+
+**Encoded fields.** [BOE Appendix 1](https://www.boe.es/boe/dias/2021/09/02/pdfs/BOE-A-2021-14423.pdf) defines the NSS/NAF groups. `provinceCode(): string`, `assignedNumber(): string` and `checkDigits(): string` read two, eight and two digits respectively, including leading zeros. Special codes such as 99 prevent a universal geographic reading. The methods do not date the affiliation or verify the final pair.
 
 Twelve ASCII digits, optionally slash-grouped as 2/8/2. All zeros are significant.
 

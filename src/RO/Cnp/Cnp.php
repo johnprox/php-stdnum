@@ -16,11 +16,13 @@ use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\Corroboration;
+use Stdnum\Contract\EncodesBirthDate;
+use Stdnum\Contract\EncodesSex;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
-use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\TemporalDetectable;
+use Stdnum\Detection\ImplicitReference;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\RO\Cnp\Enum\CnpFormat;
@@ -33,6 +35,7 @@ use Stdnum\RO\Cnp\Internal\DateParser;
 use Stdnum\RO\Cnp\Internal\Faker;
 use Stdnum\RO\Cnp\ValueObject\County;
 use Stdnum\RO\Cnp\ValueObject\Duration;
+use Stdnum\Semantic\EncodedSex;
 use Stdnum\Support\BirthDate;
 use Stdnum\Support\Clock;
 use Stdnum\Support\InputBound;
@@ -71,7 +74,7 @@ use Stringable;
     // as well (docs/development/architecture.md#registry-and-detection).
     additionalKinds: [Kind::Tax],
 )]
-final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Formattable, Fakeable, SemanticExtractor, JsonSerializable, Stringable
+final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorroborated, TemporalDetectable, Formattable, Fakeable, JsonSerializable, Stringable
 {
     public string $value;
 
@@ -186,7 +189,9 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
             $this->isForeignResident = $parsed->isForeignResident;
             $this->isHistorical = $parsed->isHistorical;
             $this->centuryIsInferred = $parsed->isForeignResident;
-            $this->reference = $reference;
+            $this->reference = $reference instanceof ImplicitReference
+                ? DateTimeImmutable::createFromInterface($reference)
+                : $reference;
         } catch (InvalidCnpException $e) {
             throw $e->forInput($input);
         }
@@ -219,8 +224,8 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
      *
      *  - An explicit `birthDate` **takes precedence** over `minAge`/`maxAge`: the
      *    age window is range-validated but not applied to the date, so
-     *    `fake(birthDate: '2000-01-01', minAge: 80)` returns a 2000 number with no
-     *    error. Pass the date or the window, not a conflicting both.
+     *    `Cnp::fake(birthDate: new \DateTimeImmutable('2000-01-01 UTC'), minAge: 80)`
+     *    encodes 1 January 2000 even when the holder would be younger than 80.
      *  - A birth date is produced only if the number built for it reads back as
      *    that date. `foreignResident: true` (sex 7/8, which carries no century
      *    marker, ro.cnp) is read back in the century the validator picks, the
@@ -359,6 +364,20 @@ final readonly class Cnp implements BranchCorroborated, TemporalDetectable, Form
     public function compact(): string
     {
         return $this->value;
+    }
+
+    public function encodedBirthDate(): ?DateTimeImmutable
+    {
+        return $this->centuryIsInferred ? null : $this->getBirthDate();
+    }
+
+    public function encodedSex(): ?EncodedSex
+    {
+        return match ($this->getGender()) {
+            Gender::Female => EncodedSex::Female,
+            Gender::Male => EncodedSex::Male,
+            null => null,
+        };
     }
 
     public function getGender(): ?Gender

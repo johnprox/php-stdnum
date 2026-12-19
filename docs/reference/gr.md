@@ -13,6 +13,8 @@
 
 `gr.amka` · `Stdnum\GR\Amka`
 
+**Encoded fields.** `dateCode(): string` returns DDMMYY. [Greek Data Protection Authority decision 24/2013 §11, p. 10](https://www.dpa.gr/sites/default/files/2019-10/24_2013_2_-_12_12a_14.pdf) describes the “Αριθµός Μητρώου Κοινωνικής Ασφάλισης (ΑΜΚΑ)” and “το πρώτο τµήµα είναι 6ψήφιο και δηλώνει την ηµεροµηνία γέννησης”. Its calendar check cannot recover a century. The serial is insufficient evidence of sex. The same provision names the “αύξοντα αριθµό καταχώρισης” and a final control. `sequenceNumber(): string` returns positions 7–10 and `checkDigit(): string` returns position 11.
+
 11 digits:DDMMYY,date policy allowing 1900/2000 projection, 4 serial digits,Luhn; no recoverable century.
 
 **Generation.** Complete date 1900..2099 projectedDDMMYY; positive serial 0001..9999 and Luhn control.
@@ -59,7 +61,7 @@
 
 - [Greece - Information on Tax Identification Numbers](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/greece-tin.pdf). OECD (jurisdiction-supplied). Current, accessed 2026-07-23. `GR-OECD`. «According to art. 11 of the Greek Tax Procedure Code (L. 4174/2013), the Tax Administration assigns a unique taxpayer identification number to every taxpayer.»
 
-- **Προσωπικός Αριθμός (personal number)** (`gr-personal-number`, gr.amka): recognised offline and reported as `unsupported_identifier_class`. Three characters from the digits and the Greek capitals with Latin homographs (the third a letter), then a valid nine-digit ΑΦΜ (Π.Δ. 40/2025 art. 2(2)-(3); pa.gov.gr FAQ). The prefix carries no check; Latin-keyed input is not claimed. See §"Declared class: the Personal Number".
+- **Προσωπικός Αριθμός (personal number)** (`gr-personal-number`, gr.amka): recognised offline and reported as `unsupported_identifier_class`. Three characters from the digits and the Greek capitals with Latin homographs (the third a letter), then a valid nine-digit ΑΦΜ (Π.Δ. 40/2025 art. 2(2)-(3); pa.gov.gr FAQ). The prefix carries no check; Latin-keyed input is not claimed.
 
 Further source material: [decision 24/2013, §11, p.10](https://www.dpa.gr/sites/default/files/2019-10/24_2013_2_-_12_12a_14.pdf)
 

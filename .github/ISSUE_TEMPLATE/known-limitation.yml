@@ -1,6 +1,5 @@
 name: Known limitation
 description: Something the library cannot know offline, or a real identifier class it does not model.
-labels: [known-limitation]
 body:
   - type: markdown
     attributes:

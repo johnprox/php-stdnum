@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/es.md#es-ccc-provenance
  */
 #[NumberType(iso: Iso::ES, kind: Kind::Bank, name: 'Spanish domestic bank account number', localName: 'Código Cuenta Cliente', abbreviation: 'CCC', id: 'es.ccc')]
-final readonly class Ccc implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class Ccc implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -139,6 +140,26 @@ final readonly class Ccc implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    public function institutionCode(): string
+    {
+        return substr($this->value(), 0, 4);
+    }
+
+    public function officeCode(): string
+    {
+        return substr($this->value(), 4, 4);
+    }
+
+    public function checkDigits(): string
+    {
+        return substr($this->value(), 8, 2);
+    }
+
+    public function accountNumber(): string
+    {
+        return substr($this->value(), 10, 10);
     }
 
     public function compact(): string

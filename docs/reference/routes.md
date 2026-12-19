@@ -184,11 +184,11 @@ Postal routing is a public purpose under the authority-purpose model in Registry
 
 Represent each qualified system with an attributed country value object and the primary facet `Kind::PostalRouting` (`postal_routing`). Keep the existing Registry, exact stable ID and FQCN resolution, explicit detection scopes and confidence ordering. Local terms may identify the same field in upstream libraries. The country reference records its canonical ID. An overlapping grammar, a routing dependency or a territorial spelling does not create another selector.
 
-The parser validates the documented structural domain offline. It preserves every significant digit and letter in canonical text. The national profile defines which presentations can be parsed and which spacing, case or punctuation is normalized. Normal textual storage and native string and JSON disclosure apply. String conversion and JSON return canonical text. Select the masked format for display. Country/facet filtering and ambiguous short numeric matches follow Registry and detection. A format match alone supplies zero corroboration.
+The parser validates the documented structural domain offline. It preserves every significant digit and letter in canonical text. The national profile defines which presentations can be parsed and which spacing, case or punctuation is normalized. String conversion and JSON return canonical text. Select the masked format for display. Country/facet filtering and ambiguous short numeric matches follow Registry and detection. A format match alone supplies zero corroboration.
 
 Qualify each native Faker independently. A synthetic structurally valid result can coincide with an assigned code. Postal assignment, deliverability, locality and address matching require other evidence. Runtime package data excludes national and worldwide address directories and validation requires no network access.
 
-International coverage extends beyond the four Python postal modules. Priorities follow operational usefulness, commercial demand and source readiness. The [postal inventory](travel-and-post.md#international-postal-codes) owns coverage, dependencies, periods and the remaining batches.
+The [postal inventory](postal-coverage.md) distinguishes national selectors from shared fields, forwarding instructions and territories with insufficient evidence.
 
 <a id="usps-postal-routes"></a>
 

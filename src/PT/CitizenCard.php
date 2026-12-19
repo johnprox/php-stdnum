@@ -19,6 +19,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
 use Stdnum\Iso;
 use Stdnum\Kind;
@@ -35,7 +36,7 @@ use Stringable;
  * @see docs/reference/pt.md#pt-citizen-card-provenance
  */
 #[NumberType(iso: Iso::PT, kind: Kind::Document, name: 'Portuguese Citizen Card document number', localName: 'Número de documento do Cartão de Cidadão', abbreviation: 'CC', id: 'pt.citizen_card')]
-final readonly class CitizenCard implements Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
+final readonly class CitizenCard implements SemanticExtractor, Detectable, Fakeable, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
 
@@ -49,7 +50,7 @@ final readonly class CitizenCard implements Detectable, Fakeable, SensitiveIdent
         if (preg_match('/\A[0-9]{8} [0-9] [A-Za-z0-9]{2}[0-9]\z/D', $value) === 1) {
             $value = str_replace(' ', '', $value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidCitizenCardException::invalidFormat($value);
         }
         if (strlen($value) !== 12) {
@@ -126,6 +127,27 @@ final readonly class CitizenCard implements Detectable, Fakeable, SensitiveIdent
         }
 
         return $value;
+    }
+
+    public function civilNumberDigits(): string
+    {
+        return substr($this->value(), 0, 8);
+    }
+
+    /** Included in the document check, without independent civil verification. */
+    public function civilCheckDigit(): string
+    {
+        return $this->value()[8];
+    }
+
+    public function versionCode(): string
+    {
+        return substr($this->value(), 9, 2);
+    }
+
+    public function documentCheckDigit(): string
+    {
+        return $this->value()[11];
     }
 
     public function compact(): string

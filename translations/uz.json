@@ -50,6 +50,8 @@
         "cnp.invalid": "CNP kodini tekshirib boʻlmadi.",
         "cnp.gender_mismatch": "CNP kodida koʻrsatilgan jins talabga mos kelmaydi.",
         "cnp.min_age": "CNP kodi asosida hisoblangan yosh kamida {{ min_age }} boʻlishi kerak.",
-        "cnp.max_age": "CNP kodi asosida hisoblangan yosh koʻpi bilan {{ max_age }} boʻlishi kerak."
+        "cnp.max_age": "CNP kodi asosida hisoblangan yosh koʻpi bilan {{ max_age }} boʻlishi kerak.",
+        "requirement_mismatch": "Identifikator talabga mos kelmaydi.",
+        "requirement_unavailable": "Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq."
     }
 }
