@@ -16,6 +16,7 @@ use Stdnum\MissingResourceException;
 use Stdnum\RO\Cnp\Cnp;
 use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
 use Stdnum\RO\Cnp\Exception\InvalidCnpException;
+use Stdnum\Tests\Contract\CharacterLocales;
 use Stdnum\TravelDocument\Td3\InvalidTd3Reason;
 use Symfony\Component\Process\Process;
 
@@ -306,6 +307,24 @@ it('rejects placeholders disguised as suffixes or added to a bound', function ()
         expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.min_age' => $bad]]))
             ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
     }
+});
+
+it('recognizes reserved override tokens independently of the character locale', function (): void {
+    CharacterLocales::exercise(static function (): void {
+        foreach ([
+            'CNP:INPUT', 'CNP:InputValue', 'CNP:INDEx', 'CNP:POSITION', 'CNP:ATTRIbute', 'CNP:REQUIREMENT',
+            "CNP:I\u{200d}nput", "CNP:rea\u{017f}on", "CNP:\u{212a}_id",
+        ] as $bad) {
+            expect(fn () => new ValidationMessages('fi', ['fi' => ['cnp.invalid' => $bad]]))
+                ->toThrow(InvalidArgumentException::class, 'Invalid validation message overrides.');
+        }
+
+        // U+00DD is Ý, even where the single byte DD represents a dotted capital I.
+        foreach (['CNP:n', 'CNP:tä', 'CNP:Ýnput'] as $literal) {
+            $messages = new ValidationMessages('fi', ['fi' => ['cnp.invalid' => $literal]]);
+            expect($messages->message('cnp.invalid'))->toBe($literal);
+        }
+    });
 });
 
 it('keeps token boundaries after age parameters and join controls', function (string $text): void {

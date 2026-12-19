@@ -130,15 +130,24 @@ final readonly class ValidationMessages
         // Leave the actual message, including join controls and marks, intact.
         $bases = preg_replace('/[\p{M}\x{200c}\x{200d}\x{115f}\x{1160}\x{2800}\x{3164}\x{ffa0}]/u', '', $text);
 
-        // As in the generator, allow word suffixes but keep reserved names
-        // and compound placeholders recognizable even without a word boundary.
-        $colonToken = '/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/iu';
-
         return $bases !== null
             && preg_match('/[\p{L}\p{N}\p{P}\p{S}]/u', $bases) === 1
             && preg_match('/[{}<>\p{Cc}\p{Cf}\p{Zl}\p{Zp}]|%[a-zA-Z_]/u', $bases) === 0
-            && preg_match($colonToken, $bases) === 0
-            && ($bases === $text || preg_match($colonToken, $text) === 0);
+            && !self::containsColonToken($bases)
+            && ($bases === $text || !self::containsColonToken($text));
+    }
+
+    private static function containsColonToken(#[SensitiveParameter] string $text): bool
+    {
+        // Keep Unicode's long s and Kelvin sign matches for ASCII token names.
+        // PCRE's /i can otherwise depend on LC_CTYPE, even with UTF-8 enabled.
+        $folded = strtr(strtolower($text), ["\u{017f}" => 's', "\u{212a}" => 'k']);
+
+        // As in the generator, allow word suffixes but keep reserved names
+        // and compound placeholders recognizable even without a word boundary.
+        $colonToken = '/(?<![\p{L}\p{N}]):[a-z0-9_-]|:(?:attribute|input|requirement|index|position|reason|value|[a-z]*[_-])/u';
+
+        return preg_match($colonToken, $folded) !== 0;
     }
 
     private static function id(#[SensitiveParameter] InvalidReason|string $reason): string
