@@ -4,7 +4,7 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
-## [0.4.0] - Date pending
+## [0.4.0] - 2026-12-19
 
 Read fields encoded in an identifier and check personal requirements after parsing. The core still works offline with 606 registered types, 594 native generators and no third-party runtime packages.
 
@@ -90,8 +90,8 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...main
-[0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.4.0...main
+[0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.1.0...v0.2.0
