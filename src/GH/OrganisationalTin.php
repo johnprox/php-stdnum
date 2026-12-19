@@ -51,7 +51,7 @@ final readonly class OrganisationalTin implements SemanticExtractor, Fakeable, D
         if (InputBound::exceeds($value)) {
             throw InvalidOrganisationalTinException::inputTooLarge($value);
         }
-        if (! ctype_alnum($value)) {
+        if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
             throw InvalidOrganisationalTinException::invalidFormat($value);
         }
         if (strlen($value) !== 11) {
