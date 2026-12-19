@@ -111,6 +111,8 @@ CI runs seven representative application hosts on manual dispatch and for each m
 
 The Composer commands run native Pest mutations in parallel. Enable PCOV for PHP and child processes and limit CPU affinity to the available worker budget. The observer checks the installed versions and source bytes of the components it instruments.
 
+Use a separate checkout with PHP 8.4. Run the full `composer update` command from **Resolve mutation dependencies** in the [mutation workflow](../../.github/workflows/mutation.yml), including all seven `--with` pins. An ordinary development install can resolve versions the observer cannot instrument.
+
 ```sh
 python3 tests/Integration/mutation_schedule.py check
 composer test:mutation:core
