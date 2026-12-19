@@ -14,10 +14,17 @@ Read fields encoded in an identifier and check personal requirements after parsi
 - Compare a birth date, inclusive age bounds or encoded sex in [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields), Laravel and Symfony. A known mismatch and an unavailable reading have distinct outcomes and messages in all [76 locales](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales). Fluent review of the new translations is pending.
 - Constrain eleven more [native generators](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/generation.md#optional-age-bounds) by age. Chinese RIC and Estonian isikukood also accept an explicit birth date and encoded sex. South African identity numbers accept an encoded sex option.
 
+### Fixed
+
+- Ghanaian organisational TIN validation now enforces the documented ASCII alphabet in every locale. Some single-byte locales previously allowed non-ASCII bytes that could prevent JSON encoding. ASCII lowercase still normalizes to uppercase and leading zeros are preserved.
+- Swiss VAT, IMO ship numbers and grouped Spanish CUPS now recognize ASCII case variants consistently, including lowercase `i` under Turkish locales. Malformed letters in ASCII fields consistently produce format errors before length or EU VAT routing checks.
+- Plain PHP message overrides now recognize reserved tokens such as `:INPUT` consistently across character locales.
+
 ### Upgrade notes
 
 - Composer keeps `^0.3` below 0.4.0. Run `composer require "php-stdnum/php-stdnum:^0.4.0"` and review the [upgrade guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030). The new generator arguments are optional and follow the existing ones.
-- Call component methods explicitly. Canonical strings and JSON stay unchanged. Review [serializer ordering and custom field discovery](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-the-normalizer-deliberately). A restored [CURP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/mx.md#mx-curp-provenance) from an older implicit detection scan can retain the original scan day.
+- Check stored Ghanaian organisational TINs for non-ASCII bytes before upgrading. Malformed values can now fail revalidation, including during native PHP restoration.
+- Call component methods explicitly. The new fields leave canonical strings and JSON unchanged. Review [serializer ordering and custom field discovery](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-the-normalizer-deliberately). A restored [CURP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/mx.md#mx-curp-provenance) from an older implicit detection scan can retain the original scan day.
 - Isolate [Symfony validator metadata](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md#cached-constraints) per release or clear and rebuild it on upgrade and rollback. Restart workers before traffic. This includes compiled plain constraints on Symfony 6.4 and 7.4. Stale mappings can skip a new policy. Protect cached requirements as personal data.
 
 ## [0.3.0] - 2026-12-18
