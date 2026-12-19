@@ -3123,7 +3123,7 @@ This register covers 556 rules that affect acceptance or rejection. For 176 **co
 
 **UNSOURCED.** ACCEPTANCE: one-letter/eight-decimal envelope without inferred allocated prefix, serial minimum, national checksum or class inference.
 
-**Evidence.** Actual 2008/2013/2023 primary ordinary descriptions independently qualify composition. Pre-2008 Resolution 429/1994 https://old.adilet.zan.kz/rus/docs/P940000429_ identifies the number field but not its complete composition; ID/IIN and diplomatic/service rules are separate. Current actual Figure 3 and independent SCAT receiving guidance support fixed N lexical Faker only.
+**Evidence.** Actual 2008/2013/2023 primary ordinary descriptions independently qualify composition. Pre-2008 Resolution 429/1994 <https://old.adilet.zan.kz/rus/docs/P940000429_> identifies the number field but not its complete composition; ID/IIN and diplomatic/service rules are separate. Current actual Figure 3 and independent SCAT receiving guidance support fixed N lexical Faker only.
 
 **Open question.** Complete earlier generations, serial ranges, exceptional classes and allocated alphabet. COST: all-zero and unallocated values remain accepted while genuine other historical forms may be refused; no issued-population reality oracle was obtained. [Source record](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/kz.md#kz-passport-provenance)
 
