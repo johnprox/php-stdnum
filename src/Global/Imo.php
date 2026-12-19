@@ -50,7 +50,7 @@ final readonly class Imo implements Detectable, Fakeable, SemanticExtractor, For
                 throw InvalidImoException::inputTooLarge($value);
             }
             $normalized = trim($value, " \t\n\r\v\f");
-            $normalized = preg_replace('/\AIMO */i', '', $normalized) ?? $normalized;
+            $normalized = preg_replace('/\A[Ii][Mm][Oo] */', '', $normalized) ?? $normalized;
             if (preg_match('/\A[0-9]+\z/D', $normalized) !== 1) {
                 throw InvalidImoException::invalidFormat($normalized);
             }

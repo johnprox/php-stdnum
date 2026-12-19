@@ -51,7 +51,7 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         if (InputBound::exceeds($value)) {
             throw InvalidCupsException::inputTooLarge($value);
         }
-        if (preg_match('/\AES [0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4} [A-Z]{2}(?: [A-Z0-9] [A-Z0-9])?\z/iD', $value) === 1) {
+        if (preg_match('/\A[Ee][Ss] [0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4} [A-Za-z]{2}(?: [A-Za-z0-9] [A-Za-z0-9])?\z/D', $value) === 1) {
             $value = str_replace(' ', '', $value);
         }
         if (preg_match('/\A[A-Za-z0-9]+\z/D', $value) !== 1) {
