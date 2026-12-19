@@ -116,6 +116,8 @@ it('uses the scan clock for admission without assigning an implicit CURP century
     $explicit = Stdnum\Stdnum::detect($text, $scope, $day)->best();
     expect($implicit->id)->toBe(Curp::class)
         ->and($implicit->corroborations)->toBe($explicit->corroborations)
+        ->and($implicit->parsed->__serialize()['day'])->toBeNull()
+        ->and($explicit->parsed->__serialize()['day'])->toBe('+2026-03-15')
         ->and(Stdnum\Stdnum::detect($text, $scope, new DateTimeImmutable('2005-03-14'))->isEmpty())->toBeTrue();
     foreach ([Curp::parse($text), $implicit->parsed, unserialize(serialize($implicit->parsed))] as $id) {
         expect($id->encodedBirthDate())->toBeNull()
