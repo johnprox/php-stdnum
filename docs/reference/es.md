@@ -469,13 +469,17 @@ the particular rule and document family, rather than to the whole country.
    separately identifies the ordinary **PASAPORTE** model first issued 2 January 2015,
    in a record generated 1 July 2021. Its retrieved text does **not** state the
    serial grammar. Direct PRADO image retrieval received HTTP 403, so no 2015
-   specimen number was visually qualified. The Ministry of Justice's DICIREG
-   manual is independently indexed on the Basque Government site describing
-   ordinary/consular passport numbers as three letters plus six digits, but both
-   [indexed manual URLs](https://www.justizia.eus/contenidos/documentacion/jeus_doc_dicireg_manual/es_def/adjuntos/Manual_Usuario_DICIREG_SP33_P01_V1.pdf)
-   ([other version](https://www.justizia.eus/contenidos/documentacion/jeus_doc_dicireg_manual/es_def/adjuntos/manual-usuario-dicireg-01.pdf))
-   returned HTTP 404. That search excerpt is contextual corroboration only; it
-   does not close the missing actual-publication or current-model serial proof.
+   specimen number was visually qualified. The Ministry of Justice's *Manual de usuario
+   DICIREG*, chapter 1, “Iniciación y Recepción”, identifies “Núm.Soporte” as
+   “Pasaporte Nº” for ordinary and consular Spanish passports. Indexed text
+   describes three letters followed by six digits. Both historical files on
+   the Basque Government site returned HTTP 404 on 19 December 2026.
+
+   - Edition 027, 9 January 2025, p. 94 (`Manual_Usuario_DICIREG_SP33_P01_V1.pdf`).
+   - Edition 030, 15 June 2025, p. 96 (`manual-usuario-dicireg-01.pdf`).
+
+   The indexed registration guidance provides context only. The original
+   files and the complete 2015 serial rules remain unverified.
    Continued numbering is not inferred merely from the 2009 rule. This is an
    explicit open current-generation coverage risk, not a universal 2015 claim.
 

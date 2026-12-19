@@ -32,10 +32,10 @@ use Stringable;
  * [CORROBORATED:ch-passport-lexical-envelope] Exact uppercase ASCII representation is a broad envelope, not positional allocation.
  * [UNSOURCED:ch-passport-allocation-history] Complete positional allocation and historical coverage remain unqualified.
  * No universal historical X prefix or national checksum is inferred.
+ * The Swiss government’s New Swiss Passport FAQ (31 October 2022, p. 2) gives the width. The PDF is unavailable.
  * Sources, rules and limitations: docs/reference/ch.md#ch-passport-provenance.
  *
  * @link https://www.fedpol.admin.ch/en/passport-and-identity-card Official I/O exclusions and zero distinction
- * @link https://www.eda.admin.ch/content/dam/countries/countries-content/south-africa/en/2022-rcc/New-Swiss-Passport-FAQ_EN.pdf Government 2022 passport-number width
  */
 #[NumberType(iso: Iso::CH, kind: Kind::Document, name: 'Swiss passport number (qualified eight-character envelope)', abbreviation: 'Passport', additionalKinds: [Kind::Person], id: 'ch.passport')]
 final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeable, Formattable, JsonSerializable, Stringable
