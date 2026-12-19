@@ -2,7 +2,7 @@
 
 Use a standalone Validator constraint to check a field, or register the bundle in a Symfony application to enable validation, editable Form fields and scalar serialization. Supported component families are 6.4, 7 and 8. Choose a compatible family for all components. [Compatibility](../guide/compatibility.md)
 
-[Validation](#validate-a-field) · [Bundle configuration](#bundle-registration) · [Forms](#editable-identifier-fields) · [Serializer](#serializer) · [Messages](#messages-and-privacy)
+[Validation](#validate-a-field) · [Bundle configuration](#bundle-registration) · [Forms](#editable-identifier-fields) · [Serializer](#serializer) · [Messages](#messages-and-privacy) · [Personal requirements](#compare-encoded-fields) · [Cache management](#cached-constraints)
 
 ## Validate a field
 
@@ -18,9 +18,13 @@ use Symfony\Component\Validator\Validation;
 
 $validator = Validation::createValidator();
 $violations = $validator->validate('11111110', new Identifier(type: 'ro.vat'));
+echo count($violations), PHP_EOL; // 0
+
+$invalid = $validator->validate('11111111', new Identifier(type: 'ro.vat'));
+echo $invalid[0]->getCode(), PHP_EOL; // invalid_checksum
 ```
 
-For attributes, use `Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator()` and declare the constraint on your model.
+Both values above are synthetic. Successful validation leaves the input unchanged. For attributes, use `Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator()` and declare the constraint on your model.
 
 ```php
 use Stdnum\Symfony\Validator\Identifier;
@@ -171,7 +175,7 @@ stdnum:
         representation: canonical
 ```
 
-Canonical text is the default output. Deserialize it with the same class for a round trip, or request masking explicitly for display.
+The next fragment uses the configured `$serializer` service. Canonical text is the default output. Deserialize it with the same class for a round trip, or request masking explicitly for display.
 
 ```php
 use Stdnum\RO\Vat;
@@ -188,7 +192,7 @@ The normalizer uses priority 1000 ahead of ObjectNormalizer and JsonSerializable
 
 The new component methods, such as `encodedBirthDate()` and `addressCode()`, require explicit calls. Ordinary `ObjectNormalizer` discovery skips them. It can still expose existing public properties and getters such as PESEL’s `getBirthDate()`. Handling of nested dates and enums depends on the installed normalizers and context. Compare the output shape as well as the keys before upgrading a custom stack.
 
-For standalone DTO serialization, put the identifier normalizer first. This example opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
+For standalone DTO serialization, put the identifier normalizer first. This fragment assumes a parsed `$identifier` and opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
 
 ```php
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
@@ -272,12 +276,17 @@ use Symfony\Component\Validator\Validation;
 $day = new DateTimeImmutable('2026-03-01 UTC');
 $rule = new Identifier(
     type: 'fi.hetu',
+    now: $day,
     options: ['allowArtificial' => true],
     groups: ['review'],
     requirements: new PersonalRequirements($day, minAge: 18, sex: EncodedSex::Female),
 );
+$submittedCode = '131052-900W'; // Synthetic artificial HETU.
 $violations = Validation::createValidator()->validate($submittedCode, $rule, ['review']);
+echo $violations[0]->getCode(), PHP_EOL; // requirement_unavailable
 ```
+
+Request the `review` group to apply this rule. The artificial number passes the opted-in Finnish parser but supplies neither a complete birth date nor a sex reading. Omitting `allowArtificial` produces a structural failure first. [Finnish HETU](../reference/fi.md#fi-hetu-provenance)
 
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ.
 A native failure keeps its existing code. A known mismatch uses `requirement_mismatch`. Insufficient information, including an artificial HETU in this example, gives `requirement_unavailable`.
@@ -298,7 +307,7 @@ A cache hit can also bypass a new requirement silently. If the cached mapping pr
 
 The same stale mapping can hide changes to built-in Symfony constraints. Running `cache:warmup` alone does not refresh existing metadata. A shared system pool outside the kernel cache directory can survive `cache:clear`. Use a separate namespace for each release, or drain workers and clear the affected pool before rebuilding it. For the standard validator pool, run `php bin/console cache:pool:clear cache.validator` in the destination environment. Check the configured pool name and backend for custom setups. During a rolling deployment, keep old workers from repopulating a pool used by new ones.
 
-A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings.
+A relative date such as `new DateTimeImmutable('today')` in an attribute is evaluated when the metadata is created. It can stay fixed across requests. An attribute or PHP metadata mapping with a fixed date keeps that same civil day across metadata caching, serialization and reuse. Use that approach for a historical cutoff. For a moving reference, inject your application's clock and build the constraint inside the request or job, even when reusing the Validator service. YAML and XML mappings remain suitable for scalar settings. This application fragment uses a clock returning `DateTimeImmutable`, a Validator and a submitted PESEL.
 
 ```php
 use Stdnum\Semantic\PersonalRequirements;

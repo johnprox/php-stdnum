@@ -2,7 +2,7 @@
 
 Use a named DBAL type for each identifier column. A successful write stores canonical text, preserving leading zeros. On conversion back to PHP you get an object of the exact registered class. The DBAL adapter works without Symfony. ORM mapping and DoctrineBundle integration are optional. [Compatibility](../guide/compatibility.md)
 
-[Register types](#register-types-and-map-a-column) · [Read and write](#read-and-write-values) · [ORM](#orm-configuration) · [DoctrineBundle](#symfony-and-doctrinebundle) · [Schema changes](#schema-changes-and-value-replacement)
+[Register types](#register-types-and-map-a-column) · [Read and write](#read-and-write-values) · [ORM](#orm-configuration) · [DoctrineBundle](#symfony-and-doctrinebundle) · [Schema changes](#schema-changes-and-value-replacement) · [SQLite example](#store-and-read-a-pesel-with-dbal)
 
 ## Register types and map a column
 
@@ -20,7 +20,7 @@ use Stdnum\Doctrine\IdentifierTypeRegistry;
 IdentifierTypeRegistry::registerAll();
 ```
 
-In an entity, map the property to the specific type.
+In an entity, map the property to the specific type. Put the imports at file scope and the property declaration inside the entity.
 
 ```php
 use Doctrine\ORM\Mapping as ORM;
@@ -36,11 +36,11 @@ Names derive from stable selectors. For example, `ro.cnp` maps to `stdnum_ro_cnp
 
 The default SQL declaration is `VARCHAR(128)`. Write a valid string or an object of the exact selected class. Reads restore the same type. Null converts to null in either direction and the database enforces `NOT NULL`. Empty or invalid strings, incorrect PHP types and different identifier classes raise `IdentifierConversionException`. This exception extends DBAL’s `ConversionException`. Symfony’s `MapEntity` resolver can therefore treat a malformed lookup as an absent entity. Corrupt stored values still fail during typed hydration. When `MapEntity` hydrates such a row, it can likewise answer 404, as it does for DBAL's own types. Direct conversions still raise the exception. All registered types support canonical text conversion. The application controls storage, access, encryption or tokenization, including for PANs and passports.
 
-Entity hydration converts mapped identifier properties to their registered classes. Raw DBAL fetches return driver scalars. ORM scalar projections, including `getScalarResult()`, can return plain text depending on the projection and hydration mode. Request conversion when consuming such results, and bind the type explicitly for query parameters.
+Entity hydration converts mapped identifier properties to their registered classes. Raw DBAL fetches return driver scalars. ORM scalar projections, including `getScalarResult()`, can return plain text depending on the projection and hydration mode. Request conversion when consuming such results, and bind the type explicitly for query parameters. The following fragments assume a DBAL connection, a stored string and an ORM query with an `:identifier` parameter.
 
 ```php
 $value = $connection->convertToPHPValue($storedText, 'stdnum_ro_cnp');
-$connection->executeQuery('SELECT ... WHERE identifier = ?', [$value], ['stdnum_ro_cnp']);
+$connection->executeQuery('SELECT identifier FROM customers WHERE identifier = ?', [$value], ['stdnum_ro_cnp']);
 $query->setParameter('identifier', $value, 'stdnum_ro_cnp'); // ORM DQL
 ```
 
@@ -48,7 +48,7 @@ Conversion uses default native parser policy. Shared DBAL types have no per-colu
 
 ## ORM configuration
 
-For an ORM 3.7 EntityManager on PHP 8.4 or newer, enable native lazy objects before constructing it. Symfony VarExporter 8.x requires this mode.
+Given a DBAL `$connection` and mapped classes in `Entity/`, configure an ORM 3.7 or 3.8 EntityManager as follows. On PHP 8.4 or newer, enable native lazy objects before constructing it. Symfony VarExporter 8.x requires this mode.
 
 ```php
 $configuration = \Doctrine\ORM\ORMSetup::createAttributeMetadataConfiguration(
@@ -95,3 +95,30 @@ ORM 3.7.6 compares replacement objects by identity, so an equivalent new object 
 
 Use the existing column type to persist canonical text. For example, after loading a non-null `stdnum_pl_pesel` value, call `$record->pesel->ageInYears($reference)` with a civil reference day.
 Keep [personal requirements](../reference/api.md#comparing-personal-fields) at the application boundary. They add no columns or automatic checks to DBAL, and nullable columns still hydrate as null.
+
+## Store and read a PESEL with DBAL
+
+This standalone SQLite example needs [DBAL](#register-types-and-map-a-column), the `pdo_sqlite` extension and Composer's autoloader. It writes a synthetic identifier to an in-memory table using a named parameter type. The raw read returns text, so convert it before reading any fields.
+
+```php
+use Doctrine\DBAL\DriverManager;
+use Stdnum\Doctrine\IdentifierTypeRegistry;
+use Stdnum\PL\Pesel\Pesel;
+
+IdentifierTypeRegistry::registerAll();
+$db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+$db->executeStatement('CREATE TABLE customers (pesel VARCHAR(128))');
+
+$day = new DateTimeImmutable('2026-03-01 UTC');
+$fixture = Pesel::fake(birthDate: new DateTimeImmutable('2006-03-02 UTC'), seed: 42, now: $day);
+$type = 'stdnum_pl_pesel';
+$db->insert('customers', ['pesel' => $fixture], ['pesel' => $type]);
+
+$text = $db->fetchOne('SELECT pesel FROM customers');
+$number = $db->convertToPHPValue($text, $type);
+var_dump($text === $fixture->compact()); // bool(true)
+echo $number->ageInYears($day), PHP_EOL; // 19
+var_dump($db->convertToPHPValue(null, $type)); // NULL
+```
+
+Keep the original column as text through a migration. Check for invalid rows before enabling typed reads and resolve rejected values against the authorized source. A default mapping stores the complete identifier. Restrict access to the column and the derived fields. [PESEL rules](../reference/pl.md#pl-pesel-provenance) · [Storage and disclosure](../guide/serialization.md)

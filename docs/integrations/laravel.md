@@ -6,7 +6,7 @@ Install the package in a Laravel 12 or 13 application. Laravel discovers both th
 composer require "php-stdnum/php-stdnum:^0.4.0"
 ```
 
-[Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories)
+[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request)
 
 ## Form Requests and rules
 
@@ -44,14 +44,18 @@ Both providers load the `stdnum` namespace from the package's `resources/lang`. 
 
 For a generic rule such as `stdnum:ro.cnp`, the package asks Laravel for `stdnum::validation.types.ro.cnp.invalid_checksum`, then `stdnum::validation.invalid_checksum`, then `stdnum::validation.invalid_identifier`. Each key gets Laravel's full locale fallback before the next key is tried. A type-specific fallback can therefore win over a general reason in the current locale.
 
-Put application overrides in `vendor/stdnum/<locale>/validation.php` under the application's language directory. For example, in `lang/vendor/stdnum/ro/validation.php` you can customize the generic rule and the dedicated CNP string rule separately.
+Put application overrides in `vendor/stdnum/<locale>/validation.php` under the application's language directory. For example, put this file in `lang/vendor/stdnum/ro/validation.php` to customize the generic rule and the dedicated CNP string rule separately.
 
 ```php
+<?php
+
 return [
     'types' => ['ro' => ['cnp' => ['invalid_checksum' => 'Verificați cifra de control.']]],
     'cnp_summary' => 'Pentru :attribute este necesar :requirement.',
 ];
 ```
+
+With locale `ro`, the generic `stdnum:ro.cnp` rule now displays “Verificați cifra de control.” for a checksum failure. Test from a fresh process so a cached catalogue cannot hide your change.
 
 A single flat key `'types.ro.cnp.invalid_checksum'` also works. In a nested array give `ro` and `cnp` separate keys. Override just the entries you need. Check the language of `resource_label`, the summary and the phrases together when using partial catalogues.
 
@@ -65,7 +69,7 @@ To select providers yourself, disable package discovery in the application's Com
 {"extra":{"laravel":{"dont-discover":["php-stdnum/php-stdnum"]}}}
 ```
 
-This disables both providers. In `bootstrap/providers.php`, register the providers your application uses. Then run `php artisan package:discover` and start a fresh process.
+This disables both Laravel service providers. The [FakerPHP provider](fakerphp.md) always requires separate registration. In `bootstrap/providers.php`, register the providers your application uses. Then run `php artisan package:discover` and start a fresh process.
 
 ```php
 <?php
@@ -79,7 +83,7 @@ return [
 
 The generic provider adds `stdnum:<type>` and translations. The dedicated provider supplies `CnpRule`, `cnp` and CNP-specific options `adult`, `minor`, `female` and `male`. The string rule also accepts `no-nif` and `allow-nif` for compatibility. Both have no effect. Use `stdnum:ro.cnp` for a CNP and `stdnum:ro.nif` for a Romanian tax identification number for a person without a CNP. Register either or both. Applications using Laravel 11.0.0, 11.34.2 or 12.0.0 with Symfony Console 7.4.23 can fail during the framework's own discovery step.
 
-For custom age limits, gender or a reference time, use the dedicated object rule. Its optional constructor arguments are `minAge`, `maxAge`, `gender` (a `Stdnum\RO\Cnp\Enum\Gender` case) and `now` (a `DateTimeImmutable`).
+For CNP-specific age limits, gender or a reference time, use the dedicated object rule. In this application fragment, `$referenceTime` comes from your clock. Its optional constructor arguments are `minAge`, `maxAge`, `gender` (a `Stdnum\RO\Cnp\Enum\Gender` case) and `now` (a `DateTimeImmutable`).
 
 ```php
 use Stdnum\RO\Cnp\Laravel\CnpRule;
@@ -108,7 +112,7 @@ At locale `ro` the phrase is `un CNP valid al unei persoane cu vârsta de cel pu
 
 ## Eloquent identifier attributes
 
-Map a character column to the selected type with `IdentifierCast`. For example, a payment or invoicing model can retain the country prefix where its identifier contract includes it.
+Map a character column to the selected type with `IdentifierCast`. For example, a payment or invoicing model can retain the country prefix where its identifier contract includes it. These fragments belong in the model, a migration and application code respectively. The last part assumes an existing `$customer` and string columns for `vat` and `european_vat`.
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -205,10 +209,12 @@ $day = new DateTimeImmutable('2026-03-01 UTC');
 return [
     'personal_code' => [
         'required',
-        IdentifierRule::for('pl.pesel', requirements: new PersonalRequirements($day, minAge: 18, maxAge: 30)),
+        IdentifierRule::for('pl.pesel', now: $day, requirements: new PersonalRequirements($day, minAge: 18, maxAge: 30)),
     ],
 ];
 ```
+
+A PESEL encoding a birth date of 2 March 2008 fails this rule on 1 March 2026. A birth date of 1 March 2008 meets the lower bound.
 
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. Laravel can pass null to the rule and report `invalid_type`. Use `nullable` for optional nulls and `required` for presence. Empty strings can skip a non-implicit rule. Request middleware may convert them to null.
 After parsing, `failureCode()` can return `requirement_mismatch` or `requirement_unavailable`. Both fail the field. The default messages put `:attribute` and a dash before the sentence. Arabic, Dhivehi, Persian, Hebrew, Pashto and Urdu put the label in parentheses after the sentence to preserve right-to-left paragraph direction in automatic mode. Set a trusted display name for wildcard fields. The package uses the localized identifier label if a wildcard key could inject `:input`.
@@ -216,3 +222,26 @@ Laravel follows its configured fallback locales. For example, an application req
 
 Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
 The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.
+
+## Validate an IBAN
+
+In a bootstrapped Laravel application, use the `global.iban` selector. Here a synthetic account arrives in print format. A second request changes the final digit. The inline message applies just to this field and this rule.
+
+```php
+use Illuminate\Support\Facades\Validator;
+use Stdnum\Global\Iban;
+
+$rules = ['iban' => ['required', 'string', 'stdnum:global.iban']];
+$messages = ['iban.stdnum' => 'Check the account number.'];
+
+$form = Validator::make(['iban' => 'ES07 0012 0345 0300 0006 7890'], $rules, $messages);
+if ($form->passes()) {
+    $iban = Iban::parse($form->validated()['iban']);
+    echo $iban->bankIdentifier(), PHP_EOL; // 0012
+}
+
+$bad = Validator::make(['iban' => 'ES07 0012 0345 0300 0006 7891'], $rules, $messages);
+echo $bad->errors()->first('iban'), PHP_EOL; // Check the account number.
+```
+
+Use `$iban->compact()` for authorized string storage. The rule checks the [IBAN structure](../reference/banking-and-securities.md#global-iban-provenance) offline. It cannot confirm account ownership or whether the bank can receive a transfer. For multilingual forms, omit the inline message to use [the configured catalogue](#messages-and-reasons).
