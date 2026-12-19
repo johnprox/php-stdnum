@@ -87,6 +87,7 @@ assert($older->failure($value) === Stdnum\Semantic\RequirementFailure::Mismatch)
 The constructor takes a required `DateTimeImmutable $at` and optional `?int $minAge`, `?int $maxAge`, `?DateTimeImmutable $birthDate` and `?EncodedSex $sex`, in that order.
 Supply at least one comparison. Empty requirements, negative or inverted bounds throw `InvalidArgumentException`.
 Both bounds are inclusive. Birth-date equality compares local calendar fields, ignoring time and offset.
+Call `PersonalRequirements::reference(): DateTimeImmutable` to retrieve the original `$at` object. This comparison reference leaves the native validation clock unchanged.
 
 Call `failure(Validator $identifier): ?RequirementFailure` after native parsing. Null means all requested fields match.
 A known difference gives `RequirementFailure::Mismatch`. A missing, artificial or inapplicable field otherwise gives `RequirementFailure::Unavailable`. You may apply the same policy across different types. An unsupported reading stays unavailable and a separate known mismatch still decides the result.

@@ -20,7 +20,8 @@ it('compares a supplied civil day and inclusive bounds without redefining PESEL 
     $at = new DateTimeImmutable('2023-02-28 23:59 -10:00');
     $birthDate = new DateTimeImmutable('2000-02-29 00:01 +14:00');
     $all = new PersonalRequirements($at, 22, 22, $birthDate, EncodedSex::Male);
-    expect($all->failure($value))->toBeNull()
+    expect($all->reference())->toBe($at)
+        ->and($all->failure($value))->toBeNull()
         ->and(json_encode($all))->toBe('{}')
         ->and(print_r($all, true))->not->toContain('2000-02-29')
         ->and(serialize($value))->toBe(serialize(unserialize(serialize($value))));
