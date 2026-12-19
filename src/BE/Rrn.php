@@ -37,9 +37,10 @@ use Stringable;
  *
  * Eleven digits: `YYMMDD` + a 3-digit counter (odd for males, even for females)
  * + 2 check digits = `97 − (first9 mod 97)`. Births from 2000 on prepend a `2`
- * to the first nine digits before the mod-97, so **the check digits themselves
- * select the century** (the two conventions never both match). future-date check then
- * applies to the resolved date (Privacy and disclosure, be.rrn).
+ * to the first nine digits before the mod-97. The check digits distinguish the
+ * two conventions. For an unprefixed control, validation uses 19xx for calendar
+ * and future-date checks. {@see birthDateCandidates()} retains both 19xx and
+ * 18xx for a complete date (docs/reference/be.md#be-rrn-provenance).
  *
  * The RRN **is** the individual tax number, so it registers under both
  * {@see Kind::Person} and {@see Kind::Tax} (docs/development/architecture.md#privacy-and-disclosure); it is distinct from the BE
@@ -49,7 +50,7 @@ use Stringable;
  * identifier is a **union**: an RRN *or* a BIS number (Crossroads Bank for Social
  * Security; BIS register, Royal Decree of 8 February 1991). A BIS number is a
  * **distinct identifier** for persons without an RRN, encoding its month field
- * with a `+20` or `+40` offset (so its month is `> 12`). This class validates the
+ * with a `+20` or `+40` birth-date offset or `+60` for creation. This class validates the
  * RRN only; a BIS-shaped value is therefore correctly rejected as
  * `InvalidComponent` (out of scope) — it is **not** a false negative on an RRN.
  * A BIS number is validated by its own type ({@see Bis}), with its own primary
@@ -130,7 +131,7 @@ final readonly class Rrn implements EncodesBirthDateCandidates, EncodesSex, Bran
                 throw InvalidRrnException::invalidFormat($normalized);
             }
 
-            // The check digits select the century (shared with the BIS number via
+            // The check digits select the validation convention (shared with the BIS number via
             // Support\BelgianNationalNumber, be.rrn): the 1900s convention hashes the
             // nine digits, the 2000s convention prepends a 2. The two differ by a fixed
             // non-zero offset mod 97, so at most one matches — never both (proven:
@@ -231,10 +232,9 @@ final readonly class Rrn implements EncodesBirthDateCandidates, EncodesSex, Bran
     }
 
     /**
-     * Corroboration surface (maximal): the mod-97 check number (which also fixes
-     * the century) and the embedded, non-future birth date — a middle-depth match
-     * in `detect()` (docs/development/architecture.md#registry-and-detection). The per-value {@see corroborations()} refines this to
-     * `[Checksum]` for an incomplete-date form.
+     * Detection credits the mod-97 check and a complete, non-future birth date.
+     * For incomplete dates, {@see corroborations()} returns only `[Checksum]`
+     * (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>
      */
@@ -258,8 +258,9 @@ final readonly class Rrn implements EncodesBirthDateCandidates, EncodesSex, Bran
 
     /**
      * Generate an ordinary complete-date RRN for 1900-01-01..2099-12-31,
-     * clipped at now. An explicit civil birthDate is preserved; sex is exactly
-     * 'male' or 'female'. Impossible requests throw before the first draw.
+     * clipped at now. Age draws use only 20xx. An explicit birthDate takes
+     * precedence, but a 19xx input still has two possible readings.
+     * Sex is exactly 'male' or 'female'. Impossible requests throw before the first draw.
      * Structural generation promises neither allocation nor reservation.
      */
     public static function fake(

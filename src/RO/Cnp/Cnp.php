@@ -224,8 +224,8 @@ final readonly class Cnp implements EncodesSex, EncodesBirthDate, BranchCorrobor
      *
      *  - An explicit `birthDate` **takes precedence** over `minAge`/`maxAge`: the
      *    age window is range-validated but not applied to the date, so
-     *    `fake(birthDate: '2000-01-01', minAge: 80)` returns a 2000 number with no
-     *    error. Pass the date or the window, not a conflicting both.
+     *    `Cnp::fake(birthDate: new \DateTimeImmutable('2000-01-01 UTC'), minAge: 80)`
+     *    encodes 1 January 2000 even when the holder would be younger than 80.
      *  - A birth date is produced only if the number built for it reads back as
      *    that date. `foreignResident: true` (sex 7/8, which carries no century
      *    marker, ro.cnp) is read back in the century the validator picks, the

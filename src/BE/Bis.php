@@ -41,9 +41,11 @@ use Stringable;
  *
  * Constructed like the Rijksregisternummer ({@see Rrn}): 11 digits `YYMMDD` + a
  * 3-digit order number + 2 check digits = `97 − (first9 mod 97)`, with births
- * from 2000 on prepending a `2` to the first nine digits before the mod-97 — so
- * the check number itself selects the century (Royal Decree of 8 February 1991,
- * Art. 4, and its 13 October 1998 amendment). The **one** structural difference —
+ * from 2000 on prepending a `2` to the first nine digits before the mod-97
+ * (Royal Decree of 8 February 1991, Art. 4, and its 13 October 1998 amendment).
+ * The check number selects the validation convention. For an unprefixed birth
+ * date, validation uses 19xx and {@see birthDateCandidates()} retains both
+ * 19xx and 18xx for a complete date. The **one** structural difference —
  * the marker that a value is a BIS and not an RRN — is the month field (Art. 2):
  * it is increased by **40** when the person's sex was known at assignment, or by
  * **20** when it was not. So the month field lies in `20..32` (sex-unknown band)
@@ -175,8 +177,8 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
                 throw InvalidBisException::invalidFormat($normalized);
             }
 
-            // Art. 4: the same mod-97 check number as the RRN, and it selects the
-            // century — the 1900s convention hashes the nine digits, the 2000s
+            // Art. 4: the same mod-97 check number as the RRN. The unprefixed
+            // convention uses the first nine digits, the 2000s
             // convention prepends a 2 (13 Oct 1998 amendment). Mutually exclusive, so
             // at most one matches. Shared with the RRN via
             // Support\BelgianNationalNumber (docs/reference/be.md#be-rrn-provenance).
@@ -276,6 +278,8 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
 
     /**
      * Construct a complete-date, known-sex BIS (month+40), dated 1900..2099.
+     * Age draws use only 20xx. An explicit birthDate takes precedence, but a
+     * 19xx input still has two possible readings.
      * Structural only: no allocation, identity or reserved-test-number promise.
      * See be.bis and docs/guide/generation.md for the narrower generation domain.
      */
@@ -319,10 +323,10 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
     }
 
     /**
-     * Corroboration surface (maximal): the mod-97 check number (which also fixes
-     * the century) and the embedded, non-future birth date — a middle-depth match
-     * in `detect()` (docs/development/architecture.md#registry-and-detection). The per-value {@see corroborations()} refines this
-     * to `[Checksum]` for an incomplete-date form.
+     * Detection credits the mod-97 check and a complete, non-future date.
+     * This is the creation date on the +60 branch. For incomplete birth dates,
+     * {@see corroborations()} returns only `[Checksum]`
+     * (docs/development/architecture.md#registry-and-detection).
      *
      * @return list<Corroboration>
      */
@@ -334,7 +338,7 @@ final readonly class Bis implements EncodesBirthDateCandidates, EncodesSex, Bran
     /**
      * Branch-level corroboration (docs/development/architecture.md#registry-and-detection): `[Checksum, EmbeddedDate]`
      * when a complete calendar date was validated, `[Checksum]` for an
-     * incomplete-date form (unknown month/day encoded `00`).
+     * incomplete birth-date form (month field `20` or `40`).
      *
      * @return list<Corroboration>
      */
