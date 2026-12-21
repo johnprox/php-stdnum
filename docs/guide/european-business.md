@@ -158,3 +158,27 @@ from 1 January 2024. The old foreigner path checks the **CORROBORATED** VAT
 control even though the standalone PNF parser accepts any ten digits. An
 NRA control alone cannot establish that relationship. The two personal
 readings can overlap. Select one only with independent records.
+
+## Organisational units and branches
+
+Each operation returns a new object of the same type. A projection discards the suffix. Keep the original suffix to reconstruct a specific unit. Supplying another suffix replaces the old one. Malformed components raise `InvalidArgumentException`. None of these methods allocates a branch.
+
+| Identifier and authority | Projection | Construction and limits |
+| --- | --- | --- |
+| [PL REGON, §12(8) and GUS](../reference/pl.md#pl-regon-provenance) | `toEntity(): Regon` returns the complete nine-digit parent | `withLocalUnit(string $ordinal): Regon` requires four digits and recomputes position 14 |
+| [SI matična številka, PRS](../reference/si.md#si-maticna-provenance) | `toEntity(): Maticna` restores 000 | `withUnitReference(string $reference): Maticna` takes three digits or one uppercase ASCII letter and two digits. 000 denotes the entity |
+| [SK IČO, association units](../reference/sk.md#sk-ico-provenance) | `toBaseIco(): Ico` returns the padded eight-digit field | `withUnitReference(string $reference): Ico` requires four digits. A base alone cannot prove parentage or exclude an eight-digit unit |
+| [GB VAT, BMF November 2020 format 2](../reference/gb.md#gb-vat-provenance) | `toBaseVat(): ?Vat` retains the numeric core, even from a legacy 000 input | `withBranchSuffix(string $suffix): ?Vat` takes 001–999. Both methods return `null` on GD and HA. Use only the historical three-digit profile. HMRC also describes a four-digit identifier outside this method |
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\PL\Regon;
+
+$company = new Regon('123456785');
+$office = $company->withLocalUnit('1234');
+echo $office->value(), PHP_EOL; // 12345678512347
+var_dump($office->toEntity()->value() === $company->value()); // bool(true)
+```

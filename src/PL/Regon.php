@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\PL;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -141,6 +142,24 @@ final readonly class Regon implements Detectable, Fakeable, SemanticExtractor, F
     public function getCheckDigit(): string
     {
         return substr($this->value, -1);
+    }
+
+    /** Return the nine-digit parent, losing any local unit ordinal and its control. */
+    public function toEntity(): self
+    {
+        return new self($this->getParentRegon());
+    }
+
+    /** Replace the four-digit ordinal and compute the local unit control from the parent. */
+    public function withLocalUnit(#[\SensitiveParameter] string $ordinal): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/', $ordinal) !== 1) {
+            throw new InvalidArgumentException('A REGON local unit ordinal requires four ASCII digits.');
+        }
+
+        $body = $this->getParentRegon().$ordinal;
+
+        return new self($body.RegonChecksum::digit($body));
     }
 
     public function value(): string

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\GB;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
@@ -162,6 +163,26 @@ final readonly class Vat implements SemanticExtractor, Detectable, BranchCorrobo
         $body = (string) $rng->nextInt(2_000_000, 8_999_999);
 
         return new static('GB'.$body.VatChecksum::calculate($body));
+    }
+
+    /** Remove the branch suffix or return null outside numeric registrations. */
+    public function toBaseVat(): ?self
+    {
+        $core = $this->numericCore();
+
+        return $core === null ? null : new self('GB'.$core);
+    }
+
+    /** Supply 001 to 999 to replace the branch. Non-numeric registrations return null. */
+    public function withBranchSuffix(#[\SensitiveParameter] string $suffix): ?self
+    {
+        if (preg_match('/\A(?!000)[0-9]{3}\z/', $suffix) !== 1) {
+            throw new InvalidArgumentException('A branch suffix must be between 001 and 999.');
+        }
+
+        $core = $this->numericCore();
+
+        return $core === null ? null : new self('GB'.$core.$suffix);
     }
 
     public function value(): string
