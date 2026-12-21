@@ -175,6 +175,120 @@ final readonly class Steuernummer implements SemanticExtractor, Detectable, Sens
         };
     }
 
+    /**
+     * ELSTER Standardschema der Länder. BZSt CRS part 4 §5 supplies the
+     * distinguishing office digits where multiple Länder share a layout.
+     *
+     * @return array{string, string}|null Federal prefix and corresponding local prefix.
+     */
+    private static function landPrefixes(#[\SensitiveParameter] string $land): ?array
+    {
+        return match ($land) {
+            'BW' => ['28', ''],
+            'BY' => ['9', ''],
+            'BE' => ['11', ''],
+            'BB' => ['30', '0'],
+            'HB' => ['24', ''],
+            'HH' => ['22', ''],
+            'HE' => ['26', '0'],
+            'MV' => ['40', '0'],
+            'NI' => ['23', ''],
+            'NW' => ['5', ''],
+            'RP' => ['27', ''],
+            'SL' => ['10', '0'],
+            'SN' => ['32', '2'],
+            'ST' => ['31', '1'],
+            'SH' => ['21', ''],
+            'TH' => ['41', '1'],
+            default => null,
+        };
+    }
+
+    /** Standard three-group Land spelling, independent of the checksum policy. */
+    public function toLandFormat(#[\SensitiveParameter] string $land): ?string
+    {
+        $prefixes = self::landPrefixes($land);
+        if ($prefixes === null || ! str_starts_with($this->taxOfficeNumber(), $prefixes[0])) {
+            return null;
+        }
+        [$federal, $local] = $prefixes;
+        $office = $local.substr($this->taxOfficeNumber(), strlen($federal));
+
+        return $office.'/'.$this->districtNumber().'/'.$this->distinguishingNumber().$this->checkDigit();
+    }
+
+    /** ELSTER §4 also documents notice spellings distinct from the Land standard. */
+    public static function tryFromLandFormat(
+        #[\SensitiveParameter] string $value,
+        #[\SensitiveParameter] string $land,
+        #[\SensitiveParameter] SteuernummerPolicy $policy = SteuernummerPolicy::Structural,
+        #[\SensitiveParameter] ?string $taxOfficeNumber = null,
+    ): ?self {
+        $prefixes = self::landPrefixes($land);
+        if ($prefixes === null || strlen($value) > 13 || ($taxOfficeNumber !== null && strlen($taxOfficeNumber) !== 4)) {
+            return null;
+        }
+        if ($land === 'BY' && $taxOfficeNumber !== null && preg_match('~\A[0-9]{3}/[0-9]{5}\z~D', $value) === 1) {
+            $value = substr($taxOfficeNumber, 1).'/'.$value;
+        }
+
+        // Check the original separators against the exact supported forms below.
+        [$federal, $local] = $prefixes;
+        $digits = str_replace(['/', ' '], '', $value);
+        if (! ctype_digit($digits) || ! str_starts_with($digits, $local)) {
+            return null;
+        }
+        $office = $federal.substr($digits, strlen($local), -8);
+        if (strlen($office) !== 4 || ($taxOfficeNumber !== null && $office !== $taxOfficeNumber)) {
+            return null;
+        }
+        $number = self::tryParse($office.'0'.substr($digits, -8), $policy);
+        $standard = $number?->toLandFormat($land);
+        if ($standard === null) {
+            return null;
+        }
+        $notice = match ($land) {
+            'BW' => substr_replace($standard, '', 2, 1),
+            'HB', 'HE', 'SH' => str_replace('/', ' ', $standard),
+            'RP' => substr_replace($standard, '/', -1, 0),
+            default => null,
+        };
+
+        return $standard === $value || $notice === $value ? $number : null;
+    }
+
+    /** BZSt Country-by-Country Reporting uses the complete office without ELSTER's fixed zero. */
+    public function toCbcrFormat(#[\SensitiveParameter] string $land): ?string
+    {
+        $prefixes = self::landPrefixes($land);
+        if ($prefixes === null || ! str_starts_with($this->taxOfficeNumber(), $prefixes[0])) {
+            return null;
+        }
+
+        return $this->taxOfficeNumber().substr($this->value(), 5);
+    }
+
+    /** Accept twelve compact digits or the exact slash groups in the BZSt table. */
+    public static function tryFromCbcrFormat(
+        #[\SensitiveParameter] string $value,
+        #[\SensitiveParameter] string $land,
+        #[\SensitiveParameter] SteuernummerPolicy $policy = SteuernummerPolicy::Structural,
+    ): ?self {
+        $prefixes = self::landPrefixes($land);
+        if ($prefixes === null || ! str_starts_with($value, $prefixes[0]) || strlen($value) > 14) {
+            return null;
+        }
+        $grouped = $land === 'NW' ? '~\A[0-9]{4}/[0-9]{4}/[0-9]{4}\z~D' : '~\A[0-9]{4}/[0-9]{3}/[0-9]{5}\z~D';
+        if (preg_match($grouped, $value) === 1) {
+            $value = str_replace('/', '', $value);
+        }
+        if (strlen($value) !== 12 || ! ctype_digit($value)) {
+            return null;
+        }
+
+        return self::tryParse(substr_replace($value, '0', 4, 0), $policy);
+    }
+
     public function compact(): string
     {
         return $this->value();

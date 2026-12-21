@@ -388,6 +388,81 @@ Table 4-1 supplies 19 published training/test-office examples covering all sixte
 
 The published table also lists Nürnberg (9296) and two additional NRW offices (5500 and 5600). They are outside the sixteen-entry generation domain.
 
+### Converting a Steuernummer
+
+Use the following methods on `Stdnum\DE\Steuernummer`. Supply the
+two-letter Land abbreviation in uppercase. The API uses the subdivision part
+of [ISO 3166-2:DE](https://www.iso.org/obp/ui/#iso:code:3166:DE), for example
+`BY` from `DE-BY`. The [German federal abbreviation table, p. 13](https://www.bundesregierung.de/resource/blob/974430/464174/698c978dd5e36d1b50ef368ea7b1bff2/2016-06-16-bildungsbericht-data.pdf?download=1#page=13)
+also lists these Land codes. The number on its own can be ambiguous. ELSTER table 4-1
+gives `198/815/08152` for three different federal test numbers.
+
+| Operation | Representation |
+| --- | --- |
+| `toLandFormat(string $land): ?string` | The standard three slash-separated groups for the Land. |
+| `tryFromLandFormat(string $value, string $land, SteuernummerPolicy $policy = SteuernummerPolicy::Structural, ?string $taxOfficeNumber = null): ?self` | The standard form or one of the notice layouts below. Supply the complete four-digit federal office if it is missing from a Bavarian notice. If provided, it must agree with the number. |
+| `toCbcrFormat(string $land): ?string` | Twelve digits for the BZSt Country-by-Country Reporting representation, retaining the entire federal office and omitting only the fixed fifth-position zero. |
+| `tryFromCbcrFormat(string $value, string $land, SteuernummerPolicy $policy = SteuernummerPolicy::Structural): ?self` | Twelve digits or the corresponding groups in the BZSt table, separated by slashes. Restores the fixed zero. |
+
+These methods return `null` for an unknown Land or incompatible layout.
+Both factories return `null` if the federal result fails the chosen policy.
+All digits are ASCII. No check digit is recalculated. The ordinary parser
+still accepts only the federal representation.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\DE\Steuernummer;
+use Stdnum\DE\SteuernummerPolicy;
+
+// ELSTER table 4-1 training offices in Bavaria and Sachsen-Anhalt.
+$by = Steuernummer::tryFromLandFormat('198/815/08152', 'BY');
+$st = Steuernummer::tryFromLandFormat('198/815/08152', 'ST');
+echo $by?->compact(), PHP_EOL; // 9198081508152
+echo $st?->compact(), PHP_EOL; // 3198081508152
+var_dump($by?->toLandFormat('ST')); // NULL
+
+$cbcr = Steuernummer::tryFromCbcrFormat('9198/815/08152', 'BY', SteuernummerPolicy::Elster2026Checksum);
+echo $cbcr?->toLandFormat('BY'), PHP_EOL; // 198/815/08152
+echo $cbcr?->toCbcrFormat('BY'), PHP_EOL; // 919881508152
+var_dump(Steuernummer::tryFromLandFormat('815/08152', 'BY', taxOfficeNumber: '9198')?->compact() === $by?->compact()); // bool(true)
+```
+
+**SOURCED layouts.** ELSTER's [Aufbau einer Steuernummer](https://www.elster.de/eportal/helpGlobal?themaGlobal=wo_ist_meine_steuernummer)
+links the “Standardschema der Länder” to the “Vereinheitlichtes Bundesschema”.
+The [BZSt CRS manual, part 4 v2.6, §5, pp. 84–85](https://karriere.bzst.de/SharedDocs/Downloads/DE/CRS/KHB/crs_khb_teil_4_ab_20210101.pdf?__blob=publicationFile&v=16#page=84)
+specifies the “Aufbau der 13-stelligen Steuernummer”, including the more
+specific office prefixes where ELSTER shows a shared layout. The
+[BZSt CbCR table, Übersicht 12-stellige Steuernummer](https://bzst.de/DE/Unternehmen/Intern_Informationsaustausch/CountryByCountryReporting/ElektronischeDatenuebermittlung/elektronische_Datenuebermittlung.html)
+shows the twelve digits in slash-separated groups. `tryFromCbcrFormat()`
+accepts those groups or a compact string. `toCbcrFormat()` always returns
+twelve digits without slashes on success. This compact form is a library
+choice. Check the filing schema separately before submitting a report.
+
+| Land | Required federal office prefix | Land office group |
+| --- | --- | --- |
+| BW, BE, HB, HH, NI, RP, SH | 28, 11, 24, 22, 23, 27, 21 respectively | Last two office digits |
+| HE | 26 | Zero and last two office digits |
+| BY, NW | 9, 5 respectively | Last three office digits |
+| BB, MV, SL, SN, ST, TH | 30, 40, 10, 32, 31, 41 respectively | Last three office digits, including any leading zero |
+
+The Land and CbCR groups after the office follow the district split above.
+For NW the second and third groups each contain four digits. Elsewhere
+they contain three and five. The last digit is always the supplied control.
+
+[ELSTER §4, table 4-1 and notes on pp. 12–13][source-2] also documents
+BW with the office and district joined, HB and HE with spaces, the earlier
+SH space grouping and RP with a slash before the final digit. The Land
+factory accepts these exact alternatives and the Bavarian two-group
+remainder with an explicit office. Output always uses the complete Land
+standard, so preserve the original notice if its punctuation matters.
+Keep Hessen's leading zero even when a transcription omitted it.
+Older incomplete Berlin forms, arbitrary separators and other historical
+office allocations lie outside this conversion profile. A compatible
+office prefix establishes no office assignment.
+
 <a id="de-wkn-provenance"></a>
 
 ## German Wertpapierkennnummer
