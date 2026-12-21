@@ -1076,8 +1076,10 @@ the control calculation.
 Creditor Business Code, if not used then filled with ZZZ”.
 `businessCode(): ?string` returns `null` for `ZZZ` and the three characters
 otherwise. The code can change without changing the creditor identity.
-To compare the identity fields, use the country, check digits and national
-component together. `value()` and `compact()` preserve all three business
+Use `sameCreditorIdentifier($other)` to compare the country and exact national
+field, which determine the check digits. The [SEPA conversion guide](../guide/sepa.md)
+lists typed national extractions and the fields required for construction.
+`value()` and `compact()` preserve all three business
 positions, including `ZZZ`. No mandate or creditor is verified.
 
 **PARTIAL.** The European Payments Council (EPC) names the scheme attribute “The Identifier of the Creditor” (AT-E005). It identifies a creditor independently of its PSP account. The unique mandate reference is a different field. The combination identifies a mandate. A single CI can cover multiple business units. The German issuer accepts natural persons as well as legal entities. The international scheme includes Switzerland and other countries outside the EU, so the registry uses the existing global scheme and banking purpose. [EPC262-08 v12.0 §§2–4, 8][source-1], [Bundesbank][source-2]
