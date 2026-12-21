@@ -150,6 +150,12 @@ final readonly class Orgnr implements Detectable, Fakeable, SemanticExtractor, F
         return substr($this->value, 9);
     }
 
+    /** Structural VAT representation only. Registration is independent. */
+    public function toVat(): Vat
+    {
+        return new Vat($this->value.'01');
+    }
+
     public function value(): string
     {
         return $this->value;

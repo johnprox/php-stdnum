@@ -140,6 +140,12 @@ final readonly class Vat implements Detectable, Fakeable, Formattable, JsonSeria
         return new static(Uid::fake(seed: $seed, now: $now)->value().'MWST');
     }
 
+    /** Drop the language-specific VAT suffix and retain the enterprise identifier. */
+    public function toUid(): Uid
+    {
+        return new Uid(substr($this->value, 0, -4));
+    }
+
     public function value(): string
     {
         return $this->value;

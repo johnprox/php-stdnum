@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\FR;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
@@ -23,6 +24,9 @@ use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
+
+use function Stdnum\Support\modDecimalString;
+
 use Stdnum\Support\SerializesIdentifier;
 use Stringable;
 
@@ -118,6 +122,32 @@ final readonly class Siren implements Detectable, Fakeable, Formattable, JsonSer
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(SirenFaker::build(Fake::rng($seed)));
+    }
+
+    /** Supply all five NIC digits. Siret validates the combined control. */
+    public function toSiret(#[\SensitiveParameter] string $nic): Siret
+    {
+        if (strlen($nic) !== 5 || ! ctype_digit($nic)) {
+            throw new InvalidArgumentException('Expected five NIC digits.');
+        }
+
+        return new Siret($this->value.$nic);
+    }
+
+    /** Supply the exact VAT key. Skip ambiguous Monaco pseudo-SIREN bodies. */
+    public function toVat(#[\SensitiveParameter] string $key): ?Vat
+    {
+        if (preg_match('/\A[A-Z0-9]{2}\z/D', $key) !== 1) {
+            throw new InvalidArgumentException('Expected two uppercase ASCII letters or digits for the VAT key.');
+        }
+
+        return str_starts_with($this->value, '000') ? null : new Vat($key.$this->value);
+    }
+
+    /** Only the corroborated numeric-key profile. An assigned key may contain letters. */
+    public function toNumericVatCandidate(): ?Vat
+    {
+        return $this->toVat(sprintf('%02d', modDecimalString($this->value.'12', 97)));
     }
 
     public function value(): string

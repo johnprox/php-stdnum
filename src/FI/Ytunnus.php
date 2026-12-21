@@ -123,6 +123,12 @@ final readonly class Ytunnus implements Detectable, Fakeable, SemanticExtractor,
         return substr($this->value, 7);
     }
 
+    /** Structural VAT representation only. Registration is independent. */
+    public function toVat(): Vat
+    {
+        return new Vat($this->value);
+    }
+
     public function value(): string
     {
         return $this->value;

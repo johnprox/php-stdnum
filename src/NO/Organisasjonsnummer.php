@@ -125,6 +125,12 @@ final readonly class Organisasjonsnummer implements Detectable, Fakeable, Format
         return new static(OrganisationFaker::build(Fake::rng($seed)));
     }
 
+    /** Structural VAT representation only. Registration is independent. */
+    public function toVat(): Vat
+    {
+        return new Vat($this->value.'MVA');
+    }
+
     public function value(): string
     {
         return $this->value;
