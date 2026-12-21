@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\RO;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -161,6 +162,34 @@ final readonly class Onrc implements Detectable, Fakeable, BranchFaceted, Semant
         }
 
         return [substr($value, 11, 2), substr($value, 5, 6), substr($value, 1, 4)];
+    }
+
+    /** Supply any missing century. After inter-county re-registration, verify the year independently. */
+    public function toNationalCandidate(#[\SensitiveParameter] ?string $registrationYear = null): ?self
+    {
+        if ($registrationYear !== null && preg_match('/\A[0-9]{4}\z/', $registrationYear) !== 1) {
+            throw new InvalidArgumentException('A registration year requires four ASCII digits.');
+        }
+        $digits = $this->registrationYearDigits();
+        $year = $registrationYear ?? $digits;
+        $sequence = ltrim($this->sequenceNumber(), '0');
+        if ($this->checkDigit() !== null || strlen($year) !== 4 || ! str_ends_with($year, $digits) || strlen($sequence) > 6) {
+            return null;
+        }
+
+        $body = $this->registerCode().$year.str_pad($sequence, 6, '0', STR_PAD_LEFT).str_pad($this->countyCode(), 2, '0', STR_PAD_LEFT);
+
+        return self::tryParse($body.self::computeCheckDigit($body));
+    }
+
+    /** Reconstruct a normalised county spelling only for a converted national layout. */
+    public function toCountyCandidate(): ?self
+    {
+        if ($this->checkDigit() === null || $this->countyCode() === '00') {
+            return null;
+        }
+
+        return new self($this->registerCode().$this->countyCode().'/'.ltrim($this->sequenceNumber(), '0').'/'.$this->registrationYearDigits());
     }
 
     public function value(): string
