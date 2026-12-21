@@ -1,6 +1,6 @@
 # Latvia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [Latvian citizen passport: corroborated historical lexical representation](#lv-passport-qualification)
 - [Latvian postcode](#lv-pasta-indekss-provenance)

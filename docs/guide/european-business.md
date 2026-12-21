@@ -112,3 +112,49 @@ echo $invoice->value(), PHP_EOL; // FI30000001
   `InvalidArgumentException`. `WIdNr::toVatCandidate(): ?Vat` checks the
   shared base against VAT rules and discards the activity. Independently
   assigned [W-IdNr bases](../reference/de.md) need not be VAT numbers.
+
+## Personal and organisation tax fields
+
+Use the following methods only when the source document establishes the
+specified category. A nullable result indicates an unavailable projection,
+including rejection by the target at the supplied civil day. All date
+arguments below require `DateTimeImmutable`. A successful candidate says
+nothing about the identity or tax status of a person. Keep access to these
+values restricted. There was no live personal-register check.
+
+| Source and applicability | To national VAT | Reverse operation on national VAT |
+| --- | --- | --- |
+| [ES DNI or NIE](../reference/es.md#es-nif-provenance) | `Dni::toVat(): Vat` | `toDni(): ?Dni` excludes K/L/M and entity NIFs |
+| [CZ registered organisation](../reference/cz.md#cz-vat-provenance) | `Ico::toVat(): ?Vat` can reject historical controls | `toIco(): ?Ico` for the eight-digit form |
+| [CZ personal RČ](../reference/cz.md#cz-vat-provenance) | `Rc::toVat($now): ?Vat` | `toRc($now): ?Rc` excludes the nine-digit special form starting with 6 |
+| [LV general personal registration](https://www.vid.gov.lv/lv/media/31106/download#page=24) | `PersonasKods::toVat($now): ?Vat` | `toPersonasKods($now): ?PersonasKods` for dated or random personal codes |
+| [IE registered sole trader](../reference/ie.md#ie-pps-provenance) | `Pps::toSoleTraderVat(): ?Vat` | `toPpsCandidate(): ?Pps` requires independent context because company numbers can overlap |
+| [NL legal person or partnership](https://ondernemersplein.overheid.nl/geldzaken-en-belastingen/omzetbelasting-btw/nummers-voor-de-btw/) | `Rsin::toVat(string $suffix): Vat` | `toRsinCandidate(): ?Rsin` for a known RSIN-based registration |
+| [NL historical sole trader](../reference/nl.md#nl-btw-provenance) | `Bsn::toHistoricalVat(string $suffix, $asOf): ?Vat` | `toHistoricalBsn($asOf): ?Bsn` only for records before 2020 |
+| [BG former personal route](../reference/bg.md#bg-vat-provenance) | `Egn::toHistoricalVat($asOf): ?Vat` or `Pnf::toHistoricalVat($asOf): ?Vat` | `toHistoricalEgn($asOf): ?Egn` or `toHistoricalPnf($asOf): ?Pnf` only for records before 2024 |
+
+The [Czech tax administration](https://financnisprava.gov.cz/cs/dane/zivotni-situace/zacinate-podnikat)
+allows special assignments. The Latvian VID slide on general registration
+specifies “Reģistrācijas numurs vai personas kods ar prefiksu LV”.
+Read each cut-off as a civil day in the supplied date's time zone.
+Keep the same local day to reproduce a temporal conversion.
+
+[Irish Revenue](https://www.revenue.ie/en/starting-a-business/registering-for-tax/what-is-a-tax-registration-number.aspx)
+equates the registered sole trader's tax reference with their PPSN.
+Applying that identity specifically to VAT is an **unconfirmed assumption**.
+Use these projections only with independent evidence for the trader's VAT
+registration and number. The PPS and VAT suffix policies are independent,
+so identical national text round-trips only in their intersection.
+
+For both Dutch routes retain the two digits after B to reconstruct the
+original. Malformed suffixes raise `InvalidArgumentException`. A current
+sole trader's VAT ID does not encode the BSN. The [Dutch transition record,
+item 53](https://informatiepuntkinderopvangtoeslag.rijksoverheid.nl/publicaties/df7ec8806f9d093a562e785a63ee91eb/736362022-05-13-16-03-56-dgbd-overdrachtsdossier-2020pdfpdf.pdf#page=60)
+documents the change effective 1 January 2020.
+
+Bulgaria's [2023 amendment, §§26 and 37](https://legislation.apis.bg/doc/5368427/0/)
+changes the affected EGN and foreigner registrations to NRA service numbers
+from 1 January 2024. The old foreigner path checks the **CORROBORATED** VAT
+control even though the standalone PNF parser accepts any ten digits. An
+NRA control alone cannot establish that relationship. The two personal
+readings can overlap. Select one only with independent records.

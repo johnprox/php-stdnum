@@ -271,4 +271,16 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
     {
         return Weighted::sum($identifier, self::WEIGHTS) % 11 === (int) $identifier[8];
     }
+
+    /** Use only for an independently established RSIN route. */
+    public function toRsinCandidate(): ?Rsin
+    {
+        return Rsin::tryParse(substr($this->value, 0, 9));
+    }
+
+    /** Only for a known historical sole trader. Never use a modern VAT ID to infer a BSN. */
+    public function toHistoricalBsn(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Bsn
+    {
+        return (int) date_format($asOf, 'Y') < 2020 ? Bsn::tryParse(substr($this->value, 0, 9)) : null;
+    }
 }

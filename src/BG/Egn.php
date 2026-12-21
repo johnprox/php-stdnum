@@ -248,4 +248,12 @@ final readonly class Egn implements TemporalDetectable, Formattable, Fakeable, E
     {
         return $this->value;
     }
+
+    /** For the personal registration route replaced in 2024. */
+    public function toHistoricalVat(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Vat
+    {
+        return (int) date_format($asOf, 'Y') < 2024 && self::isValid($this->value, $asOf)
+            ? Vat::tryParse($this->value(), $asOf)
+            : null;
+    }
 }

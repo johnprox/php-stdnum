@@ -342,4 +342,12 @@ final readonly class Rc implements EncodesBirthDate, EncodesSex, BranchCorrobora
     {
         return $this->value;
     }
+
+    /** Return a personal VAT number only if the civil number qualifies on the supplied day. */
+    public function toVat(#[\SensitiveParameter] DateTimeImmutable $now): ?Vat
+    {
+        $vat = Vat::tryParse($this->value, $now);
+
+        return $vat?->isNaturalPerson ? $vat : null;
+    }
 }

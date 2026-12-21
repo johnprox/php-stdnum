@@ -396,4 +396,16 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, TemporalD
             ),
         };
     }
+
+    /** Extract the eight-digit company branch only. */
+    public function toIco(): ?Ico
+    {
+        return strlen($this->value) === 8 ? new Ico($this->value) : null;
+    }
+
+    /** Return null for non-personal branches or a civil number invalid on the reference day. */
+    public function toRc(#[\SensitiveParameter] DateTimeImmutable $now): ?Rc
+    {
+        return $this->isNaturalPerson ? Rc::tryParse($this->value, $now) : null;
+    }
 }

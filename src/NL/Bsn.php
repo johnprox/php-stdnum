@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\NL;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Algorithm\Weighted;
 use Stdnum\Attribute\NumberType;
@@ -214,5 +215,15 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
     public function __toString(): string
     {
         return $this->value;
+    }
+
+    /** For a known pre-2020 sole trader. */
+    public function toHistoricalVat(#[\SensitiveParameter] string $suffix, #[\SensitiveParameter] DateTimeImmutable $asOf): ?Vat
+    {
+        if (strlen($suffix) !== 2 || ! ctype_digit($suffix)) {
+            throw new InvalidArgumentException('Expected two Dutch VAT suffix digits.');
+        }
+
+        return (int) date_format($asOf, 'Y') < 2020 ? new Vat($this->value().'B'.$suffix) : null;
     }
 }

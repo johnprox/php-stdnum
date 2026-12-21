@@ -258,4 +258,10 @@ final readonly class PersonasKods implements EncodesBirthDate, BranchCorroborate
     {
         return $this->value;
     }
+
+    /** Require a VAT body valid at the supplied civil day. */
+    public function toVat(#[\SensitiveParameter] DateTimeImmutable $now): ?Vat
+    {
+        return Vat::tryParse($this->value, $now);
+    }
 }
