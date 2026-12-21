@@ -62,3 +62,28 @@ $ward = $level->withFederalWard('01');
 echo $ward->value(), PHP_EOL; // 1010601
 var_dump($ward->toLocalLevel()?->value() === $level->value()); // bool(true)
 ```
+
+## Andorran passport numbering in 2016
+
+For historical imports, the [decree of 9 March 2016, article 5(6)](https://www.portaljuridicandorra.ad/R20160309B) describes a seven-digit padded initial number and an eight-digit renewal or duplicate. The [government announcement](https://www.govern.ad/ca/w/es-modifica-la-numeracio-del-passaport-per-facilitar-als-ciutadans-el-pas-pels-controls-fronterers-1) identifies the change as “la numeració del passaport passa de set a vuit dígits”. One padding zero gives way to two variable final digits. Use these candidates only with records identified under that rule, effective 17 March 2016. The [6 February 2017 change](../reference/ad.md#ad-passport-provenance) introduced independent document numbers.
+
+| Field | Operation | Result | Scope |
+| --- | --- | --- | --- |
+| `ad.passport` | `to2016RenewalCandidate($suffix)` | `?Passport` | Seven digits with a leading zero, plus two explicitly supplied ASCII digits |
+| `ad.passport` | `to2016InitialCandidate()` | `?Passport` | Eight digits, dropping the two variable digits and restoring the padding zero |
+
+Other layouts return `null`. A malformed suffix raises `InvalidArgumentException`. Reassembly requires the original suffix. No renewal order, earlier document, tax number, issuance or holder identity can be established. Treat both candidates as sensitive.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\AD\Passport;
+
+$initial = new Passport('0012345');
+$renewal = $initial->to2016RenewalCandidate('08');
+echo $renewal?->value(), PHP_EOL; // 01234508
+var_dump($renewal?->to2016InitialCandidate()?->value() === $initial->value()); // bool(true)
+var_dump((new Passport('O0123456'))->to2016InitialCandidate()); // NULL
+```
