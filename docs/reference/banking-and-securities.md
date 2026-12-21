@@ -381,8 +381,9 @@ registration, existence, provider certification, financial instrument identity,
 uniqueness, nonassignment, reservation, ownership, activity, listing, eligibility
 or rights. A synthetic value can coincide with an issued identifier. Composite,
 share-class and trading-venue contexts require external metadata and are not
-inferred from equal syntax. CUSIP, CINS, ISIN, SEDOL, WKN and CFI remain separate
-identifiers; there is no conversion or relationship assertion.
+inferred from equal syntax. A FIGI cannot supply a CUSIP, CINS, ISIN, SEDOL,
+WKN or CFI. See [national securities codes](#national-securities-codes-and-branch-identifiers)
+for the supported structural conversions involving an ISIN.
 
 SHA-256 of OMG 1.3:
 `3ae924fa1798836df86f3c697b08daa4faa0ab3aea7eaf3e9754d2867e7d370e`;
@@ -1161,3 +1162,30 @@ The [SWIFT 103 profiles](#global-iban-provenance) supply the country-specific
 IBAN description](https://www.cnb.cz/en/payments/iban/iban-international-bank-account-number-basic-information/)
 and [Pay.UK §3, October 2018](https://www.wearepay.uk/wp-content/uploads/2018/10/Pay.UK-Standard-Format-of-the-IBAN-issued-in-the-UK-October18.pdf#page=9)
 for the UK BBAN sequence, “A represents the bank code, X the sort code, and Y the account number”.
+
+## National securities codes and branch identifiers
+
+Each ISIN factory computes the international control from the complete eleven-character body. Extraction validates the national identifier independently and returns `null` outside the listed profile. For qualifying pairs, reassembly with the original prefix preserves every character. The operations produce structural candidates. Only the numbering agency can confirm the assignment.
+
+| Profile | Construct an ISIN | Extract from an ISIN | Evidence and limits |
+| --- | --- | --- | --- |
+| Germany | `Isin::fromWkn(Wkn $wkn): Isin` | `toWkn(): ?Wkn` | [WM, WKN and ISIN](https://www.wmdatenservice.com/de/wkn-isin/) specifies “drei Nullen” between DE and the six-character WKN. Use only for a known DE000 assignment. WM also issues WKNs for securities with foreign ISINs. In those cases the calculation produces a different, structurally valid German number. |
+| US and Canada | `Isin::fromCusip(Cusip $cusip, Iso $country): ?Isin` | `toCusip(): ?Cusip` | [CGS, ISIN structure](https://www.cusip.com/identifiers.html?section=CUSIP) places the “CUSIP or CINS identifier” in “positions 3-11 of a CGS ISIN.” Supply a known standard CUSIP and its US or CA assignment context. Other countries and private-use punctuation return `null`. The national validator alone cannot distinguish CINS-shaped input. |
+| UK underlying code | `Isin::fromUkSedol(Sedol $sedol): Isin` | `toUkSedolCandidate(): ?Sedol` | **CORROBORATED** GB00 profile. The worked example supports this structure without establishing a universal assignment rule. [SEDOL construction](https://moneyterms.co.uk/sedol-code/) and [LSEG worked example, slide 24](https://www.lseg.com/content/dam/lseg/learning-centre/documents/how-to-optimise-financial-data-for-ai-presentation-slides.pdf#page=24). Use only a known underlying UK code. [LSEG's market linkage diagram](https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/isin-sedol-mic-country-of-register-linkages-hsbc.pdf#page=1) illustrates why the result cannot identify a specific listing. |
+
+For a [BIC](#global-bic-provenance), `toBic8(): Bic` discards the branch. `withBranch(string $branch): Bic` adds or replaces it and requires three uppercase ASCII letters or digits. Malformed input raises `InvalidArgumentException`. Supply even XXX explicitly. [SWIFT SEPA Plus FAQ, p. 8](https://www.swift.com/sites/default/files/documents/swift_solutions_faq_sepaplus.pdf#page=8) describes a use of XXX with BIC8. Canonical strings remain distinct.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\DE\Wkn;
+use Stdnum\Global\Bic;
+use Stdnum\Global\Isin;
+
+$security = Isin::fromWkn(new Wkn('PAG911'));
+echo $security->toWkn()?->value(), PHP_EOL; // PAG911
+$office = (new Bic('ABCDBE22'))->withBranch('001');
+echo $office->toBic8()->value(), PHP_EOL; // ABCDBE22
+```

@@ -26,7 +26,9 @@ use Stringable;
 
 /**
  * Six-character uppercase WKN syntax, preserving numeric historical forms.
- * No checksum, allocation, instrument identity or ISIN relationship is inferred.
+ * Parsing checks neither allocation nor instrument identity. A WKN can
+ * refer to a security with a foreign ISIN. Only use Isin::fromWkn() when
+ * the German DE000 assignment profile is independently known.
  * [UNSOURCED:de-wkn-allocation-unchecked] records the broader lexical acceptance.
  * Sources, rules and limitations: docs/reference/de.md#de-wkn-provenance.
  *
