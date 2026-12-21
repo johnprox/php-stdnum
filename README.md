@@ -153,6 +153,8 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 
 Choose from **76 locales across 73 primary language codes**. [See the complete language and locale list](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales), including both Portuguese regions, Chinese in Simplified and Traditional scripts, and Serbian in Cyrillic and Latin scripts.
 
+**Speak another language?** [Join the translation review](https://github.com/php-stdnum/php-stdnum/issues/16). A suggestion for a single message is welcome.
+
 <details>
 <summary>All supported languages and locale codes</summary>
 
@@ -183,7 +185,7 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review is pending in every locale. [Suggest a correction by pull request](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections).
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
 <a id="framework-integrations"></a>
 
