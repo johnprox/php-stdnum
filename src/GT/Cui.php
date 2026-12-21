@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\GT;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -115,6 +116,32 @@ final readonly class Cui implements Detectable, Fakeable, SemanticExtractor, Sen
     public function municipalityCode(): string
     {
         return substr($this->value(), 11, 2);
+    }
+
+    /** First nine digits for ordinary books using the IGM 4-2024 profile only. */
+    public function toPassport(): Passport
+    {
+        return new Passport(substr($this->value(), 0, 9));
+    }
+
+    /** Only the nine-digit SAT registration profile introduced in October 2023. */
+    public function toNineDigitNit(): Nit
+    {
+        return new Nit(substr($this->value(), 0, 9));
+    }
+
+    /** SAT's first-nine CUI assignment only. A conventional NIT cannot establish this route. */
+    public static function fromNineDigitNit(
+        #[\SensitiveParameter] Nit $nit,
+        #[\SensitiveParameter] string $departmentCode,
+        #[\SensitiveParameter] string $municipalityCode,
+    ): ?self {
+        if (preg_match('/\A[0-9]{2}\z/D', $departmentCode) !== 1 || preg_match('/\A[0-9]{2}\z/D', $municipalityCode) !== 1) {
+            throw new InvalidArgumentException('Each CUI code requires exactly two ASCII digits.');
+        }
+        $prefix = $nit->value();
+
+        return preg_match('/\A[0-9]{9}\z/D', $prefix) === 1 ? new self($prefix.$departmentCode.$municipalityCode) : null;
     }
 
     public function value(): string

@@ -1,6 +1,6 @@
 # Argentina
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Argentina Clave Bancaria Uniforme](#ar-cbu-provenance)
 - [Argentina Clave Virtual Uniforme](#ar-cvu-provenance)

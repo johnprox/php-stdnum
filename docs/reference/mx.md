@@ -425,7 +425,9 @@ personal-identity corpus was collected. The missing broader issued-population,
 historical and special-convention evidence remains an explicit open risk;
 published specimens do not prove that every real RFC is accepted. Alternative
 widths and incomplete RFCs without homoclave are outside this technical contract.
-CURP, CLABE, PAN and GSTIN remain distinct identifiers without a conversion API.
+The [FONACOT form profile](../guide/americas-and-australia.md#mexican-forms)
+permits a literal RFC and CURP prefix comparison and an explicit CURP candidate
+with eight supplied fields. CLABE, PAN and GSTIN remain distinct.
 
 **Independent tests and comparisons.**
 

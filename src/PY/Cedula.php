@@ -94,6 +94,24 @@ final readonly class Cedula implements SemanticExtractor, Detectable, Fakeable, 
         return new static((string) Fake::rng($seed)->nextInt(1_000_000, 9_999_999));
     }
 
+    /** The numeric civil-number profile under RG 133/2023, without a supplied fiscal verifier. */
+    public function toRuc(): ?Ruc
+    {
+        return self::supportsCivilRoute($this->value()) ? Ruc::tryParse($this->value()) : null;
+    }
+
+    /** For a known numerical cédula assignment under RG 133/2023, article 1(a). */
+    public static function fromCivilRuc(#[\SensitiveParameter] Ruc $ruc): ?self
+    {
+        return self::supportsCivilRoute($ruc->value()) ? self::tryParse($ruc->value()) : null;
+    }
+
+    /** Keep clear of the separate series starting at 50 and 80 million. */
+    private static function supportsCivilRoute(#[\SensitiveParameter] string $body): bool
+    {
+        return strlen($body) <= 8 && ctype_digit($body) && (int) $body < 50_000_000;
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

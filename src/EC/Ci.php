@@ -113,6 +113,24 @@ final readonly class Ci implements Detectable, Fakeable, SemanticExtractor, Sens
         return strlen($value) === 10 ? $value[9] : null;
     }
 
+    /** The ten-digit civil route in article 3 of the RUC regulation. */
+    public function toRuc(): ?Ruc
+    {
+        return strlen($this->value()) === 10 ? new Ruc($this->value().'001') : null;
+    }
+
+    /** The visual field of the 2003 ordinary machine-readable model. */
+    public function toHistoricalPassport(): ?Passport
+    {
+        return strlen($this->value()) === 10 ? new Passport($this->value()) : null;
+    }
+
+    /** Only for a known cédula-based RUC under article 3. SRI-assigned bodies can look identical. */
+    public static function fromCivilRuc(#[\SensitiveParameter] Ruc $ruc): self
+    {
+        return new self(substr($ruc->value(), 0, 10));
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

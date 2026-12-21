@@ -96,6 +96,12 @@ final readonly class Passport implements Detectable, Fakeable, SensitiveIdentifi
         return [];
     }
 
+    /** A traditional passport spelling may fall outside the civil register profile. */
+    public function toCpf(): ?Cpf
+    {
+        return Cpf::tryParse($this->value());
+    }
+
     /** Explicit sensitive disclosure, without a document-class or status inference. */
     public static function fake(
         #[\SensitiveParameter] ?int $seed = null,

@@ -1,6 +1,6 @@
 # Paraguay
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Paraguay Cédula de Identidad Civil](#py-cedula-provenance)
 - [Paraguay Registro Único de Contribuyentes](#py-ruc-provenance)

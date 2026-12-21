@@ -119,6 +119,20 @@ final readonly class Ruc implements Detectable, SemanticExtractor, SensitiveIden
         return $this->value()[10];
     }
 
+    /** SUNAT national-person profile. The DNI card verifier is a separate field. */
+    public static function fromCui(#[\SensitiveParameter] Cui $cui): self
+    {
+        $body = '10'.$cui->value();
+
+        return new self($body.self::computeCheckDigit($body));
+    }
+
+    /** Extract the eight civil digits only from the personal 10 series. */
+    public function toCui(): ?Cui
+    {
+        return $this->prefix() === '10' ? new Cui(substr($this->value(), 2, 8)) : null;
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

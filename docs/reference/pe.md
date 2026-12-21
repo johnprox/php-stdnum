@@ -1,6 +1,6 @@
 # Peru
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Peru Carné de Extranjería number](#pe-ce-provenance)
 - [Peru domestic ordinary electronic passport number](#pe-passport-provenance)

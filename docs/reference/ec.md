@@ -1,6 +1,6 @@
 # Ecuador
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Ecuadorian cédula and Número Único de Identificación](#ec-ci-provenance)
 - [Ecuadorian código postal](#ec-codigo-postal-provenance)
