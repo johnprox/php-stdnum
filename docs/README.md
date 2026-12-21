@@ -6,6 +6,8 @@ For copyable examples, open [PHP identifier recipes](guide/recipes.md). Try [val
 
 ## Guides
 
+New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for selectors, classes and detection.
+
 | Guide | Use it to |
 | --- | --- |
 | [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), [read encoded fields](guide/usage.md#read-an-encoded-field) and handle ambiguous matches |
@@ -16,7 +18,7 @@ For copyable examples, open [PHP identifier recipes](guide/recipes.md). Try [val
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
-| [Performance and memory](guide/performance.md) | Compare direct validation, detection and streaming costs on v0.1.0 |
+| [Performance and memory](guide/performance.md) | Check the v0.4.0 footprint and compare historical timing measurements |
 
 <a id="integrations"></a>
 
