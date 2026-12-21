@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\HK;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -113,6 +114,22 @@ final readonly class Hkid implements Detectable, Fakeable, SemanticExtractor, Se
     public function checkCharacter(): ?string
     {
         return $this->value()[strlen($this->civilNumber())] ?? null;
+    }
+
+    /** Discard the optional processing character, retaining the civil identifier. */
+    public function toCivilNumber(): self
+    {
+        return new self($this->civilNumber());
+    }
+
+    /** Supply or replace the processing character for the complete reporting layout. */
+    public function withCheckCharacter(#[\SensitiveParameter] string $character): self
+    {
+        if (preg_match('/\A[0-9A]\z/D', $character) !== 1) {
+            throw new InvalidArgumentException('An HKID processing character must be one ASCII digit or A.');
+        }
+
+        return new self($this->civilNumber().$character);
     }
 
     public function value(): string

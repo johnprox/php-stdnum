@@ -1,6 +1,6 @@
 # Hong Kong
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Hong Kong Business Registration Number and Unique Business Identifier](#hk-brn-provenance)
 - [Hong Kong identity card number](#hk-hkid-provenance)
@@ -27,6 +27,8 @@ The Faker selects among the IRD's illustrative TAXPAYER A BRN `99999995` and bot
 <a id="hk-hkid-provenance"></a>
 
 ## Hong Kong identity card number
+
+**Related fields.** [The tax reporting instructions](../guide/asia-and-africa.md#reporting-fields-in-hong-kong-and-pakistan) require the final character without brackets. Save it before using `toCivilNumber()`. The grammar accepted by `withCheckCharacter()` cannot establish that the supplied character is correct.
 
 `hk.hkid` · `Stdnum\HK\Hkid`
 

@@ -130,3 +130,35 @@ echo $ice->withEstablishment('0002', '01')->value(), PHP_EOL; // 000123456000201
 $mf = new Mf('12a');
 echo $mf->toSupplier('M', 'C', '007')?->toRegistrationCore()->value(), PHP_EOL; // 0000012A
 ```
+
+## Reporting fields in Hong Kong and Pakistan
+
+Retain the original control separately before converting. Both of these controls are externally supplied. A wrong character can still satisfy the grammar.
+
+| Field | Operation | Result | Scope |
+| --- | --- | --- | --- |
+| [`hk.hkid`](../reference/hk.md#hk-hkid-provenance) | `toCivilNumber()` | `Hkid` | Remove any processing character. The existing `civilNumber()` gives the same field as text. |
+| `hk.hkid` | `withCheckCharacter($character)` | `Hkid` | Supply or replace one ASCII digit or uppercase A. |
+| [`pk.ntn`](../reference/pk.md#pk-ntn-provenance) | `toNumericItrs($checkDigit)` | `?string` | Append one ASCII digit to a numeric base. An alphanumeric base containing a letter gives `null`. |
+
+Hong Kong's [Digital Policy Office schema, COM000002–3](https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/interoperability_framework/common_schemas/hkid_number/index.html) separates the HKID identifier and optional check digit. The [Inland Revenue Department, question 17](https://www.ird.gov.hk/eng/faq/dta_aeoi.htm) requires the full individual TIN equivalent for automatic exchange, “including the letter or numeral in the bracket (but without bracket)”. Use the canonical value with the supplied character for this purpose. This cannot establish tax residence.
+
+The [State Bank of Pakistan, 6 June 2012 circular](https://www.sbp.org.pk/circulars/ref-no-dsdwcd-3-9-2012-611) specifies “Report only 8 - digits NTN through ITRS” including the check digit. The separate [FEOD Circular Letter No. 4, 14 July 2020, §3(v), issuer archive](https://archive.sbp.org.pk/sbp_bsc/BSC/epd/2020/CL4.pdf#page=1) illustrates a leading zero in the eight-digit NTN for V-20/V-21 export statements. `Ntn::parse()` keeps only the seven base positions, so pass the source digit again to recover the numeric reporting field. The [2022 alphanumeric provision, item 5](https://www.sbp.org.pk/circulars/ds-its-gen-000577-22) is outside this numeric operation.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\HK\Hkid;
+use Stdnum\PK\Ntn;
+
+$reported = new Hkid('Q000001(A)');
+$civil = $reported->toCivilNumber();
+echo $civil->value(), PHP_EOL; // Q000001
+echo $civil->withCheckCharacter('A')->value(), PHP_EOL; // Q000001A
+
+$ntn = Ntn::parse('0123456-7');
+echo $ntn->value(), PHP_EOL; // 0123456
+echo $ntn->toNumericItrs('7'), PHP_EOL; // 01234567
+```
