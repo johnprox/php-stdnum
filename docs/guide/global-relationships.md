@@ -85,3 +85,36 @@ var_dump($issue->toIssn()->toGtin13($issue->serialPublicationVariant())->compact
 **Evidence.** [GS1 General Specifications 26.0, §§2.1.3.4–5 and footnote 1](https://ref.gs1.org/standards/genspecs/26.0.0/#page=84) specifies the [ISBN](../reference/publications-and-products.md#global-isbn13-provenance), [ISMN](../reference/publications-and-products.md#global-ismn-provenance) and [ISSN](../reference/publications-and-products.md#global-issn-provenance) ranges and controls. A two-digit variant is internal to the 977 key. An optional barcode add-on is a separate field. Other trade item codes can also identify publications.
 
 The [DOI Foundation, *DOI System and the ISBN System*, 15 April 2022](https://www.doi.org/the-identifier/resources/factsheets/doi-system-and-the-isbn-system/) defines ISBN-A as “a DOI name derived from an existing ISBN”. Under *Syntax of ISBN-A*, the group plus publisher is 2–8 digits, the title enumerator at most six digits and the ISBN exactly 13 digits including the original control. Together these **SOURCED** limits require 3–8 group and publisher digits after the three-digit book prefix, leaving 1–6 title digits. See also the [ISBN element definitions](https://www.isbn-international.org/index.php/node/10). The API checks that split mechanically. Supply the actual boundary from publisher data. DOI syntax does not verify that boundary or agency registration. An ISBN can have no registered ISBN-A and other DOIs can refer to the same book.
+
+## Audiovisual versions and equipment
+
+| Source | Operation and result | Conditions and loss |
+| --- | --- | --- |
+| `Isan` | `toVisan(string $version): Visan` | Supply eight hexadecimal characters. Case normalizes to uppercase. A second check covers all 24 hex digits. |
+| `Visan` | `getIsan(): Isan` | Work only. Save `getVersion()` separately, including zero and private versions. |
+| `Imei` | `toImeisv(string $softwareVersionNumber): Imeisv` | Supply two decimal digits. The library retains reserved 99. |
+| `Imeisv` | `toImei(): Imei` | Recalculate the display control. Save `getSoftwareVersionNumber()` separately. |
+| `Imei` | `toMeid(): ?Meid` | Shared multimode RR 99 only. Pass the original decimal check to the MEID parser. |
+| `Meid` | `toImei(): ?Imei` | Shared multimode RR 99 only. Compute the display control. The original MEID may have lacked a supplied check. |
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\Global\Imei;
+use Stdnum\Global\Isan;
+
+$work = Isan::parse('0000-0000-3A8D-0000-Z');
+$version = $work->toVisan(version: '00000001');
+echo $version->compact(), PHP_EOL; // 000000003A8D0000Z000000014
+var_dump($version->getIsan()->compact() === $work->compact()); // bool(true)
+
+$device = Imei::parse('990000000000010'); // Synthetic RR 99 structure.
+echo $device->toMeid()?->compact(), PHP_EOL; // 99000000000001
+var_dump($device->toImeisv('42')->toImei()->compact() === $device->compact()); // bool(true)
+```
+
+**Evidence.** The [ISAN agency, *Check Characters Calculation* v2.0 §3, p. 6](https://www.isan.org/docs/isan_check_digit_calculation_v2.0.pdf#page=6) covers the “16 hexadecimal digits of its ISAN elements and the 8 hexadecimal digits of its version segment”. Both controls appear in the [checked version text](../reference/publications-and-products.md#global-visan-provenance). The version is supplied externally. The method cannot establish that the work or version exists.
+
+[ETSI TS 123 003 §§6.2–6.4 and Annex B](../reference/international.md#global-imeisv-provenance) define the IMEI and IMEISV common body and display check. The [TIA MEID FAQ, 21 April 2026, Q15a, Q17 and Q26](https://tiaonline.org/wp-content/uploads/2026/04/MEID-FAQ-_April_21_2026_TIA_.doc) says “Only the {RR=99} IMEI is also a MEID”. These **SOURCED** operations preserve the decimal digits without any base conversion. Although the [MEID parser](../reference/international.md#global-meid-provenance) admits 97 and 98 under the wider structural ranges, that alone cannot establish a shared identity. The methods apply the RR 99 designation, with no inference about historical assignments, device capabilities or status. Both MEID and IMEI omit digits from `print_r` and `var_dump`. The public IMEI `value` property, `var_export`, JSON, string conversion and native serialization can still disclose the identifier. Keep those representations out of logs.

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Global;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\GlobalNumberType;
 use Stdnum\Contract\Corroboration;
@@ -101,6 +102,18 @@ final readonly class Isan implements Detectable, Fakeable, SemanticExtractor, Fo
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(IsanFaker::build(Fake::rng($seed)));
+    }
+
+    /** Retain the work check in text, excluding it from the version check calculation. */
+    public function toVisan(#[\SensitiveParameter] string $version): Visan
+    {
+        if (strlen($version) !== 8 || ! ctype_xdigit($version)) {
+            throw new InvalidArgumentException('A V-ISAN version requires eight hexadecimal digits.');
+        }
+        $version = strtoupper($version);
+        $control = IsanChecksum::checkDigit(substr($this->value, 0, 16).$version);
+
+        return new Visan($this->value.$version.$control);
     }
 
     public function value(): string

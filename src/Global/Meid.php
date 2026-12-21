@@ -145,6 +145,14 @@ final readonly class Meid implements BranchCorroborated, Detectable, SensitiveId
         return $this->checked ? self::corroboration() : [];
     }
 
+    /** Shared RR 99 multimode digits with the IMEI display check (TIA MEID FAQ, question 26). */
+    public function toImei(): ?Imei
+    {
+        $body = $this->value();
+
+        return str_starts_with($body, '99') ? new Imei($body.self::checkDigit($body)) : null;
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();
