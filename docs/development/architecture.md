@@ -2,7 +2,7 @@
 
 The core has three layers. Value objects implement a scheme's rules. Shared primitives supply arithmetic, dates and input handling. The registry describes those types for detection, generation discovery and optional integrations. [Public API](../reference/api.md)
 
-[Validation](#validation-and-typed-failures) · [Primitives](#portability-and-shared-primitives) · [Generation](#deterministic-generation-and-time) · [Detection](#registry-and-detection) · [Privacy](#privacy-and-disclosure) · [Adapters](#framework-adapters) · [Online verification](#vat-and-online-verification) · [Authority](#authority-and-scope) · [Jurisdictions](#jurisdictions-and-catalogues)
+[Validation](#validation-and-typed-failures) · [Primitives](#portability-and-shared-primitives) · [Generation](#deterministic-generation-and-time) · [Detection](#registry-and-detection) · [Privacy](#privacy-and-disclosure) · [Adapters](#framework-adapters) · [Online verification](#vat-and-online-verification) · [Authority](#authority-and-scope) · [Jurisdictions](#jurisdictions-and-catalogues) · [Relationships](#explicit-relationships)
 
 ## Validation and typed failures
 
@@ -57,3 +57,9 @@ Each rejecting rule belongs to a named field, issuing register and period. An em
 ## Jurisdictions and catalogues
 
 The registry distinguishes ISO-assigned countries, the exceptionally reserved EU code, global schemes and the user-assigned XK code for Kosovo. An individual scheme may define different country-code rules. Economic classifications have edition-qualified selectors because identical digits across editions can denote different activities. Checking membership cannot determine a business's activity. Use the separate [NACE correspondences](../reference/eu.md#nace-correspondences) to review possible matches across editions. [ISO terminology](https://www.iso.org/glossary-for-iso-3166.html) · [EU country vocabulary](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories)
+
+## Explicit relationships
+
+Keep conversions on the relevant value object. Use a typed target, a nullable return for unsupported routes and a named factory when construction belongs on the destination. Check the original field's meaning before parsing any target. Reuse the target validator with explicit temporal or edition context. A successful parse alone cannot prove that a national body occurs in an international field.
+
+Ordinary validation, detection, hydration and serialization must remain independent of conversions. Avoid getter-style names for derived identifiers. Distinguish a defined equivalence, such as comparing SEPA creditor identifiers independently of the business code, from a field overlap, such as an ACN inside an ABN or an RFC prefix shared with a CURP. [Consumer contracts and examples](../guide/relationships.md) · [Research policy](research.md)

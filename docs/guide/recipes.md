@@ -118,6 +118,7 @@ Branch on the typed reason. Escape the message for its destination. [Locale reso
 | Identify a mixed field | [Scope detection to Finland](usage.md#detect-possible-types) and route a tie to review. |
 | Read an IBAN | [Extract bank and branch codes](components.md#extract-a-bank-or-branch-code-from-an-iban) without losing zeros. |
 | Read a company number | [Distinguish UEN layouts](components.md#classify-a-registration-layout) and handle a missing year. |
+| Reconcile imported fields | [Compare a French VAT number and a SIREN](relationships.md#compare-imported-fields) while retaining the distinction between disagreement and missing evidence. |
 | Extract a Polish PESEL birth date | [Calculate civil age](personal-requirements.md#read-a-birth-date-and-calculate-age) on the day before and the day of a birthday. |
 | Apply a minimum or maximum age | [Combine a date, age range and encoded sex](personal-requirements.md#combine-a-known-date-age-limits-and-an-encoded-sex-marker) and distinguish a mismatch from success. |
 | Handle an ambiguous birth century | [Compare both Belgian RRN dates](personal-requirements.md#handle-an-ambiguous-century) without choosing a century. |

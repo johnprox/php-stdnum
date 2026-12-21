@@ -15,6 +15,8 @@ echo $book->compact(), PHP_EOL; // 064861526X
 
 Without an explicit seed, each native call obtains a random starting seed. Within a package version the same seed, type options and reference clock reproduce the same value across supported PHP runtimes.
 
+For [coherent fixtures](relationships.md#coherent-fixtures), generate one source and construct the related record using explicit additional fields. Independent seeds cannot assert a relationship.
+
 ## Reproduce a failed fixture
 
 Pin the package to the version that produced the fixture (for this example, `composer require php-stdnum/php-stdnum:0.4.0`). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.

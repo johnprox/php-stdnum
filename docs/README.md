@@ -13,12 +13,19 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 | [Using identifiers](guide/usage.md) | [Import CSV fields](guide/usage.md#import-identifiers-from-a-csv), [read encoded fields](guide/usage.md#read-an-encoded-field) and handle ambiguous matches |
 | [Read encoded components](guide/components.md) | Extract [bank and branch codes](guide/components.md#extract-a-bank-or-branch-code-from-an-iban), company, document and historical fields |
 | [Birth dates, civil age and personal requirements](guide/personal-requirements.md) | Compare a known date, age range or encoded sex and [handle an uncertain century](guide/personal-requirements.md#handle-an-ambiguous-century) |
+| [Relationships and conversions](guide/relationships.md) | [Compare imported fields](guide/relationships.md#compare-imported-fields), construct related identifiers and review supported directions |
 | [Localized validation messages](guide/localization.md) | Display typed reasons, choose a [locale](development/translations.md#bundled-locales) and override application text |
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
 | [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
 | [Performance and memory](guide/performance.md) | Check the v0.4.0 footprint and compare historical timing measurements |
+
+### Conversion guides by subject
+
+- [European business and VAT](guide/european-business.md), [EORI](guide/eori.md) and [SEPA creditor identifiers](guide/sepa.md)
+- [Americas and Australia](guide/americas-and-australia.md) and [Asia and Africa](guide/asia-and-africa.md)
+- [Trade, publishing and equipment](guide/global-relationships.md) and [postal and passport fields](guide/address-relationships.md)
 
 <a id="integrations"></a>
 

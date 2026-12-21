@@ -2,6 +2,8 @@
 
 php-stdnum supplies an optional provider for [FakerPHP](https://fakerphp.org/). Register it explicitly on each generator that needs identifier fixtures. A canonical selector such as `global.isbn10` picks the same class as the native PHP call. If all you need is a standalone fixture, call the native generator directly. [Native generation](../guide/generation.md)
 
+[Registration](#install-and-register) · [Generators](#select-a-generator) · [Precedence and privacy](#provider-precedence-and-privacy) · [Personal fixtures](#constrain-a-factorys-personal-identifier) · [Related fixtures](#produce-related-fixtures)
+
 ## Install and register
 
 After [installing php-stdnum](../guide/compatibility.md), add FakerPHP as a development dependency. Versions 1.24.0 and 1.24.1 are tested.
@@ -74,3 +76,26 @@ var_dump($age >= 21 && $age <= 30); // bool(true)
 The call `$factory($faker, $now)` returns a name and a canonical `personal_code` encoding female and an age from 21 to 30 inclusive. The explicit seed makes the personal code reproducible for a fixed day. The display name still comes from FakerPHP. With no native seed, PHP’s shared MT stream supplies one draw, so seeding FakerPHP or changing call order can change the code. The Estonian, Chinese and South African generators use `EncodedSex`. See [native option types](../guide/generation.md#encoded-sex-options) for other schemes.
 
 In tests, check the [encoded components](../guide/components.md) against the requested bounds. Add a failure case for a [validator-only selector](../reference/faker-quality.md#registered-generation-domains) and expect `InvalidArgumentException`. [Personal requirements](../guide/personal-requirements.md) also let you exercise an unavailable reading.
+
+## Produce related fixtures
+
+Generate the establishment once and derive its company. Independent generator calls with the same seed cannot express this constraint.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Faker\Factory;
+use Stdnum\FakerPHP\IdentifierProvider;
+use Stdnum\FR\Siret;
+
+$faker = Factory::create('en_US');
+$faker->addProvider(new IdentifierProvider());
+$site = $faker->stdnumIdentifier('fr.siret', seed: 42, now: new DateTimeImmutable('2026-06-15'));
+var_dump($site instanceof Siret); // bool(true)
+$company = $site->toSiren();
+var_dump($company->toSiret($site->nic)->value() === $site->value()); // bool(true)
+```
+
+[Other related fixtures and required inputs](../guide/relationships.md#coherent-fixtures)

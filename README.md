@@ -6,7 +6,7 @@ The core provides **typed validation failures** and works offline with no third-
 
 [Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
 
-[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Related identifiers](#work-with-related-identifiers) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 ## Installation
 
@@ -99,6 +99,27 @@ var_dump($policy->failure($italian) === RequirementFailure::Unavailable); // boo
 ```
 
 A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [Handling ambiguous dates](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-uncertain-readings)
+
+## Work with related identifiers
+
+This example requires the unreleased conversion API. The v0.4.0 installation above supports the other examples.
+
+Use the [relationships catalogue](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md) to find typed conversions and their limits. For example, extract a company number from a French establishment. To reconstruct that establishment, keep its five-digit NIC.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\FR\Siret;
+
+$site = new Siret('001 234 566 00014');
+$company = $site->toSiren();
+echo $company->value(), PHP_EOL; // 001234566
+var_dump($company->toSiret($site->nic)->value() === $site->value()); // bool(true)
+```
+
+A structural match cannot confirm registration or common ownership.
 
 ## Detect possible types
 
