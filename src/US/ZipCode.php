@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\US;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Detectable;
@@ -44,6 +45,22 @@ final readonly class ZipCode implements Detectable, Fakeable, Formattable, JsonS
         $base = sprintf('%05d', $rng->nextInt(0, 99999));
 
         return new static($extended ? $base.sprintf('%04d', $rng->nextInt(0, 9999)) : $base);
+    }
+
+    /** Discard any ZIP+4 sector and segment. */
+    public function toFiveDigit(): self
+    {
+        return new self(substr($this->value, 0, 5));
+    }
+
+    /** Supply or replace both sector and segment without inferring delivery. */
+    public function withPlusFour(#[\SensitiveParameter] string $extension): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/D', $extension) !== 1) {
+            throw new InvalidArgumentException('A ZIP+4 extension requires exactly four ASCII digits.');
+        }
+
+        return new self(substr($this->value, 0, 5).$extension);
     }
 
     public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string

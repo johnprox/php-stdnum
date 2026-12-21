@@ -163,3 +163,19 @@ echo $cui->toPassport()->value(), PHP_EOL; // 001234567
 echo $cui->toNineDigitNit()->value(), PHP_EOL; // 001234567
 var_dump(Ci::fromCivilRuc($civil->toRuc())->value() === $civil->value()); // bool(true)
 ```
+
+## US ZIP Code and ZIP+4
+
+[USPS DMM 602 §1.8.2](https://pe.usps.com/text/dmm300/602.htm) defines ZIP+4 and states “The first five digits represent the 5-digit ZIP Code”. [ZipCode](../reference/us.md#us-zip-code-provenance) supports both widths. `toFiveDigit(): ZipCode` discards any extension. `withPlusFour(string $extension): ZipCode` adds or replaces the sector and segment together, using exactly four ASCII digits. Keep the original extension to reverse the operation. Only postal data can confirm a delivery address.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\US\ZipCode;
+
+$base = (new ZipCode('00123-0004'))->toFiveDigit();
+echo $base->value(), PHP_EOL; // 00123
+echo $base->withPlusFour('0004')->value(), PHP_EOL; // 001230004
+```

@@ -1,6 +1,6 @@
 # United States
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [United States Adoption Taxpayer Identification Number](#us-atin-provenance)
 - [United States Commercial and Government Entity code](#us-cage-provenance)

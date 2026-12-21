@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\PS;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -64,6 +65,22 @@ final readonly class Postcode implements Detectable, Fakeable, Formattable, Json
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('P610%04d', Fake::rng($seed)->nextInt(0, 9999)));
+    }
+
+    /** Keep P and the three postal area digits. */
+    public function toArea(): self
+    {
+        return new self(substr($this->value, 0, 4));
+    }
+
+    /** Supply or replace the four-digit suffix without inferring an assignment. */
+    public function withDeliveryPoint(#[\SensitiveParameter] string $deliveryPoint): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/D', $deliveryPoint) !== 1) {
+            throw new InvalidArgumentException('A Palestinian delivery point requires exactly four ASCII digits.');
+        }
+
+        return new self(substr($this->value, 0, 4).$deliveryPoint);
     }
 
     public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string

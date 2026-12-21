@@ -1,6 +1,6 @@
 # Nepal
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Postal areas, delivery points and historical passport numbers](../guide/address-relationships.md)
 
 - [Nepal national identity number](#np-nid-provenance)
 - [Nepalese ordinary passport number](#np-passport-qualification)
