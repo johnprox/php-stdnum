@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\AU;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\AU\Internal\AbnChecksum;
@@ -130,6 +131,42 @@ final readonly class Abn implements Detectable, Formattable, Fakeable, JsonSeria
     public static function fake(?int $seed = null, ?DateTimeImmutable $now = null): static
     {
         return new self(AbnFaker::build($seed));
+    }
+
+    /**
+     * Construct the matching-suffix form under Corporations Act ss 153 and 601DE.
+     * Two control pairs may pass. In that case the caller must supply the pair.
+     */
+    public static function fromRegistrationNumber(
+        #[\SensitiveParameter] Acn|Arbn $registrationNumber,
+        #[\SensitiveParameter] ?string $checkDigits = null,
+    ): ?self {
+        if ($checkDigits !== null && preg_match('/\A[0-9]{2}\z/D', $checkDigits) !== 1) {
+            throw new InvalidArgumentException('An ABN control pair requires exactly two ASCII digits.');
+        }
+
+        $body = $registrationNumber->value();
+        $checkDigits ??= AbnChecksum::uniquePair($body);
+
+        return $checkDigits === null ? null : new self($checkDigits.$body);
+    }
+
+    /** Test the statutory nine-digit overlap alone. The holder and register remain unknown. */
+    public function containsRegistrationNumber(#[\SensitiveParameter] Acn|Arbn $registrationNumber): bool
+    {
+        return str_ends_with($this->value, $registrationNumber->value());
+    }
+
+    /** Company route, Corporations Act s 153. No register or holder inference. */
+    public function toMatchingAcn(): ?Acn
+    {
+        return Acn::tryParse(substr($this->value, 2));
+    }
+
+    /** Registered-body route, s 601DE. The same suffix may also pass ACN validation. */
+    public function toMatchingArbn(): ?Arbn
+    {
+        return Arbn::tryParse(substr($this->value, 2));
     }
 
     public function value(): string

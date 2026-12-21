@@ -1,6 +1,6 @@
 # Canada
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [British Columbia Personal Health Number](#ca-bc-phn-provenance)
 - [British Columbia provincial sales tax registration number](#ca-bc-pst-provenance)

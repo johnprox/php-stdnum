@@ -131,6 +131,18 @@ final readonly class GstHst implements Detectable, Fakeable, Formattable, JsonSe
         return new static(BusinessNumber::fake(seed: $seed, now: $now)->compact().'RT0001');
     }
 
+    /** The CRA account prefix, without the RT designation and four reference digits. */
+    public function toBusinessNumber(): BusinessNumber
+    {
+        return new BusinessNumber(substr($this->value, 0, 9));
+    }
+
+    /** Final four digits within the GST/HST program, including any leading zeros. */
+    public function referenceNumber(): string
+    {
+        return substr($this->value, -4);
+    }
+
     public function value(): string
     {
         return $this->value;

@@ -1,6 +1,6 @@
 # Australia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Australian Bank State Branch number](#au-bsb-provenance)
 - [Australian Business Number](#au-abn-provenance)
@@ -42,7 +42,9 @@ The LEXICAL_ONLY Faker draws 0–999999 and pads to the six numeric positions of
 
 - **Eleven decimal digits and two leading controls over a nine-digit body.** SOURCED. ABR, *Format of the ABN*, undated, retrieved 2026-11-07; identifier sentence quoted above. Current published verification domain, with no invented allocation cutoffs.
 
-- **First-digit decrement; weights `10,1,3,5,7,9,11,13,15,17,19`; modulus 89, remainder zero.** SOURCED. Same ABR page, verification steps and positional table. The complete congruence is enforced, including both permitted leading pairs.
+- **First-digit decrement; weights `10,1,3,5,7,9,11,13,15,17,19`; modulus 89, remainder zero.** SOURCED. Same ABR page, verification steps and positional table. The complete congruence is enforced, including both arithmetic solutions where two exist.
+
+- **Leading pairs 00–09.** **UNSOURCED** as an allocation rule. The ABR verifier directs users to “Subtract 1 from the first (left-most) digit”. For a zero, the library counts the resulting −1 in the weighted sum. This accepts potentially unassigned pairs. For example, synthetic ACN `000000019` satisfies the equation with both `00` and `89`. [`Abn::fromRegistrationNumber()`](../guide/americas-and-australia.md#australian-company-and-registered-body-numbers) therefore requires the supplied pair to return a value for that body. Discarding `00` would silently select `89` without allocation evidence.
 
 - **Strip ASCII whitespace; native `2 3 3 3` grouping; Masked retains only the first and final characters.** Project policy. Presentation tolerance consistent with ABR's spaced example; the grouping is presentation, not issuance evidence. Labels, prefixes, hyphens and other punctuation are not stripped.
 
