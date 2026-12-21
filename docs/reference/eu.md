@@ -213,6 +213,29 @@ The European wrapper routes a prefixed number to its national validator. [Countr
 
 ### Country prefix and dispatch
 
+`Stdnum\EU\Vat::toNational()` returns the exact validated
+`NationalVatNumber` delegate. Use `instanceof` to access national operations.
+`Vat::fromNational($national, $now)` uses the registered class to select the
+prefix and validates the result. An unregistered implementation of the
+interface raises `InvalidArgumentException`. For BG, CZ and LV supply a
+`DateTimeImmutable` even for company forms. Omitting it raises
+`InvalidArgumentException`. A number invalid on that day raises
+`Stdnum\EU\InvalidVatException`. Both directions preserve canonical digits.
+Neither checks registration.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\EU\Vat;
+
+$eu = Vat::fromNational(new Stdnum\RO\Vat('11111110'));
+echo $eu->value(), PHP_EOL; // RO11111110
+var_dump($eu->toNational() instanceof Stdnum\RO\Vat); // bool(true)
+```
+
+
 - Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
 - The normalized value must begin with a two-letter prefix. A missing or malformed prefix gives `InvalidFormat`. No separate grade is assigned to this representation rule.
 - The prefix must resolve to a member state that has a registered national VAT type (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.

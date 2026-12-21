@@ -17,7 +17,6 @@ use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\BranchCorroborated;
 use Stdnum\Contract\BranchFaceted;
 use Stdnum\Contract\Corroboration;
-use Stdnum\Contract\Detectable;
 use Stdnum\Contract\DispatchingDetectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
@@ -87,7 +86,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     /** The resolved member state (Greece resolves from the `EL` prefix). */
     public Iso $country;
 
-    private Detectable $national;
+    private NationalVatNumber $national;
 
     public function __construct(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null)
     {
@@ -182,6 +181,33 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Dispatchi
     private static function canonicalPrefix(#[\SensitiveParameter] string $prefix): string
     {
         return $prefix === 'GR' ? 'EL' : $prefix;
+    }
+
+    /** The immutable delegate already validated at construction time. */
+    public function toNational(): NationalVatNumber
+    {
+        return $this->national;
+    }
+
+    /**
+     * Revalidate a registered national VAT number in its EU representation.
+     * BG, CZ and LV require an explicit reference day, even for company forms.
+     *
+     * @throws InvalidArgumentException For an unregistered implementation or a missing required day.
+     * @throws InvalidVatException If the EU number fails validation on that day.
+     */
+    public static function fromNational(
+        #[\SensitiveParameter] NationalVatNumber $national,
+        #[\SensitiveParameter] ?DateTimeImmutable $now = null,
+    ): self {
+        if ($national instanceof TemporalNationalVatNumber && $now === null) {
+            throw new InvalidArgumentException('This national VAT type requires an explicit reference day.');
+        }
+
+        /** @var string $iso Every registered NationalVatNumber has a country. */
+        $iso = Registry::resolve($national::class)['iso'];
+
+        return new self(self::canonicalPrefix($iso).$national->value(), $now);
     }
 
     public static function parse(#[\SensitiveParameter] string $value, ?DateTimeImmutable $now = null): self

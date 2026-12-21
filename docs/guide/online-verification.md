@@ -4,7 +4,7 @@ Parsing a VAT number checks its national structure offline. For an authorized ch
 
 ## Onboard a supplier
 
-For an EU form that collects a VAT number **with its country prefix**, use `Stdnum\EU\Vat` (`eu.vat`). It selects the national validator and keeps the prefix in its canonical form. For a German-only field, use `Stdnum\DE\Vat` (`de.vat`) and store the country alongside the national digits. [EU VAT dispatch rules](../reference/eu.md#eu-vat-provenance-and-dispatch)
+For an EU form that collects a VAT number **with its country prefix**, use `Stdnum\EU\Vat` (`eu.vat`). It selects the national validator and keeps the prefix in its canonical form. For a German-only field, use `Stdnum\DE\Vat` (`de.vat`) and store the country alongside the national digits. [EU VAT dispatch rules](../reference/eu.md#eu-vat-provenance-and-dispatch) · [Build a prefixed number from a national value](../reference/eu.md#country-prefix-and-dispatch)
 
 This example needs the [core package](../../README.md#installation) and PHP's `pdo_sqlite` extension for the in-memory supplier table. Parse each input once and return the typed reason before writing anything on failure.
 
