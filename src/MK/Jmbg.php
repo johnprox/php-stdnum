@@ -121,6 +121,15 @@ final readonly class Jmbg implements EncodesSex, Fakeable, Detectable, Sensitive
         return [Corroboration::EmbeddedDate, Corroboration::RegionTable];
     }
 
+    /**
+     * Use the civil number as the citizen's tax number under UJP rulebook art. 2(4).
+     * Supply independently established citizenship. Other jurisdictions return null.
+     */
+    public function toEdb(#[\SensitiveParameter] Iso $citizenship): ?Edb
+    {
+        return $citizenship === Iso::MK ? new Edb($this->value()) : null;
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();
