@@ -575,3 +575,27 @@ Spanish RED post-March-1992 NSS/NAF spelling using province 01, leading serial d
 [source-3]: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/spain-tin.pdf
 [source-4]: https://portal.seg-social.gob.es/wps/portal/importass/importass/Categorias/Altas,+bajas+y+modificaciones/Altas+y+afiliacion+de+trabajadores/Solicitar+el+numero+de+la+Seguridad+Social
 [source-5]: https://www.boe.es/buscar/act.php?id=BOE-A-2008-3580
+
+## Related excise and supply-point fields
+
+The [CAE transition](#es-cae-provenance) on 1 April 2005 gives `Cae::toModern(): Cae` its ES000 prefix rule. `toHistoricalCandidate(): ?Cae` keeps the final eight positions only if the historical decimal serial fits. This cannot date a registration. Retain the source to distinguish the two spellings.
+
+The preamble of [Royal Decree 87/2005](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-1572) identifies the operator's “número de impuestos especiales” as “en España, el citado CAE”. [Order HAC/66/2024, p. 11](https://www.boe.es/boe/dias/2024/02/02/pdfs/BOE-A-2024-1990.pdf#page=11) pairs CAE and SEED. Only use `toExciseOperatorCandidate(): ?Excise` for a known operator. It returns `null` on the eight-character layout. On the [EU excise object](eu.md#eu-excise-provenance), `toSpanishCae(): ?Cae` requires the full modern national layout. Both preserve the complete spelling. An establishment code can fit the same envelope. Neither method checks the operator's role or SEED status.
+
+For [CUPS](#es-cups-provenance), `toBaseCups(): Cups` returns the first twenty positions. Keep the original extension for reassembly. `withExtension(string $extension, CupsProfile $profile): ?Cups` adds or replaces two uppercase ASCII letters or digits. Malformed components raise `InvalidArgumentException`. The chosen target profile checks the complete result and returns `null` if it fails. In particular, Electricity rechecks the control letters as well as the point and role. A twenty-character field alone cannot establish the sector or metering role.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\ES\Cae;
+use Stdnum\ES\Cups;
+use Stdnum\ES\CupsProfile;
+
+$current = (new Cae('01C1007Q'))->toModern();
+echo $current->value(), PHP_EOL; // ES00001C1007Q
+$base = new Cups('ES1234123456789012JY');
+$meter = $base->withExtension('0F', CupsProfile::Electricity);
+var_dump($meter?->toBaseCups()->value() === $base->value()); // bool(true)
+```

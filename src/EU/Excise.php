@@ -20,6 +20,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\ES\Cae;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Region;
@@ -104,6 +105,12 @@ final readonly class Excise implements SemanticExtractor, Detectable, SensitiveI
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(self::TEST_OPERATORS[Fake::rng($seed)->nextInt(0, count(self::TEST_OPERATORS) - 1)]);
+    }
+
+    /** Return a CAE only if the complete excise number fits the Spanish layout. */
+    public function toSpanishCae(): ?Cae
+    {
+        return Cae::tryParse($this->value());
     }
 
     public function value(): string

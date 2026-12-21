@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\ES;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -126,6 +127,22 @@ final readonly class Cups implements SemanticExtractor, Detectable, Fakeable, Se
         $residue = DecimalString::mod($digits, 529);
 
         return self::CONTROL_LETTERS[intdiv($residue, 23)].self::CONTROL_LETTERS[$residue % 23];
+    }
+
+    /** Discard any extension and keep the first twenty positions. */
+    public function toBaseCups(): self
+    {
+        return new self(substr($this->value(), 0, 20));
+    }
+
+    /** Replace the two-character suffix. Return null if the requested profile rejects it. */
+    public function withExtension(#[\SensitiveParameter] string $extension, #[\SensitiveParameter] CupsProfile $profile): ?self
+    {
+        if (preg_match('/\A[A-Z0-9]{2}\z/', $extension) !== 1) {
+            throw new InvalidArgumentException('A CUPS extension requires two uppercase ASCII letters or digits.');
+        }
+
+        return self::tryParse(substr($this->value(), 0, 20).$extension, $profile);
     }
 
     public function value(): string
