@@ -55,8 +55,13 @@ it('preserves immutable ISBN identity exact zeros and native formats', function 
         ->and($class::corroboration())->toBe([Corroboration::Checksum])
         ->and((new ReflectionClass($class))->isFinal())->toBeTrue()->and((new ReflectionClass($class))->isReadOnly())->toBeTrue()
         ->and(array_map(static fn (UnitEnum $case): string => $case->name, $format::cases()))->toBe(['Raw', 'Masked']);
-    foreach (['getCountry', 'country', 'registrationGroup', 'publisher', 'registrant', 'getTitle', 'isAssigned', 'isRegistered', 'isIssued', 'verify', 'toGtin13', 'hyphenate'] as $method) {
+    foreach (['getCountry', 'country', 'registrationGroup', 'publisher', 'registrant', 'getTitle', 'isAssigned', 'isRegistered', 'isIssued', 'verify', 'hyphenate'] as $method) {
         expect(method_exists($class, $method))->toBeFalse();
+    }
+    if ($number instanceof Isbn13) {
+        expect($number->toGtin13())->toEqual(Gtin13::parse($raw));
+    } else {
+        expect(method_exists($number, 'toGtin13'))->toBeFalse();
     }
 })->with([[10, Isbn10::class], [13, Isbn13::class]]);
 

@@ -131,6 +131,31 @@ final readonly class Nuip implements Detectable, SemanticExtractor, SensitiveIde
         return ! ctype_digit($value);
     }
 
+    /** DIAN's ordinary cédula or numeric NUIP route, excluding historical office codes. */
+    public function toNit(): ?Nit
+    {
+        $digits = $this->value();
+        if (! self::supportsCitizenshipRoute($digits)) {
+            return null;
+        }
+
+        return new Nit($digits);
+    }
+
+    /** Use only when the NIT was assigned from this holder's citizenship number. */
+    public static function fromCitizenshipNit(#[\SensitiveParameter] Nit $nit): ?self
+    {
+        $body = $nit->value();
+
+        return self::supportsCitizenshipRoute($body) ? self::tryParse($body) : null;
+    }
+
+    private static function supportsCitizenshipRoute(#[\SensitiveParameter] string $body): bool
+    {
+        return ctype_digit($body) && (int) $body !== 0
+            && (strlen($body) <= 8 || (strlen($body) === 10 && $body[0] !== '0'));
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

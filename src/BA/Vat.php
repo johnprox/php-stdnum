@@ -97,6 +97,14 @@ final readonly class Vat implements Detectable, Fakeable, SensitiveIdentifier, F
         return new static(substr(Jib::fake(seed: $seed, now: $now)->compact(), 1));
     }
 
+    /** For a known Article 21 award. A direct UIO number cannot establish an entity JIB. */
+    public function toJibCandidate(): ?Jib
+    {
+        $value = $this->value();
+
+        return $value[0] === '1' ? null : Jib::tryParse('4'.$value);
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

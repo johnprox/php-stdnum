@@ -107,6 +107,60 @@ final readonly class Gtin12 implements Detectable, Fakeable, Formattable, JsonSe
         return new static(GtinFaker::build(12, Fake::rng($seed)));
     }
 
+    /** The same item in a 14-position GS1 field, preserving the existing check digit. */
+    public function toGtin14(): Gtin14
+    {
+        return new Gtin14('00'.$this->value);
+    }
+
+    /** UPC-A scanner output with an implied leading zero (GS1 §5.2.2.3). */
+    public function toGtin13(): Gtin13
+    {
+        return new Gtin13('0'.$this->value);
+    }
+
+    /** GS1 §5.2.2.4.1. Return all eight printed positions, including zero and check. */
+    public function toUpcE(): ?string
+    {
+        $digits = $this->value;
+        if ($digits[0] !== '0') {
+            return null;
+        }
+
+        // Four disjoint zero-suppression cases in the order of GS1 figures 5-15 to 5-18.
+        $symbols = match (true) {
+            $digits[10] >= '5' && substr($digits, 6, 4) === '0000' && $digits[5] !== '0'
+                => substr($digits, 1, 5).$digits[10],
+            substr($digits, 5, 5) === '00000' && $digits[4] !== '0'
+                => substr($digits, 1, 4).$digits[10].'4',
+            $digits[3] <= '2' && substr($digits, 4, 4) === '0000'
+                => substr($digits, 1, 2).substr($digits, 8, 3).$digits[3],
+            $digits[3] >= '3' && substr($digits, 4, 5) === '00000'
+                => substr($digits, 1, 3).substr($digits, 9, 2).'3',
+            default => null,
+        };
+
+        return $symbols === null ? null : '0'.$symbols.$digits[11];
+    }
+
+    /** Expand printed UPC-E digits only, including historical encodings (GS1 §7.10). */
+    public static function tryFromUpcE(#[\SensitiveParameter] string $value): ?self
+    {
+        if (strlen($value) !== 8 || $value[0] !== '0' || ! ctype_digit($value)) {
+            return null;
+        }
+
+        // GS1 table 5-7. The final symbol determines where the missing zeros go.
+        $expanded = match ($value[6]) {
+            '0', '1', '2' => substr($value, 0, 3).$value[6].'0000'.substr($value, 3, 3),
+            '3' => substr($value, 0, 4).'00000'.substr($value, 4, 2),
+            '4' => substr($value, 0, 5).'00000'.$value[5],
+            default => substr($value, 0, 6).'0000'.$value[6],
+        };
+
+        return self::tryParse($expanded.$value[7]);
+    }
+
     public function value(): string
     {
         return $this->value;

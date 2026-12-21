@@ -1,6 +1,6 @@
 # Guatemala
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Guatemala Código Único de Identificación](#gt-cui-provenance)
 - [Guatemalan conventional Número de Identificación Tributaria](#gt-nit-provenance)
@@ -93,7 +93,7 @@ and booklet number separately. The illustrated cover reads “PASAPORTE
 ORDINARIO”. The official fictional input `123456123456789` thus yields
 `123456789`. USCIS independently asks for a nine-digit Guatemalan passport
 number. The IGM procurement reference to art. 68 in its specification for
-blank books cannot by itself identify the personalised field. [IGM communiqué, 23 May 2024](https://pbs.twimg.com/media/GOSns7EWEAAJwom.jpg?name=orig), [IGM ordinary field illustration, 26 June 2024](https://pbs.twimg.com/media/GRAkdsQXYAAYmEb.jpg?name=orig), [USCIS I-134A, field 2.8](https://mobile.reginfo.gov/public/do/DownloadDocument?objectID=137169801), [IGM booklet tender 01-2021, §3.1.1(i)](https://www.soy502.com/sites/default/files/14767376bases_manifestacion_de_interes.pdf).
+blank books cannot by itself identify the personalised field. [IGM communiqué, 23 May 2024, reproduced image](https://pbs.twimg.com/media/GOSns7EWEAAJwom.jpg?name=orig), [IGM ordinary field illustration, 26 June 2024](https://pbs.twimg.com/media/GRAkdsQXYAAYmEb.jpg?name=orig), [USCIS I-134A, field 2.8](https://mobile.reginfo.gov/public/do/DownloadDocument?objectID=137169801), [IGM booklet tender 01-2021, §3.1.1(i)](https://www.soy502.com/sites/default/files/14767376bases_manifestacion_de_interes.pdf).
 
 **UNSOURCED** for an exhaustive allocation of the internal six digits, a
 passport checksum, allowable inserted separators and construction of an issued passport. The CUI is a separate personal identifier. Its own arithmetic, full
@@ -106,9 +106,11 @@ Books outside the supported formats may fail. No holder-level, registration or
 travel-status check was performed. String conversion and JSON return canonical text. Select the masked format for display.
 Typed framework fields support editing and persistence.
 
+**CUI conversion.** Use `Cui::toPassport()` and `Passport::toCui()` only for the ordinary book profile described in IGM communiqué 4-2024. The number alone cannot establish that an earlier book used this profile. Supply both civil codes separately.
+
 **Native generation.**
 
-IGM communiqué 4-2024 identifies the ordinary passport field as containing “los primeros nueve dígitos del Código Único de Identificación”. Its instructions for international readers retain only those nine positions. Generation takes exactly that prefix of one [synthetic CUI](gt.md#gt-cui-provenance) for the caller's seed and clock. It preserves all eight serial positions, including leading zeros, and the same opaque ninth civil verifier. The four CUI geography positions stay outside the passport field. This profile does not construct six internal book digits, establish a valid civil control, link a holder to a book or indicate travel eligibility. [IGM communiqué, 23 May 2024](https://pbs.twimg.com/media/GOSns7EWEAAJwom.jpg?name=orig)
+IGM communiqué 4-2024 identifies the ordinary passport field as containing “los primeros nueve dígitos del Código Único de Identificación”. Its instructions for international readers retain only those nine positions. Generation takes exactly that prefix of one [synthetic CUI](gt.md#gt-cui-provenance) for the caller's seed and clock. It preserves all eight serial positions, including leading zeros, and the same opaque ninth civil verifier. The four CUI geography positions stay outside the passport field. This profile does not construct six internal book digits, establish a valid civil control, link a holder to a book or indicate travel eligibility. [IGM communiqué, 23 May 2024, reproduced image](https://pbs.twimg.com/media/GOSns7EWEAAJwom.jpg?name=orig)
 
 <a id="gt-codigo-postal-provenance"></a>
 

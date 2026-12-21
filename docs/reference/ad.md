@@ -1,6 +1,6 @@
 # Andorra
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Postal areas, delivery points and historical passport numbers](../guide/address-relationships.md)
 
 - [Andorran número de registre tributari](#ad-nrt-provenance)
 - [Andorran passport numbers: separately qualified ordinary families](#ad-passport-provenance)

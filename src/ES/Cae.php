@@ -20,6 +20,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\EU\Excise;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -105,6 +106,24 @@ final readonly class Cae implements SemanticExtractor, Detectable, Fakeable, Sen
         $rng = Fake::rng($seed);
 
         return new static(sprintf('ES00002DP%03d', $rng->nextInt(0, 999)).'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[$rng->nextInt(0, 25)]);
+    }
+
+    /** Retain a modern CAE or prepend ES000 to its historical body. */
+    public function toModern(): self
+    {
+        return $this->usesModernLayout() ? $this : new self('ES000'.$this->value());
+    }
+
+    /** Try the last eight positions as a historical CAE without inferring an issue date. */
+    public function toHistoricalCandidate(): ?self
+    {
+        return self::tryParse(substr($this->value(), -8));
+    }
+
+    /** Requires independent confirmation that the CAE identifies an excise operator. */
+    public function toExciseOperatorCandidate(): ?Excise
+    {
+        return $this->usesModernLayout() ? new Excise($this->value()) : null;
     }
 
     public function value(): string

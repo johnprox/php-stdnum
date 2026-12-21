@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Global;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\GlobalNumberType;
 use Stdnum\Contract\Corroboration;
@@ -105,6 +106,61 @@ final readonly class Gtin14 implements Detectable, Fakeable, Formattable, JsonSe
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(GtinFaker::build(14, Fake::rng($seed)));
+    }
+
+    /** Request a known source width. Zero filler alone cannot establish that width. */
+    public function toGtin8(): ?Gtin8
+    {
+        return str_starts_with($this->value, '000000') ? new Gtin8(substr($this->value, 6)) : null;
+    }
+
+    /** Recover twelve positions only if both leading positions are zero. */
+    public function toGtin12(): ?Gtin12
+    {
+        return str_starts_with($this->value, '00') ? new Gtin12(substr($this->value, 2)) : null;
+    }
+
+    /** Remove one zero filler. A grouping or variable-measure indicator returns null. */
+    public function toGtin13(): ?Gtin13
+    {
+        return $this->value[0] === '0' ? new Gtin13(substr($this->value, 1)) : null;
+    }
+
+    /**
+     * Group an eligible fixed-measure trade item using its assigned indicator (GS1 §2.1.7.2).
+     * The caller establishes the trade item and packaging context.
+     *
+     * @throws InvalidArgumentException For indicators outside 1–8 or restricted circulation numbers.
+     */
+    public static function forGrouping(
+        #[\SensitiveParameter] Gtin8|Gtin12|Gtin13 $item,
+        #[\SensitiveParameter] int $indicator,
+    ): self {
+        if ($indicator < 1 || $indicator > 8) {
+            throw new InvalidArgumentException('A fixed-measure grouping requires a GS1 indicator from 1 to 8.');
+        }
+        // GS1 26.0 tables 1-4 to 1-6. In thirteen positions U.P.C. prefixes
+        // 2 and 4 become 02 and 04. Five filler zeros leave a GS1-8 prefix.
+        // This also covers the seven-zero company range (U.P.C. 000000).
+        $digits = substr($item->toGtin14()->value, 1);
+        if (str_starts_with($digits, '2') || str_starts_with($digits, '02') || str_starts_with($digits, '04')
+            || str_starts_with($digits, '000000') || str_starts_with($digits, '000002')) {
+            throw new InvalidArgumentException('Restricted circulation numbers cannot identify items in a GTIN-14 grouping.');
+        }
+        $body = $indicator.substr($digits, 0, 12);
+
+        return new self($body.GtinChecksum::checkDigit($body));
+    }
+
+    /** Recover the arithmetic base in 14 positions, without inferring packaging contents. */
+    public function groupingBase(): ?self
+    {
+        if ($this->value[0] === '0' || $this->value[0] === '9') {
+            return null;
+        }
+        $body = '0'.substr($this->value, 1, 12);
+
+        return new self($body.GtinChecksum::checkDigit($body));
     }
 
     public function value(): string

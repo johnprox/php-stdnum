@@ -18,6 +18,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Global\Internal\GtinChecksum;
 use Stdnum\Global\Internal\GtinFaker;
+use Stdnum\Global\Internal\IssnChecksum;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
 use Stdnum\Support\InputBound;
@@ -105,6 +106,47 @@ final readonly class Gtin13 implements Detectable, Fakeable, Formattable, JsonSe
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(GtinFaker::build(13, Fake::rng($seed)));
+    }
+
+    /** The same item in a 14-position GS1 field, preserving the existing check digit. */
+    public function toGtin14(): Gtin14
+    {
+        return new Gtin14('0'.$this->value);
+    }
+
+    /** Interpret a known UPC-A scanner field, removing just its implied zero. */
+    public function toGtin12(): ?Gtin12
+    {
+        return $this->value[0] === '0' ? new Gtin12(substr($this->value, 1)) : null;
+    }
+
+    /** Bookland representation. The ISBN parser excludes the 9790 music block. */
+    public function toIsbn13(): ?Isbn13
+    {
+        return Isbn13::tryParse($this->value);
+    }
+
+    /** The 9790 notated music representation, without an assignment check. */
+    public function toIsmn(): ?Ismn
+    {
+        return Ismn::tryParse($this->value);
+    }
+
+    /** Rebuild the omitted ISSN check. Keep serialPublicationVariant() to reconstruct this GTIN. */
+    public function toIssn(): ?Issn
+    {
+        if (! str_starts_with($this->value, '977')) {
+            return null;
+        }
+        $body = substr($this->value, 3, 7);
+
+        return new Issn($body.IssnChecksum::checkDigit($body));
+    }
+
+    /** Two variant digits for a 977 serial publication, or null outside that prefix. */
+    public function serialPublicationVariant(): ?string
+    {
+        return str_starts_with($this->value, '977') ? substr($this->value, 10, 2) : null;
     }
 
     public function value(): string

@@ -4,6 +4,14 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Added
+
+- [Explicit identifier conversions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md) for company, tax, customs, personal, banking, securities, product and publication records. Methods on typed objects preserve leading zeros, accept required context and expose conditional results where a target may be unavailable.
+- Compare SEPA creditor identifiers independently of the business code, construct related fixtures and inspect Eurostat correspondences between NACE editions.
+- Paraguay’s `Cedula::toRuc()` supports the numeric civil series below 50,000,000. It returns `null` for the separate higher series.
+- North Macedonia’s `Jmbg::toEdb()` requires the caller to supply citizenship explicitly. Only `Iso::MK` enables the citizen route.
+- IMEI objects now omit digits from `print_r()` and `var_dump()`, including after conversion from MEID. The public value and serialized representations still contain the digits.
+
 ### Documentation
 
 - Add PHP recipes and guides to encoded fields and personal requirements. Expand the registry, detection, VIES and integration examples.

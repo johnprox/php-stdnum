@@ -381,8 +381,9 @@ registration, existence, provider certification, financial instrument identity,
 uniqueness, nonassignment, reservation, ownership, activity, listing, eligibility
 or rights. A synthetic value can coincide with an issued identifier. Composite,
 share-class and trading-venue contexts require external metadata and are not
-inferred from equal syntax. CUSIP, CINS, ISIN, SEDOL, WKN and CFI remain separate
-identifiers; there is no conversion or relationship assertion.
+inferred from equal syntax. A FIGI cannot supply a CUSIP, CINS, ISIN, SEDOL,
+WKN or CFI. See [national securities codes](#national-securities-codes-and-branch-identifiers)
+for the supported structural conversions involving an ISIN.
 
 SHA-256 of OMG 1.3:
 `3ae924fa1798836df86f3c697b08daa4faa0ab3aea7eaf3e9754d2867e7d370e`;
@@ -1075,8 +1076,10 @@ the control calculation.
 Creditor Business Code, if not used then filled with ZZZ”.
 `businessCode(): ?string` returns `null` for `ZZZ` and the three characters
 otherwise. The code can change without changing the creditor identity.
-To compare the identity fields, use the country, check digits and national
-component together. `value()` and `compact()` preserve all three business
+Use `sameCreditorIdentifier($other)` to compare the country and exact national
+field, which determine the check digits. The [SEPA conversion guide](../guide/sepa.md)
+lists typed national extractions and the fields required for construction.
+`value()` and `compact()` preserve all three business
 positions, including `ZZZ`. No mandate or creditor is verified.
 
 **PARTIAL.** The European Payments Council (EPC) names the scheme attribute “The Identifier of the Creditor” (AT-E005). It identifies a creditor independently of its PSP account. The unique mandate reference is a different field. The combination identifies a mandate. A single CI can cover multiple business units. The German issuer accepts natural persons as well as legal entities. The international scheme includes Switzerland and other countries outside the EU, so the registry uses the existing global scheme and banking purpose. [EPC262-08 v12.0 §§2–4, 8][source-1], [Bundesbank][source-2]
@@ -1115,3 +1118,76 @@ The 2021 inter-PSP guidelines label the creditor field “AT-02 The identifier o
 
 [source-1]: https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/creditor-identifier-overview
 [source-2]: https://www.bundesbank.de/en/tasks/payment-systems/services/sepa/creditor-identifier
+
+## Building and reading an IBAN
+
+`Iban::fromBban(string $country, string $bban): Iban` takes the exact uppercase
+country and compact BBAN, including domestic controls and leading zeros.
+It carries domestic controls without verifying them. Parse a supported
+domestic account first if you need that check.
+It throws `InvalidArgumentException` for unknown profiles, wrong widths or
+wrong character classes. It generates international controls in 02–98.
+Rebuilding a parsed IBAN with a congruent 00, 01 or 99 pair normalizes that
+pair. Keep the original text if that distinction matters.
+
+| Domestic source | To IBAN | From IBAN | Retained fields |
+| --- | --- | --- | --- |
+| [CZ BankAccount](cz.md#cz-bank-account-provenance) | `toIban()` | `toCzechBankAccount(): ?BankAccount` | Bank code first, then six prefix and ten account digits |
+| [ES Ccc](es.md#es-ccc-provenance) | `toIban()` | `toCcc(): ?Ccc` | Complete 20-digit CCC |
+| [NO Kontonummer](no.md#no-kontonummer-provenance) | `toIban()` | `toKontonummer(): ?Kontonummer` | Complete eleven-digit account |
+| [GB SortCode](gb.md#gb-sort-code-provenance) | `toIban(string $bankCode, string $accountNumber)` | `toUkSortCode(): ?SortCode` | Only the middle six digits survive extraction |
+
+All four constructions return `Iban`. The UK builder requires four uppercase
+bank letters and eight account digits. Invalid components raise
+`InvalidArgumentException`. Each reverse method returns null for another
+country or an invalid domestic target. Neither a valid BBAN structure nor
+a domestic control confirms account existence or routing.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\CZ\BankAccount;
+use Stdnum\Global\Iban;
+
+$account = BankAccount::parse('19-123457/0710');
+echo $account->toIban()->value(), PHP_EOL; // CZ3507100000190000123457
+$import = Iban::parse('CZ3507100000190000123457');
+$domestic = $import->toCzechBankAccount();
+$consistent = $domestic === null ? null : $domestic->value() === $account->value();
+var_dump($consistent); // bool(true)
+```
+
+The [SWIFT 103 profiles](#global-iban-provenance) supply the country-specific
+“BBAN structure” and field positions. See also the [Czech National Bank's
+IBAN description](https://www.cnb.cz/en/payments/iban/iban-international-bank-account-number-basic-information/)
+and [Pay.UK §3, October 2018](https://www.wearepay.uk/wp-content/uploads/2018/10/Pay.UK-Standard-Format-of-the-IBAN-issued-in-the-UK-October18.pdf#page=9)
+for the UK BBAN sequence, “A represents the bank code, X the sort code, and Y the account number”.
+
+## National securities codes and branch identifiers
+
+Each ISIN factory computes the international control from the complete eleven-character body. Extraction validates the national identifier independently and returns `null` outside the listed profile. For qualifying pairs, reassembly with the original prefix preserves every character. The operations produce structural candidates. Only the numbering agency can confirm the assignment.
+
+| Profile | Construct an ISIN | Extract from an ISIN | Evidence and limits |
+| --- | --- | --- | --- |
+| Germany | `Isin::fromWkn(Wkn $wkn): Isin` | `toWkn(): ?Wkn` | [WM, WKN and ISIN](https://www.wmdatenservice.com/de/wkn-isin/) specifies “drei Nullen” between DE and the six-character WKN. Use only for a known DE000 assignment. WM also issues WKNs for securities with foreign ISINs. In those cases the calculation produces a different, structurally valid German number. |
+| US and Canada | `Isin::fromCusip(Cusip $cusip, Iso $country): ?Isin` | `toCusip(): ?Cusip` | [CGS, ISIN structure](https://www.cusip.com/identifiers.html?section=CUSIP) places the “CUSIP or CINS identifier” in “positions 3-11 of a CGS ISIN.” Supply a known standard CUSIP and its US or CA assignment context. Other countries and private-use punctuation return `null`. The national validator alone cannot distinguish CINS-shaped input. |
+| UK underlying code | `Isin::fromUkSedol(Sedol $sedol): Isin` | `toUkSedolCandidate(): ?Sedol` | **CORROBORATED** GB00 profile. The worked example supports this structure without establishing a universal assignment rule. [SEDOL construction](https://moneyterms.co.uk/sedol-code/) and [LSEG worked example, slide 24](https://www.lseg.com/content/dam/lseg/learning-centre/documents/how-to-optimise-financial-data-for-ai-presentation-slides.pdf#page=24). Use only a known underlying UK code. [LSEG's market linkage diagram](https://www.lseg.com/content/dam/lseg/en_us/documents/sedol/isin-sedol-mic-country-of-register-linkages-hsbc.pdf#page=1) illustrates why the result cannot identify a specific listing. |
+
+For a [BIC](#global-bic-provenance), `toBic8(): Bic` discards the branch. `withBranch(string $branch): Bic` adds or replaces it and requires three uppercase ASCII letters or digits. Malformed input raises `InvalidArgumentException`. Supply even XXX explicitly. [SWIFT SEPA Plus FAQ, p. 8](https://www.swift.com/sites/default/files/documents/swift_solutions_faq_sepaplus.pdf#page=8) describes a use of XXX with BIC8. Canonical strings remain distinct.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\DE\Wkn;
+use Stdnum\Global\Bic;
+use Stdnum\Global\Isin;
+
+$security = Isin::fromWkn(new Wkn('PAG911'));
+echo $security->toWkn()?->value(), PHP_EOL; // PAG911
+$office = (new Bic('ABCDBE22'))->withBranch('001');
+echo $office->toBic8()->value(), PHP_EOL; // ABCDBE22
+```

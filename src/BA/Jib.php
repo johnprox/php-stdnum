@@ -98,6 +98,17 @@ final readonly class Jib implements SemanticExtractor, Detectable, Fakeable, Sen
         return new static(sprintf('4200%04d%d000%d', $rng->nextInt(0, 9_999), $rng->nextInt(0, 9), $rng->nextInt(0, 9)));
     }
 
+    /** UIO Article 21 only. Exclude the separate Article 22–23 base. */
+    public function toVat(): ?Vat
+    {
+        $value = $this->value();
+        if ($value[0] !== '4' || $value[1] === '1') {
+            return null;
+        }
+
+        return Vat::tryParse(substr($value, 1));
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

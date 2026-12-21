@@ -140,3 +140,7 @@ The collector requires a complete, verified set of shards. An interrupted or tim
 For the published core package, the release benchmark installs a clean Composer consumer and measures first use, warm operations, memory and installed footprint. Use its smoke mode to check the fixtures. [0.1.0 results and reproduction commands](../guide/performance.md)
 
 For historical comparisons, the [comparison runner](../../tests/Performance/run.py) retains its pinned path-package graphs, Composer 2.11.3 PHAR and optional FPM lane. It needs one pinned logical CPU, at least 1 GiB available memory, a fresh external workspace and a compatible revision. The focused IBAN runner compares a baseline revision with a candidate checkout. Host qualification uses separate framework workloads. [IBAN regression comparison](../../tests/Performance/iban.py) · [Framework measurement probe](../../tests/Performance/measure.php)
+
+## Identifier relationships
+
+Run `vendor/bin/pest --parallel --processes=28 tests/Relationships` for direct projections and construction. Include independently specified targets, significant zeros, mismatching profiles, lossy reversals and explicit dates where relevant. Integration suites exercise conversions after casting, deserialization, hydration and fixture generation. [Relationships catalogue](../guide/relationships.md)

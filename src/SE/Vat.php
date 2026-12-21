@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\SE;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Algorithm\Luhn;
 use Stdnum\Attribute\NumberType;
@@ -181,6 +182,22 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
         }
 
         return new static($body.Luhn::checkDigit($body).'01');
+    }
+
+    /** Test the ten positions before the VAT suffix against organisation number rules. */
+    public function toOrgnr(): ?Orgnr
+    {
+        return Orgnr::tryParse(substr($this->value, 0, 10));
+    }
+
+    /** Only for a known sole trader. Supply the two leading year digits independently. */
+    public function toPersonnummer(#[\SensitiveParameter] string $century, #[\SensitiveParameter] DateTimeImmutable $now): ?Personnummer
+    {
+        if (strlen($century) !== 2 || ! ctype_digit($century)) {
+            throw new InvalidArgumentException('Expected two century digits.');
+        }
+
+        return Personnummer::tryParse($century.substr($this->value, 0, 10), $now);
     }
 
     public function value(): string

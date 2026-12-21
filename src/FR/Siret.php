@@ -132,6 +132,12 @@ final readonly class Siret implements Detectable, Fakeable, Formattable, JsonSer
         return new static(SiretFaker::build(Fake::rng($seed)));
     }
 
+    /** Retain the nine-digit enterprise number and discard the establishment code. */
+    public function toSiren(): Siren
+    {
+        return new Siren($this->siren);
+    }
+
     public function value(): string
     {
         return $this->value;

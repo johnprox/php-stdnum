@@ -254,6 +254,12 @@ final readonly class Personnummer implements EncodesSex, TemporalDetectable, For
         return (int) $this->value[10] % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
+    /** Sole-trader representation. The century is absent from the VAT field. */
+    public function toVat(): Vat
+    {
+        return new Vat(substr($this->value, -10).'01');
+    }
+
     public function value(): string
     {
         return $this->value;

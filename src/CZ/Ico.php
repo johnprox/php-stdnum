@@ -152,4 +152,10 @@ final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, For
     {
         return $this->value;
     }
+
+    /** Historical IČO controls can fail the VAT predicate. */
+    public function toVat(): ?Vat
+    {
+        return Vat::tryParse($this->value());
+    }
 }

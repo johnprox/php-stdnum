@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Global;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\GlobalNumberType;
 use Stdnum\Contract\Corroboration;
@@ -125,6 +126,22 @@ final readonly class Bic implements Detectable, Fakeable, Formattable, JsonSeria
     public function branchIdentifier(): ?string
     {
         return strlen($this->value) === 11 ? substr($this->value, 8, 3) : null;
+    }
+
+    /** Drop the branch even when it is the explicit primary-office code XXX. */
+    public function toBic8(): self
+    {
+        return new self($this->businessPartyIdentifier());
+    }
+
+    /** Add or replace the branch with three uppercase ASCII letters or digits. */
+    public function withBranch(#[\SensitiveParameter] string $branch): self
+    {
+        if (preg_match('/\A[A-Z0-9]{3}\z/', $branch) !== 1) {
+            throw new InvalidArgumentException('A BIC branch requires three uppercase ASCII letters or digits.');
+        }
+
+        return new self($this->businessPartyIdentifier().$branch);
     }
 
     public function value(): string

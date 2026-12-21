@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\MN;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Detectable;
@@ -54,6 +55,22 @@ final readonly class Postcode implements Detectable, Fakeable, Formattable, Json
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('%05d', Fake::rng($seed)->nextInt(15_000, 15_999)));
+    }
+
+    /** Keep the five-digit zoning code. */
+    public function toZone(): self
+    {
+        return new self(substr($this->value, 0, 5));
+    }
+
+    /** Supply or replace the four-digit suffix without inferring an assignment. */
+    public function withBuilding(#[\SensitiveParameter] string $buildingCode): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/D', $buildingCode) !== 1) {
+            throw new InvalidArgumentException('A Mongolian building suffix requires exactly four ASCII digits.');
+        }
+
+        return new self(substr($this->value, 0, 5).$buildingCode);
     }
 
     public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string

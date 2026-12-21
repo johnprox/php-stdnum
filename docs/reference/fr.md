@@ -1,6 +1,6 @@
 # France
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [NIR](#fr-nir-provenance)
 - [French VAT (n° TVA)](#fr-tva-provenance)

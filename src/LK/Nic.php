@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\LK;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -139,6 +140,32 @@ final readonly class Nic implements SemanticExtractor, Detectable, Fakeable, Sen
     public function voterCode(): ?string
     {
         return $this->legacyField(9, 1);
+    }
+
+    /** DRP's ordinary 19xx replacement profile. It discards the original V/X marker. */
+    public function toNic12(#[\SensitiveParameter] int $birthYear): ?self
+    {
+        $year = $this->birthYearDigits();
+        if ($year === null || $birthYear !== 1900 + (int) $year) {
+            return null;
+        }
+        $value = $this->value();
+
+        return new self('19'.substr($value, 0, 5).'0'.substr($value, 5, 4));
+    }
+
+    /** Requires the original letter. A matching shape does not establish a prior issue. */
+    public function toLegacyCandidate(#[\SensitiveParameter] string $voterCode): ?self
+    {
+        if (! in_array($voterCode, ['V', 'X'], true)) {
+            throw new InvalidArgumentException('The legacy NIC voter code must be V or X.');
+        }
+        $value = $this->value();
+        if (strlen($value) !== 12 || ! str_starts_with($value, '19') || $value[7] !== '0') {
+            return null;
+        }
+
+        return new self(substr($value, 2, 5).substr($value, 8).$voterCode);
     }
 
     public function compact(): string

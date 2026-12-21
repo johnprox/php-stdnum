@@ -330,4 +330,10 @@ final readonly class Vat implements BranchFaceted, Detectable, NationalVatNumber
     {
         return $this->value;
     }
+
+    /** Only the DNI and NIE forms, excluding K/L/M and entity NIFs. */
+    public function toDni(): ?Dni
+    {
+        return Dni::tryParse($this->value);
+    }
 }

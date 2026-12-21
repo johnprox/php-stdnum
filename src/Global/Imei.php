@@ -109,6 +109,12 @@ final readonly class Imei implements Detectable, Fakeable, SemanticExtractor, Fo
         return new static(ImeiFaker::build(Fake::rng($seed)));
     }
 
+    /** Shared decimal RR 99 multimode identity only (TIA MEID FAQ, question 26). */
+    public function toMeid(): ?Meid
+    {
+        return str_starts_with($this->value, '99') ? new Meid($this->value) : null;
+    }
+
     public function value(): string
     {
         return $this->value;
@@ -156,6 +162,12 @@ final readonly class Imei implements Detectable, Fakeable, SemanticExtractor, Fo
     public function jsonSerialize(): string
     {
         return $this->value;
+    }
+
+    /** @return array<never, never> */
+    public function __debugInfo(): array
+    {
+        return [];
     }
 
     public function __toString(): string

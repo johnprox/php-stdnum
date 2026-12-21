@@ -393,3 +393,14 @@ ontology metadata. [Versioned ontology](https://www.omg.org/spec/LCC/20211101/Co
 The Romanian National Institute of Statistics published the CAEN Rev. 2 and Rev. 3 class titles in the annexes to Orders 337/2007 and 377/2024. The package extracts the Romanian labels and joins wrapped lines. Article 9(b) of Law 8/1996 excludes official legislative and administrative texts from copyright. The immutable EU membership maps retain their existing attribution. [CAEN source and reproduction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/ro.md#ro-caen-classification) · [Romanian official texts](LICENSES/LicenseRef-Romanian-Official-Texts.txt)
 
 The U.S. Census Bureau publishes the 2022 United States NAICS national industry codes and titles for the Office of Management and Budget. The package selects the six-digit national entries in ascending code order and trims outer title whitespace. These federal works fall under 17 U.S.C. § 105(a). The project licenses its PHP representation under MIT. [US NAICS source and reproduction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/us.md#us-naics-2022) · [US government works](LICENSES/LicenseRef-US-Government-Work.txt)
+
+## Eurostat NACE correspondences
+
+`resources/eu/nace-matches.php` contains an extract from Eurostat,
+[NACE Rev. 2](https://data.europa.eu/data/datasets/nace2) and
+[NACE Rev. 2.1](https://data.europa.eu/data/datasets/nace2-1), © European Union,
+2026 (scheme distributions issued 18 November 2026). The project extracted
+SKOS close matches between these two schemes,
+replaced URIs with published notation and sorted the target codes. Eurostat
+is not responsible for this transformation or its use.
+[Eurostat reuse conditions](https://ec.europa.eu/eurostat/help/copyright-notice) · [Local licence notice](LICENSES/LicenseRef-Eurostat-Metadata.txt)

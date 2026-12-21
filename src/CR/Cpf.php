@@ -131,6 +131,12 @@ final readonly class Cpf implements Detectable, Fakeable, SemanticExtractor, Sen
         return substr($this->value(), 5, 4);
     }
 
+    /** Traditional ordinary passport field only. Biometric books use a separate number. */
+    public function toTraditionalPassport(): Passport
+    {
+        return new Passport($this->value());
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

@@ -1,6 +1,6 @@
 # Pakistan
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Pakistani Computerised National Identity Card number](#pk-cnic-provenance)
 - [Pakistani National Tax Number](#pk-ntn-provenance)
@@ -45,6 +45,8 @@ All 13-digit strings pass locally, including unallocated locations, family seque
 
 ## Pakistani National Tax Number
 
+**Related fields.** For [numeric ITRS reporting](../guide/asia-and-africa.md#reporting-fields-in-hong-kong-and-pakistan), the State Bank’s 6 June 2012 circular requires the check digit. Pass it separately to `toNumericItrs()`. It cannot be recovered from the parsed base. The eight-digit numeric route excludes alphanumeric assignments.
+
 `pk.ntn` · `Stdnum\PK\Ntn`
 
 Seven ASCII alphanumeric FBR NTN positions, with an optional decimal reporting digit.
@@ -59,7 +61,7 @@ Seven ASCII alphanumeric FBR NTN positions, with an optional decimal reporting d
 
 - **Suffix formula.** **UNSOURCED** for rejection, `pk-ntn-control`. The issuer form, invoice specifications and SBP reporting circular specify fields or transmission. They supply no general issuance equation or exceptional remainder rule. A wrong decimal suffix passes.
 
-- **Alphabet and earlier issues.** **SOURCED for SBP reporting**, **CORROBORATED** for the seven-position ASCII envelope, `pk-ntn-alphabet`. SBP’s 14 January 2022 circular explicitly states, “The ADs can now enter NTN in alpha numeric format where required.” FBR’s invoice field is typed alphanumeric, with seven-digit examples. Accept ASCII letters and digits in the seven-character base, preserving supplied case. Neither publication establishes where FBR allocates letters or how it compares letter case. This permissive rule accepts unallocated sequences and apparent foreign document numbers. FBR’s predecessor recognised old certificates during the 2002 transition without specifying their grammar. [SBP ITRS circular, §5](https://archive.sbp.org.pk/stats/2022/C1.htm), [CBR Circular 03/2002](https://download1.fbr.gov.pk/Docs/2010121101216519532002cir3.htm), [practitioner’s reported letter-prefix profile, Pakistan entry](https://www.thomsonreuters.com/content/dam/helpandsupp/en-us/Topics/os-determination/files/content-updates/2026/june/intl-2026-06-1-june-reg-masks-in-determination.pdf).
+- **Alphabet and earlier issues.** **SOURCED for SBP reporting**, **CORROBORATED** for the seven-position ASCII envelope, `pk-ntn-alphabet`. SBP’s 14 January 2022 circular explicitly states, “The ADs can now enter NTN in alpha numeric format where required.” FBR’s invoice field is typed alphanumeric, with seven-digit examples. Accept ASCII letters and digits in the seven-character base, preserving supplied case. Neither publication establishes where FBR allocates letters or how it compares letter case. This permissive rule accepts unallocated sequences and apparent foreign document numbers. FBR’s predecessor recognised old certificates during the 2002 transition without specifying their grammar. [SBP ITRS circular, §5](https://www.sbp.org.pk/circulars/ds-its-gen-000577-22), [CBR Circular 03/2002](https://download1.fbr.gov.pk/Docs/2010121101216519532002cir3.htm), [practitioner’s reported letter-prefix profile, Pakistan entry](https://www.thomsonreuters.com/content/dam/helpandsupp/en-us/Topics/os-determination/files/content-updates/2026/june/intl-2026-06-1-june-reg-masks-in-determination.pdf).
 
 From tax year 2015 the registered individual’s CNIC serves as their NTN. That 13-digit route already has the `pk.cnic` contract and Tax facet. The jurisdiction sheet names a further route for non-resident individuals without a CNIC who use their passport number. Neither route issues another seven-digit FBR number. STRN is the sales-tax registration, SECP incorporation and FBR registration are separate actions. [FBR Circular 2/2015, para. 29](https://download1.fbr.gov.pk/Docs/2015727872122869CircularNo.02of2015.pdf), [SECP registration explanation](https://www.secp.gov.pk/for-investors/ease-of-doing-business/starting-a-business/).
 

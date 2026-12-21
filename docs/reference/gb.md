@@ -1,6 +1,6 @@
 # United Kingdom
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [British passport numbers: the published nine-digit structure](#gb-passport-provenance)
 - [Companies House registration-number representation](#gb-company-number-provenance)
@@ -412,6 +412,13 @@ The same table associates the 000–009 range at positions 1–3 with the
 Isle of Man. That historical allocation cannot locate a holder. The
 parser continues to retain a supplied 000 suffix for compatibility.
 An EORI instruction supplies no rule for issuing VAT numbers.
+
+The Austrian BMF table records the historical format used by `withBranchSuffix()`.
+It supplies no assurance that HMRC issues that form today.
+[HMRC VGROUPS09010](https://www.gov.uk/hmrc-internal-manuals/vat-groups/vgroups09010)
+describes “Branch registrations, which have the same VAT number followed by a four-digit identifier”.
+That separate representation falls outside this three-digit method. Preserve
+the full source field and confirm the applicable profile before conversion.
 
 GD000–GD499 and HA500–HA999 are exactly the historical BMF supported series.
 [HMRC VATREG12450](https://www.gov.uk/hmrc-internal-manuals/vat-registration-manual/vatreg12450)

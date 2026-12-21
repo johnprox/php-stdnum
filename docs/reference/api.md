@@ -1,6 +1,6 @@
 # Identifier API and algorithms
 
-[Concepts](#concepts) · [Validation](#validation) · [Typed reasons](#typed-reasons) · [Reading a value](#reading-a-value) · [Encoded components](#discover-encoded-components) · [Personal requirements](#comparing-personal-fields) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
+[Concepts](#concepts) · [Conversions](#conversions) · [Validation](#validation) · [Typed reasons](#typed-reasons) · [Reading a value](#reading-a-value) · [Encoded components](#discover-encoded-components) · [Personal requirements](#comparing-personal-fields) · [Registry and detection](#registry-and-detection) · [Checksum primitives](#checksum-primitives) · [Legacy CNP functions](#legacy-romanian-cnp-functions)
 
 The compatibility promise covers registered classes and selectors, their documented constructors and named arguments, getters, formats and failure reasons, the capability interfaces, registry lookup, scoped detection, the checksum primitives below, and documented framework entry points, configuration and conversions. The dedicated Romanian CNP functions and adapters retain their documented legacy calls. Build tools, source-data records, service wiring, helpers in `Support` and `Internal` namespaces and declarations marked `@internal` are implementation details. [Release policy](../development/releasing.md)
 
@@ -12,8 +12,15 @@ Start with the [ISBN quick start](../../README.md#quick-start). For type-specifi
 - A **kind** or **facet** is one purpose of a type. A personal number may also serve as a tax number. A **scope** limits which types the detector tries. A **corroboration** is a structural check contributing to a match's rank.
 - **Native** means implemented by the identifier class itself. A **validator-only** type has no native test-data generator. A **specimen** is an example value. A synthetic value can still coincide with an issued number.
 - `now` supplies a clock for validation or generation where supported. `at` supplies the reference date for a personal comparison.
+- `asOf` selects the day of a historical record. `issuedOn` gives the issue date used by a particular transition rule. Supply the original day when repeating a conversion.
+- `birthYear`, `registrationYear` and `century` supply missing or independently confirmed year information. Follow the method's exact type and width. A matching number cannot prove that context.
+- A conversion ending in `Candidate` gives a possible spelling under the stated assumptions. A detection candidate is a type that accepted the input within the requested scope.
 - The `allowArtificial` option for [Finnish HETU](fi.md#fi-hetu-provenance) admits a specific series of identifiers with individual numbers in the range 900–999.
 - `IdentifierPresenter` formats an identifier for [output or storage](../guide/serialization.md). `ValidationMessages` renders a failure in the reader's language.
+
+## Conversions
+
+The [relationships catalogue](../guide/relationships.md#find-an-operation) lists methods by task. Instance methods project a validated value. Named factories on the destination accept typed sources or explicit components. For example, `Stdnum\EU\Vat::fromNational()` returns an EU VAT object and `toNational()` returns its validated national delegate. A projection with a nullable return type can be unavailable even for a valid source. Use the documented method signature and keep additional context for reverse operations. A scoped detection match does not imply a conversion.
 
 ## Validation
 

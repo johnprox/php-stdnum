@@ -2,7 +2,7 @@
 
 Use a named DBAL type for each identifier column. A successful write stores canonical text, preserving leading zeros. On conversion back to PHP you get an object of the exact registered class. The DBAL adapter works without Symfony. ORM mapping and DoctrineBundle integration are optional. [Compatibility](../guide/compatibility.md)
 
-[Register types](#register-types-and-map-a-column) · [Read and write](#read-and-write-values) · [ORM](#orm-configuration) · [DoctrineBundle](#symfony-and-doctrinebundle) · [Schema changes](#schema-changes-and-value-replacement) · [Derived fields](#read-derived-fields-after-hydration) · [SQLite example](#store-and-read-a-pesel-with-dbal)
+[Register types](#register-types-and-map-a-column) · [Read and write](#read-and-write-values) · [ORM](#orm-configuration) · [DoctrineBundle](#symfony-and-doctrinebundle) · [Schema changes](#schema-changes-and-value-replacement) · [Derived fields](#read-derived-fields-after-hydration) · [SQLite example](#store-and-read-a-pesel-with-dbal) · [Related values](#use-a-related-value-after-hydration)
 
 ## Register types and map a column
 
@@ -173,3 +173,7 @@ var_dump($db->convertToPHPValue(null, $type)); // NULL
 ```
 
 Keep the original column as text through a migration. Check for invalid rows before enabling typed reads and resolve rejected values against the authorized source. A default mapping stores the complete identifier. Restrict access to the column and the derived fields. [PESEL rules](../reference/pl.md#pl-pesel-provenance) · [Storage and disclosure](../guide/serialization.md)
+
+## Use a related value after hydration
+
+A `stdnum_ca_gst_hst` column hydrates to the full program account. Call `$account->toBusinessNumber()` on that object for a [Canadian registration lookup key](../guide/americas-and-australia.md#business-accounts-and-establishments). If you need both columns, map the business number separately as `stdnum_ca_business_number`. Conversions leave the source object unchanged and the account column continues to reject a bare business number.

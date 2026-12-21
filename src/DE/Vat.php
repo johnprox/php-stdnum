@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\DE;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Algorithm\Iso7064Mod11_10;
 use Stdnum\Attribute\NumberType;
@@ -197,6 +198,22 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
         }
 
         return new static($body.Iso7064Mod11_10::checkDigit($body));
+    }
+
+    /** WIdV §1(2) covers VAT numbers issued through 30 November 2024. */
+    public function toWIdNr(
+        #[\SensitiveParameter] DateTimeImmutable $issuedOn,
+        #[\SensitiveParameter] ?string $activityDiscriminator = null,
+    ): ?WIdNr {
+        if ($activityDiscriminator !== null && (strlen($activityDiscriminator) !== 5 || ! ctype_digit($activityDiscriminator))) {
+            throw new InvalidArgumentException('Expected five activity discriminator digits.');
+        }
+
+        if ((int) date_format($issuedOn, 'Ymd') > 20241130) {
+            return null;
+        }
+
+        return new WIdNr('DE'.$this->value.$activityDiscriminator);
     }
 
     public function value(): string

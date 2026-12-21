@@ -1,6 +1,6 @@
 # Brazil
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Brazilian CNPJ, numeric and alphanumeric](#br-cnpj-provenance)
 - [Brazilian CPF: structure, controls and synthetic generation](#br-cpf-provenance)

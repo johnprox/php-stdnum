@@ -6,7 +6,7 @@ Install the package in a Laravel 12 or 13 application. Laravel discovers both th
 composer require "php-stdnum/php-stdnum:^0.4.0"
 ```
 
-[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Upgrade notes](#upgrade-notes)
+[Validate an IBAN](#validate-an-iban) · [Form Requests](#form-requests-and-rules) · [Messages](#messages-and-reasons) · [Providers](#manual-registration-and-existing-cnp-applications) · [Eloquent](#eloquent-identifier-attributes) · [HTTP resources](#http-resources) · [Factories](#fakerphp-in-eloquent-factories) · [Personal requirements](#personal-requirements-in-a-form-request) · [Related fields](#compare-related-form-fields) · [Upgrade notes](#upgrade-notes)
 
 ## Validate an IBAN
 
@@ -268,6 +268,10 @@ Laravel follows its configured fallback locales. For example, an application req
 
 Override `stdnum::validation.types.pl.pesel.requirement_mismatch` or its generic equivalent through the usual application catalogue.
 The string rule, dedicated CNP integration, Eloquent cast and resource keep their existing behavior. Request derived data explicitly on the object.
+
+## Compare related form fields
+
+After the individual fields pass validation, compare typed values in a form request's `after()` callback. For example, take the [company from the submitted establishment](../guide/relationships.md#compare-imported-fields). Add an application message to the company field only on a known mismatch. A nullable projection can also signal that the comparison is unavailable. Decide how to handle that separately. With an Eloquent cast for `ca.gst_hst`, calling `$record->identifier->toBusinessNumber()` on a non-null account leaves the stored program account and the model's dirty state unchanged.
 
 ## Upgrade notes
 

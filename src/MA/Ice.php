@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\MA;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -106,6 +107,18 @@ final readonly class Ice implements Detectable, Fakeable, SensitiveIdentifier, F
         }
 
         return $value;
+    }
+
+    /** Retain the enterprise component. Supply both establishment and control, even if the control repeats. */
+    public function withEstablishment(
+        #[\SensitiveParameter] string $establishmentCode,
+        #[\SensitiveParameter] string $controlDigits,
+    ): self {
+        if (preg_match('/\A[0-9]{4}\z/', $establishmentCode) !== 1 || preg_match('/\A[0-9]{2}\z/', $controlDigits) !== 1) {
+            throw new InvalidArgumentException('ICE requires four establishment digits and two control digits.');
+        }
+
+        return new self($this->rawEnterpriseComponent().$establishmentCode.$controlDigits);
     }
 
     public function compact(): string

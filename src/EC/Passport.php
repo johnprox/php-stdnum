@@ -106,6 +106,12 @@ final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeab
         return new static('B'.$serial);
     }
 
+    /** Only the historical ten-digit field represents a civil number. */
+    public function toCi(): ?Ci
+    {
+        return strlen($this->value()) === 10 ? new Ci($this->value()) : null;
+    }
+
     /** Explicit sensitive disclosure, without a document-class or status inference. */
     public function value(): string
     {

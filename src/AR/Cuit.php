@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\AR;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -33,6 +34,9 @@ use Stringable;
 final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, SensitiveIdentifier, Formattable, JsonSerializable, Stringable
 {
     use SerializesIdentifier;
+
+    /** Joint Resolution 5007/2021, art. 1. This list limits conversion only. */
+    private const PERSONAL_PREFIXES = ['20', '23', '24', '27'];
 
     private SensitiveParameterValue $number;
 
@@ -110,6 +114,35 @@ final readonly class Cuit implements Detectable, Fakeable, SemanticExtractor, Se
     public function checkDigit(): string
     {
         return $this->value()[10];
+    }
+
+    /** The modern eight-digit DNI profile requires a supplied type and verifier. */
+    public static function fromDni(
+        #[\SensitiveParameter] Dni $dni,
+        #[\SensitiveParameter] string $typeCode,
+        #[\SensitiveParameter] string $checkDigit,
+    ): ?self {
+        if (! in_array($typeCode, self::PERSONAL_PREFIXES, true) || preg_match('/\A[0-9]\z/D', $checkDigit) !== 1) {
+            throw new InvalidArgumentException('A personal CUIT requires type 20, 23, 24 or 27 and one ASCII check digit.');
+        }
+
+        $digits = $dni->registrationDigits();
+        if (strlen($digits) !== 8 || $digits[0] === '0') {
+            return null;
+        }
+
+        return new self($typeCode.$digits.$checkDigit);
+    }
+
+    /** Skip the ambiguous historical F/M range and let DNI reject provisional numbers. */
+    public function toDni(): ?Dni
+    {
+        $digits = $this->identificationComponent();
+        if (! in_array($this->typeCode(), self::PERSONAL_PREFIXES, true) || $digits[0] === '0') {
+            return null;
+        }
+
+        return Dni::tryParse($digits);
     }
 
     public function value(): string

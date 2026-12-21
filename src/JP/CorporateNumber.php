@@ -162,6 +162,12 @@ final readonly class CorporateNumber implements SemanticExtractor, Detectable, S
         return $value;
     }
 
+    /** Invoice spelling for a business with this Corporate Number. Approval is external. */
+    public function toInvoiceRegistrationNumber(): InvoiceRegistrationNumber
+    {
+        return new InvoiceRegistrationNumber('T'.$this->value());
+    }
+
     public function compact(): string
     {
         return $this->value();

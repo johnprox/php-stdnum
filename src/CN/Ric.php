@@ -188,6 +188,29 @@ final readonly class Ric implements EncodesBirthDate, EncodesSex, Fakeable, Temp
         return (int) $last % 2 === 1 ? EncodedSex::Male : EncodedSex::Female;
     }
 
+    /** Ordinary 19xx upgrade, with independent confirmation of the year and an explicit civil day. */
+    public function toRic18(#[\SensitiveParameter] int $birthYear, #[\SensitiveParameter] DateTimeImmutable $now): ?self
+    {
+        $value = $this->value();
+        if (strlen($value) !== 15 || $birthYear !== 1900 + (int) substr($value, 6, 2)) {
+            return null;
+        }
+        $body = $this->addressCode().'19'.substr($value, 6);
+
+        return self::tryParse($body.self::control($body), $now);
+    }
+
+    /** Project an ordinary 19xx upgrade back to a possible earlier spelling. Preserve the validation day. */
+    public function toRic15Candidate(): ?self
+    {
+        $value = $this->value();
+        if (strlen($value) !== 18 || substr($value, 6, 2) !== '19') {
+            return null;
+        }
+
+        return new self($this->addressCode().substr($value, 8, 9), self::restoredReference($this->__serialize()));
+    }
+
     public function compact(): string
     {
         return $this->value();

@@ -1,6 +1,6 @@
 # Poland
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [PL PESEL](#pl-pesel-provenance)
 - [Polish VAT (NIP)](#pl-nip-vat-provenance)

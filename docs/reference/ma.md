@@ -1,6 +1,6 @@
 # Morocco
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Electronic national identity card (CNIE)](#ma-cnie-provenance)
 - [Moroccan code postal](#ma-code-postal-provenance)
@@ -34,6 +34,8 @@ Keep every digit as text. Address lines, the box number and province or account 
 <a id="ma-ice-provenance"></a>
 
 ## Moroccan common enterprise identifier (ICE)
+
+**Related fields.** Keep the nine enterprise digits and supply both the four-digit establishment and the two control digits to `withEstablishment()`. The [OMPIC field diagram](../guide/asia-and-africa.md#business-records-and-fixtures) distinguishes these parts. A shared base alone cannot confirm a branch.
 
 `ma.ice` · `Stdnum\MA\Ice`
 

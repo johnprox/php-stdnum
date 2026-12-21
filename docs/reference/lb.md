@@ -1,6 +1,6 @@
 # Lebanon
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Postal areas, delivery points and historical passport numbers](../guide/address-relationships.md)
 
 <a id="lb-passport-provenance"></a>
 
@@ -22,7 +22,7 @@
 
 `lb.postcode` · `Stdnum\LB\Postcode`
 
-**Accepted, PARTIAL / FORMAT_ONLY.** `lb.postcode` describes the field explicitly named “Postcode” in the September 2004 UPU/LibanPost country sheet. It specifies “4 digits, or 8 digits with a space between the 4th and 5th digits”. The short field represents a region or postal zone. The long form adds the building. The sheet describes four digits for rural areas and an extension for urban addresses, major customers and boxes. Its sorting centre address uses `BEIRUT 1000`. Its Banque du Liban example puts the box `11–5544` and postcode `1107 2810` on separate lines. The private source retains the reproduced historical sheet. [September 2004 country sheet, reproduced](https://www.scribd.com/document/779545752/LBN)
+**Accepted, PARTIAL / FORMAT_ONLY.** `lb.postcode` describes the field explicitly named “Postcode” in the September 2004 UPU/LibanPost country sheet. It specifies “4 digits, or 8 digits with a space between the 4th and 5th digits”. The short field represents a region or postal zone. The long form adds the building. The sheet describes four digits for rural areas and an extension for urban addresses, major customers and boxes. Its sorting centre address uses `BEIRUT 1000`. Its Banque du Liban example puts the box `11–5544` and postcode `1107 2810` on separate lines. [UPU country sheet, September 2004, archived 31 January 2012](https://web.archive.org/web/20120131080013id_/http://www.upu.int/fileadmin/documentsFiles/activities/addressingUnit/lbnEn.pdf)
 
 **Independent use.** LibanPost directs mail to its airport office at Baabda 1000. The American University of Beirut gives `1107 2020` after the locality, separately from the university's box. Its post office confirms that it receives and distributes incoming LibanPost mail. Its staff instructions also print that number with a hyphen surrounded by spaces. That institutional styling does not establish a general official separator. [LibanPost customer mailing address](https://www.libanpost.com/english/tools-support/contact-us) · [AUB mailing address](https://www.aub.edu.lb/Pages/contactus.aspx) · [AUB post office](https://www.aub.edu.lb/auxiliary/Pages/PostOffice.aspx)
 

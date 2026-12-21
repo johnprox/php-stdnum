@@ -22,6 +22,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Global\Iban;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -134,6 +135,12 @@ final readonly class Kontonummer implements SemanticExtractor, BranchCorroborate
         }
 
         return new static($body.$control);
+    }
+
+    /** Retain all eleven Norwegian account digits as the BBAN. */
+    public function toIban(): Iban
+    {
+        return Iban::fromBban('NO', $this->value());
     }
 
     public function value(): string

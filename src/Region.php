@@ -44,7 +44,7 @@ enum Region: string
      * an EU-wide number type (the EU VAT dispatcher) is found by
      * `byRegion(Region::EU)`.
      */
-    public function includes(Iso $iso): bool
+    public function includes(#[\SensitiveParameter] Iso $iso): bool
     {
         if ($iso === Iso::EU) {
             return $this === self::EU;

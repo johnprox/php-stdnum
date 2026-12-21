@@ -113,6 +113,12 @@ final readonly class InvoiceRegistrationNumber implements Detectable, SensitiveI
         return $value;
     }
 
+    /** Use only for the Corporate Number route of NTA Q&A 18. A passing control cannot identify the route. */
+    public function toCorporateNumberCandidate(): ?CorporateNumber
+    {
+        return CorporateNumber::tryParse(substr($this->value(), 1));
+    }
+
     public function compact(): string
     {
         return $this->value();

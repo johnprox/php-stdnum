@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Global;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use Stdnum\Algorithm\Iso7064Mod97_10;
@@ -19,9 +20,13 @@ use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
+use Stdnum\CZ\BankAccount;
+use Stdnum\ES\Ccc;
+use Stdnum\GB\SortCode;
 use Stdnum\Global\Internal\IbanFaker;
 use Stdnum\Global\Internal\IbanProfiles;
 use Stdnum\Kind;
+use Stdnum\NO\Kontonummer;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
 use Stdnum\Support\SerializesIdentifier;
@@ -157,6 +162,45 @@ final readonly class Iban implements Detectable, Fakeable, Formattable, JsonSeri
     private function profile(): array
     {
         return IbanProfiles::forCountry($this->countryCode()) ?? throw new LogicException('A validated IBAN has no country profile.');
+    }
+
+    /** Calculate the international control for an exact, unformatted SWIFT BBAN. */
+    public static function fromBban(#[\SensitiveParameter] string $country, #[\SensitiveParameter] string $bban): self
+    {
+        $profile = strlen($country) === 2 ? IbanProfiles::forCountry($country) : null;
+        if ($profile === null || strlen($bban) !== $profile['length'] - 4 || preg_match($profile['pattern'], $bban) !== 1) {
+            throw new InvalidArgumentException('Expected an uppercase IBAN country code and its canonical BBAN.');
+        }
+
+        return new self($country.Iso7064Mod97_10::checkDigits($bban.$country).$bban);
+    }
+
+    /** Move the bank code after the two Czech domestic account fields. */
+    public function toCzechBankAccount(): ?BankAccount
+    {
+        if ($this->countryCode() !== 'CZ') {
+            return null;
+        }
+
+        return BankAccount::tryParse(substr($this->bban(), 4).$this->bankIdentifier());
+    }
+
+    /** Return null outside Spain or when the domestic CCC checks fail. */
+    public function toCcc(): ?Ccc
+    {
+        return $this->countryCode() === 'ES' ? Ccc::tryParse($this->bban()) : null;
+    }
+
+    /** Require a Norwegian BBAN that also passes the domestic account validator. */
+    public function toKontonummer(): ?Kontonummer
+    {
+        return $this->countryCode() === 'NO' ? Kontonummer::tryParse($this->bban()) : null;
+    }
+
+    /** Extract the six positions after the bank code in a GB account only. */
+    public function toUkSortCode(): ?SortCode
+    {
+        return $this->countryCode() === 'GB' ? new SortCode(substr($this->bban(), 4, 6)) : null;
     }
 
     public function value(): string

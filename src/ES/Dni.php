@@ -246,4 +246,10 @@ final readonly class Dni implements Detectable, Formattable, Fakeable, SemanticE
     {
         return $this->value;
     }
+
+    /** Use the DNI including its control letter as the national VAT body. */
+    public function toVat(): Vat
+    {
+        return new Vat($this->value);
+    }
 }

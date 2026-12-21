@@ -21,6 +21,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Global\Iban;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -132,6 +133,12 @@ final readonly class BankAccount implements SemanticExtractor, Detectable, Fakea
         }
 
         return $body.$units;
+    }
+
+    /** Place the bank code before the padded prefix and main account in the Czech BBAN. */
+    public function toIban(): Iban
+    {
+        return Iban::fromBban('CZ', $this->paymentSystemCode().$this->accountPrefix().$this->mainAccountNumber());
     }
 
     public function value(): string

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\ID;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -117,6 +118,54 @@ final readonly class Npwp implements Detectable, Fakeable, SemanticExtractor, Se
         }
 
         return $value;
+    }
+
+    /** Use only for resident individuals. A zero-padded non-NIK record can also pass the civil parser. */
+    public function toNikCandidate(): ?Nik
+    {
+        return Nik::tryParse($this->value());
+    }
+
+    /** PMK 112/2022 article 7, for a known non-NIK head office record. */
+    public function toNonNikNpwp16(): ?self
+    {
+        $value = $this->value();
+
+        return strlen($value) === 15 && str_ends_with($value, '000') ? new self('0'.$value) : null;
+    }
+
+    /** Inverse of the head office zero-prefix transition only. */
+    public function toNonNikNpwp15(): ?self
+    {
+        $value = $this->value();
+
+        return strlen($value) === 16 && $value[0] === '0' && str_ends_with($value, '000')
+            ? new self(substr($value, 1)) : null;
+    }
+
+    /** Historical head office to branch. Neither the branch office nor the branch number is inferred. */
+    public function toLegacyBranch(
+        #[\SensitiveParameter] string $officeCode,
+        #[\SensitiveParameter] string $branchCode,
+    ): ?self {
+        if (preg_match('/\A[0-9]{3}\z/', $officeCode) !== 1
+            || preg_match('/\A[0-9]{3}\z/', $branchCode) !== 1 || $branchCode === '000') {
+            throw new InvalidArgumentException('Historical NPWP needs three office digits and a branch code from 001 to 999.');
+        }
+        $code = $this->taxpayerCode();
+
+        return $code !== null && str_ends_with($this->value(), '000') ? new self($code.$officeCode.$branchCode) : null;
+    }
+
+    /** Historical branch to head office with its own office code. */
+    public function toLegacyHeadOffice(#[\SensitiveParameter] string $officeCode): ?self
+    {
+        if (preg_match('/\A[0-9]{3}\z/', $officeCode) !== 1) {
+            throw new InvalidArgumentException('Historical NPWP needs three office digits.');
+        }
+        $code = $this->taxpayerCode();
+
+        return $code !== null && ! str_ends_with($this->value(), '000') ? new self($code.$officeCode.'000') : null;
     }
 
     public function compact(): string

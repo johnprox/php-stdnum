@@ -126,6 +126,12 @@ final readonly class Qst implements Detectable, Fakeable, SemanticExtractor, Sen
         return $this->variant() === QstVariant::General ? substr($this->value(), -4) : null;
     }
 
+    /** Only the nine-digit SLFI layout shares the federal business number. */
+    public function toBusinessNumber(): ?BusinessNumber
+    {
+        return $this->variant() === QstVariant::NineDigit ? new BusinessNumber($this->value()) : null;
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

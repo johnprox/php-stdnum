@@ -353,7 +353,7 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
         // are exposed separately so future-date check folds into the EGN term only.
         $egn = BulgarianEgn::check($number, $now);
 
-        $pnfOk = (Weighted::sum($number, self::PNF_WEIGHTS) % 10) === (int) $number[9];
+        $pnfOk = self::matchesPnf($number);
         $otherOk = ((11 - Weighted::sum($number, self::OTHER_WEIGHTS) % 11) % 11) === (int) $number[9];
 
         if ($egn->isValid() || $pnfOk || $otherOk) {
@@ -367,5 +367,26 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
         }
 
         throw InvalidVatException::invalidChecksum($number);
+    }
+
+    /** Only for a known EGN registration under the old rules. */
+    public function toHistoricalEgn(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Egn
+    {
+        return (int) date_format($asOf, 'Y') < 2024 ? Egn::tryParse($this->value, $asOf) : null;
+    }
+
+    /** Only for a known foreigner registration under the old rules. */
+    public function toHistoricalPnf(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Pnf
+    {
+        if ((int) date_format($asOf, 'Y') >= 2024 || strlen($this->value) !== 10) {
+            return null;
+        }
+
+        return self::matchesPnf($this->value) ? new Pnf($this->value) : null;
+    }
+
+    private static function matchesPnf(#[\SensitiveParameter] string $number): bool
+    {
+        return (Weighted::sum($number, self::PNF_WEIGHTS) % 10) === (int) $number[9];
     }
 }

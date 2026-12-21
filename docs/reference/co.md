@@ -1,6 +1,6 @@
 # Colombia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Colombian cédula de ciudadanía and NUIP](#co-nuip-provenance)
 - [Colombian código postal](#co-codigo-postal-provenance)

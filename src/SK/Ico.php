@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\SK;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -124,6 +125,22 @@ final readonly class Ico implements Detectable, Fakeable, SemanticExtractor, Sen
         $value = $this->value();
 
         return strlen($value) === 12 ? substr($value, 8) : null;
+    }
+
+    /** Discard the optional four-digit unit reference. */
+    public function toBaseIco(): self
+    {
+        return new self($this->baseNumber());
+    }
+
+    /** Append or replace the four-digit unit reference without changing the base IČO. */
+    public function withUnitReference(#[\SensitiveParameter] string $reference): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/', $reference) !== 1) {
+            throw new InvalidArgumentException('An IČO unit reference requires four ASCII digits.');
+        }
+
+        return new self($this->baseNumber().$reference);
     }
 
     public function value(): string

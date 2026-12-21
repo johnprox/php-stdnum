@@ -138,4 +138,13 @@ final readonly class Pnf implements Detectable, Fakeable, SensitiveIdentifier, F
     {
         return [];
     }
+
+    /** For the personal registration route replaced in 2024. */
+    public function toHistoricalVat(#[\SensitiveParameter] DateTimeImmutable $asOf): ?Vat
+    {
+        $vat = Vat::tryParse($this->value(), $asOf);
+
+        // A ten-digit number can pass the separate NRA term alone.
+        return $vat?->toHistoricalPnf($asOf) === null ? null : $vat;
+    }
 }

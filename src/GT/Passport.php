@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\GT;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -97,6 +98,18 @@ final readonly class Passport implements Detectable, Fakeable, SensitiveIdentifi
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(substr(Cui::fake(seed: $seed, now: $now)->compact(), 0, 9));
+    }
+
+    /** Only for the IGM 4-2024 profile. Supply both CUI codes independently of the six book positions. */
+    public function toCui(
+        #[\SensitiveParameter] string $departmentCode,
+        #[\SensitiveParameter] string $municipalityCode,
+    ): Cui {
+        if (preg_match('/\A[0-9]{2}\z/D', $departmentCode) !== 1 || preg_match('/\A[0-9]{2}\z/D', $municipalityCode) !== 1) {
+            throw new InvalidArgumentException('Each CUI code requires exactly two ASCII digits.');
+        }
+
+        return new Cui($this->value().$departmentCode.$municipalityCode);
     }
 
     /** Explicit sensitive disclosure, without a document-class or status inference. */

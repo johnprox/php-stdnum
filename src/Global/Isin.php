@@ -17,9 +17,11 @@ use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
+use Stdnum\DE\Wkn;
 use Stdnum\Global\Internal\IsinChecksum;
 use Stdnum\Global\Internal\IsinFaker;
 use Stdnum\Global\Internal\IsinPrefixes;
+use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\InputBound;
 use Stdnum\Support\Mask;
@@ -116,6 +118,54 @@ final readonly class Isin implements SemanticExtractor, Detectable, Fakeable, Fo
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(IsinFaker::build($country, $seed));
+    }
+
+    /**
+     * Construct the WM DE000 profile only. A WKN also exists for some foreign
+     * issues, whose actual ISIN cannot be derived by this calculation.
+     */
+    public static function fromWkn(#[\SensitiveParameter] Wkn $wkn): self
+    {
+        return self::fromBody('DE000'.$wkn->value());
+    }
+
+    /** Return the embedded WKN only for DE000 with a valid six-character body. */
+    public function toWkn(): ?Wkn
+    {
+        return str_starts_with($this->value, 'DE000') ? Wkn::tryParse(substr($this->value, 5, 6)) : null;
+    }
+
+    /** The caller supplies the US or Canadian assignment context for a standard CUSIP. */
+    public static function fromCusip(#[\SensitiveParameter] Cusip $cusip, #[\SensitiveParameter] Iso $country): ?self
+    {
+        if (! in_array($country, [Iso::US, Iso::CA], true) || ! ctype_alnum($cusip->value())) {
+            return null;
+        }
+
+        return self::fromBody($country->value.$cusip->value());
+    }
+
+    /** Check the embedded domestic control for a US or Canadian NSIN only. */
+    public function toCusip(): ?Cusip
+    {
+        return in_array($this->assignmentPrefix(), ['US', 'CA'], true) ? Cusip::tryParse($this->nsin()) : null;
+    }
+
+    /** Requires the underlying UK SEDOL, which can differ from a listing's SEDOL. */
+    public static function fromUkSedol(#[\SensitiveParameter] Sedol $sedol): self
+    {
+        return self::fromBody('GB00'.$sedol->value());
+    }
+
+    /** Test the underlying code in a GB00 issue. A listing may use another SEDOL. */
+    public function toUkSedolCandidate(): ?Sedol
+    {
+        return str_starts_with($this->value, 'GB00') ? Sedol::tryParse(substr($this->value, 4, 7)) : null;
+    }
+
+    private static function fromBody(#[\SensitiveParameter] string $body): self
+    {
+        return new self($body.IsinChecksum::checkDigit($body));
     }
 
     public function value(): string

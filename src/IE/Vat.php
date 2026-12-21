@@ -107,8 +107,8 @@ use Stringable;
  * Per value ({@see kinds()}): eBrief 03/13 gives the numbers of non-individual cases
  * registered from 2013 — limited companies, trusts, partnerships, unincorporated
  * bodies — the second letter `H`, so a ninth-letter-`H` value never reports
- * `Person`. Every other value does, as a possibility: a sole trader's VAT number is
- * their PPSN ({@see Pps}), and a company registered before 2013 holds the same
+ * `Person`. Every other value does, as a possibility: a sole trader's VAT number can
+ * match PPSN syntax ({@see Pps}), and a company registered before 2013 can have the same
  * seven-digits-plus-letter surface, so nothing in the value tells the two apart
  * [UNSOURCED:ie-vat-person-possibility].
  *
@@ -403,7 +403,7 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectabl
      * Per-value facets (docs/development/architecture.md#registry-and-detection): `Vat` and `Tax` for every value, and
      * `Person` unless the ninth character is the `H` Revenue eBrief 03/13 reserves
      * for non-individual cases. Without that letter the value may be a sole trader's
-     * (whose VAT number is their PPSN) or an entity's registered before 2013, so
+     * or an entity's registered before 2013, so
      * `Person` is a possibility, not a fact [UNSOURCED:ie-vat-person-possibility].
      *
      * @return list<Kind>
@@ -415,5 +415,11 @@ final readonly class Vat implements BranchCorroborated, BranchFaceted, Detectabl
         }
 
         return [Kind::Vat, Kind::Tax, Kind::Person];
+    }
+
+    /** Requires independent sole-trader context. Organisations can share this syntax. */
+    public function toPpsCandidate(): ?Pps
+    {
+        return Pps::tryParse($this->value);
     }
 }

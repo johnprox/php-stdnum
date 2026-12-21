@@ -102,6 +102,12 @@ final readonly class WIdNr implements SemanticExtractor, Detectable, Fakeable, S
         return new static(sprintf('DE%09d00001', $rng->nextInt(0, 999_999_999)));
     }
 
+    /** Only a shared-base candidate. Discards any activity discriminator. */
+    public function toVatCandidate(): ?Vat
+    {
+        return Vat::tryParse($this->baseNumber());
+    }
+
     public function value(): string
     {
         $value = $this->number->getValue();

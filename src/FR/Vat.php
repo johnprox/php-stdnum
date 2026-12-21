@@ -294,6 +294,12 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
         return $this->branchCorroborations;
     }
 
+    /** Skip ambiguous pseudo-SIRENs and bodies outside the independent INSEE validator. */
+    public function toSiren(): ?Siren
+    {
+        return str_starts_with($this->siren, '000') ? null : Siren::tryParse($this->siren);
+    }
+
     public function value(): string
     {
         return $this->value;

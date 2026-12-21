@@ -130,6 +130,29 @@ final readonly class EnterpriseRegistrationNumber implements SemanticExtractor, 
         return substr($this->value(), -2);
     }
 
+    /** Notice 1762 §4, year-based historical series only. The optional CK marker falls away. */
+    public function toModern(): ?self
+    {
+        $year = $this->registrationYearDigits();
+        if ($year === null || strlen($year) !== 2) {
+            return null;
+        }
+
+        return new self('19'.$year.'0'.$this->sequenceNumber().$this->typeCode());
+    }
+
+    /** Numeric historical lookup spelling, without inferring the original CK marker or prior allocation. */
+    public function toLegacyCandidate(): ?self
+    {
+        $year = $this->registrationYearDigits();
+        $sequence = $this->sequenceNumber();
+        if ($year === null || (int) $year < 1951 || (int) $year > 1999 || $sequence[0] !== '0') {
+            return null;
+        }
+
+        return new self(substr($year, 2).substr($sequence, 1).$this->typeCode());
+    }
+
     public function compact(): string
     {
         return $this->value();

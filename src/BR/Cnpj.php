@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\BR;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\BR\Internal\CnpjChecksum;
@@ -144,6 +145,18 @@ final readonly class Cnpj implements Detectable, Fakeable, SemanticExtractor, Fo
     public function getCheckDigits(): string
     {
         return substr($this->value, 12);
+    }
+
+    /** Keep the eight-position root and recompute both controls for the supplied order. */
+    public function withEstablishmentOrder(#[\SensitiveParameter] string $order): self
+    {
+        if (preg_match('/\A[0-9A-Z]{4}\z/D', $order) !== 1) {
+            throw new InvalidArgumentException('A CNPJ establishment order requires four ASCII digits or uppercase letters.');
+        }
+
+        $body = $this->getRoot().$order;
+
+        return new self($body.CnpjChecksum::digits($body));
     }
 
     public function value(): string

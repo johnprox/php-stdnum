@@ -1,6 +1,6 @@
 # Bulgaria
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [Bulgarian VAT (ДДС номер)](#bg-vat-provenance)
 - [ЕГН](#bg-egn-provenance)

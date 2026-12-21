@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\LB;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Detectable;
@@ -45,6 +46,22 @@ final readonly class Postcode implements Detectable, Fakeable, Formattable, Json
         Fake::rng($seed);
 
         return new static('1000');
+    }
+
+    /** Keep the postal zone of the September 2004 profile. */
+    public function toZone(): self
+    {
+        return new self(substr($this->value, 0, 4));
+    }
+
+    /** Supply or replace the four-digit suffix without inferring an assignment. */
+    public function withExtension(#[\SensitiveParameter] string $extension): self
+    {
+        if (preg_match('/\A[0-9]{4}\z/D', $extension) !== 1) {
+            throw new InvalidArgumentException('A Lebanese postcode extension requires exactly four ASCII digits.');
+        }
+
+        return new self(substr($this->value, 0, 4).$extension);
     }
 
     public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\IN;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -28,7 +29,9 @@ use Stringable;
 /**
  * Indian GSTIN, restricted to the qualified fifteen-character envelope.
  * State2, national reference10, entity2 and final control1 remain opaque text.
- * No state allocation, category, PAN/TAN identity or checksum is inferred.
+ * Parsing leaves allocation, category and control unchecked. Explicit
+ * projections require a supported entity code and a valid PAN or TAN field.
+ * A match cannot establish the registered taxpayer's identity.
  * [UNSOURCED:in-gstin-formation] The qualified envelope permits unallocated
  * state/entity codes and incorrect controls; it is not full formation validation.
  * Special registrations are not forced through ordinary PAN-plus-Z formation.
@@ -146,6 +149,51 @@ final readonly class Gstin implements Detectable, Fakeable, SemanticExtractor, F
     public function value(): string
     {
         return $this->value;
+    }
+
+    /** A documented PAN-based layout, including PAN deductors. No GST checksum or status check. */
+    public function toPan(): ?Pan
+    {
+        return self::supportsPan($this->getEntityCode()) ? Pan::tryParse($this->getNationalIdentifier()) : null;
+    }
+
+    /** The documented D deductor layout permits either TAN or PAN. Their structures are disjoint. */
+    public function toTan(): ?Tan
+    {
+        return self::supportsTan($this->getEntityCode()) ? Tan::tryParse($this->getNationalIdentifier()) : null;
+    }
+
+    /**
+     * Reassemble a GSTIN with the original opaque control.
+     *
+     * @throws InvalidArgumentException For malformed components or an entity code incompatible with the PAN or TAN.
+     */
+    public static function fromNationalIdentifier(
+        #[\SensitiveParameter] Pan|Tan $nationalIdentifier,
+        #[\SensitiveParameter] string $stateCode,
+        #[\SensitiveParameter] string $entityCode,
+        #[\SensitiveParameter] string $checkCharacter,
+    ): self {
+        if (preg_match('/\A[0-9]{2}\z/', $stateCode) !== 1 || preg_match('/\A[A-Z0-9]\z/', $checkCharacter) !== 1) {
+            throw new InvalidArgumentException('GSTIN requires two ASCII state digits and one uppercase ASCII letter or digit for the check character.');
+        }
+        $supported = $nationalIdentifier instanceof Pan ? self::supportsPan($entityCode) : self::supportsTan($entityCode);
+        if (! $supported) {
+            throw new InvalidArgumentException('Unsupported GSTIN entity code for the national identifier.');
+        }
+
+        return new self($stateCode.$nationalIdentifier->value().$entityCode.$checkCharacter);
+    }
+
+    /** GSTN registration table plus the PAN-based K extension described in the portal feature list. */
+    private static function supportsPan(#[\SensitiveParameter] string $entityCode): bool
+    {
+        return preg_match('/\A[1-9A-Z][1-9A-KSZ]\z/', $entityCode) === 1;
+    }
+
+    private static function supportsTan(#[\SensitiveParameter] string $entityCode): bool
+    {
+        return preg_match('/\A[1-9A-Z]D\z/', $entityCode) === 1;
     }
 
     public function compact(): string

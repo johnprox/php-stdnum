@@ -333,3 +333,9 @@ path = ["resources/us/naics-2022.php", "resources/us/naics-2022-labels.php"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Gabriel Marinescu and php-stdnum contributors (PHP representation)"
 SPDX-License-Identifier = "LicenseRef-US-Government-Work AND MIT"
+
+[[annotations]]
+path = "resources/eu/nace-matches.php"
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 European Union", "2026 Gabriel Marinescu and php-stdnum contributors"]
+SPDX-License-Identifier = "LicenseRef-Eurostat-Metadata AND MIT"

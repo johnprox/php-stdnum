@@ -180,6 +180,12 @@ final readonly class Vat implements Detectable, NationalVatNumber, Formattable, 
         return VatFaker::build($seed);
     }
 
+    /** Keep all eight business ID digits without the EU country prefix. */
+    public function toYtunnus(): Ytunnus
+    {
+        return new Ytunnus($this->value);
+    }
+
     public function value(): string
     {
         return $this->value;

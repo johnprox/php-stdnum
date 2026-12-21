@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\NL;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -147,5 +148,15 @@ final readonly class Rsin implements Detectable, SensitiveIdentifier, Fakeable, 
     public function __debugInfo(): array
     {
         return [];
+    }
+
+    /** For a known RSIN-based registration. */
+    public function toVat(#[\SensitiveParameter] string $suffix): Vat
+    {
+        if (strlen($suffix) !== 2 || ! ctype_digit($suffix)) {
+            throw new InvalidArgumentException('Expected two Dutch VAT suffix digits.');
+        }
+
+        return new Vat($this->value().'B'.$suffix);
     }
 }

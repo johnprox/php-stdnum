@@ -1,6 +1,6 @@
 # India
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [India passport numbers: bounded historical lexical representation](#in-passport-provenance)
 - [Indian Aadhaar number](#in-aadhaar-provenance)
@@ -367,11 +367,15 @@ false-positive exposure. A complete additional accepted count against the
 unacquired formation/allocation rules is unknown. No region-table, embedded-PAN,
 component or checksum detection evidence is claimed.
 
-The named fields still have source-qualified positions; their textual getters
-make no statement about actual holder identity, registration category, taxpayer
-status, allocation, fiscal eligibility, uniqueness or nonassignment. GSTIN and
-PAN are not equated. Invoice location-code masters are not automatically a
-complete historical GSTIN issuance whitelist.
+`getNationalIdentifier()` returns positions 3–12 as text. For a known
+[registration layout](../guide/asia-and-africa.md#india), use `toPan()` or
+`toTan()` to check the embedded field independently. Both require a supported
+entity code and a valid target. A D deductor can carry either type. K supports
+only the corroborated PAN route here. Other layouts can yield two null results.
+Retain the state, entity code and original control for `fromNationalIdentifier()`.
+These operations establish no holder identity, actual registration category,
+tax status, allocation or uniqueness. Invoice location-code masters cannot
+establish a complete historical list of GSTIN allocations.
 
 The official Gujarat illustration is a formation specimen, not evidence of
 issuance. The separate `tests/Reality/corpora/in-gstin-issued.json` records one

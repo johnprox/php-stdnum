@@ -145,6 +145,12 @@ final readonly class Uid implements Detectable, Fakeable, Formattable, JsonSeria
         return new static(UidFaker::build(Fake::rng($seed)));
     }
 
+    /** Structural VAT representation only. Registration is independent. */
+    public function toVat(): Vat
+    {
+        return new Vat($this->value.'MWST');
+    }
+
     public function value(): string
     {
         return $this->value;

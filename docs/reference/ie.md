@@ -1,6 +1,6 @@
 # Ireland
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [PPS number (PPSN)](#ie-pps-provenance)
 - [Irish VAT](#ie-vat-provenance)

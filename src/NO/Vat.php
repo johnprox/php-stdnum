@@ -129,6 +129,12 @@ final readonly class Vat implements Detectable, Fakeable, Formattable, JsonSeria
         return new static(Organisasjonsnummer::fake(seed: $seed, now: $now)->value().'MVA');
     }
 
+    /** Remove the MVA suffix and retain the organisation control digit. */
+    public function toOrganisasjonsnummer(): Organisasjonsnummer
+    {
+        return new Organisasjonsnummer(substr($this->value, 0, -3));
+    }
+
     public function value(): string
     {
         return $this->value;

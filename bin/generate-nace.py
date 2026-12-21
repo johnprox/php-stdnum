@@ -20,6 +20,7 @@ SOURCES = {
     'nace2-1-skos.rdf': '1c2bbd683cf1695e3918765e82e9f3f63feadb7be49d7f2eb9866b6549ff3e90',
 }
 ARTIFACTS = {
+    'nace-matches.php': 'b084faee70e114cff9efa2cc8b07a6e95f0b94d729234288176470cd177d7a0f',
     'nace-rev2.php': '2c5d5e78056a8d84bf48d5632d07d617cd9161d411120bc3c420e8c11a098ce1',
     'nace-rev2-labels.php': '84466b5408a1a1c093c73a14909324150352d31d0c3481123ad790d13a591f9c',
     'nace-rev21.php': '2923f27f5b3277b0ca58b637a2ddfbc8a9356f7966cc0c1e09d8c05eae57a54e',
@@ -91,6 +92,7 @@ def correct_section_u(rows, document):
 def corroborate(rows, document, scheme):
     base = 'http://data.europa.eu/ux2/' + scheme + '/'
     nodes = {}
+    links = {}
     for item in document.findall('rdf:Description', NS):
         in_scheme = item.find('skos:inScheme', NS)
         if in_scheme is None or in_scheme.get(RDF_RESOURCE) != base + scheme:
@@ -102,9 +104,35 @@ def corroborate(rows, document, scheme):
         if not notation or uri in nodes:
             raise ValueError(f'Missing notation or duplicate Eurostat concept {uri}')
         nodes[uri] = notation, parent
+        target = 'http://data.europa.eu/ux2/' + ('nace2/' if scheme == 'nace2.1' else 'nace2.1/')
+        links[notation] = [ref.attrib[RDF_RESOURCE][len(target):] for ref in item.findall('skos:closeMatch', NS)
+                           if ref.attrib[RDF_RESOURCE].startswith(target)]
     facts = {code: None if parent is None else nodes[parent][0] for code, parent in nodes.values()}
     if len(facts) != len(nodes) or facts != {code: pair[0] for code, pair in rows.items()}:
         raise ValueError('Eurostat SKOS membership or immediate parents disagree with the legal annex')
+
+
+    return links
+
+
+def correspondence(links):
+    # Resolve exact SKOS URI tails to annex notation in the other edition.
+    keys = {edition: {code.replace('.', ''): code for code in rows} for edition, rows in links.items()}
+    result, pairs = {}, {}
+    for edition, other in [('2', '21'), ('21', '2')]:
+        pairs[edition] = set()
+        for code, refs in sorted(links[edition].items()):
+            targets = sorted(keys[other][ref] for ref in refs)
+            if (not targets) != (edition == '21' and code == '46.89') or len(set(targets)) != len(targets):
+                raise ValueError(f'Unexpected Eurostat correspondence for {edition}:{code}')
+            for match in targets:
+                if len(match) != len(code):
+                    raise ValueError(f'Cross-level match for {edition}:{code}')
+                pairs[edition].add((code, match) if edition == '2' else (match, code))
+            result[edition + ':' + code] = (' '.join(targets),)
+    if pairs['2'] != pairs['21'] or len(pairs['2']) != 1597:
+        raise ValueError('Eurostat correspondence directions disagree')
+    return render(result, 0)
 
 
 def php_string(value):
@@ -120,22 +148,23 @@ def render(rows, field):
 
 
 def generate(directory):
-    maps = {}
+    maps, links = {}, {}
     for stem, dataset, scheme, counts in [('nace-rev2', 'nace2', 'nace2', (21, 88, 272, 615)),
                                           ('nace-rev21', 'nace2-1', 'nace2.1', (22, 87, 287, 651))]:
         rows = annex(read_source(directory, stem + '.xhtml'), counts)
         if stem == 'nace-rev21':
             correct_section_u(rows, read_source(directory, stem + '-corrigendum.xhtml'))
-        corroborate(rows, read_source(directory, dataset + '-skos.rdf'), scheme)
+        links[stem.removeprefix('nace-rev')] = corroborate(rows, read_source(directory, dataset + '-skos.rdf'), scheme)
         maps[stem + '.php'] = render(rows, 0)
         maps[stem + '-labels.php'] = render(rows, 1)
+    maps['nace-matches.php'] = correspondence(links)
     return maps
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, help='directory containing the five original XML files (see eu.nace_rev2_1)')
-    parser.add_argument('--write', action='store_true', help='regenerate the four PHP maps after source qualification')
+    parser.add_argument('--write', action='store_true', help='regenerate the five PHP maps after source qualification')
     args = parser.parse_args()
     if args.write and args.sources is None:
         parser.error('--write requires --sources')

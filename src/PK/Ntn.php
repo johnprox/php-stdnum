@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\PK;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -89,6 +90,17 @@ final readonly class Ntn implements Detectable, Fakeable, SensitiveIdentifier, F
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('%07d', Fake::rng($seed)->nextInt(0, 9_999_999)));
+    }
+
+    /** SBP eight-digit ITRS field. The reporting check is supplied externally and remains unverified. */
+    public function toNumericItrs(#[\SensitiveParameter] string $checkDigit): ?string
+    {
+        if (preg_match('/\A[0-9]\z/D', $checkDigit) !== 1) {
+            throw new InvalidArgumentException('The NTN reporting check requires a single ASCII digit.');
+        }
+        $base = $this->value();
+
+        return ctype_digit($base) ? $base.$checkDigit : null;
     }
 
     public function value(): string

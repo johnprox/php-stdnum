@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\AD;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -126,6 +127,25 @@ final readonly class Passport implements Detectable, SensitiveIdentifier, Fakeab
     public function compact(): string
     {
         return $this->value();
+    }
+
+    /** Reconstruct the March 2016 renewal or duplicate layout from a padded initial number. */
+    public function to2016RenewalCandidate(#[\SensitiveParameter] string $suffix): ?self
+    {
+        if (preg_match('/\A[0-9]{2}\z/D', $suffix) !== 1) {
+            throw new InvalidArgumentException('An Andorran 2016 renewal suffix requires exactly two ASCII digits.');
+        }
+        $value = $this->value();
+
+        return preg_match('/\A0[0-9]{6}\z/D', $value) === 1 ? new self(substr($value, 1).$suffix) : null;
+    }
+
+    /** Discard both variable digits of a March 2016 renewal or duplicate. */
+    public function to2016InitialCandidate(): ?self
+    {
+        $value = $this->value();
+
+        return preg_match('/\A[0-9]{8}\z/D', $value) === 1 ? new self('0'.substr($value, 0, 6)) : null;
     }
 
     public function format(#[\SensitiveParameter] PassportFormat $format = PassportFormat::Raw): string

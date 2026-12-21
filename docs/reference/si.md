@@ -1,6 +1,6 @@
 # Slovenia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [European business and VAT relationships](../guide/european-business.md)
 
 - [EMŠO](#si-emso-provenance)
 - [Slovenian VAT (ID za DDV)](#si-vat-provenance)

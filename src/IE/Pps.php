@@ -273,4 +273,10 @@ final readonly class Pps implements SemanticExtractor, Detectable, Fakeable, For
     {
         return $this->value;
     }
+
+    /** Try the same text only for an independently confirmed sole-trader VAT record. */
+    public function toSoleTraderVat(): ?Vat
+    {
+        return Vat::tryParse($this->value);
+    }
 }

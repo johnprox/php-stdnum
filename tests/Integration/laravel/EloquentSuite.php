@@ -478,6 +478,8 @@ final class EloquentSuite extends TestCase
             self::assertInstanceOf(\Stdnum\CA\GstHst::class, $loaded->identifier);
             self::assertSame($raw, $loaded->identifier->compact());
             self::assertSame(15, strlen($loaded->identifier->compact()));
+            self::assertSame(substr($raw, 0, 9), $loaded->identifier->toBusinessNumber()->value());
+            self::assertFalse($loaded->isDirty('identifier'));
             foreach ([[\Stdnum\CA\BusinessNumber::parse('012345678'), 'wrong_identifier_type'], ['123456789RT000', 'invalid_length'], ['123456789RP0001', 'invalid_format']] as [$input, $reason]) {
                 try {
                     $loaded->identifier = $input;

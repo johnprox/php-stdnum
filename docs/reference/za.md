@@ -1,6 +1,6 @@
 # South Africa
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [South African enterprise registration number](#za-enterprise-registration-number-provenance)
 - [South African income tax reference number](#za-tin-provenance)
@@ -12,6 +12,8 @@
 <a id="za-enterprise-registration-number-provenance"></a>
 
 ## South African enterprise registration number
+
+**Related fields.** For a [year-based registration under Schedule §4](../guide/asia-and-africa.md#historical-records), `toModern()` expands 51–99 to 1951–1999 and inserts a leading zero in the sequence. The numeric reverse loses CK. This rule cannot link registrations that received new numbers, including certain 1961 companies.
 
 `za.enterprise_registration_number` · `Stdnum\ZA\EnterpriseRegistrationNumber`
 

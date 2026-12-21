@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\CA;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -124,6 +125,22 @@ final readonly class BusinessNumber implements Detectable, Fakeable, Formattable
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
     {
         return new static(sprintf('%09d', Fake::rng($seed)->nextInt(1, 999_999_999)));
+    }
+
+    /** Construct the full RT account spelling without inferring registration. */
+    public function toGstHst(#[\SensitiveParameter] string $referenceNumber): GstHst
+    {
+        if (preg_match('/\A[0-9]{4}\z/D', $referenceNumber) !== 1) {
+            throw new InvalidArgumentException('A GST/HST reference requires exactly four ASCII digits.');
+        }
+
+        return new GstHst($this->value.'RT'.$referenceNumber);
+    }
+
+    /** Use only for the nine-digit selected listed financial institution profile. */
+    public function toSlfiQst(): Qst
+    {
+        return new Qst($this->value);
     }
 
     public function value(): string

@@ -1,6 +1,6 @@
 # China
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [China postal code](#cn-postal-code-provenance)
 - [Chinese Resident Identity Card number](#cn-ric-provenance)
@@ -20,6 +20,8 @@
 <a id="cn-ric-provenance"></a>
 
 ## Chinese Resident Identity Card number
+
+**Related fields.** [Fuzhou’s ordinary upgrade](../guide/asia-and-africa.md#historical-records) adds 19 and a check character to the fifteen-digit layout. `toRic18()` requires a matching year and reference day. Other centuries and exceptional transitions require independent records.
 
 `cn.ric` · `Stdnum\CN\Ric`
 

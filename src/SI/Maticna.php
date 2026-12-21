@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\SI;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -137,6 +138,22 @@ final readonly class Maticna implements Detectable, Fakeable, SemanticExtractor,
     public function getUnitReference(): string
     {
         return substr($this->value, 7);
+    }
+
+    /** Replace the unit reference with the entity suffix 000. */
+    public function toEntity(): self
+    {
+        return new self($this->getEntityNumber().'000');
+    }
+
+    /** Replace the PRS suffix using three digits or one uppercase letter and two digits. */
+    public function withUnitReference(#[\SensitiveParameter] string $reference): self
+    {
+        if (preg_match('/\A[A-Z0-9][0-9]{2}\z/', $reference) !== 1) {
+            throw new InvalidArgumentException('Use three digits or one uppercase letter and two digits for a PRS reference.');
+        }
+
+        return new self($this->getEntityNumber().$reference);
     }
 
     public function value(): string

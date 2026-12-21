@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\MX;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -145,6 +146,37 @@ final readonly class Rfc implements Detectable, Fakeable, SemanticExtractor, For
         $scenarios = ['LCS0510151J8', 'LCS0510161J4', 'LCS0510171J0', 'LCS0510181J7', 'LCS0510191J3'];
 
         return new static($scenarios[Fake::rng($seed)->nextInt(0, 4)]);
+    }
+
+    /** Compare the ten prefilled positions only. Differences can occur for the same person. */
+    public function sharesCurpPrefix(#[\SensitiveParameter] Curp $curp): ?bool
+    {
+        $prefix = $this->personalPrefix();
+
+        return $prefix === null ? null : $prefix === substr($curp->value(), 0, 10);
+    }
+
+    /** FONACOT portal manual, figure 11. The caller supplies all eight remaining CURP positions. */
+    public function toCurpCandidate(
+        #[\SensitiveParameter] string $remainingFields,
+        #[\SensitiveParameter] DateTimeImmutable $now,
+    ): ?Curp {
+        if (preg_match('/\A[A-Z0-9]{8}\z/D', $remainingFields) !== 1) {
+            throw new InvalidArgumentException('Supply eight uppercase ASCII letters or digits for the remaining CURP positions.');
+        }
+        $prefix = $this->personalPrefix();
+
+        return $prefix === null ? null : Curp::tryParse($prefix.$remainingFields, $now);
+    }
+
+    private function personalPrefix(): ?string
+    {
+        $name = $this->getNameCode();
+        if ($this->isGeneric() || strlen(str_replace('Ñ', 'N', $name)) !== 4) {
+            return null;
+        }
+
+        return $name.$this->getDateCode();
     }
 
     public function value(): string

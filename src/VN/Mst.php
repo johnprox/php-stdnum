@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\VN;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -140,6 +141,22 @@ final readonly class Mst implements SemanticExtractor, Detectable, SensitiveIden
         }
 
         return $value;
+    }
+
+    /** First ten positions of a suffixed tax-issued number. A parent relationship needs separate evidence. */
+    public function toTenDigitBase(): ?self
+    {
+        return $this->suffix() === null ? null : new self(substr($this->value(), 0, 10));
+    }
+
+    /** Add the supplied ordinal to a ten-digit tax-issued base. */
+    public function withSuffix(#[\SensitiveParameter] string $suffix): ?self
+    {
+        if (preg_match('/\A[0-9]{3}\z/', $suffix) !== 1 || $suffix === '000') {
+            throw new InvalidArgumentException('MST suffix requires three ASCII digits from 001 to 999.');
+        }
+
+        return strlen($this->value()) === 10 ? new self($this->value().$suffix) : null;
     }
 
     public function compact(): string

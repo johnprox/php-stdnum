@@ -100,6 +100,16 @@ final readonly class Doi implements Detectable, Fakeable, Formattable, JsonSeria
         return new static(DoiFaker::build(Fake::rng($seed)));
     }
 
+    /** Interpret only the ISBN-A profile. The DOI parser itself treats the suffix as opaque. */
+    public function toIsbn13(): ?Isbn13
+    {
+        if (preg_match('~\A10\.(97[89])\.([0-9]{3,8})/([0-9]{2,7})\z~D', $this->value, $parts) !== 1) {
+            return null;
+        }
+
+        return Isbn13::tryParse($parts[1].$parts[2].$parts[3]);
+    }
+
     public function value(): string
     {
         return $this->value;

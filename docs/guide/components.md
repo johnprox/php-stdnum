@@ -97,7 +97,7 @@ echo $modern->sequenceNumber(), PHP_EOL; // 000042
 echo $modern->registrationYearDigits(), PHP_EOL; // 2005
 ```
 
-Do not infer 1901 or 2001 from `01`, or link these two records by sequence. Even a modern year can refer to application receipt. See the [historical series and their limits](../reference/za.md#za-enterprise-registration-number-provenance).
+Do not infer 1901 or 2001 from `01`, or link these two records by sequence. Even a modern year can refer to application receipt. For a known year-based registration in the 1951–1999 series, [`toModern()`](asia-and-africa.md#historical-records) can reconstruct the corresponding format. The transition excludes records given new numbers, including certain 1961 companies. See the [historical series and their limits](../reference/za.md#za-enterprise-registration-number-provenance).
 
 ## Read a document version
 

@@ -326,4 +326,10 @@ final readonly class Vat implements BranchCorroborated, TemporalDetectable, Temp
     {
         return $this->value;
     }
+
+    /** Check the personal branch against civil rules on the supplied day. */
+    public function toPersonasKods(#[\SensitiveParameter] DateTimeImmutable $now): ?PersonasKods
+    {
+        return $this->value[0] <= '3' ? PersonasKods::tryParse($this->value, $now) : null;
+    }
 }

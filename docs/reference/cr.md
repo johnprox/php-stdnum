@@ -1,6 +1,6 @@
 # Costa Rica
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Related identifiers in the Americas and Australia](../guide/americas-and-australia.md)
 
 - [Costa Rican cédula de persona jurídica](#cr-cpj-provenance)
 - [Costa Rican código postal](#cr-codigo-postal-provenance)

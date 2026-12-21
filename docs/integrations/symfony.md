@@ -2,7 +2,7 @@
 
 Use a standalone Validator constraint to check a field, or register the bundle in a Symfony application to enable validation, editable Form fields and scalar serialization. The release tests cover Symfony 6.4, 7.4, 8.1 and 8.2. The commands below use the 7.4 line throughout. Keep your application’s components on a compatible line. [Compatibility and tested versions](../guide/compatibility.md#application-profiles)
 
-[Validation](#validate-a-field) · [Bundle configuration](#bundle-registration) · [Forms](#editable-identifier-fields) · [Serializer](#serializer) · [Messages](#messages-and-privacy) · [Personal requirements](#compare-encoded-fields) · [Cache management](#cached-constraints)
+[Validation](#validate-a-field) · [Bundle configuration](#bundle-registration) · [Forms](#editable-identifier-fields) · [Serializer](#serializer) · [Messages](#messages-and-privacy) · [Personal requirements](#compare-encoded-fields) · [Related DTO fields](#compare-related-dto-fields) · [Cache management](#cached-constraints)
 
 ## Validate a field
 
@@ -334,6 +334,10 @@ When only the Validator builder has a translator, use the exact English phrases 
 The CNP constraint, form transformer and serializer retain their existing conversion and validation behavior.
 
 For a policy failure, an injected translator checks the type-specific key and then the generic policy key. If both are missing it uses the English policy phrase. The fallback `stdnum.invalid_identifier` is reserved for ordinary failures.
+
+## Compare related DTO fields
+
+In a class-level validation callback, wait for both fields to contain typed values before [checking consistency](../guide/relationships.md#compare-imported-fields). Attach a violation to the conflicting property only when the comparison is conclusive. For a deserialized `ca.gst_hst` account, `$account->toBusinessNumber()` returns a separate value. The account still serializes with its full program reference unless you explicitly request masking.
 
 ## Cached constraints
 

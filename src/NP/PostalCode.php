@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\NP;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -64,6 +65,26 @@ final readonly class PostalCode implements Detectable, Fakeable, Formattable, Js
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('%07d', Fake::rng($seed)->nextInt(1_010_601, 1_010_611)));
+    }
+
+    /** Five digits starting with 1–5 could be a historical post-office code. */
+    public function toLocalLevel(): ?self
+    {
+        if (strlen($this->value) === 5 && $this->value[0] <= '5') {
+            return null;
+        }
+
+        return new self(substr($this->value, 0, 5));
+    }
+
+    /** Supply or replace the ward only for a known federal local-level prefix. */
+    public function withFederalWard(#[\SensitiveParameter] string $wardCode): self
+    {
+        if (preg_match('/\A[0-9]{2}\z/D', $wardCode) !== 1 || $wardCode === '00') {
+            throw new InvalidArgumentException('A Nepalese ward code requires two ASCII digits from 01 to 99.');
+        }
+
+        return new self(substr($this->value, 0, 5).$wardCode);
     }
 
     public function format(#[\SensitiveParameter] PostalFormat $format = PostalFormat::Raw): string
