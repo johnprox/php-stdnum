@@ -32,10 +32,10 @@ The linked tables give both directions where available, including method signatu
 | Prepare a bank file | [IBAN, BBAN, CZ, ES, NO and GB accounts](../reference/banking-and-securities.md#building-and-reading-an-iban), [BIC branches](../reference/banking-and-securities.md#national-securities-codes-and-branch-identifiers), [SEPA creditor profiles and business codes](sepa.md) |
 | Import securities | [ISIN, WKN, CUSIP and underlying UK SEDOL](../reference/banking-and-securities.md#national-securities-codes-and-branch-identifiers) |
 | Link company, tax and civil records | [Americas and Australia](americas-and-australia.md) including Canadian BN, GST/HST and QST, Australian ABN and Brazilian establishments. [Asia and Africa](asia-and-africa.md) including GSTIN, PAN, TAN, Turkish MERSIS, Japanese invoices and historical identity documents |
-| Maintain a product catalogue | [GTIN widths, grouping indicators and UPC-E](global-relationships.md#trade-items), [ISBN, ISBN-A, DOI, ISMN and ISSN](global-relationships.md#books-scores-and-serials) |
+| Maintain a product catalogue | [GTIN widths, grouping indicators and UPC-E](global-relationships.md#trade-items), [ISBN, ISBN-A, DOI, ISMN and ISSN](global-relationships.md#books-scores-and-serials), [Italian AIC barcodes](../reference/it.md#it-aic-provenance) |
 | Identify a work or device | [ISAN versions, IMEI, IMEISV and shared MEID profiles](global-relationships.md) |
 | Compare shipping or document records | [Postal areas and historical Andorran passports](address-relationships.md), [US ZIP extensions and American passport fields](americas-and-australia.md) |
-| Reconcile activity classifications | [Romanian CAEN and NACE](../reference/ro.md#ro-caen-classification), [Eurostat correspondences between NACE editions](../reference/eu.md#nace-correspondences) |
+| Reconcile activity classifications | [Romanian CAEN and NACE](../reference/ro.md#romanian-and-european-activity-codes), [Eurostat correspondences between NACE editions](../reference/eu.md#nace-correspondences) |
 
 ## Read the return type
 

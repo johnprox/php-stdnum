@@ -4,18 +4,44 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+Extract a French company’s SIREN from an establishment’s SIRET. To reconstruct the SIRET, keep the five-digit NIC, including its leading zeros.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\FR\Siret;
+
+$site = Siret::parse('001 234 566 00014');
+$company = $site->toSiren();
+echo $company->value(), PHP_EOL; // 001234566
+echo $company->toSiret($site->nic)->value(), PHP_EOL; // 00123456600014
+```
+
 ### Added
 
-- [Explicit identifier conversions](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md) for company, tax, customs, personal, banking, securities, product and publication records. Methods on typed objects preserve leading zeros, accept required context and expose conditional results where a target may be unavailable.
-- Compare SEPA creditor identifiers independently of the business code, construct related fixtures and inspect Eurostat correspondences between NACE editions.
+- The [conversion guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md) covers 302 new operations and 317 in total. Directions and representations count separately. One method can serve several profiles. Examples include national and EU VAT numbers, customs records, IBANs and domestic accounts, securities, trade items and publication identifiers.
+- Compare SEPA creditor identifiers independently of the business code and construct related test fixtures. Review Eurostat correspondences between NACE editions. A class can have zero, one or several matches.
 - Paraguay’s `Cedula::toRuc()` supports the numeric civil series below 50,000,000. It returns `null` for the separate higher series.
-- North Macedonia’s `Jmbg::toEdb()` requires the caller to supply citizenship explicitly. Only `Iso::MK` enables the citizen route.
-- IMEI objects now omit digits from `print_r()` and `var_dump()`, including after conversion from MEID. The public value and serialized representations still contain the digits.
+- North Macedonia’s `Jmbg::toEdb()` requires explicit citizenship. Only `Iso::MK` enables the citizen route.
+
+Conversions run offline when you call them. Some require extra context or return `null` for a valid source. A structural match cannot establish registration, ownership or citizenship. The core still has 606 identifier types, 594 native generators and no third-party runtime dependencies.
+
+### Changed
+
+- IMEI objects now omit digits from `print_r()` and `var_dump()`, including after conversion from MEID. Explicit value access, string conversion, JSON, native serialization and `var_export()` still expose the digits.
 
 ### Documentation
 
-- Add PHP recipes and guides to encoded fields and personal requirements. Expand the registry, detection, VIES and integration examples.
-- Invite fluent speakers to [review validation messages](https://github.com/php-stdnum/php-stdnum/issues/16) across 76 locales and record the maintainer’s review of the English and Romanian catalogues for v0.4.0.
+- Try the [PHP recipes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/recipes.md) for validation, encoded fields and personal requirements. Expanded examples cover registry queries, ambiguous detection, localized errors, offline VIES testing and [Laravel, Symfony, Doctrine and FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#integrations).
+- The maintainer reviewed all 52 validation messages in both English and Romanian for v0.4.0. All 76 catalogues are unchanged. [Community review](https://github.com/php-stdnum/php-stdnum/issues/16) remains open for the other 74 locales.
+
+### Upgrade notes
+
+Composer keeps `^0.4` below 0.5.0. Run `composer require "php-stdnum/php-stdnum:^0.5.0"` and follow the [upgrade guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v040). Review any tests that capture IMEI diagnostics.
 
 ## [0.4.0] - 2026-12-19
 
@@ -103,7 +129,8 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.4.0...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.0...main
+[0.5.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.0...v0.2.1

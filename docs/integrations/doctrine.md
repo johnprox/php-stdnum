@@ -9,7 +9,7 @@ Use a named DBAL type for each identifier column. A successful write stores cano
 Install the library and a compatible DBAL version in the application. For a complete example with an entity, start with [ORM configuration](#orm-configuration).
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0" 'doctrine/dbal:^3.10 || ^4.5'
+composer require "php-stdnum/php-stdnum:^0.5.0" 'doctrine/dbal:^3.10 || ^4.5'
 ```
 
 In the bootstrap file, after loading Composer’s autoloader, register the types once.
@@ -51,7 +51,7 @@ Conversion uses default native parser policy. Shared DBAL types have no per-colu
 This standalone example uses PHP 8.4 or newer with `pdo_sqlite`, DBAL 4.6 and ORM 3.8. The setup helper needs a cache implementation. Install these packages in an empty directory.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0" 'doctrine/dbal:4.6.*' \
+composer require "php-stdnum/php-stdnum:^0.5.0" 'doctrine/dbal:4.6.*' \
     'doctrine/orm:3.8.*' 'symfony/cache:7.4.*'
 ```
 

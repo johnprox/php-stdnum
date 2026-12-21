@@ -18,8 +18,8 @@ New to this vocabulary? Start with [API concepts](reference/api.md#concepts) for
 | [Native generation](guide/generation.md) | [Reproduce a fixture](guide/generation.md#reproduce-a-failed-fixture) with a seed, a reference date and type-specific options |
 | [Presentation and serialization](guide/serialization.md) | Choose masked or canonical output and control disclosure across application boundaries |
 | [Online verification](guide/online-verification.md) | [Onboard a supplier](guide/online-verification.md#onboard-a-supplier) and handle an undetermined VIES result |
-| [Installation and compatibility](guide/compatibility.md) | Check PHP requirements and tested framework combinations |
-| [Performance and memory](guide/performance.md) | Check the v0.4.0 footprint and compare historical timing measurements |
+| [Installation and compatibility](guide/compatibility.md) | [Upgrade from v0.4.0](guide/compatibility.md#upgrading-from-v040) or check PHP requirements and tested framework combinations |
+| [Performance and memory](guide/performance.md) | Check the v0.5.0 footprint and compare historical timing measurements |
 
 ### Conversion guides by subject
 

@@ -2,7 +2,7 @@
 
 For a single identifier, start with its tests and independent vectors. For example, run `vendor/bin/pest tests/DE/VatTest.php --parallel`. Check documentation-only edits through the affected examples, links, generators and export rules. The [contribution guide](../../CONTRIBUTING.md) covers local setup.
 
-[Ordinary checks](#ordinary-checks) · [Generated files](#generated-files-and-fixtures) · [Local package installation](#test-a-local-package) · [Workspaces](#workspaces) · [Comparisons](#behavioral-comparisons-and-authority-checks) · [Framework hosts](#framework-hosts) · [Mutation testing](#mutation-testing) · [Performance](#performance)
+[Ordinary checks](#ordinary-checks) · [Generated files](#generated-files-and-fixtures) · [Local package installation](#test-a-local-package) · [Workspaces](#workspaces) · [Comparisons](#behavioral-comparisons-and-authority-checks) · [Framework hosts](#framework-hosts) · [Mutation testing](#mutation-testing) · [Performance](#performance) · [Identifier relationships](#identifier-relationships)
 
 ## Ordinary checks
 

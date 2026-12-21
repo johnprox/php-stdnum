@@ -9,6 +9,7 @@
 - [Romanian national CAEN classes, revisions 2 and 3](#ro-caen-classification)
 - [Romanian passport numbers: qualified numeric representation](#ro-passport-qualification)
 - [Romanian trade register number](#ro-onrc-provenance)
+- [Romanian and European activity codes](#romanian-and-european-activity-codes)
 
 <a id="ro-nif-and-district-codes"></a>
 
@@ -466,6 +467,10 @@ $class = CaenRev3::parse('0111');
 echo $class->toNace()->value(), PHP_EOL; // 01.11
 var_dump($class->toNace()->toCaen() == $class); // bool(true)
 ```
+
+To compare a CAEN Rev. 2 class with Rev. 3, call `toNace()`, review all
+`rev21Matches()` results and call `toCaen()` on each candidate. One class
+can have several matches.
 
 Keep the filing edition. [Eurostat close matches](eu.md#nace-correspondences)
 are useful for research across editions. They cannot select a Romanian
