@@ -1,6 +1,6 @@
 # PHP identifier recipes
 
-Start with the [installation and quick start](../../README.md#installation). Run each example in its own PHP file after `require __DIR__.'/vendor/autoload.php';`. Use strings for input, even when the field contains only digits. These examples use synthetic data or the published ISBN illustration from [RFC 3187](https://www.rfc-editor.org/rfc/rfc3187.html). Keep fixtures out of live services.
+Start with the [installation and quick start](../../README.md#installation). Run each example in its own PHP file beside `composer.json`. Use strings for input, even when the field contains only digits. These examples use synthetic data or the published ISBN illustration from [RFC 3187](https://www.rfc-editor.org/rfc/rfc3187.html). Keep fixtures out of live services.
 
 [VAT and VIES](#validate-an-eu-vat-number) · [Storage and masking](#normalize-before-storage-and-mask-for-display) · [Romanian CNP](#check-a-romanian-cnp) · [French errors](#display-a-validation-error-in-french) · [More examples](#find-a-worked-example)
 
@@ -9,6 +9,10 @@ Start with the [installation and quick start](../../README.md#installation). Run
 Use `Stdnum\EU\Vat` for a field that includes the member state's prefix. A supplier form can parse the input once and return the typed reason from the exception. Here the second input has a changed check digit.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\EU\InvalidVatException;
 use Stdnum\EU\Vat;
 use Stdnum\GenericInvalidReason;
@@ -32,34 +36,47 @@ This local check cannot determine current cross-border registration. [VIES verif
 Use `tryParse()` for an optional import field. Store `compact()` as text. For a response, select exactly what the audience should see.
 
 ```php
-use Stdnum\Global\Isbn10;
-use Stdnum\Global\Isbn10Format;
+<?php
 
-$book = Isbn10::tryParse('0-395-36341-1');
-if ($book !== null) {
-    $stored = $book->compact();
-    echo $stored, PHP_EOL; // 0395363411
+require __DIR__.'/vendor/autoload.php';
 
-    $loaded = Isbn10::parse($stored);
-    $display = $loaded->format(Isbn10Format::Masked);
-    echo json_encode($display, JSON_THROW_ON_ERROR), PHP_EOL; // "0********1"
+use Stdnum\Global\Iban;
+use Stdnum\Global\IbanFormat;
+
+// Synthetic account. Keep the stored value private.
+$account = Iban::tryParse('RO82 PLWR 6I9M VH8V QB7I OL0G');
+if ($account !== null) {
+    $stored = $account->compact();
+    $loaded = Iban::parse($stored);
+    $display = $loaded->format(IbanFormat::Masked);
+    echo json_encode($display, JSON_THROW_ON_ERROR), PHP_EOL;
+    // "R**********************G"
 }
-var_dump(Isbn10::tryParse('0-395-36341-2')); // NULL
+var_dump(Iban::tryParse('RO83 PLWR 6I9M VH8V QB7I OL0G')); // NULL
 ```
 
-Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. For sensitive fields, review how much the scheme's mask reveals before displaying it. [Presentation and serialization](serialization.md) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
+Use the native format enum for one type. The shared `IdentifierPresenter` accepts `'masked'` across types, while `Cnp::mask()` below is specific to the Romanian CNP. Encoding `$loaded` directly as JSON would disclose the full canonical value. Native PHP serialization also retains the identifier and revalidates it on restoration. Only deserialize trusted data. For sensitive fields, review how much the scheme's mask reveals before displaying it. [Presentation and serialization](serialization.md) · [Bulk CSV import with SQLite](usage.md#import-identifiers-from-a-csv)
 
 ## Check a Romanian CNP
 
 Pass the same explicit reference to each check on a batch. For a synthetic CNP, the final digit below distinguishes a valid example from a checksum failure.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\RO\Cnp\Cnp;
+use Stdnum\Semantic\CivilAge;
 use Stdnum\RO\Cnp\Enum\InvalidCnpReason;
 
 $now = new DateTimeImmutable('2026-03-01 Europe/Bucharest');
 $code = Cnp::tryParse('2700611426707', now: $now);
 echo $code?->mask(), PHP_EOL; // 2*********707
+if ($code !== null) {
+    echo $code->encodedBirthDate()?->format('Y-m-d'), PHP_EOL; // 1970-06-11
+    echo CivilAge::years($code, $now), PHP_EOL; // 55
+}
 
 $reason = Cnp::check('2700611426708', now: $now);
 var_dump($reason === InvalidCnpReason::InvalidChecksum); // bool(true)
@@ -69,9 +86,13 @@ An accepted CNP can still have an uncertain century. Use [the shared comparison 
 
 ## Display a validation error in French
 
-Select the reader's locale independently of the issuer. The plain PHP presenter resolves each message separately. Here Canadian French overrides the format error and uses bundled French for the checksum.
+Select the reader's locale independently of the issuer. The plain PHP message formatter resolves each message separately. Here Canadian French overrides the format error and uses bundled French for the checksum.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 use Stdnum\Localization\ValidationMessages;
 

@@ -5,6 +5,10 @@ Registered identifiers provide canonical text for string conversion, JSON and th
 General-purpose getter discovery can expose derived information, including birth dates. A scalar JSON contract only governs encoders that honor it. For Symfony DTOs, [select the identifier normalizer ahead of object traversal](../integrations/symfony.md#serializer). In custom resources, return only the fields your application intends to disclose.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\RO\Vat;
 use Stdnum\RO\VatFormat;
@@ -12,11 +16,13 @@ use Stdnum\RO\VatFormat;
 $presenter = new IdentifierPresenter();
 $vat = Vat::parse('11111110');
 
-$presenter->present($vat);                          // "11111110"
-$presenter->present($vat, 'masked');                // "******10"
-$presenter->present($vat, VatFormat::Separated);    // "RO 11111110"
-$presenter->fromString('ro.vat', 'RO 111 111 10');  // "11111110"
-$presenter->nullable(null);                         // null
+echo $presenter->present($vat), PHP_EOL; // 11111110
+echo $presenter->present($vat, 'masked'), PHP_EOL; // ******10
+// RO 11111110
+echo $presenter->present($vat, VatFormat::Separated), PHP_EOL;
+// 11111110
+echo $presenter->fromString('ro.vat', 'RO 111 111 10'), PHP_EOL;
+var_dump($presenter->nullable(null)); // NULL
 ```
 
 ## Choose a representation
@@ -36,6 +42,28 @@ Selecting `masked` uses the type’s native mask. A type without a mask, such as
 
 `fromString($type, $value, representation: 'canonical', options: [], now: null)` uses the selected type’s parser. Invalid input raises `PresentationException` with a safe reason and, when available, the type. This includes the scalar input bound, reported as `input_too_large`. Invalid selectors or parser configuration raise `InvalidArgumentException`. Use `nullable()` to preserve null.
 
+### Restore a known type
+
+The JSON string carries no selector. Keep the expected type in your schema or store a trusted selector separately. Revalidate the decoded string before use. Only restore native PHP data from a trusted source.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\RO\Vat;
+
+$vat = Vat::parse('11111110');
+$json = json_encode($vat, JSON_THROW_ON_ERROR);
+echo $json, PHP_EOL; // "11111110"
+
+$text = json_decode($json, flags: JSON_THROW_ON_ERROR);
+echo Vat::parse($text)->compact(), PHP_EOL; // 11111110
+
+$copy = unserialize(serialize($vat), ['allowed_classes' => [Vat::class]]);
+var_dump($copy instanceof Vat && $copy->compact() === $text); // bool(true)
+```
+
 ## Choose the normalizer deliberately
 
 The new semantic methods use explicit names such as `encodedSex()`, `birthDateCandidates()` and `addressCode()`. Ordinary Symfony `ObjectNormalizer` discovery gains no keys from these methods. It can still expose existing getters, public properties, nested dates and enum data. A custom extractor, template, reflection tool or resource that calls every public method can disclose the new readings. Allowlist the response fields and inspect nested objects and collections too.
@@ -47,8 +75,18 @@ Canonical strings may themselves encode personal details. Keep both canonical an
 ## Include public metadata
 
 ```php
-$presenter->metadata($vat);                   // []
-$presenter->metadata($vat, ['type', 'iso']); // ['type' => 'ro.vat', 'iso' => 'RO']
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\Integration\IdentifierPresenter;
+use Stdnum\RO\Vat;
+
+$vat = Vat::parse('11111110');
+$presenter = new IdentifierPresenter();
+echo json_encode($presenter->metadata($vat)), PHP_EOL; // []
+$fields = $presenter->metadata($vat, ['type', 'iso']);
+echo json_encode($fields), PHP_EOL; // {"type":"ro.vat","iso":"RO"}
 ```
 
 Choose from `type`, `iso`, `scheme`, `name`, `localName`, `abbreviation` and `kinds`. A global type has `iso: null` and `scheme: 'global'`. National and EU types have `scheme: null`. A country code identifies a register or region. Branch-specific `kinds` identify applicable purposes. The presenter excludes personal fields such as date of birth, sex or county. Applications must explicitly authorize access to derived data.
