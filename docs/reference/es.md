@@ -42,11 +42,16 @@ profile at parse time to check its control letters and permitted extensions.
 The default profile accepts electricity and gas supply points. When the sector is known, the electricity profile checks the control letters.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\ES\Cups;
 use Stdnum\ES\CupsProfile;
 use Stdnum\GenericInvalidReason;
 
-$supplyPoint = 'ES0987543210987654AA'; // Synthetic point with incorrect control letters.
+// Synthetic point with incorrect control letters.
+$supplyPoint = 'ES0987543210987654AA';
 $reason = Cups::check($supplyPoint, profile: CupsProfile::Electricity);
 var_dump($reason === GenericInvalidReason::InvalidChecksum); // bool(true)
 ```

@@ -9,15 +9,20 @@ Choose the scheme specified by the payment field. Account identifiers, card numb
 Choose `global.iban` for an international bank account number and `global.bic` for a business identifier code. Both belong to the global scheme. Their embedded country codes describe components of the identifier.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Bic;
 use Stdnum\Global\Iban;
 use Stdnum\Global\IbanFormat;
 
 // Independently constructed illustration; no account/assignment claim.
 $iban = Iban::parse('DE44000000010000000001');
-$iban->compact();                     // Every significant zero is retained.
-$iban->format(IbanFormat::Separated); // Standard print groups of four.
-$bic = Bic::parse('ABCDBE22');         // ISO TC68 fictional MyBank SA example.
+echo $iban->compact(), PHP_EOL; // Every significant zero is retained.
+// Standard print groups of four.
+echo $iban->format(IbanFormat::Separated), PHP_EOL;
+$bic = Bic::parse('ABCDBE22'); // ISO TC68 fictional MyBank SA example.
 ```
 
 IBAN checks the international MOD 97-10 control and the national lengths and BBAN patterns in SWIFT Registry 103 (17 September 2026). Its 89 profiles span 15–33 characters and include Kosovo (`XK`). Compact and standard four-character print groups accept ASCII case folding and outer ASCII whitespace. Domestic checks and account allocation require separate evidence. [IBAN rules, editions and historical Brazilian profile](banking-and-securities.md#global-iban-provenance)
@@ -27,8 +32,17 @@ BIC accepts general ISO 9362:2022 eight- or eleven-character identifiers, includ
 Both generators support uppercase `DE` (the default) and `RO`. The IBAN generator constructs the national format and international controls. The BIC generator constructs an eight-character lexical profile with a four-letter party prefix. [Generation domains](faker-quality.md#registered-generation-domains)
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\Global\Bic;
+use Stdnum\Global\Iban;
+
 $ibanTest = Iban::fake(country: 'RO', seed: 42);
 $bicTest = Bic::fake(seed: 42);
+echo $ibanTest->compact(), PHP_EOL; // RO82PLWR6I9MVH8VQB7IOL0G
+echo $bicTest->compact(), PHP_EOL; // PLWRDE6I
 ```
 
 ## Payment card PAN
@@ -36,14 +50,21 @@ $bicTest = Bic::fake(seed: 42);
 `global.payment_card_pan` accepts 10–19 bare ASCII digits and checks Luhn MOD 10. String conversion and JSON expose the full value. Select the last-four mask for display.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\PaymentCardPan;
 use Stdnum\Global\PaymentCardPanFormat;
 
-$pan = PaymentCardPan::parse('4111111111111111'); // Official sandbox specimen only
-$pan->format(PaymentCardPanFormat::Masked);    // '************1111'
-(string) $pan;                                 // '4111111111111111'
-json_encode($pan);                             // '"4111111111111111"'
-$test = PaymentCardPan::fake(seed: 42);          // One of four exact sandbox specimens
+// Official sandbox specimen only
+$pan = PaymentCardPan::parse('4111111111111111');
+// '************1111'
+echo $pan->format(PaymentCardPanFormat::Masked), PHP_EOL;
+var_dump((string) $pan === $pan->compact()); // bool(true)
+var_dump(json_decode(json_encode($pan)) === $pan->compact()); // bool(true)
+// One of four specimens selected by this generator
+$test = PaymentCardPan::fake(seed: 42);
 
 // Full disclosure: transfer only through an application-controlled boundary.
 $canonical = $pan->compact();
@@ -59,17 +80,21 @@ Display masking keeps the original data. Use application-controlled storage and 
 `ar.cbu` identifies the Argentine bank account field. Its 22 bare ASCII digits contain an institution (3 digits), branch (4), first control, account identification (13) and second control.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\AR\Cbu;
 use Stdnum\AR\CbuFormat;
 
 // BCRA's published illustrative CBU, without an account-status assertion.
 $number = Cbu::parse('0110138202011100377664');
-$number->getInstitutionCode();       // '011'
-$number->getBranchCode();            // '0138'
-$number->getAccountIdentification(); // '0201110037766'
-$number->getFirstCheckDigit();       // '2'
-$number->getSecondCheckDigit();      // '4'
-$number->format(CbuFormat::Masked);  // 22 asterisks
+echo $number->getInstitutionCode(), PHP_EOL; // '011'
+echo $number->getBranchCode(), PHP_EOL; // '0138'
+echo $number->getAccountIdentification(), PHP_EOL; // '0201110037766'
+echo $number->getFirstCheckDigit(), PHP_EOL; // '2'
+echo $number->getSecondCheckDigit(), PHP_EOL; // '4'
+echo $number->format(CbuFormat::Masked), PHP_EOL; // 22 asterisks
 $synthetic = Cbu::fake(seed: 42);
 ```
 
@@ -80,16 +105,20 @@ BCRA uses repeating 9, 7, 1, 3 weights aligned from the right in both blocks. Th
 `ar.cvu` identifies the Argentine virtual payment account field. Its 22 bare ASCII digits contain the `000` marker, four payment-service-provider digits and a control, then a reserved `0`, twelve customer-reference digits and a second control.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\AR\Cvu;
 use Stdnum\AR\CvuFormat;
 
 // Independently constructed zero bodies and controls; no allocation is asserted.
 $number = Cvu::parse('0000000000000000000000');
-$number->getPspCode();             // '0000'
-$number->getCustomerReference();   // '000000000000'
-$number->getFirstCheckDigit();     // '0'
-$number->getSecondCheckDigit();    // '0'
-$number->format(CvuFormat::Masked); // 22 asterisks
+echo $number->getPspCode(), PHP_EOL; // '0000'
+echo $number->getCustomerReference(), PHP_EOL; // '000000000000'
+echo $number->getFirstCheckDigit(), PHP_EOL; // '0'
+echo $number->getSecondCheckDigit(), PHP_EOL; // '0'
+echo $number->format(CvuFormat::Masked), PHP_EOL; // 22 asterisks
 $synthetic = Cvu::fake(seed: 42);
 ```
 
@@ -100,16 +129,20 @@ The two controls use the CBU calculation. The native generator fixes the marker 
 `mx.clabe` takes exactly 18 bare ASCII digits. It returns the institution, plaza or product code, account reference and check digit as strings.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\MX\Clabe;
 use Stdnum\MX\ClabeFormat;
 
 // Banco de México's published arithmetic illustration, not an active-account claim.
 $number = Clabe::parse('002180032240946700');
-$number->getInstitutionCode();    // '002'
-$number->getPlazaOrProductCode(); // '180'
-$number->getAccountReference();   // '03224094670'
-$number->getCheckDigit();         // '0'
-$number->format(ClabeFormat::Masked); // '******************'
+echo $number->getInstitutionCode(), PHP_EOL; // '002'
+echo $number->getPlazaOrProductCode(), PHP_EOL; // '180'
+echo $number->getAccountReference(), PHP_EOL; // '03224094670'
+echo $number->getCheckDigit(), PHP_EOL; // '0'
+echo $number->format(ClabeFormat::Masked), PHP_EOL; // '******************'
 $synthetic = Clabe::fake(seed: 42);
 ```
 
@@ -120,14 +153,18 @@ Banks use a plaza and electronic payment institutions use a product code under C
 `us.rtn` validates nine bare ASCII digits, the ABA prefix and a repeating 3, 7, 1 MOD 10 check. The older fractional spelling and MICR symbols belong outside this input field.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\US\Rtn;
 use Stdnum\US\RtnFormat;
 
 $routing = Rtn::parse('076401251'); // Published worked checksum example.
-$routing->compact();              // '076401251'
-$routing->getBody();              // '07640125'
-$routing->getCheckDigit();        // '1'
-$routing->format(RtnFormat::Masked); // '*********'
+echo $routing->compact(), PHP_EOL; // '076401251'
+echo $routing->getBody(), PHP_EOL; // '07640125'
+echo $routing->getCheckDigit(), PHP_EOL; // '1'
+echo $routing->format(RtnFormat::Masked), PHP_EOL; // '*********'
 $synthetic = Rtn::fake(seed: 42);
 ```
 
@@ -146,15 +183,19 @@ Current policy reserves other series. The 50–59 range serves internal process 
 `be.ogm_vcs` checks a ten-digit structured payment reference and two control digits. The control is the reference modulo 97, with zero represented by `97`. Use the 12 compact digits or the exact printed wrapper shown below. [Belgian OGM/VCS](be.md#be-ogm-vcs-provenance)
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\BE\OgmVcs;
 use Stdnum\BE\OgmVcsFormat;
 
 $ogm = OgmVcs::parse('+++010/8068/17183+++');
-$ogm->compact();       // 010806817183
-$ogm->getReference();  // 0108068171 (string)
-$ogm->getCheckDigits(); // 83 (string)
-$ogm->format(OgmVcsFormat::Separated); // +++010/8068/17183+++
-$ogm->format(OgmVcsFormat::Masked);    // ************
+echo $ogm->compact(), PHP_EOL; // 010806817183
+echo $ogm->getReference(), PHP_EOL; // 0108068171 (string)
+echo $ogm->getCheckDigits(), PHP_EOL; // 83 (string)
+echo $ogm->format(OgmVcsFormat::Separated), PHP_EOL; // +++010/8068/17183+++
+echo $ogm->format(OgmVcsFormat::Masked), PHP_EOL; // ************
 
 $synthetic = OgmVcs::fake(seed: 42);
 ```
@@ -164,15 +205,21 @@ $synthetic = OgmVcs::fake(seed: 42);
 `ch.qr_reference` validates a 26-digit reference body and a SIX recursive MOD 10 control. The all-zero reference fails. Compact text and the printed grouping of two digits followed by five groups of five preserve every leading zero. [Swiss QR-bill reference](ch.md#ch-qr-reference-provenance)
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\CH\QrReference;
 use Stdnum\CH\QrReferenceFormat;
 
 $reference = QrReference::parse('21 00000 00003 13947 14300 09017');
-$reference->compact();        // 210000000003139471430009017
-$reference->getReference();   // 21000000000313947143000901 (string)
-$reference->getCheckDigit();  // 7 (string)
-$reference->format(QrReferenceFormat::Separated); // 21 00000 00003 13947 14300 09017
-$reference->format(QrReferenceFormat::Masked);    // 27 asterisks
+echo $reference->compact(), PHP_EOL; // 210000000003139471430009017
+// 21000000000313947143000901 (string)
+echo $reference->getReference(), PHP_EOL;
+echo $reference->getCheckDigit(), PHP_EOL; // 7 (string)
+// 21 00000 00003 13947 14300 09017
+echo $reference->format(QrReferenceFormat::Separated), PHP_EOL;
+echo $reference->format(QrReferenceFormat::Masked), PHP_EOL; // 27 asterisks
 
 $synthetic = QrReference::fake(seed: 42);
 ```
@@ -182,15 +229,20 @@ $synthetic = QrReference::fake(seed: 42);
 `global.rf_creditor_reference` validates an ISO 11649:2009 payment reference. Uppercase `RF` and two decimal control digits precede 1–21 ASCII alphanumeric characters. The body retains letter case. Use compact text or single-space groups of four from the left.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\RfCreditorReference;
 use Stdnum\Global\RfCreditorReferenceFormat;
 
 $rf = RfCreditorReference::parse('RF71 2348 231');
-$rf->compact();          // RF712348231
-$rf->getReference();     // 2348231 (string)
-$rf->getCheckDigits();   // 71 (string)
-$rf->format(RfCreditorReferenceFormat::Separated); // RF71 2348 231
-$rf->format(RfCreditorReferenceFormat::Masked);    // ***********
+echo $rf->compact(), PHP_EOL; // RF712348231
+echo $rf->getReference(), PHP_EOL; // 2348231 (string)
+echo $rf->getCheckDigits(), PHP_EOL; // 71 (string)
+// RF71 2348 231
+echo $rf->format(RfCreditorReferenceFormat::Separated), PHP_EOL;
+echo $rf->format(RfCreditorReferenceFormat::Masked), PHP_EOL; // ***********
 
 $synthetic = RfCreditorReference::fake(seed: 42);
 ```

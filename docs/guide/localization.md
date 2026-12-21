@@ -9,18 +9,22 @@ The package bundles [76 locales](../development/translations.md#bundled-locales)
 After loading Composer's autoloader, check the value once. A successful check returns `null`. On failure pass the reason directly, including a reason obtained from a caught `Stdnum\InvalidNumberException`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 use Stdnum\Localization\ValidationMessages;
 
 $messages = new ValidationMessages('ro-RO');
 $reason = Isbn10::check('0-395-36341-2');
 if ($reason !== null) {
-    echo $messages->message($reason);
+    echo $messages->message($reason), PHP_EOL;
     // Suma de control a identificatorului este incorectă.
 }
 ```
 
-The presenter maps all 28 current typed reasons to display text. You can also supply one of the following 18 string IDs. Unknown IDs and unrecognized reasons use `invalid_identifier`. Keep the original reason for program logic.
+`ValidationMessages` maps all 28 current typed reasons to display text. You can also supply one of the following 18 string IDs. Unknown IDs and unrecognized reasons use `invalid_identifier`. Keep the original reason for program logic.
 
 | Failure | Public IDs |
 | --- | --- |
@@ -30,13 +34,17 @@ The presenter maps all 28 current typed reasons to display text. You can also su
 | Contextual comparison | `requirement_mismatch`, `requirement_unavailable` |
 | Dedicated CNP messages | `cnp.invalid`, `cnp.gender_mismatch`, `cnp.min_age`, `cnp.max_age` |
 
-Only the two age IDs accept parameters. Supply exactly one integer named `min_age` or `max_age` respectively. Use these messages after your application evaluates an inclusive age policy. The presenter never parses a value or applies a policy.
+Only the two age IDs accept parameters. Supply exactly one integer named `min_age` or `max_age` respectively. Use these messages after your application evaluates an inclusive age policy. `ValidationMessages` never parses a value or applies a policy.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 $messages = new Stdnum\Localization\ValidationMessages('en', [
     'en' => ['cnp.min_age' => 'Minimum age in years is {{ min_age }}.'],
 ]);
-echo $messages->message('cnp.min_age', ['min_age' => 21]);
+echo $messages->message('cnp.min_age', ['min_age' => 21]), PHP_EOL;
 // Minimum age in years is 21.
 ```
 
@@ -44,18 +52,22 @@ echo $messages->message('cnp.min_age', ['min_age' => 21]);
 
 After parsing, `PersonalRequirements::failure()` returns `null` on success
 or a `Stdnum\Semantic\RequirementFailure`. Pass the enum's string value to
-the presenter. A mismatch means the comparison failed. Unavailable means
+`ValidationMessages`. A mismatch means the comparison failed. Unavailable means
 the identifier does not provide enough information to decide. Neither
 message reveals the requirement, the identifier or its decoded fields.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\Semantic\RequirementFailure;
 
 $messages = new ValidationMessages('ro');
-echo $messages->message(RequirementFailure::Mismatch->value);
+echo $messages->message(RequirementFailure::Mismatch->value), PHP_EOL;
 // Identificatorul nu îndeplinește cerința.
-echo $messages->message(RequirementFailure::Unavailable->value);
+echo $messages->message(RequirementFailure::Unavailable->value), PHP_EOL;
 // Identificatorul nu conține suficiente informații pentru a stabili dacă cerința este îndeplinită.
 ```
 
@@ -66,6 +78,10 @@ echo $messages->message(RequirementFailure::Unavailable->value);
 Pass a partial map of locale to ID to trusted plain text. You may define a locale with no bundled file. Each message resolves independently. Use UTF-8 and keep the exact age placeholder, including spaces, once. Avoid markup, control characters and unrelated interpolation tokens. Malformed locales, duplicate normalized locale keys, invalid templates, unknown override IDs and invalid parameter lists raise `InvalidArgumentException`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Localization\ValidationMessages;
 
 $app = [
@@ -74,13 +90,15 @@ $app = [
     'en' => ['invalid_date' => 'Check the date.'],
 ];
 $fr = new ValidationMessages('fr-CA', $app);
-echo $fr->message('invalid_format');   // Vérifiez le format.
-echo $fr->message('invalid_checksum'); // La somme de contrôle de l’identifiant est incorrecte.
+echo $fr->message('invalid_format'), PHP_EOL; // Vérifiez le format.
+// La somme de contrôle de l’identifiant est incorrecte.
+echo $fr->message('invalid_checksum'), PHP_EOL;
 
 $custom = new ValidationMessages('xx-YY', $app);
-echo $custom->message('invalid_format'); // Check the format.
-echo $custom->message('invalid_date');   // Check the date.
-echo $custom->message('invalid_length'); // The identifier has an invalid length.
+echo $custom->message('invalid_format'), PHP_EOL; // Check the format.
+echo $custom->message('invalid_date'), PHP_EOL; // Check the date.
+// The identifier has an invalid length.
+echo $custom->message('invalid_length'), PHP_EOL;
 ```
 
 ## Locale lookup order
@@ -104,6 +122,10 @@ Use `nb` for Norwegian Bokmål and `nn` for Norwegian Nynorsk. With bundled mess
 A regional override can work for a regional request and still lose to an earlier bundled script or be skipped for a script-specific request. Put shared script wording under the script ID, or use the exact locale for a narrower change.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Localization\ValidationMessages;
 
 $app = [
@@ -113,15 +135,15 @@ $app = [
 $format = static fn (string $locale, array $map = []) =>
     (new ValidationMessages($locale, $map))->message('invalid_format');
 
-assert($format('sr-ME', $app) === 'Regionalna poruka.');
-assert($format('sr-Latn-ME', $app) === $format('sr_Latn'));
-assert($format('zh-HK', $app) === '地區訊息。');
-assert($format('zh-Hant-HK', $app) === $format('zh_TW'));
+var_dump($format('sr-ME', $app) === 'Regionalna poruka.'); // bool(true)
+var_dump($format('sr-Latn-ME', $app) === $format('sr_Latn')); // bool(true)
+var_dump($format('zh-HK', $app) === '地區訊息。'); // bool(true)
+var_dump($format('zh-Hant-HK', $app) === $format('zh_TW')); // bool(true)
 
 $app['sr_Latn'] = ['invalid_format' => 'Proverite format.'];
 $app['zh_Hant_HK'] = ['invalid_format' => '請檢查格式。'];
-assert($format('sr-Latn-ME', $app) === 'Proverite format.');
-assert($format('zh-Hant-HK', $app) === '請檢查格式。');
+var_dump($format('sr-Latn-ME', $app) === 'Proverite format.'); // bool(true)
+var_dump($format('zh-Hant-HK', $app) === '請檢查格式。'); // bool(true)
 ```
 
 ## Display and privacy

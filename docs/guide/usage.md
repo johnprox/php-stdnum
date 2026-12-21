@@ -2,16 +2,20 @@
 
 Choose the identifier for the field you received. Search the inventory by country, local name, abbreviation or purpose. For example, a historical ISBN field takes `Stdnum\Global\Isbn10` in PHP and the selector `global.isbn10` in a framework rule. An ISBN-13 field has its own class and selector. [Identifier inventory](../../IDENTIFIERS.md) · [Rules by jurisdiction and subject](../reference/README.md)
 
-Run the PHP examples separately after [installation](compatibility.md) and loading Composer’s `vendor/autoload.php`.
+Run the PHP examples separately after [installation](compatibility.md).
 
 ## Parse and format a known type
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 use Stdnum\Global\Isbn10Format;
 
 $book = Isbn10::parse('0-395-36341-1');
-echo $book->compact(), PHP_EOL;                   // 0395363411
+echo $book->compact(), PHP_EOL; // 0395363411
 echo $book->format(Isbn10Format::Masked), PHP_EOL; // 0********1
 ```
 
@@ -22,13 +26,19 @@ Pass a string so leading zeros survive. The scalar byte budget is 128 bytes befo
 The [inventory](../../IDENTIFIERS.md) marks types with semantic methods. See [component extraction](components.md) for a registry lookup and worked examples. Check the identifier guide for the applicable period, variants and any missing fields. A code can describe a registration office without identifying its current holder.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\FI\Hetu;
 use Stdnum\Semantic\CivilAge;
 
 $at = new DateTimeImmutable('2026-06-15 Europe/Helsinki');
 $code = Hetu::fake(seed: 42, now: $at);
-$birthDate = $code->encodedBirthDate(); // 1936-02-15, midnight UTC
-$years = CivilAge::years($code, $at);   // 90
+$birthDate = $code->encodedBirthDate();
+$years = CivilAge::years($code, $at);
+echo $birthDate?->format('Y-m-d'), PHP_EOL; // 1936-02-15
+echo $years, PHP_EOL; // 90
 ```
 
 An artificial HETU requires explicit opt-in when parsing and gives null for both readings. [Compare dates, ages and encoded sex](../reference/api.md#comparing-personal-fields) · [Constrain generated dates](generation.md)
@@ -38,6 +48,10 @@ An artificial HETU requires explicit opt-in when parsing and gives null for both
 Keep codes as strings when joining on them. In this synthetic Czech account, padding gives a stable value and discards the original display width.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\CZ\BankAccount;
 use Stdnum\SG\Uen;
 
@@ -48,7 +62,10 @@ $main = $account->mainAccountNumber(); // '0000000027'
 $entity = Uen::fake(seed: 42); // Synthetic business UEN.
 $layout = $entity->variant(); // UenVariant::Business
 $year = $entity->yearDigits(); // null on the business layout
-$typeCode = $entity->entityTypeCode();  // only on the other-entity layout
+$typeCode = $entity->entityTypeCode(); // only on the other-entity layout
+echo $bank, ' ', $main, PHP_EOL; // 0071 0000000027
+echo $layout->name, PHP_EOL; // Business
+var_dump($year, $typeCode); // NULL, NULL
 ```
 
 See [Czech payment accounts](../reference/cz.md#cz-bank-account-provenance) and [Singapore UEN](../reference/sg.md#sg-uen-provenance) for field widths and the limits of classification. No directory lookup runs.
@@ -58,6 +75,10 @@ See [Czech payment accounts](../reference/cz.md#cz-bank-account-provenance) and 
 Belgian RRN permits more than one historical date interpretation. Retain the candidates as alternatives when no unique date exists. A syntactically valid value can also have no complete candidate.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\BE\Rrn;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
@@ -72,6 +93,7 @@ $outcome = match ($policy->failure($rrn)) {
     RequirementFailure::Mismatch => 'different',
     RequirementFailure::Unavailable => 'insufficient information',
 };
+echo $outcome, PHP_EOL; // different
 ```
 
 Here both possible ages exceed 30, so the outcome is `different`. [Compare an age range that splits the candidates](personal-requirements.md#handle-an-ambiguous-century). If only the date is uncertain, a known sex mismatch still gives `Mismatch`. Never choose the first candidate to force an age result. Keep raw values and candidate dates out of error messages.
@@ -79,13 +101,18 @@ Here both possible ages exceed 30, so the outcome is `different`. [Compare an ag
 ## Handle invalid input
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\GenericInvalidReason;
 use Stdnum\Global\Isbn10;
 
 $input = '0-395-36341-2';
-var_dump(Isbn10::tryParse($input));                                // NULL
-var_dump(Isbn10::isValid($input));                                 // bool(false)
-var_dump(Isbn10::check($input) === GenericInvalidReason::InvalidChecksum); // bool(true)
+var_dump(Isbn10::tryParse($input)); // NULL
+var_dump(Isbn10::isValid($input)); // bool(false)
+$reason = Isbn10::check($input);
+var_dump($reason === GenericInvalidReason::InvalidChecksum); // bool(true)
 ```
 
 `parse()` and the constructor throw a type-specific `Stdnum\InvalidNumberException` subclass on invalid input. Its `$reason` identifies the first failing check. Prefer `check()` when an import or form needs that reason without an exception. Some types distinguish failures such as an impossible date or a defunct administrative code. A missing required data file is an installation error and propagates through the nullable and boolean APIs too. [API contracts](../reference/api.md)
@@ -104,6 +131,10 @@ BK-002,0-395-36341-2
 Save the two lines as `titles.csv` in the working directory. This example uses `pdo_sqlite` with an in-memory database. Replace the setup with your existing PDO connection and tables for persistent storage.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\InvalidIsbn10Exception;
 use Stdnum\Global\Isbn10;
 
@@ -134,8 +165,10 @@ while (($fields = fgetcsv($stream, escape: '')) !== false) {
 }
 fclose($stream);
 
-echo $db->query('SELECT isbn10 FROM titles')->fetchColumn(), PHP_EOL; // 0395363411
-echo $db->query('SELECT reason FROM import_errors')->fetchColumn(), PHP_EOL; // invalid_checksum
+// 0395363411
+echo $db->query('SELECT isbn10 FROM titles')->fetchColumn(), PHP_EOL;
+// invalid_checksum
+echo $db->query('SELECT reason FROM import_errors')->fetchColumn(), PHP_EOL;
 ```
 
 The first row stores the ten-character string `0395363411`. The second records `invalid_checksum` for record 2. A record number and reason let an operator locate a rejected row in the controlled source file without copying an identifier into logs. If a spreadsheet has already converted a field to a number, request the original text. Padding to an assumed width can produce a different identifier. [Doctrine string storage](../integrations/doctrine.md)
@@ -143,6 +176,10 @@ The first row stores the ten-character string `0395363411`. The second records `
 ## Detect possible types
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Detection\Scope;
 use Stdnum\Stdnum;
 
@@ -156,6 +193,10 @@ Choose `Scope::country()`, `region()`, `kind()` or `of(kind, region)` to narrow 
 When both views of the same official number match, the detector can return the personal identifier with the VAT facet. This applies to Spanish DNI, Czech RČ, Bulgarian EGN and Latvian personal code. A VAT-only scope can return the VAT class itself. For a legacy Finnish field whose meaning is unknown, restrict detection to Finland. This synthetic input ties between Finnish VAT and Business ID. Queue the field mapping for review before choosing a storage column.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Detection\Scope;
 use Stdnum\Iso;
 use Stdnum\Stdnum;

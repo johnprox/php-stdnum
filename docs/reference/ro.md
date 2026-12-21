@@ -37,6 +37,10 @@ ANAF assigns the *număr de identificare fiscală* to individuals who need a Rom
 The constructor and [shared parsing and validation methods](api.md#validation) take an optional `now`. Supply the same reference date when reading a historic record or reproducing a fixture. For categories 7 and 8, keep the possible birth dates alongside the inferred date.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\RO\Cnp\Cnp;
 
 $now = new DateTimeImmutable('2026-06-15 UTC');
@@ -48,10 +52,10 @@ $fixture = Cnp::fake(
     now: $now,
 );
 $cnp = Cnp::parse($fixture->compact(), now: $now);
-assert($cnp->getCounty()->code === '70');
-assert($cnp->centuryIsInferred);
-assert(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates())
-    === ['2001-02-03', '1901-02-03']);
+var_dump($cnp->getCounty()->code === '70'); // bool(true)
+var_dump($cnp->centuryIsInferred); // bool(true)
+var_dump(array_map(fn ($d) => $d->format('Y-m-d'), $cnp->getBirthDateCandidates())
+    === ['2001-02-03', '1901-02-03']); // bool(true)
 ```
 
 `encodedSex()` maps the CNP gender enum when known. `encodedBirthDate()` withholds an inferred century on S=7/8. The shared civil age is then unavailable, while the established CNP age methods still use the selected date.
@@ -215,13 +219,20 @@ HG 284/2025 art. I amended HG 656/1997 art. 5¹(2)–(3). Art. II starts the 18-
 The complete ordered national sets equal the class keys in the immutable EU NACE Rev. 2 and Rev. 2.1 maps respectively after removing the single division dot. The rebuild checks both directions and order before accepting reuse. PHP reads those pinned keys and derives the national spelling. It loads the Romanian title map only for `label()`. A CAEN class-only value has no public hierarchy traversal. National filings, spellings, titles and selectors retain their own identities. [NACE design](eu.md#eu-nace-classification)
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\RO\CaenRev2;
 use Stdnum\RO\CaenRev3;
 
-$historic = CaenRev2::parse('4791'); // Retail via mail-order houses or Internet
-$current = CaenRev3::parse('4791');  // Intermediation in non-specialised retail
-$current->label();                  // Intermedieri în comerțul cu amănuntul nespecializat
-$current->compact();                // '4791'
+// Retail via mail-order houses or Internet
+$historic = CaenRev2::parse('4791');
+// Intermediation in non-specialised retail
+$current = CaenRev3::parse('4791');
+// Intermedieri în comerțul cu amănuntul nespecializat
+echo $current->label(), PHP_EOL;
+echo $current->compact(), PHP_EOL; // '4791'
 ```
 
 Raw formatting, string conversion and JSON yield the same four digits. `CaenFormat::Masked` emits four asterisks. Use an edition-specific validator, cast or Doctrine type for a single-edition field. For mixed data, persist the selector alongside the text. Scope-limited detection can legitimately return both CAEN editions at the same rank. Matched NACE class resources confer neither an EU selector nor an automatic conversion. [Framework contracts](../development/architecture.md#framework-adapters)

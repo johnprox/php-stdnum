@@ -718,17 +718,21 @@ Use `countryCode()` for the two-letter prefix and `bban()` for the national comp
 The compact value is uppercase without spaces. `IbanFormat::Raw` is the default, `Separated` prints groups of four and `Masked` obscures the middle characters.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Iban;
 use Stdnum\Global\IbanFormat;
 
 // Synthetic Romanian fixture in print format.
 $iban = Iban::parse('RO82 PLWR 6I9M VH8V QB7I OL0G');
-assert($iban->countryCode() === 'RO');
-assert($iban->bban() === 'PLWR6I9MVH8VQB7IOL0G');
-assert($iban->bankIdentifier() === 'PLWR');
-assert($iban->branchIdentifier() === null);
-assert($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G');
-assert($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G');
+var_dump($iban->countryCode() === 'RO'); // bool(true)
+var_dump($iban->bban() === 'PLWR6I9MVH8VQB7IOL0G'); // bool(true)
+var_dump($iban->bankIdentifier() === 'PLWR'); // bool(true)
+var_dump($iban->branchIdentifier() === null); // bool(true)
+var_dump($iban->compact() === 'RO82PLWR6I9MVH8VQB7IOL0G'); // bool(true)
+var_dump($iban->format(IbanFormat::Separated) === 'RO82 PLWR 6I9M VH8V QB7I OL0G'); // bool(true)
 ```
 
 `parse()` throws `Stdnum\Global\InvalidIbanException`. For example, `Iban::check()` returns `Stdnum\GenericInvalidReason::InvalidComponent` for an unregistered country prefix. [Shared validation methods](api.md#validation)

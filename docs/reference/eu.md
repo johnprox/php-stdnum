@@ -354,17 +354,22 @@ Rev. 2 was adopted on 20 December 2006, published on 30 December and entered int
 `47.19` belongs only to Rev. 2 and `47.12` only to Rev. 2.1. Both include `47.91` under `47.9`. In Rev. 2 it denotes retail sales by mail order or Internet. In Rev. 2.1 it denotes non-specialised retail intermediation. Detection scoped to economic activity returns both candidates for `47.91`. They tie on official table membership, so `isAmbiguous()` is true and `best()` is null. There is no unversioned selector or conversion between editions.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\EU\NaceRev2;
 use Stdnum\EU\NaceRev21;
 use Stdnum\Registry\Registry;
 
 $historic = NaceRev2::parse('47.91');
 $current = NaceRev21::parse('47.91');
-$historic->level();       // 'class'
-$historic->parentCode();  // '47.9'
-$current->label();        // 'Intermediation service activities for non-specialised retail sale'
-$current->compact();      // '47.91'
-Registry::idFor($current::class); // 'eu.nace_rev2_1'
+echo $historic->level(), PHP_EOL; // 'class'
+echo $historic->parentCode(), PHP_EOL; // '47.9'
+// 'Intermediation service activities for non-specialised retail sale'
+echo $current->label(), PHP_EOL;
+echo $current->compact(), PHP_EOL; // '47.91'
+echo Registry::idFor($current::class), PHP_EOL; // 'eu.nace_rev2_1'
 ```
 
 Raw formatting, string conversion and JSON return the canonical code. `NaceFormat::Masked` masks every character. String conversion and JSON return canonical text. Select the masked format for display. A schema dedicated to one edition can bind its Eloquent cast, Symfony target class or Doctrine type to that edition. For example, `stdnum_eu_nace_rev2_1` reads and writes canonical text using the Rev. 2.1 contract. In mixed-edition storage or interchange, carry the stable selector alongside the text and resolve it on read. A bare `47.91` cannot recover its meaning. Each PHP class and its typed exception fix the edition. The core keeps its existing string storage contract. [Framework contracts](../development/architecture.md#framework-adapters)
