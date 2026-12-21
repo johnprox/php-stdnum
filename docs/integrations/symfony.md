@@ -1,18 +1,21 @@
 # Symfony
 
-Use a standalone Validator constraint to check a field, or register the bundle in a Symfony application to enable validation, editable Form fields and scalar serialization. Supported component families are 6.4, 7 and 8. Choose a compatible family for all components. [Compatibility](../guide/compatibility.md)
+Use a standalone Validator constraint to check a field, or register the bundle in a Symfony application to enable validation, editable Form fields and scalar serialization. The release tests cover Symfony 6.4, 7.4, 8.1 and 8.2. The commands below use the 7.4 line throughout. Keep your application’s components on a compatible line. [Compatibility and tested versions](../guide/compatibility.md#application-profiles)
 
 [Validation](#validate-a-field) · [Bundle configuration](#bundle-registration) · [Forms](#editable-identifier-fields) · [Serializer](#serializer) · [Messages](#messages-and-privacy) · [Personal requirements](#compare-encoded-fields) · [Cache management](#cached-constraints)
 
 ## Validate a field
 
-Install the packages for standalone validation. A translator, container, Form and Serializer are optional.
+Install the packages for standalone validation. A translator, container, Form and Serializer are optional. Save each standalone example in a separate PHP file beside `composer.json` and run it with the PHP CLI. The examples below use synthetic values.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0" symfony/validator
+composer require "php-stdnum/php-stdnum:^0.4.0" 'symfony/validator:7.4.*'
 ```
 
 ```php
+<?php
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Symfony\Validator\Identifier;
 use Symfony\Component\Validator\Validation;
 
@@ -24,7 +27,9 @@ $invalid = $validator->validate('11111111', new Identifier(type: 'ro.vat'));
 echo $invalid[0]->getCode(), PHP_EOL; // invalid_checksum
 ```
 
-Both values above are synthetic. Successful validation leaves the input unchanged. For attributes, use `Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator()` and declare the constraint on your model.
+In a test, check both the violation count and the code. The second value changes only the check digit. The code stays the same when the [message language](#messages-and-privacy) changes. Successful validation leaves the input unchanged. Choose other selectors in the [catalogue](https://php-stdnum.org/identifiers.html) and check their [components](../guide/components.md).
+
+For attributes, use `Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator()` and declare the constraint on your model. This class fragment uses a required CNP and an optional Finnish identifier.
 
 ```php
 use Stdnum\Symfony\Validator\Identifier;
@@ -64,11 +69,13 @@ In a FrameworkBundle application, install the matching components. For the 7.4 l
 composer require 'symfony/framework-bundle:7.4.*' 'symfony/validator:7.4.*'
 ```
 
-Register the bundle manually in `config/bundles.php`. The library has no Flex recipe.
+Add the `StdnumBundle` entry in `config/bundles.php`. Keep FrameworkBundle and all other application entries. The library has no Flex recipe.
 
 ```php
+<?php
 return [
     Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
+    // Keep the application’s other bundles here.
     Stdnum\Symfony\StdnumBundle::class => ['all' => true],
 ];
 ```
@@ -96,7 +103,7 @@ php bin/console cache:warmup
 | Setting under `stdnum` | Default | Effect |
 | --- | --- | --- |
 | `validation` | `true` | Registers the generic and CNP constraint validators. Set false for a host without Validator. |
-| `forms` | `auto` | Registers the field when Form is installed. Use true to require it or false to disable it. |
+| `forms` | `auto` | Registers a tagged form type when Form is installed. Use `true` to require Form. With `false` the bundle skips service registration. Symfony can still instantiate the field by class name. |
 | `serializer.enabled` | `false` | Registers the normalizer when explicitly enabled. Default representation is canonical. |
 | `doctrine.enabled` | `false` | Registers generated DBAL mappings through DoctrineBundle. [Doctrine setup](doctrine.md) |
 
@@ -121,6 +128,8 @@ stdnum:
     forms: true
 ```
 
+In a form type’s `buildForm()` method, add the field to the supplied `$builder`. Put the imports at file scope.
+
 ```php
 use Stdnum\Symfony\Form\Type\IdentifierType;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -131,7 +140,7 @@ $builder->add('vat', IdentifierType::class, [
 ]);
 ```
 
-The model holds null or the exact selected class. Null renders as empty text. A valid submission becomes the selected object. Empty optional input becomes null. Set a server-side constraint for required fields. The field uses the native spelling rules with `trim: false`. Symfony text fields convert scalar submissions to strings before transformation. The direct transformer accepts strings or null. Invalid text leaves the field unsynchronized and visible for correction.
+The model holds null or the exact selected class. Null renders as empty text. A valid submission becomes the selected object. Empty optional input becomes null. Set a server-side constraint for required fields. The field uses the native spelling rules with `trim: false`. Symfony text fields convert scalar submissions to strings before transformation. The direct transformer `Stdnum\Symfony\Form\DataTransformer\IdentifierToStringTransformer` accepts strings or null. Invalid text leaves the field unsynchronized and visible for correction.
 
 | Field option | Meaning |
 | --- | --- |
@@ -140,9 +149,14 @@ The model holds null or the exact selected class. Null renders as empty text. A 
 | `identifier_now` | Fixed `DateTimeImmutable` reference instant |
 | `identifier_format` | Exact native `Raw` or `Separated` enum case when supported. By default the field renders `compact()`. |
 
-All registered identifiers support editable fields. Render the canonical or an editable native representation. An application can set the standard field-level `invalid_message` and `invalid_message_parameters` and supply translations in the validators domain. Symfony retains submitted view data for correction. Its Form error metadata can include the submitted value in the violation’s invalid value and `{{ value }}` parameter, even when the displayed message omits it. Choose what to record or expose from form errors. In a standalone host, Symfony's Validator extension supplies form errors and constraint groups.
+All registered identifiers support editable fields. Render the canonical or an editable native representation. An application can set the standard field-level `invalid_message` and `invalid_message_parameters` and supply translations in the validators domain. Symfony retains submitted view data for correction. Its Form error metadata can include the submitted value in the violation’s invalid value and `{{ value }}` parameter, even when the displayed message omits it. Choose what to record or expose from form errors. In Twig, `{{ form_errors(form.vat) }}` displays field errors. The block prefix for form themes is `stdnum_identifier`.
+
+In a standalone host, Symfony's Validator extension supplies form errors and constraint groups. Run this with Form and Validator installed.
 
 ```php
+<?php
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Symfony\Form\Type\IdentifierType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Forms;
@@ -156,6 +170,8 @@ $form = $factory->create(IdentifierType::class, options: [
     'required' => false,
 ]);
 $form->submit('DE 135.792.460');
+var_dump($form->isValid()); // bool(true)
+echo $form->getData()->compact(), PHP_EOL; // DE135792460
 ```
 
 ## Serializer
@@ -190,7 +206,7 @@ $masked = $serializer->serialize($vat, 'json', [
 
 The normalizer uses priority 1000 ahead of ObjectNormalizer and JsonSerializableNormalizer. Higher-priority application normalizers can take precedence. Standalone consumers can register `Stdnum\Symfony\Serializer\IdentifierNormalizer` before their general normalizers. Its constructor accepts an optional presenter, translator and `defaultRepresentation` of `masked` or `canonical`.
 
-The new component methods, such as `encodedBirthDate()` and `addressCode()`, require explicit calls. Ordinary `ObjectNormalizer` discovery skips them. It can still expose existing public properties and getters such as PESEL’s `getBirthDate()`. Handling of nested dates and enums depends on the installed normalizers and context. Compare the output shape as well as the keys before upgrading a custom stack.
+The [component methods](../guide/components.md), such as `encodedBirthDate()` and `addressCode()`, require explicit calls. Ordinary `ObjectNormalizer` discovery skips them. It can still expose existing public properties and getters such as PESEL’s `getBirthDate()`. Handling of nested dates and enums depends on the installed normalizers and context. Compare the output shape as well as the keys before upgrading a custom stack.
 
 For standalone DTO serialization, put the identifier normalizer first. This fragment assumes a parsed `$identifier` and opts into masking. Keep API responses on an explicit allowlist even when using a serializer.
 
@@ -231,9 +247,18 @@ stdnum.types.ro.cnp.invalid_checksum: 'Verificați cifra de control.'
 
 ### Standalone Validator with Translation
 
-Install compatible `symfony/translation` and `symfony/config` components for XLIFF loading alongside Validator. From the project root, after loading Composer's autoloader, register the package file first, then any application resources for the same locale and domain. Set the builder's domain to `validators` so the dedicated CNP messages use it too.
+Install the components for XLIFF loading alongside Validator.
+
+```sh
+composer require 'symfony/translation:7.4.*' 'symfony/config:7.4.*'
+```
+
+From the project root, register the package file first, then any application resources for the same locale and domain. Set the builder's domain to `validators` so the dedicated CNP messages use it too.
 
 ```php
+<?php
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\RO\Cnp\Symfony\CnpConstraint;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Component\Translation\Translator;
@@ -251,7 +276,8 @@ $validator = Validation::createValidatorBuilder()
     ->setTranslator($translator)
     ->setTranslationDomain('validators')
     ->getValidator();
-echo $validator->validate('synthetic-canary', new CnpConstraint())[0]->getMessage();
+$errors = $validator->validate('synthetic-canary', new CnpConstraint());
+echo $errors[0]->getMessage(), PHP_EOL;
 // CNP-ul nu a putut fi validat.
 ```
 
@@ -259,15 +285,27 @@ echo $validator->validate('synthetic-canary', new CnpConstraint())[0]->getMessag
 
 Violation codes preserve native reasons, including `input_too_large` and `unsupported_identifier_class`. The generic constraint reports `invalid_type` for an unsupported PHP type and `wrong_identifier_type` for a different registered object. The dedicated `CnpConstraint` accepts strings and skips null and the empty string. Other PHP types receive `invalid_type` with Symfony's own type message.
 
+Apply `CnpConstraint` as an attribute to properties or parameters. It accepts inclusive `minAge` and `maxAge`, a `Stdnum\RO\Cnp\Enum\Gender` case as `gender`, a `DateTimeImmutable` reference as `now`, plus `groups` and `payload`. Only the first failing check below emits a violation.
+
+| Check | Code | Public message property |
+| --- | --- | --- |
+| Parse the string | Native reason token | `message` |
+| Match the requested gender | `invalid_gender_match` | `genderMessage` |
+| Reach the minimum age | `min_age` | `minAgeMessage` |
+| Stay within the maximum age | `max_age` | `maxAgeMessage` |
+
 The bundled CNP translations omit the reason token and the expected gender from display, including in English. Application translations can still use `{{ reason }}` for `message` on parse failure and `{{ expected_gender }}` for `genderMessage` on mismatch. The latter is the lowercase configured value (`male` or `female`). The age messages receive `{{ min_age }}` or `{{ max_age }}` for inclusive bounds. Translate the original keys or set the corresponding public message properties on a constraint instance.
 
 Both constraints set the violation's invalid value to null and omit submitted identifiers from their parameters. Symfony retains the validation root, and Form errors can retain submitted view data. Applications control custom messages, invalid form text, profiler roots, request logging and third-party traces. Configuration and missing-resource failures remain installation errors. [Right-to-left display and escaping](../guide/localization.md#display-and-privacy)
 
 ## Compare encoded fields
 
-The generic constraint accepts [personal requirements](../reference/api.md#comparing-personal-fields) in a standalone validator, a form's `constraints` option or an application using the bundle.
+The generic constraint accepts [personal requirements](../guide/personal-requirements.md) in a standalone validator, a form's `constraints` option or an application using the bundle.
 
 ```php
+<?php
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
 use Stdnum\Symfony\Validator\Identifier;
@@ -297,7 +335,7 @@ The CNP constraint, form transformer and serializer retain their existing conver
 
 For a policy failure, an injected translator checks the type-specific key and then the generic policy key. If both are missing it uses the English policy phrase. The fallback `stdnum.invalid_identifier` is reserved for ordinary failures.
 
-### Cached constraints
+## Cached constraints
 
 Deploy or roll back the application mappings and library together. Treat validator metadata as sensitive. It can include an expected birth date, sex and a fixed reference day. On every upgrade, rollback or mapping change, isolate caches per release or clear and rebuild them using the **destination** code and configuration. Include compiled PHP exports and serialized pools. Restart long-running workers and verify that a known mismatch fails under the destination policy before serving requests.
 
