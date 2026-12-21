@@ -162,3 +162,40 @@ $ntn = Ntn::parse('0123456-7');
 echo $ntn->value(), PHP_EOL; // 0123456
 echo $ntn->toNumericItrs('7'), PHP_EOL; // 01234567
 ```
+
+## Historical records
+
+Keep the original record and the evidence for the transition. A candidate in the older format does not show that an older document ever existed. A corrected or reassigned number needs the issuing register.
+
+| Selector | Earlier to later | Later to earlier | Applicable transition |
+| --- | --- | --- | --- |
+| `bd.nid` | `toNid17($birthYear): ?Nid` | `toNid13Candidate(): ?Nid` | Year-prefixed laminated-card input only. Ten-digit smart cards give null. Supply four ASCII year digits, with no age or date inference. |
+| `cn.ric` | `toRic18($birthYear, $now): ?Ric` | `toRic15Candidate(): ?Ric` | Ordinary 19xx upgrade only. Supply a matching integer year and a `DateTimeImmutable` reference day. Invalid or future dates give null. |
+| `lk.nic` | `toNic12($birthYear): ?Nic` | `toLegacyCandidate($voterCode): ?Nic` | Ordinary 19xx replacement only. Supply the matching integer year and retain the lost V or X for reconstruction. |
+| `za.enterprise_registration_number` | `toModern(): ?EnterpriseRegistrationNumber` | `toLegacyCandidate(): ?EnterpriseRegistrationNumber` | Year-based 51–99 series only. The numeric reverse requires 1951–1999 and an initial zero in the six-digit sequence. The CK marker is lost. |
+
+- [Bangladesh Defence Finance](https://ccdfpfm.gov.bd/) instructs “Before your 13 digits NID please use year of birth to convert it to 17 digits.” Removing that supplied prefix recovers the submitted thirteen digits. The [three card generations](../reference/bd.md#bd-nid-provenance) remain independent at parse time.
+- [Fuzhou's property transfer guidance, 11 June 2025](https://www.fuzhou.gov.cn/zgfzhd/znhd/sbdcdjhjyzx/esfbz/202506/t20250611_5031840.htm) identifies “一代身份证号码由15位自然升级为18位” and “只增加‘19’和尾数”. The [GB 11643-1999 control](../reference/cn.md#cn-ric-provenance) is recomputed. The older spelling drops the century digits and check character. The operation excludes other centuries and makes no inference about exceptional historical series.
+- Sri Lanka's [DRP replacement FAQ](https://drp.gov.lk/en/faq.php) says “'0' is added before the last 04 numbers”. The [Tamil explanation and complete example](https://drp.gov.lk/ta/faq.php) supply the 19 prefix and the digit missing from the English example. This [specific replacement](../reference/lk.md#lk-nic-provenance) preserves the old nine digits. A new allocation after a citizenship change can differ.
+- In South Africa, [Notice 1762 of 1999, Schedule §4, reproduced text](https://source.acts.co.za/companies-act-1973/notices_4_enterprises_incorporated_from_1951_to_the_end_of_1999_excluding_certain_companies_incorporated_during_1961_.php) specifies “adding the century” and “inserting a leading zero”. The [Registrar’s instructions, p. 3](https://archive.treasury.gov.za/legislation/pfma/practice%20notes/oag/2001-14%20Practice%20%20Note.pdf#page=3) say “the CK in front of Close Corporation numbers falls away”. Prior 00–11 blocks including certain 1961 companies received new numbers. The [historical reference](../reference/za.md#za-enterprise-registration-number-provenance) also leaves 12–50 unresolved.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\BD\Nid;
+use Stdnum\CN\Ric;
+use Stdnum\LK\Nic;
+use Stdnum\ZA\EnterpriseRegistrationNumber;
+
+$nid = new Nid('0000012345678');
+var_dump($nid->toNid17('1985')?->toNid13Candidate()?->value() === $nid->value()); // bool(true)
+$now = new DateTimeImmutable('2026-01-01 UTC');
+$ric = new Ric('000001850101018', $now);
+echo $ric->toRic18(1985, $now)?->value(), PHP_EOL; // 00000119850101018X
+$nic = new Nic('850010023X');
+var_dump($nic->toNic12(1985)?->toLegacyCandidate('X')?->value() === $nic->value()); // bool(true)
+$company = new EnterpriseRegistrationNumber('CK99/12345/23');
+echo $company->toModern()?->toLegacyCandidate()?->value(), PHP_EOL; // 991234523
+```

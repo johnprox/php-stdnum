@@ -1,6 +1,6 @@
 # Bangladesh
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Bangladesh ordinary passport numbers](#bd-passport-qualification)
 - [Bangladeshi National Identity Card number](#bd-nid-provenance)
@@ -60,6 +60,8 @@ stdnum-js 1.16.0 accepts the complete cleaned field matching `(?:[A-Z]{2}[0-9]{7
 <a id="bd-nid-provenance"></a>
 
 ## Bangladeshi National Identity Card number
+
+**Related fields.** [Defence Finance](../guide/asia-and-africa.md#historical-records) specifies a four-digit birth year before the thirteen laminated-card digits. Supply the year independently to `toNid17()`. The reverse loses it. Neither operation applies to ten-digit smart cards.
 
 `bd.nid` · `Stdnum\BD\Nid`
 

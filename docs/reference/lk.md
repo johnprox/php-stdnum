@@ -1,6 +1,6 @@
 # Sri Lanka
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Sri Lankan National Identity Card number](#lk-nic-provenance)
 - [Sri Lankan ordinary passport number, M and N series](#lk-passport-provenance)
@@ -9,6 +9,8 @@
 <a id="lk-nic-provenance"></a>
 
 ## Sri Lankan National Identity Card number
+
+**Related fields.** [The DRP replacement example](../guide/asia-and-africa.md#historical-records) inserts 19 and a zero before the last four digits on the ordinary 19xx route. Retain the voter code V or X for `toLegacyCandidate()`. Reassigned records may differ.
 
 `lk.nic` · `Stdnum\LK\Nic`
 

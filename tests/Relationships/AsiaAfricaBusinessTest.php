@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 use Stdnum\MA\Ice;
 use Stdnum\TN\Mf;
+use Stdnum\ZA\EnterpriseRegistrationNumber;
 
 // OMPIC ICE formation diagram. The new control pair is supplied independently.
 it('keeps nine Moroccan enterprise digits while changing establishment and control together', function (): void {
@@ -36,4 +37,29 @@ it('builds a Tunisian supplier identity only with all three suffix fields', func
         ->and(fn () => $core->toSupplier('M', '/C', '007'))->toThrow(InvalidArgumentException::class)
         ->and(fn () => $core->toSupplier('M', 'C', '07'))->toThrow(InvalidArgumentException::class)
         ->and(fn () => $core->toSupplier('M', 'C', '００７'))->toThrow(InvalidArgumentException::class);
+});
+
+// Notice 1762 of 1999 §4 and the Registrar's CK example. The reverse returns the numeric spelling.
+it('converts only the year-based South African company series', function (string $historical, string $modern, string $numeric): void {
+    $old = new EnterpriseRegistrationNumber($historical);
+    $current = new EnterpriseRegistrationNumber($modern);
+    expect($old->toModern()?->value())->toBe($modern)
+        ->and($current->toLegacyCandidate()?->value())->toBe($numeric)
+        ->and($current->toLegacyCandidate()?->toModern()?->value())->toBe($modern)
+        ->and($old->toLegacyCandidate())->toBeNull()
+        ->and($current->toModern())->toBeNull();
+})->with([
+    ['CK99/12345/23', '199901234523', '991234523'],
+    ['99/12345/07', '199901234507', '991234507'],
+    ['510000107', '195100000107', '510000107'],
+    ['610000206', '196100000206', '610000206'],
+]);
+
+it('does not map South African reassignment blocks or truncate a six-digit serial', function (): void {
+    foreach (['00/00001/07', '11/00001/07', '12/00001/07', 'CK50/00001/23'] as $old) {
+        expect((new EnterpriseRegistrationNumber($old))->toModern())->toBeNull();
+    }
+    foreach (['1950/000001/07', '2000/000001/07', '1999/100001/07'] as $modern) {
+        expect((new EnterpriseRegistrationNumber($modern))->toLegacyCandidate())->toBeNull();
+    }
 });

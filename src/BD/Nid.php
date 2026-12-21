@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\BD;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -143,6 +144,22 @@ final readonly class Nid implements Detectable, Fakeable, SemanticExtractor, Sen
         }
 
         return $value;
+    }
+
+    /** Defence Finance input for a thirteen-digit NID, with the supplied four year digits. */
+    public function toNid17(#[\SensitiveParameter] string $birthYear): ?self
+    {
+        if (preg_match('/\A[0-9]{4}\z/', $birthYear) !== 1) {
+            throw new InvalidArgumentException('The NID birth year requires four ASCII digits.');
+        }
+
+        return strlen($this->value()) === 13 ? new self($birthYear.$this->value()) : null;
+    }
+
+    /** Remove the year only for comparison with a known older laminated-card number. */
+    public function toNid13Candidate(): ?self
+    {
+        return strlen($this->value()) === 17 ? new self(substr($this->value(), 4)) : null;
     }
 
     public function compact(): string
