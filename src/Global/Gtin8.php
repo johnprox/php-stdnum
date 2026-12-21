@@ -107,6 +107,12 @@ final readonly class Gtin8 implements Detectable, Fakeable, Formattable, JsonSer
         return new static(GtinFaker::build(8, Fake::rng($seed)));
     }
 
+    /** The same item in a 14-position GS1 field, preserving the existing check digit. */
+    public function toGtin14(): Gtin14
+    {
+        return new Gtin14('000000'.$this->value);
+    }
+
     public function value(): string
     {
         return $this->value;

@@ -52,8 +52,9 @@ absence of false negatives. Unseen historical assignments, current/future alloca
 nonempty-suffix interpretation and future Unicode updates remain explicit risks.
 No live resolution or registration request is permitted in this contract, and
 none is made. Crossref-only restrictions, online metadata/resolution, DOI-scheme
-and URN parsing, shortDOI, registration and embedded-identifier validation are
-unimplemented. No extra identifier is introduced by comparative research.
+and URN parsing, shortDOI and registration are unimplemented. Use the
+[explicit ISBN-A projection](../guide/global-relationships.md#books-scores-and-serials)
+when interpreting a DOI in that profile. Ordinary parsing keeps the suffix opaque.
 
 [ISO 26324:2025](https://www.iso.org/standard/88862.html), *Information and
 documentation — Digital object identifier system*, edition 3/March 2025, replaces
@@ -126,10 +127,10 @@ opaque strings.
 The four type-specific records are [GTIN-8](publications-and-products.md#global-gtin8-provenance),
 [GTIN-12](publications-and-products.md#global-gtin12-provenance), [GTIN-13](publications-and-products.md#global-gtin13-provenance)
 and [GTIN-14](publications-and-products.md#global-gtin14-provenance). They separately record enforced
-rules, generation domains and neighbouring contracts. ISBN/ISSN, RCN allocation,
-UPC-E conversion, GS1 AI/Digital Link parsing and barcode rendering/decoding are
-outside this contract. Numeric detection matches can overlap national IDs and
-future ISBN/ISSN contracts without establishing the issuing system.
+rules, generation domains and neighbouring contracts. See the [explicit width,
+grouping and publication conversions](../guide/global-relationships.md). RCN
+allocation, Digital Link parsing and barcode rendering are outside the scalar
+parsers. Numeric detection matches alone cannot establish the issuing system.
 
 [GS1 General Specifications 26.0.0][source-1],
 GS1 AISBL, release 26.0, Ratified January 2026, is the citation of record. The
@@ -153,8 +154,8 @@ release 1.1.0, Ratified December 2025, section 4.3/table 4-2, supplies the three
 published native examples and their fourteen-character representations. Its UPC-E
 example is a compressed GTIN-12 representation. General Specifications section
 7.10 (pages 549–550) independently confirms that UPC-E requires expansion by
-barcode/application software. This parser implements neither that expansion
-nor barcode parsing. The current [GS1 Romania calculator documentation](https://gs1.ro/calculator-cifra-control)
+barcode/application software. Use `Gtin12::tryFromUpcE()` for explicit expansion
+of eight printed digits. Ordinary parsing still requires the declared width. The current [GS1 Romania calculator documentation](https://gs1.ro/calculator-cifra-control)
 independently states rightmost-body weight 3. The requested
 [English URL](https://www.gs1.ro/en/check-digit-calculator) failed the web reader,
 but direct public HTTP succeeded after a redirect to the bare GS1 Romania host;
@@ -342,11 +343,13 @@ store-internal, demonstration, reserved, historical and reallocated shapes when
 the arithmetic fits, at the cost of false positives against assigned GTINs.
 Those are deliberate structural acceptance, not universal GS1 conformance.
 
-Siblings cover the other three widths; none converts implicitly. RCNs are
-restricted identifiers with separate allocation/application rules; ISBN/ISSN/
-ISMN and UPC-E conversion, bare company prefixes, other GS1 keys, AI(01), GS1
-XML/EANCOM and Digital Link/barcode syntax remain separate contracts. Minimal
-attributed facts do not relicense GS1's protected standard or third-party data.
+Use `Gtin12::tryFromUpcE()` for an eight-digit UPC-E symbol.
+Only compressible keys have a `toUpcE()` representation.
+See [explicit GTIN conversions](../guide/global-relationships.md#trade-items).
+RCNs have separate allocation and application rules. The scalar parser leaves
+company prefixes, other GS1 keys, AI(01), XML/EANCOM, Digital Link and barcode
+syntax to their own contracts. Minimal attributed facts do not relicense GS1's
+protected standard or third-party data.
 
 <a id="global-gtin13-provenance"></a>
 
@@ -383,11 +386,13 @@ store-internal, demonstration, reserved, historical and reallocated shapes when
 the arithmetic fits, at the cost of false positives against assigned GTINs.
 Those are deliberate structural acceptance, not universal GS1 conformance.
 
-Siblings cover the other three widths; none converts implicitly. RCNs are
-restricted identifiers with separate allocation/application rules; ISBN/ISSN/
-ISMN and UPC-E conversion, bare company prefixes, other GS1 keys, AI(01), GS1
-XML/EANCOM and Digital Link/barcode syntax remain separate contracts. Minimal
-attributed facts do not relicense GS1's protected standard or third-party data.
+Use the [publication methods](../guide/global-relationships.md#books-scores-and-serials)
+for the applicable ISBN, ISSN or ISMN prefix.
+See [explicit GTIN conversions](../guide/global-relationships.md#trade-items).
+RCNs have separate allocation and application rules. The scalar parser leaves
+company prefixes, other GS1 keys, AI(01), XML/EANCOM, Digital Link and barcode
+syntax to their own contracts. Minimal attributed facts do not relicense GS1's
+protected standard or third-party data.
 
 <a id="global-gtin14-provenance"></a>
 
@@ -422,11 +427,13 @@ store-internal, demonstration, reserved, historical and reallocated shapes when
 the arithmetic fits, at the cost of false positives against assigned GTINs.
 Those are deliberate structural acceptance, not universal GS1 conformance.
 
-Siblings cover the other three widths; none converts implicitly. RCNs are
-restricted identifiers with separate allocation/application rules; ISBN/ISSN/
-ISMN and UPC-E conversion, bare company prefixes, other GS1 keys, AI(01), GS1
-XML/EANCOM and Digital Link/barcode syntax remain separate contracts. Minimal
-attributed facts do not relicense GS1's protected standard or third-party data.
+Use the original width to interpret a zero-padded field. A grouping
+indicator from 1 to 8 identifies a different trade item.
+See [explicit GTIN conversions](../guide/global-relationships.md#trade-items).
+RCNs have separate allocation and application rules. The scalar parser leaves
+company prefixes, other GS1 keys, AI(01), XML/EANCOM, Digital Link and barcode
+syntax to their own contracts. Minimal attributed facts do not relicense GS1's
+protected standard or third-party data.
 
 <a id="global-gtin8-provenance"></a>
 
@@ -463,11 +470,13 @@ store-internal, demonstration, reserved, historical and reallocated shapes when
 the arithmetic fits, at the cost of false positives against assigned GTINs.
 Those are deliberate structural acceptance, not universal GS1 conformance.
 
-Siblings cover the other three widths; none converts implicitly. RCNs are
-restricted identifiers with separate allocation/application rules; ISBN/ISSN/
-ISMN and UPC-E conversion, bare company prefixes, other GS1 keys, AI(01), GS1
-XML/EANCOM and Digital Link/barcode syntax remain separate contracts. Minimal
-attributed facts do not relicense GS1's protected standard or third-party data.
+Keep the scanner's symbology. An eight-digit UPC-E symbol must
+be expanded as a GTIN-12 even if it also passes the GTIN-8 check.
+See [explicit GTIN conversions](../guide/global-relationships.md#trade-items).
+RCNs have separate allocation and application rules. The scalar parser leaves
+company prefixes, other GS1 keys, AI(01), XML/EANCOM, Digital Link and barcode
+syntax to their own contracts. Minimal attributed facts do not relicense GS1's
+protected standard or third-party data.
 
 <a id="global-sscc-provenance"></a>
 
@@ -718,9 +727,10 @@ Neither proves exhaustive
 current/historical coverage: especially QX and historical/special codes retain
 an open issued-example risk. No universal absence-of-false-negatives claim.
 
-ISWC compositions, ISNI public identities and ISAN audiovisual works are
-separate unimplemented schemes; ISBN/ISSN/ISMN publications and GTIN trade items
-remain sibling validators, never conversions. Local ISRC acceptance establishes
+Use the separate ISWC, ISNI and ISAN validators for compositions, public
+identities and audiovisual works. An ISRC cannot determine any of those codes.
+[Publication and GTIN conversions](../guide/global-relationships.md#books-scores-and-serials)
+apply only to the listed publication profiles. Local ISRC acceptance establishes
 no actual assignment, recording existence/title/artist, nationality/location,
 rights owner, registration/status, release or copyright date, availability,
 uniqueness or fictional recording. No generated value is queried. ISRC has no

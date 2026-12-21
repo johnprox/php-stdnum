@@ -29,7 +29,7 @@ All four accept outer ASCII whitespace and preserve every leading zero. Internal
 | GTIN-12 | `012345000058` | `00012345000058` |
 | GTIN-13 | `9521101530001` | `09521101530001` |
 
-Use `str_pad($number->compact(), 14, '0', STR_PAD_LEFT)` and parse the result as `Gtin14` when the receiving application needs that spelling. Trimming cannot recover significant leading digits. In a constructed GTIN-14, indicators 1–8 denote ordinary groupings, 9 has variable-measure uses, and zero can represent padding. The parser makes no packaging or quantity inference. [GTIN family sources](publications-and-products.md#global-gtin-family) · [GTIN-8](publications-and-products.md#global-gtin8-provenance) · [GTIN-12](publications-and-products.md#global-gtin12-provenance) · [GTIN-13](publications-and-products.md#global-gtin13-provenance) · [GTIN-14](publications-and-products.md#global-gtin14-provenance)
+Use `$number->toGtin14()` for this fixed-width field. Preserve the source width to read it back. For a distinct grouping key, supply an explicit indicator from 1 to 8. Indicator 9 has variable-measure uses. [GTIN widths, grouping and UPC-E](../guide/global-relationships.md#trade-items) · [GTIN family sources](publications-and-products.md#global-gtin-family) · [GTIN-8](publications-and-products.md#global-gtin8-provenance) · [GTIN-12](publications-and-products.md#global-gtin12-provenance) · [GTIN-13](publications-and-products.md#global-gtin13-provenance) · [GTIN-14](publications-and-products.md#global-gtin14-provenance)
 
 ## GS1 GLN and SSCC
 

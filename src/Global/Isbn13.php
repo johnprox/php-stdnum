@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\Global;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\GlobalNumberType;
 use Stdnum\Contract\Corroboration;
@@ -124,6 +125,23 @@ final readonly class Isbn13 implements Detectable, Fakeable, Formattable, JsonSe
         $body = substr($this->value, 3, 9);
 
         return new Isbn10($body.Isbn10Checksum::checkDigit($body));
+    }
+
+    /** The GS1 book representation has the same digits and check. */
+    public function toGtin13(): Gtin13
+    {
+        return new Gtin13($this->value);
+    }
+
+    /** Construct ISBN-A syntax with an externally established publisher boundary. */
+    public function toIsbnA(#[\SensitiveParameter] string $groupAndPublisher): Doi
+    {
+        $length = strlen($groupAndPublisher);
+        if ($length < 3 || $length > 8 || $groupAndPublisher !== substr($this->value, 3, $length)) {
+            throw new InvalidArgumentException('ISBN-A requires the matching 3 to 8 group and publisher digits after 978 or 979.');
+        }
+
+        return new Doi('10.'.substr($this->value, 0, 3).'.'.$groupAndPublisher.'/'.substr($this->value, 3 + $length));
     }
 
     public function value(): string
