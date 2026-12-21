@@ -1,6 +1,6 @@
 # European Union
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [EORI conversions](../guide/eori.md)
 
 - [National civil number rules](#national-civil-number-rules)
 - [EORI envelope and qualified UK construction](#eu-eori-provenance)
