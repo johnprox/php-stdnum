@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\GB;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use Stdnum\Attribute\NumberType;
 use Stdnum\Contract\Corroboration;
@@ -16,6 +17,7 @@ use Stdnum\Contract\Detectable;
 use Stdnum\Contract\Fakeable;
 use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
+use Stdnum\Global\Iban;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -97,6 +99,16 @@ final readonly class SortCode implements Detectable, Fakeable, Formattable, Json
         #[\SensitiveParameter] ?DateTimeImmutable $now = null,
     ): static {
         return new static(sprintf('%06d', Fake::rng($seed)->nextInt(0, 999_999)));
+    }
+
+    /** The UK BBAN also needs the four-letter bank code and eight account digits. */
+    public function toIban(#[\SensitiveParameter] string $bankCode, #[\SensitiveParameter] string $accountNumber): Iban
+    {
+        if (strlen($bankCode) !== 4 || strlen($accountNumber) !== 8) {
+            throw new InvalidArgumentException('Expected a four-letter bank code and eight account digits.');
+        }
+
+        return Iban::fromBban('GB', $bankCode.$this->value.$accountNumber);
     }
 
     public function value(): string

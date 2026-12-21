@@ -1115,3 +1115,49 @@ The 2021 inter-PSP guidelines label the creditor field “AT-02 The identifier o
 
 [source-1]: https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/creditor-identifier-overview
 [source-2]: https://www.bundesbank.de/en/tasks/payment-systems/services/sepa/creditor-identifier
+
+## Building and reading an IBAN
+
+`Iban::fromBban(string $country, string $bban): Iban` takes the exact uppercase
+country and compact BBAN, including domestic controls and leading zeros.
+It carries domestic controls without verifying them. Parse a supported
+domestic account first if you need that check.
+It throws `InvalidArgumentException` for unknown profiles, wrong widths or
+wrong character classes. It generates international controls in 02–98.
+Rebuilding a parsed IBAN with a congruent 00, 01 or 99 pair normalizes that
+pair. Keep the original text if that distinction matters.
+
+| Domestic source | To IBAN | From IBAN | Retained fields |
+| --- | --- | --- | --- |
+| [CZ BankAccount](cz.md#cz-bank-account-provenance) | `toIban()` | `toCzechBankAccount(): ?BankAccount` | Bank code first, then six prefix and ten account digits |
+| [ES Ccc](es.md#es-ccc-provenance) | `toIban()` | `toCcc(): ?Ccc` | Complete 20-digit CCC |
+| [NO Kontonummer](no.md#no-kontonummer-provenance) | `toIban()` | `toKontonummer(): ?Kontonummer` | Complete eleven-digit account |
+| [GB SortCode](gb.md#gb-sort-code-provenance) | `toIban(string $bankCode, string $accountNumber)` | `toUkSortCode(): ?SortCode` | Only the middle six digits survive extraction |
+
+All four constructions return `Iban`. The UK builder requires four uppercase
+bank letters and eight account digits. Invalid components raise
+`InvalidArgumentException`. Each reverse method returns null for another
+country or an invalid domestic target. Neither a valid BBAN structure nor
+a domestic control confirms account existence or routing.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\CZ\BankAccount;
+use Stdnum\Global\Iban;
+
+$account = BankAccount::parse('19-123457/0710');
+echo $account->toIban()->value(), PHP_EOL; // CZ3507100000190000123457
+$import = Iban::parse('CZ3507100000190000123457');
+$domestic = $import->toCzechBankAccount();
+$consistent = $domestic === null ? null : $domestic->value() === $account->value();
+var_dump($consistent); // bool(true)
+```
+
+The [SWIFT 103 profiles](#global-iban-provenance) supply the country-specific
+“BBAN structure” and field positions. See also the [Czech National Bank's
+IBAN description](https://www.cnb.cz/en/payments/iban/iban-international-bank-account-number-basic-information/)
+and [Pay.UK §3, October 2018](https://www.wearepay.uk/wp-content/uploads/2018/10/Pay.UK-Standard-Format-of-the-IBAN-issued-in-the-UK-October18.pdf#page=9)
+for the UK BBAN sequence, “A represents the bank code, X the sort code, and Y the account number”.

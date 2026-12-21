@@ -21,6 +21,7 @@ use Stdnum\Contract\Formattable;
 use Stdnum\Contract\InvalidReason;
 use Stdnum\Contract\SemanticExtractor;
 use Stdnum\Contract\SensitiveIdentifier;
+use Stdnum\Global\Iban;
 use Stdnum\Iso;
 use Stdnum\Kind;
 use Stdnum\Support\Fake;
@@ -130,6 +131,12 @@ final readonly class Ccc implements SemanticExtractor, Detectable, Fakeable, Sen
         $account = substr($digits, 8);
 
         return new static($routing.self::controls($routing, $account).$account);
+    }
+
+    /** Use the complete Spanish account, including both domestic controls, as the BBAN. */
+    public function toIban(): Iban
+    {
+        return Iban::fromBban('ES', $this->value());
     }
 
     public function value(): string
