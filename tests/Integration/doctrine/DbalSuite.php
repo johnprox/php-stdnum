@@ -531,6 +531,9 @@ it('preserves full GST HST account text and exact generated DBAL identity', func
         $object = $connection->convertToPHPValue($stored, $name);
         expect($object)->toBeInstanceOf(\Stdnum\CA\GstHst::class)->and($object->compact())->toBe($raw)
             ->and(strlen($object->compact()))->toBe(15);
+        $business = $object->toBusinessNumber();
+        expect($business->value())->toBe(substr($raw, 0, 9))
+            ->and($connection->convertToDatabaseValue($object, $name))->toBe($raw);
     }
     expect($connection->convertToPHPValue(null, $name))->toBeNull();
     foreach ([[\Stdnum\CA\BusinessNumber::parse('012345678'), 'wrong_identifier_type'], ['123456789RT000', 'invalid_length'], ['123456789RP0001', 'invalid_format']] as [$input, $reason]) {

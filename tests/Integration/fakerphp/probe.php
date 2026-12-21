@@ -119,6 +119,8 @@ verify(array_keys($selectors) === array_column($reviewed, 'id')
     'jp.individual_number', 'kr.rrn', 'ng.tax_id', 'om.passport', 'sg.fin', 'sg.nric',
 ], 'complete Registry and exclusion population');
 verify($faker->stdnumIdentifier('ro.cnp', 42, $now)->compact() === '2700925426704', 'independent CNP anchor');
+$site = $faker->stdnumIdentifier('fr.siret', 42, $now);
+verify($site instanceof \Stdnum\FR\Siret && $site->toSiren()->toSiret($site->nic)->value() === $site->value(), 'fixture preserves SIRET and NIC');
 
 $countries = explode(' ', 'AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK');
 foreach ($countries as $country) {

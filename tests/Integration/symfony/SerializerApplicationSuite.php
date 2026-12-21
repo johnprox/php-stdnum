@@ -603,6 +603,8 @@ final class SerializerApplicationSuite extends TestCase
                 $again = $serializer->deserialize($canonical, IdentifierEnvelope::class, 'json');
                 self::assertInstanceOf(\Stdnum\CA\GstHst::class, $again->identifiers->ca_gst_hst);
                 self::assertSame($raw, $again->identifiers->ca_gst_hst->compact());
+                self::assertSame(substr($raw, 0, 9), $again->identifiers->ca_gst_hst->toBusinessNumber()->value());
+                self::assertSame($canonical, $serializer->serialize($again, 'json'));
                 self::assertTrue($again->identifiers->ca_gst_hst instanceof \Stdnum\Contract\Fakeable);
                 $null = $serializer->deserialize('{"identifiers":{"ca_gst_hst":null}}', IdentifierEnvelope::class, 'json');
                 self::assertNull($null->identifiers->ca_gst_hst);
