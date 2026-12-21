@@ -26,6 +26,22 @@ per existing Faker. Profiles are `ar-cbu`, `ar-cvu`, `br`,
 `centraleuropeancompanyidentifiers`, `eucompanyidentifiers`, `global-securities`,
 `global-sedol`, `in`, `mx-clabe` and `paymentreferences`.
 
+For new explicit methods on existing types, append `--unchanged-registry --additive-methods`.
+For registered classes this mode compares public method signatures (including
+parameter attributes), interface names and public property types, modifiers and
+defaults. It allows typed operations and factories. Names starting with `get`,
+`is`, `has` or `can` can expose automatic properties even before a lowercase
+letter. The check rejects these prefixes, references, untyped arguments and
+`void` or `never` results. The only permitted new magic method is the
+parameterless IMEI debug hook returning an array.
+
+For classes and interfaces directly in `src/`, `src/Contract/` and
+`src/Semantic/`, the same mode requires unchanged public properties, interface
+lists and method signatures, excluding parameter attributes. Review those
+attributes separately, along with constants, enum cases, functions, adapters,
+other unregistered types and behavior. Faker options and metadata must stay
+unchanged.
+
 For a large registry, the runner requests disjoint stripes to bound resource use.
 Run every stripe for a complete comparison. The following example runs the first
 of eight. Choose a fresh summary file for each stripe.

@@ -79,21 +79,15 @@ if (isset($incrementStage)) {
             $interfaces[$class] = $reflection->getInterfaceNames();
             sort($interfaces[$class], SORT_STRING);
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
-                $parameters = [];
-                foreach ($method->getParameters() as $parameter) {
-                    $default = $parameter->isDefaultValueAvailable()
-                        ? ($parameter->isDefaultValueConstant() ? $parameter->getDefaultValueConstantName() : $parameter->getDefaultValue()) : null;
-                    $parameters[] = [$parameter->getName(), (string) $parameter->getType(), $default,
-                        $parameter->isOptional(), $parameter->isVariadic(), $parameter->isPassedByReference(),
-                        array_map(static fn (ReflectionAttribute $attribute): array => [$attribute->getName(), $attribute->getArguments()], $parameter->getAttributes())];
-                }
-                $methods[$class][$method->getName()] = [$method->getModifiers(), (string) $method->getReturnType(), $method->returnsReference(), $parameters];
+                $methods[$class][$method->getName()] = SemanticIncrement::signature($method);
             }
             ksort($methods[$class]);
         }
         $result = ['entries' => $entries, 'methods' => $methods, 'interfaces' => $interfaces, 'paths' => $selection['paths'],
             'samples' => Stdnum\Tests\Integration\Fixtures\IdentifierSamples::all(),
             'kinds' => array_map(static fn (Stdnum\Kind $kind): string => $kind->value, Stdnum\Kind::cases())];
+    } elseif ($incrementStage === 'surface') {
+        $result = SemanticIncrement::surface($armRoot, $classes);
     } elseif ($incrementStage === 'provenance') {
         $result = Stdnum\Registry\Provenance::all();
     } elseif ($incrementStage === 'eu_members') {
@@ -160,7 +154,7 @@ if (isset($incrementStage)) {
 }
 
 if (! in_array($argc, [4, 5, 6], true) || getenv('STDNUM_VERIFY_WORKSPACE') === false) {
-    throw new RuntimeException('Usage under managed storage: passport-increment.php BASE_TREE HEAD_TREE NEW_SUMMARY_JSON [--unchanged-registry [--new-fakers=ID,... | --additive-semantics] | EXPECTED_NEW_IDS [EXPECTED_APPENDED_KINDS]]');
+    throw new RuntimeException('Usage under managed storage: passport-increment.php BASE_TREE HEAD_TREE NEW_SUMMARY_JSON [--unchanged-registry [--new-fakers=ID,... | --additive-semantics | --additive-methods] | EXPECTED_NEW_IDS [EXPECTED_APPENDED_KINDS]]');
 }
 $base = new Arm($argv[1], 'base');
 $head = new Arm($argv[2], 'head');
@@ -193,26 +187,29 @@ if ($unchanged && str_starts_with($argv[5] ?? '', '--new-fakers=')) {
 }
 $appendedKinds = ! $unchanged && $argc === 6 ? explode(',', $argv[5]) : [];
 $semantic = $unchanged && ($argv[5] ?? null) === '--additive-semantics';
-if ($unchanged && $argc === 6 && $newFakerIds === [] && !$semantic) {
+$methodsOnly = $unchanged && ($argv[5] ?? null) === '--additive-methods';
+if ($unchanged && $argc === 6 && $newFakerIds === [] && !$semantic && !$methodsOnly) {
     throw new RuntimeException('Unexpected interface addition for the unchanged Registry.');
 }
 if ($old === [] || ($added === []) !== $unchanged || [...$before['kinds'], ...$appendedKinds] !== $after['kinds']) {
     throw new RuntimeException('Unexpected Registry population or Kind sequence for the selected increment.');
 }
+if ($methodsOnly && incrementCapture($base, 'surface') !== incrementCapture($head, 'surface')) {
+    throw new RuntimeException('A public property, core method or interface changed.');
+}
 foreach ($old as $class) {
     $headMethods = $after['methods'][$class] ?? null;
-    $preserved = $semantic ? SemanticIncrement::preserved(
-        $before['methods'][$class],
-        $before['interfaces'][$class],
-        $headMethods,
-        $after['interfaces'][$class] ?? null
-    ) : IncrementFakers::contractsMatch(
+    $contracts = [
         $before['methods'][$class],
         $before['interfaces'][$class],
         $headMethods,
         $after['interfaces'][$class] ?? null,
-        in_array($oldRows[$class]['id'], $newFakerIds, true)
-    );
+    ];
+    $preserved = match (true) {
+        $methodsOnly => SemanticIncrement::methodsOnly(...$contracts, class: $class),
+        $semantic => SemanticIncrement::preserved(...$contracts),
+        default => IncrementFakers::contractsMatch(...$contracts, added: in_array($oldRows[$class]['id'], $newFakerIds, true)),
+    };
     if (($oldRows[$class] ?? null) !== ($newRows[$class] ?? null) || ! $preserved) {
         throw new RuntimeException('A baseline metadata row or public method signature changed.');
     }
@@ -420,6 +417,12 @@ try {
         throw new RuntimeException('TD3 observations changed.');
     }
     $controls = [];
+    if ($methodsOnly) {
+        $observe = static fn (): array => incrementCapture($base, 'surface');
+        $controls['public_property'] = incrementControl($base, ['src/FR/Siret.php', 'public string $nic;', 'public string|int $nic;'], $observe);
+        $controls['semantic_parameter'] = incrementControl($base, ['src/Semantic/PersonalRequirements.php', 'Validator $identifier): ?RequirementFailure', 'Validator $subject): ?RequirementFailure'], $observe);
+        $controls['interface_parameter'] = incrementControl($base, ['src/Contract/NationalVatNumber.php', 'fromNationalNumber(string $number)', 'fromNationalNumber(string $digits)'], $observe);
+    }
     $controls['metadata'] = incrementControl($base, ['resources/registry/manifest.generated.php', "'name' => 'CNP',", "'name' => 'CNP control',"], static fn (): array => incrementCapture($base, 'catalog')['entries']);
     $controls['signatures'] = incrementControl($base, ['src/RO/Cnp/Cnp.php', 'function parse(', 'function parseControl('], static fn (): array => incrementCapture($base, 'catalog')['methods']);
     if ($newFakers !== []) {
@@ -451,7 +454,7 @@ try {
         $controls['provenance'] = incrementControl($base, ['src/Registry/Provenance.php', "'id' => 'ir-passport-lexical-envelope',", "'id' => 'ir-passport-control',"], static fn (): array => incrementCapture($base, 'provenance'));
         $controls['provenance']['rows'] = count($provenance);
     }
-    $summary = ['passed' => true, 'additive_semantics' => $semantic, 'php' => PHP_VERSION, 'php_binary' => PHP_BINARY, 'roots' => [$base->root, $head->root], 'registry_paths' => $paths,
+    $summary = ['passed' => true, 'additive_semantics' => $semantic, 'additive_methods' => $methodsOnly, 'php' => PHP_VERSION, 'php_binary' => PHP_BINARY, 'roots' => [$base->root, $head->root], 'registry_paths' => $paths,
         'td3_root' => $base->root, 'baseline_native_fakers' => count($originalFakers), 'added_native_fakers' => $newFakerIds, 'added_faker_observations' => count($newFakerObservations),
         'baseline_types' => count($old), 'head_types' => count($after['entries']), 'added_classes' => $added,
         'public_methods' => array_sum(array_map('count', $before['methods'])), 'inputs' => count($corpus), 'surfaces' => $surfaces,

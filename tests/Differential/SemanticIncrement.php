@@ -17,6 +17,88 @@ use Stdnum\Contract\SemanticExtractor;
 /** Optional comparison for the same registry with new semantics and native generation options. */
 final class SemanticIncrement
 {
+    /**
+     * Public properties on registered types and the framework-independent API
+     * surrounding them. Each comparison child reflects its own source tree.
+     */
+    public static function surface(string $root, array $registered): array
+    {
+        $extra = [];
+        foreach (['', 'Contract/', 'Semantic/'] as $directory) {
+            foreach (glob($root.'/src/'.$directory.'*.php') as $path) {
+                $class = 'Stdnum\\'.str_replace('/', '\\', $directory).basename($path, '.php');
+                $type = new \ReflectionClass($class);
+                if ($type->getFileName() !== $path) {
+                    throw new \RuntimeException('Public API reflection resolved a foreign source file.');
+                }
+                $extra[] = $class;
+            }
+        }
+        $surface = [];
+        foreach ([...$registered, ...$extra] as $class) {
+            $type = new \ReflectionClass($class);
+            $row = [];
+            foreach ($type->getProperties(\ReflectionProperty::IS_PUBLIC) as $property) {
+                $row['properties'][$property->getName()] = [$property->getModifiers(), (string) $property->getType(),
+                    $property->hasDefaultValue(), $property->getDefaultValue()];
+            }
+            if (in_array($class, $extra, true)) {
+                $row['interfaces'] = $type->getInterfaceNames();
+                sort($row['interfaces'], SORT_STRING);
+                foreach ($type->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+                    $row['methods'][$method->getName()] = self::signature($method, false);
+                }
+                if (isset($row['methods'])) {
+                    ksort($row['methods']);
+                }
+            }
+            $surface[$class] = $row;
+        }
+
+        return $surface;
+    }
+
+    /** Parameter attributes are checked for registered classes, including their declared sensitive inputs. */
+    public static function signature(ReflectionMethod $method, bool $attributes = true): array
+    {
+        $parameters = [];
+        foreach ($method->getParameters() as $parameter) {
+            $default = $parameter->isDefaultValueAvailable()
+                ? ($parameter->isDefaultValueConstant() ? $parameter->getDefaultValueConstantName() : $parameter->getDefaultValue()) : null;
+            $parameters[] = [$parameter->getName(), (string) $parameter->getType(), $default,
+                $parameter->isOptional(), $parameter->isVariadic(), $parameter->isPassedByReference(),
+                $attributes ? array_map(static fn (\ReflectionAttribute $attribute): array => [$attribute->getName(), $attribute->getArguments()], $parameter->getAttributes()) : []];
+        }
+
+        return [$method->getModifiers(), (string) $method->getReturnType(), $method->returnsReference(), $parameters];
+    }
+
+    /** Permit explicit typed operations while preserving each captured interface list and method signature. */
+    public static function methodsOnly(array $before, array $interfaces, ?array $after, ?array $newInterfaces, ?string $class = null): bool
+    {
+        if ($after === null || $interfaces !== $newInterfaces || $before !== array_intersect_key($after, $before)) {
+            return false;
+        }
+        foreach (array_diff_key($after, $before) as $name => [$modifiers, $returnType, $byReference, $parameters]) {
+            if ($class === \Stdnum\Global\Imei::class && $name === '__debugInfo'
+                && [$modifiers, $returnType, $byReference, $parameters] === [ReflectionMethod::IS_PUBLIC, 'array', false, []]) {
+                continue;
+            }
+            if (! in_array($modifiers, [ReflectionMethod::IS_PUBLIC, ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_STATIC], true)
+                || ! preg_match('/^[a-z][a-zA-Z0-9]*$/D', $name) || preg_match('/^(get|is|has|can)/', $name)
+                || in_array($returnType, ['', 'void', 'never'], true) || $byReference) {
+                return false;
+            }
+            foreach ($parameters as [, $type, , , , $reference]) {
+                if ($type === '' || $reference) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
     public static function preserved(array $before, array $interfaces, ?array $after, ?array $newInterfaces): bool
     {
         if ($after === null || $newInterfaces === null || array_diff($interfaces, $newInterfaces) !== []
