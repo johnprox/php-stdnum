@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Stdnum\TN;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use JsonSerializable;
 use LogicException;
 use SensitiveParameterValue;
@@ -136,6 +137,26 @@ final readonly class Mf implements Detectable, Fakeable, SemanticExtractor, Sens
         }
 
         return $value;
+    }
+
+    /** Seven registration digits and the fiscal key, without any supplier suffix. */
+    public function toRegistrationCore(): self
+    {
+        return $this->vatCode() === null ? $this : new self($this->registrationNumber().$this->fiscalKey());
+    }
+
+    /** Complete a short reporting core using all three supplier fields. */
+    public function toSupplier(
+        #[\SensitiveParameter] string $vatCode,
+        #[\SensitiveParameter] string $categoryCode,
+        #[\SensitiveParameter] string $establishmentNumber,
+    ): ?self {
+        if (preg_match('/\A[A-Za-z]\z/', $vatCode) !== 1 || preg_match('/\A[A-Za-z]\z/', $categoryCode) !== 1
+            || preg_match('/\A[0-9]{3}\z/', $establishmentNumber) !== 1) {
+            throw new InvalidArgumentException('Supplier MF requires a VAT letter, a category letter and three establishment digits.');
+        }
+
+        return $this->vatCode() === null ? new self($this->value().$vatCode.$categoryCode.$establishmentNumber) : null;
     }
 
     public function compact(): string

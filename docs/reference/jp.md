@@ -1,6 +1,6 @@
 # Japan
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Japan qualified invoice issuer registration number](#jp-invoice-registration-number-provenance)
 - [Japanese Corporate Number](#jp-corporate-number-provenance)
@@ -11,6 +11,8 @@
 <a id="jp-invoice-registration-number-provenance"></a>
 
 ## Japan qualified invoice issuer registration number
+
+**Related fields.** [NTA question 18](../guide/asia-and-africa.md#japan-and-indonesia) specifies T followed by the Corporate Number for a company with such a number. Other issuers also receive thirteen digits. `toCorporateNumberCandidate()` checks the digits without resolving that ambiguity.
 
 `jp.invoice_registration_number` · `Stdnum\JP\InvoiceRegistrationNumber`
 

@@ -1,6 +1,6 @@
 # Tunisia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Tunisian code postal](#tn-code-postal-provenance)
 - [Tunisian matricule fiscal](#tn-mf-provenance)
@@ -21,6 +21,8 @@ A locality without an office may use the routing office’s code. For private bo
 <a id="tn-mf-provenance"></a>
 
 ## Tunisian matricule fiscal
+
+**Related fields.** The [supplier diagram](../guide/asia-and-africa.md#business-records-and-fixtures) calls for VAT and category letters plus an establishment number. Keep those fields before calling `toRegistrationCore()`. A declaration omitting the VAT letter cannot reconstruct the supplier spelling on its own.
 
 `tn.mf` · `Stdnum\TN\Mf`
 

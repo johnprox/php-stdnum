@@ -132,6 +132,12 @@ final readonly class Nik implements SemanticExtractor, Fakeable, Detectable, Sen
         return substr($this->value(), 12, 4);
     }
 
+    /** Resident NPWP spelling. Eligibility, matching and activation are external. */
+    public function toNpwp(): Npwp
+    {
+        return new Npwp($this->value());
+    }
+
     public function compact(): string
     {
         return $this->value();

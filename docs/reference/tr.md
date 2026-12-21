@@ -1,6 +1,6 @@
 # Türkiye
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Turkish citizen identity number](#tr-tckimlik-provenance)
 - [Turkish MERSİS number](#tr-mersis-provenance)
@@ -39,6 +39,8 @@ The issuer’s tenth-digit equation remains unresolved. The generation policy sa
 <a id="tr-mersis-provenance"></a>
 
 ## Turkish MERSİS number
+
+**Related fields.** [Chamber guidance from Aydın and Sakarya](../guide/asia-and-africa.md#business-records-and-fixtures) corroborates two layouts. Use 0 plus the VKN and five assigned digits for the corporate profile, or the TCKN plus 000 and two assigned digits for a sole proprietor. Both projections lose the suffix and can miss migrated records.
 
 `tr.mersis` · `Stdnum\TR\Mersis`
 

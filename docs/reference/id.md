@@ -1,6 +1,6 @@
 # Indonesia
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Indonesia ordinary passports: number grammar remains source-blocked](#id-passport-qualification)
 - [Indonesian Nomor Induk Kependudukan](#id-nik-provenance)
@@ -202,6 +202,8 @@ Domestic 327605 region from the Semarang registrar’s hypothetical examples, a 
 <a id="id-npwp-provenance"></a>
 
 ## Indonesian taxpayer identification number
+
+**Related fields.** Use [PMK 112/2022 and PER-03/PJ/2019](../guide/asia-and-africa.md#japan-and-indonesia) for the non-NIK and historical branch routes. The width change retains a head office suffix of 000. Moving a branch requires the destination office digits. The resident route requires independent evidence that the entire sixteen-digit field is a NIK.
 
 `id.npwp` · `Stdnum\ID\Npwp`
 

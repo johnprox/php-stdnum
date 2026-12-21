@@ -1,6 +1,6 @@
 # Vietnam
 
-[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope)
+[Reference index](README.md) · [Rule grades](../development/architecture.md#authority-and-scope) · [Tax, business and historical identifiers in Asia and Africa](../guide/asia-and-africa.md)
 
 - [Vietnamese national postal code](#vn-postal-code-provenance)
 - [Vietnamese ordinary passport numbers](#vn-passport-provenance)
@@ -102,6 +102,8 @@ identity, current status, expiry or travel eligibility.
 <a id="vn-mst-provenance"></a>
 
 ## Vietnamese taxpayer identification number (mã số thuế)
+
+**Related fields.** [Circular 90/2026, article 5](../guide/asia-and-africa.md#business-records-and-fixtures) distinguishes a ten-digit base and a three-digit extension. Keep suffixes 001–999 to reconstruct the extended form. A twelve-digit personal record has neither conversion.
 
 **Tax assignment fields.** Circular 90/2026, article 5, pp. 5–6, names “Cấu trúc mã số thuế” and defines the first two positions as “số phân khoảng của mã số thuế”. `allocationRangeCode(): ?string` reads that range on the ten- and thirteen-digit layouts. `serialNumber(): ?string` returns the next seven digits, retaining zeros. `checkDigit(): ?string` returns N10 as supplied, without arithmetic verification. `suffix(): ?string` reads the three-digit ordinal only when present. Its presence alone cannot establish a branch relationship. The historical groupings below preserve the same positions. All four return null for the twelve-digit personal number. No conversion or demographic interpretation is attempted.
 
