@@ -9,12 +9,16 @@ Choose an instrument, market, classification or entity field explicitly. Local c
 `global.isin` checks two prefix letters, a nine-character alphanumeric national securities identifying number (NSIN) and one decimal control. It uppercases ASCII and trims outer ASCII whitespace. The prefix identifies a numbering context and does not always identify the issuer's country.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isin;
 use Stdnum\Global\IsinFormat;
 
 // Independently constructed structural example; no assignment claim.
 $isin = Isin::parse('DE0001234565');
-$isin->format(IsinFormat::Masked); // D**********5
+echo $isin->format(IsinFormat::Masked), PHP_EOL; // D**********5
 $test = Isin::fake(country: 'DE', seed: 42); // DE0006011034
 ```
 
@@ -25,16 +29,20 @@ ISIN expands each letter to 10–35 and applies MOD 10 Double-Add-Double to the 
 `global.cusip` checks six issuer positions, two issue positions and one decimal control. Input uses uppercase ASCII and preserves historical all-numeric codes. The private-placement symbols `*`, `@` and `#` are permitted only at positions 6–8.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Cusip;
 use Stdnum\Global\CusipFormat;
 
 // CGS's public arithmetic illustration, without an allocation/status claim.
 $number = Cusip::parse('392690QT3');
-$number->getIssuerIdentifier();       // '392690'
-$number->getIssueIdentifier();        // 'QT'
-$number->getBody();                   // '392690QT'
-$number->getCheckDigit();             // '3'
-$number->format(CusipFormat::Masked); // '*********'
+echo $number->getIssuerIdentifier(), PHP_EOL; // '392690'
+echo $number->getIssueIdentifier(), PHP_EOL; // 'QT'
+echo $number->getBody(), PHP_EOL; // '392690QT'
+echo $number->getCheckDigit(), PHP_EOL; // '3'
+echo $number->format(CusipFormat::Masked), PHP_EOL; // '*********'
 $synthetic = Cusip::fake(seed: 42);
 ```
 
@@ -45,15 +53,19 @@ CUSIP maps letters to 10–35 and the three symbols to 36–38. It alternates we
 `global.figi` checks the twelve-character Financial Instrument Global Identifier. It accepts the normative upper-case ASCII syntax, including both BB and KK provider prefixes.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Figi;
 use Stdnum\Global\FigiFormat;
 
 // OpenFIGI's published arithmetic example.
 $number = Figi::parse('BBG000BLNQ16');
-$number->getProviderPrefix();       // 'BB'
-$number->getBody();                 // '000BLNQ1'
-$number->getCheckDigit();           // '6'
-$number->format(FigiFormat::Masked); // '************'
+echo $number->getProviderPrefix(), PHP_EOL; // 'BB'
+echo $number->getBody(), PHP_EOL; // '000BLNQ1'
+echo $number->getCheckDigit(), PHP_EOL; // '6'
+echo $number->format(FigiFormat::Masked), PHP_EOL; // '************'
 $synthetic = Figi::fake(seed: 42);
 ```
 
@@ -64,14 +76,18 @@ The native generator fixes the BBG profile, draws eight characters and computes 
 `global.sedol` accepts a six-character body and one decimal control. Modern bodies start with a consonant from B to Z. The remaining five positions may also contain digits. Historical all-numeric codes preserve leading zeros.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Sedol;
 use Stdnum\Global\SedolFormat;
 
 // LSEG's published arithmetic example, without an assignment/status claim.
 $number = Sedol::parse('B1F3M59');
-$number->getBody();                 // 'B1F3M5'
-$number->getCheckDigit();           // '9'
-$number->format(SedolFormat::Masked); // '*******'
+echo $number->getBody(), PHP_EOL; // 'B1F3M5'
+echo $number->getCheckDigit(), PHP_EOL; // '9'
+echo $number->format(SedolFormat::Masked), PHP_EOL; // '*******'
 $synthetic = Sedol::fake(seed: 42);
 ```
 
@@ -82,15 +98,19 @@ LSEG uses weights 1, 3, 1, 7, 3, 9. The example's body sums to 161 and its contr
 `de.wkn` checks the six-character German Wertpapierkennnummer. It accepts historical numeric and modern uppercase alphanumeric forms, excluding I and O. WKN has no checksum.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\DE\Wkn;
 use Stdnum\DE\WknFormat;
 
 $number = Wkn::parse('PAG911');
-$number->value();                  // 'PAG911'
-$number->compact();                // 'PAG911'
-$number->format(WknFormat::Masked); // '******'
-Wkn::check('PAG91');                // GenericInvalidReason::InvalidLength
-Wkn::fake(seed: 42);               // deterministic synthetic digit-led subset
+echo $number->value(), PHP_EOL; // 'PAG911'
+echo $number->compact(), PHP_EOL; // 'PAG911'
+echo $number->format(WknFormat::Masked), PHP_EOL; // '******'
+echo Wkn::check('PAG91')?->name, PHP_EOL; // InvalidLength
+$sample = Wkn::fake(seed: 42); // deterministic synthetic digit-led subset
 ```
 
 All-letter strings can pass the local parser even where WM's allocation patterns require a digit. The generator chooses a digit followed by five allowed characters. The API has neither a directory lookup nor a WKN-to-ISIN converter. [WKN registration and structural limits](de.md#de-wkn-provenance)
@@ -100,16 +120,20 @@ All-letter strings can pass the local parser even where WM's allocation patterns
 `global.cfi` checks the six-letter ISO 10962:2021 Classification of Financial Instruments code. The first letter is a category, the second is a group and the four remaining letters are attributes.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Cfi;
 use Stdnum\Global\CfiFormat;
 
 $number = Cfi::parse('esvufr');
-$number->compact();                 // 'ESVUFR'
-$number->category();                // 'E'
-$number->group();                   // 'S'
-$number->attributes();              // 'VUFR'
-$number->format(CfiFormat::Masked);  // '******'
-$synthetic = Cfi::fake(seed: 42);     // 'ESRTFN'
+echo $number->compact(), PHP_EOL; // 'ESVUFR'
+echo $number->category(), PHP_EOL; // 'E'
+echo $number->group(), PHP_EOL; // 'S'
+echo $number->attributes(), PHP_EOL; // 'VUFR'
+echo $number->format(CfiFormat::Masked), PHP_EOL; // '******'
+$synthetic = Cfi::fake(seed: 42); // 'ESRTFN'
 ```
 
 The parser checks lexical structure. For example, `XXXXXX` can pass without corresponding to a defined classification in SIX's maintained list. X and M have context-dependent meanings in the classification. The native generator constructs 72 combinations in the ES ordinary-share subset. [CFI syntax and generation scope](banking-and-securities.md#global-cfi-provenance)
@@ -119,15 +143,19 @@ The parser checks lexical structure. For example, `XXXXXX` can pass without corr
 `global.mic` checks four ASCII letters or digits under ISO 10383. It uppercases letters, trims outer ASCII whitespace and preserves zeros. There is no checksum.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Mic;
 use Stdnum\Global\MicFormat;
 
 // A fictional example published in the Registration Authority FAQ.
 $number = Mic::parse(' abcd ');
-$number->code();                    // 'ABCD'
-$number->compact();                 // 'ABCD'
-$number->format(MicFormat::Masked); // '****'
-$synthetic = Mic::fake(seed: 42);    // lexical sample 'LGUO'
+echo $number->code(), PHP_EOL; // 'ABCD'
+echo $number->compact(), PHP_EOL; // 'ABCD'
+echo $number->format(MicFormat::Masked), PHP_EOL; // '****'
+$synthetic = Mic::fake(seed: 42); // lexical sample 'LGUO'
 ```
 
 Operating and segment MICs have the same syntax. Their relationships, effective dates and status require the registration authority's list. The library performs no live lookup and excludes the changing list from the package. [MIC rules and authority register](banking-and-securities.md#global-mic-provenance)
@@ -137,12 +165,16 @@ Operating and segment MICs have the same syntax. Their relationships, effective 
 `global.lei` checks 18 alphanumeric positions followed by two decimal controls. Expanded letters and digits are evaluated in their original order modulo 97, with required remainder 1. ASCII lowercase and outer ASCII whitespace normalize. Leading zeros survive.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Lei;
 use Stdnum\Global\LeiFormat;
 
 // Independently constructed structural example; no assignment claim.
 $lei = Lei::parse('00000000000000000098');
-$lei->format(LeiFormat::Masked); // 0******************8
+echo $lei->format(LeiFormat::Masked), PHP_EOL; // 0******************8
 $test = Lei::fake(seed: 42);
 ```
 

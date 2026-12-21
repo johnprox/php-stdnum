@@ -1,5 +1,7 @@
 # Performance and memory
 
+**Current footprint.** The v0.4.0 Composer distribution installs 2,769 package files (9,758,586 bytes, about 9.31 MiB) before the application’s autoloader. The timing and memory benchmarks below are historical measurements of v0.1.0. They have not been repeated for v0.4.0.
+
 When a field already identifies its type, call that type directly. On the same prefixed German VAT input, php-stdnum 0.1.0 took **1.18 µs** for a warm `Vat::isValid()` call, **45.4 µs** for German-scoped detection and **1.96 ms** for unrestricted detection. Detection tries the types in scope, constructs candidates and ranks the matches. [Choosing a detection scope](usage.md#detect-possible-types)
 
 These measurements use the published **0.1.0** distribution, 64-bit PHP **8.4.27** CLI, Composer **2.10.3** and an Intel Core i7-14700HX pinned to logical CPU 10 on Ubuntu 24.04.5 LTS (x86-64). Warm and memory tables below use CLI OPcache enabled. JIT and the OPcache file cache were disabled. Results depend on input, PHP configuration and hardware.

@@ -178,7 +178,7 @@ The UPU names the five-digit **Postcode** and says “The Vatican uses the same 
 
 <a id="postal-routing"></a>
 
-## Postal routing
+## Postal routing in the registry
 
 Postal routing is a public purpose under the authority-purpose model in Registry and detection. The UPU describes a postcode as a component used in sorting and routing mail. A country profile records which operator, field and period its rules cover. [UPU Addressing Solutions](https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions)
 

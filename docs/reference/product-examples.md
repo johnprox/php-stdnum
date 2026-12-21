@@ -9,12 +9,16 @@ Preserve codes as text. Leading zeros, packaging indicators and version fields c
 Choose the width required by the receiving field. `global.gtin8`, `global.gtin12`, `global.gtin13` and `global.gtin14` check 8, 12, 13 and 14 ASCII digits respectively, including the final GS1 MOD 10 control.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Gtin12;
 use Stdnum\Global\Gtin12Format;
 
 $number = Gtin12::parse('012345000058'); // GS1 published format example.
-assert($number->compact() === '012345000058');
-assert($number->format(Gtin12Format::Masked) === '0**********8');
+var_dump($number->compact() === '012345000058'); // bool(true)
+var_dump($number->format(Gtin12Format::Masked) === '0**********8'); // bool(true)
 ```
 
 All four accept outer ASCII whitespace and preserve every leading zero. Internal spaces and other separators fail. Variable company-prefix lengths preclude a universal split into company and item. For systems requiring fourteen characters, GS1 specifies left padding with zeros.
@@ -32,14 +36,18 @@ Use `str_pad($number->compact(), 14, '0', STR_PAD_LEFT)` and parse the result as
 `global.gln` checks a 13-digit Global Location Number. `global.sscc` checks an 18-digit Serial Shipping Container Code for a logistics unit. Both require a final GS1 MOD 10 control.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Gln;
 use Stdnum\Global\GlnFormat;
 use Stdnum\Global\Sscc;
 
 $location = Gln::parse('9521234500018'); // GS1 structural illustration.
-assert($location->format(GlnFormat::Masked) === '9***********8');
+var_dump($location->format(GlnFormat::Masked) === '9***********8'); // bool(true)
 $unit = Sscc::parse('357123450000000015'); // GS1 Denmark illustration.
-assert(strlen($unit->compact()) === 18);
+var_dump(strlen($unit->compact()) === 18); // bool(true)
 $synthetic = Sscc::fake(seed: 42); // Local construction; no GS1 issuance.
 ```
 
@@ -50,6 +58,10 @@ An SSCC occupies GS1 Application Identifier (AI) 00. AIs 410–417 describe GLN 
 `Stdnum\Gs1\ElementString` parses a sequence of AI/value pairs. Select the input representation and validation level explicitly.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Gs1\ElementString;
 use Stdnum\Gs1\Representation;
 use Stdnum\Gs1\Validation;
@@ -60,10 +72,10 @@ $message = ElementString::parse(
     Validation::Qualified,
 );
 $scanner = $message->encode(Representation::Gs1128Scanner);
-assert($scanner === "]C1010000009520000210LOT007\x1d17280229");
+var_dump($scanner === "]C1010000009520000210LOT007\x1d17280229"); // bool(true)
 $pairs = $message->elements(); // Ordered list of [string AI, string field].
 $rebuilt = ElementString::fromElements($pairs, Validation::Qualified);
-assert($rebuilt->elements() === $pairs);
+var_dump($rebuilt->elements() === $pairs); // bool(true)
 ```
 
 | Representation | Accepted input and canonical output |
@@ -83,19 +95,25 @@ The reader tolerates one optional GS after a predefined or final element. Canoni
 `global.imei` checks the fifteen-digit decimal IMEI display form. `global.imeisv` checks a sixteen-digit IMEISV with a software version. Supply the two-digit software version explicitly when converting from IMEI.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Imei;
 use Stdnum\Global\ImeiFormat;
 use Stdnum\Global\Imeisv;
 
 $imei = Imei::parse('260531793113837'); // ETSI Annex B worked example.
-assert($imei->getTypeAllocationCode() === '26053179');
-assert($imei->getSerialNumber() === '311383');
-assert($imei->getCheckDigit() === '7');
-assert($imei->format(ImeiFormat::Masked) === '***************');
-$software = $imei->toImeisv('00'); // Caller supplies the SVN; it is not inferred.
-assert($software->toImei()->value() === $imei->value());
-$reserved = Imeisv::parse('2605317931138399'); // Constructed structural example.
-assert($reserved->isSoftwareVersionReserved());
+var_dump($imei->getTypeAllocationCode() === '26053179'); // bool(true)
+var_dump($imei->getSerialNumber() === '311383'); // bool(true)
+var_dump($imei->getCheckDigit() === '7'); // bool(true)
+var_dump($imei->format(ImeiFormat::Masked) === '***************'); // bool(true)
+// Caller supplies the SVN; it is not inferred.
+$software = $imei->toImeisv('00');
+var_dump($software->toImei()->value() === $imei->value()); // bool(true)
+// Constructed structural example.
+$reserved = Imeisv::parse('2605317931138399');
+var_dump($reserved->isSoftwareVersionReserved()); // bool(true)
 $synthetic = Imeisv::fake(seed: 42); // Local test data, no GSMA allocation.
 ```
 
@@ -114,16 +132,22 @@ For an already parsed MEID, `$meid->urnManufacturerCode()` returns the first eig
 `global.imo` checks six ship-number digits and a decimal control. It accepts an optional case-insensitive IMO label and ASCII spaces before the digits, plus outer ASCII whitespace. It returns bare digits.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Imo;
 use Stdnum\Global\ImoFormat;
 
-$ship = Imo::parse('IMO7654329'); // Revenue's worked arithmetic illustration
-$ship->value();                  // '7654329'
-$ship->getBody();                // '765432'
-$ship->getCheckDigit();          // '9'
-$ship->format(ImoFormat::Printed); // 'IMO 7654329'
-$ship->format(ImoFormat::Masked);  // '*******'
-$synthetic = Imo::fake(seed: 42); // local test construction, never issued by this call
+// Revenue's worked arithmetic illustration
+$ship = Imo::parse('IMO7654329');
+echo $ship->value(), PHP_EOL; // '7654329'
+echo $ship->getBody(), PHP_EOL; // '765432'
+echo $ship->getCheckDigit(), PHP_EOL; // '9'
+echo $ship->format(ImoFormat::Printed), PHP_EOL; // 'IMO 7654329'
+echo $ship->format(ImoFormat::Masked), PHP_EOL; // '*******'
+// local test construction, never issued by this call
+$synthetic = Imo::fake(seed: 42);
 ```
 
 The control is `(7a + 6b + 5c + 4d + 3e + 2f) mod 10`. Irish Revenue's example gives 139, hence control 9. The issuer publications do not supply the equation and print `IMO8712345`, whose weighted sum of 128 would require 8. The implementation grades the equation CORROBORATED and applies it to that illustration too. [Irish Revenue BR7040, version 3.09, p. 34](https://www.revenue.ie/ga/online-services/support/software-developers/documents/ais/cci/business-rules-conditions.pdf) · [IMO Resolution A.1215(34)](https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.1215%2834%29.pdf)
@@ -135,16 +159,20 @@ A.1215(34), adopted in December 2025, and Circular Letter 5096 of February 2026 
 `global.iso6346` checks three uppercase owner letters, category U/J/Z, six serial digits and a final check digit. Compact and complete 4–6–1 horizontal presentations are supported. The latter requires one or more ASCII spaces before the serial and exactly one before the control.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Iso6346;
 use Stdnum\Global\Iso6346Format;
 
 $container = Iso6346::parse('ABZU 001234 3'); // Published ISO illustration.
-assert($container->value() === 'ABZU0012343');
-assert($container->getOwnerCode() === 'ABZ');
-assert($container->getEquipmentCategory() === 'U');
-assert($container->getSerialNumber() === '001234');
-assert($container->getCheckDigit() === '3');
-assert($container->format(Iso6346Format::Masked) === '***********');
+var_dump($container->value() === 'ABZU0012343'); // bool(true)
+var_dump($container->getOwnerCode() === 'ABZ'); // bool(true)
+var_dump($container->getEquipmentCategory() === 'U'); // bool(true)
+var_dump($container->getSerialNumber() === '001234'); // bool(true)
+var_dump($container->getCheckDigit() === '3'); // bool(true)
+var_dump($container->format(Iso6346Format::Masked) === '***********'); // bool(true)
 $synthetic = Iso6346::fake(seed: 42); // Local structural test data.
 ```
 

@@ -4,6 +4,11 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+### Documentation
+
+- Add PHP recipes and guides to encoded fields and personal requirements. Expand the registry, detection, VIES and integration examples.
+- Invite fluent speakers to [review validation messages](https://github.com/php-stdnum/php-stdnum/issues/16) across 76 locales and record the maintainer’s review of the English and Romanian catalogues for v0.4.0.
+
 ## [0.4.0] - 2026-12-19
 
 Read fields encoded in an identifier and check personal requirements after parsing. The core still works offline with 606 registered types, 594 native generators and no third-party runtime packages.

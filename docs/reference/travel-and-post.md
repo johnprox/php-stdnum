@@ -9,19 +9,24 @@ For a passport, select the issuing jurisdiction or supply both machine-readable 
 Use the issuing country's selector, for example `us.passport`. Each profile covers specific document families. All preserve significant letters and zeros. Accepted spelling depends on the issuer and period. For example, the historical Lao P series permits one printed space after the P.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\US\Passport;
 use Stdnum\US\PassportFormat;
 
 $passport = Passport::parse('A00000000'); // Constructed structural example
-$passport->value();                     // Explicit sensitive disclosure
-$passport->compact();                   // Same exact text
-$passport->format(PassportFormat::Raw); // Explicit sensitive disclosure
-$passport->format(PassportFormat::Masked); // '*********'
-json_encode($passport);                 // '"A00000000"'
+echo $passport->value(), PHP_EOL; // Explicit sensitive disclosure
+echo $passport->compact(), PHP_EOL; // Same exact text
+// Explicit sensitive disclosure
+echo $passport->format(PassportFormat::Raw), PHP_EOL;
+echo $passport->format(PassportFormat::Masked), PHP_EOL; // '*********'
+echo json_encode($passport), PHP_EOL; // '"A00000000"'
 
-Passport::check('A00000000');            // null: local structure passes
-Passport::tryParse('a00000000');         // null
-Passport::fake(seed: 42);               // Synthetic structure
+var_dump(Passport::check('A00000000')); // NULL: local structure passes
+var_dump(Passport::tryParse('a00000000')); // NULL
+$sample = Passport::fake(seed: 42); // Synthetic structure
 ```
 
 String conversion, JSON, native PHP serialization and raw formatting expose the complete number. Select the mask for display. Library exceptions redact the input. Protect any raw strings returned to the application. A structurally plausible serial can belong to a real passport and provides no evidence of document authenticity, holder identity or travel eligibility. [US passport families](us.md#us-passport-provenance) · [Romanian passport families](ro.md#ro-passport-qualification) · [Disclosure and storage](../guide/serialization.md)
@@ -33,6 +38,10 @@ String conversion, JSON, native PHP serialization and raw formatting expose the 
 ### Parse two exact lines
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\TravelDocument\Td3;
 
 // ICAO's fictional Utopia specimen, Part 4 Appendix B Figure B-1.
@@ -40,6 +49,7 @@ $passport = Td3::parse(
     'PPUTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<',
     'L898902C36UTO7408122F3404159ZE184226B<<<<<16',
 );
+echo $passport->getIssuingAuthority(), PHP_EOL; // UTO
 ```
 
 Supply exactly 44 ASCII MRZ characters per argument without line endings. No whitespace or OCR correction is applied. The constructor and `parse()` throw a typed `Td3\InvalidTd3Exception`. Use `tryParse()`, `isValid()` or `check()` for a nullable object, boolean or first `InvalidTd3Reason`.
@@ -65,9 +75,22 @@ Every getter discloses source data. Names can be truncated and code fields can r
 ### Dates and historical codes
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\TravelDocument\Td3;
+
+// ICAO's fictional Utopia specimen, Part 4 Appendix B Figure B-1.
+$passport = Td3::parse(
+    'PPUTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<',
+    'L898902C36UTO7408122F3404159ZE184226B<<<<<16',
+);
+
 $birth = $passport->getBirthDate();
-$sourceDate = $birth->value();        // Explicit sensitive disclosure: '740812'.
-$precision = $birth->precision();     // DatePrecision::Complete.
+$sourceDate = $birth->value(); // Explicit sensitive disclosure: '740812'.
+$precision = $birth->precision(); // DatePrecision::Complete.
+echo $sourceDate, ' ', $precision->name, PHP_EOL; // 740812 Complete
 ```
 
 `DatePrecision` distinguishes Complete, Partial and Unknown. Unknown birth positions retain `<`. A pattern must admit a Gregorian completion. A complete two-digit year still has no inferred century. Age, future birth and expiry status require external context. Expiry fillers are outside the supported representation.

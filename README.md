@@ -1,10 +1,12 @@
 # php-stdnum
 
-Validate and normalize identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
+Validate, normalize and format identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
 
-The core works offline with typed validation failures and no third-party runtime dependencies. Read encoded fields explicitly, detect possible types within a scope or generate synthetic fixtures for **594 types**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
+The core provides **typed validation failures** and works offline with no third-party runtime dependencies. Detect possible types, generate synthetic fixtures for **594 types**, extract encoded fields from **189 types** and display validation errors in **76 locales**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
 
 [Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
+
+[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 ## Installation
 
@@ -46,22 +48,32 @@ Use the PHP class for the field you expect. The inventory pairs each class with 
 | The first failed check | `Isbn10::check($input)` | A typed reason, or `null` on success |
 | Canonical text or a display form | `$book->compact()`, `$book->format($format)` | String, preserving significant zeros |
 
-The following examples assume Composer’s autoloader is loaded.
+[Normalize and mask a value](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-a-representation) · [Import a CSV](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#import-identifiers-from-a-csv) · [Handle typed errors](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-invalid-input)
+
+Save each of the following examples in a separate file beside `composer.json`.
 
 ## Read encoded fields
 
-Each type documents what its fields mean. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
+Use [semantic extraction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#discover-encoded-components) to read bank, company, personal or document fields. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\CZ\BankAccount;
 
 $account = BankAccount::parse('27/0071');
 echo $account->paymentSystemCode(), PHP_EOL; // 0071
 ```
 
-A form can require a minimum age after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
+For [30 personal identifier types](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields), you can compare a date, age or sex marker after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\PL\Pesel\Pesel;
@@ -86,13 +98,17 @@ $italian = CodiceFiscale::fake(seed: 42, now: $day);
 var_dump($policy->failure($italian) === RequirementFailure::Unavailable); // bool(true)
 ```
 
-A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [More field examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#read-an-encoded-field)
+A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [Handling ambiguous dates](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-uncertain-readings)
 
 ## Detect possible types
 
 If an import mixes several identifier types, supply the scope you expect. Here the field contains an international publication identifier.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Detection\Scope;
 use Stdnum\Stdnum;
 
@@ -107,14 +123,22 @@ echo $matches->best()?->id, PHP_EOL; // Stdnum\Global\Isbn10
 Within a package version, a fixed seed and the same options reproduce the same native value. For date-dependent types, also supply a fixed `now`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 
 echo Isbn10::fake(seed: 42)->compact(), PHP_EOL; // 064861526X
 ```
 
-For FakerPHP, install `composer require --dev fakerphp/faker` and register the provider on your generator. The formatter returns the same native object type.
+For FakerPHP, install `composer require --dev fakerphp/faker` and register php-stdnum’s provider on each generator in your test setup or development factory. Keep that setup out of application boot code that also runs without development packages. The formatter returns the same native object type.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Faker\Factory;
 use Stdnum\FakerPHP\IdentifierProvider;
 
@@ -128,6 +152,8 @@ Generated values can repeat or coincide with real identifiers. Each type documen
 ## Localized validation messages
 
 Choose from **76 locales across 73 primary language codes**. [See the complete language and locale list](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#bundled-locales), including both Portuguese regions, Chinese in Simplified and Traditional scripts, and Serbian in Cyrillic and Latin scripts.
+
+**Speak another language?** [Join the translation review](https://github.com/php-stdnum/php-stdnum/issues/16). A suggestion for a single message is welcome.
 
 <details>
 <summary>All supported languages and locale codes</summary>
@@ -146,34 +172,43 @@ Choose from **76 locales across 73 primary language codes**. [See the complete l
 In [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md), pass a typed reason to `ValidationMessages`. Locale lookup accounts for compatible scripts and regions and falls back to English. For Chinese, specify a script or region such as `zh_CN` or `zh_TW`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 $reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
 if ($reason !== null) {
-    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason);
+    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason), PHP_EOL;
     // Suma de control a identificatorului este incorectă.
 }
 ```
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review is pending in every locale. [Suggest a correction by pull request](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections).
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
-## Framework integrations
+<a id="framework-integrations"></a>
 
-| Guide | What it provides |
+## Optional integrations
+
+| Setup and examples | When to use it |
 | --- | --- |
-| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Form Request rules, Eloquent casts and HTTP resources with optional masking |
-| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | Validator constraints, editable Form fields and opt-in Serializer support |
-| [Doctrine](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/doctrine.md) | Named DBAL types, ORM field mappings and optional DoctrineBundle configuration |
+| [Laravel](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/laravel.md) | Validate form fields and personal requirements, cast Eloquent attributes and mask HTTP resources. |
+| [Symfony](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/symfony.md) | Apply Validator constraints and validation groups, build editable Form fields and configure Serializer output. |
+| [Doctrine](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/doctrine.md) | Persist canonical text using DBAL types, ORM mappings and optional DoctrineBundle configuration. |
+| [FakerPHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/integrations/fakerphp.md#install-and-register) | Generate typed fixtures by selector in tests and factories. Register the provider supplied by php-stdnum explicitly on each Faker generator. |
 
 ## Validation and privacy
 
 Tests use authoritative specifications and published examples where available. For some types, they also check issued organization identifiers from official registers.
 
-A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client checks online whether an eligible VAT number is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+A successful offline parse confirms the documented structure. Issuance, ownership, authenticity and current registration require separate evidence. The optional VIES client sends an eligible VAT number to the European Commission to check whether it is registered for cross-border transactions within the EU. [What validation establishes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/limitations.md) · [Online verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 Registered identifiers expose their canonical text through string conversion, JSON and the standard framework adapters. Select a masked presentation explicitly for receipts, screens and API responses. Applications control access, storage and disclosure. [Serialization and disclosure](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md)
 
 ## Documentation and project policies
+
+For general questions, contact [contact@php-stdnum.org](mailto:contact@php-stdnum.org). [Report a validation problem](https://github.com/php-stdnum/php-stdnum/issues/new/choose) with a synthetic example. Keep personal identifiers out of reports.
 
 - [Documentation contents](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md) · [Installation and compatibility](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md)
 - [Identifier rules and sources](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/README.md) · [API reference](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md) · [Rules with incomplete evidence](https://github.com/php-stdnum/php-stdnum/blob/main/PROVENANCE.md)

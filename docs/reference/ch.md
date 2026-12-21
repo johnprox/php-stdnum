@@ -94,15 +94,19 @@ Dated BFS/ESTV VAT observations support the distinction between the enterprise U
 Use the modern thirteen-digit number for an AHVN13 field. The parser removes dots and whitespace and retains the fixed `756` prefix, nine random-field digits and check digit as a string. `AhvFormat::Raw` is the default. Use `Separated` for standard dotted presentation or `Masked` for display.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\CH\Ahv;
 use Stdnum\CH\AhvFormat;
 use Stdnum\GenericInvalidReason;
 
 // BSV's worked check-digit illustration (Annex 7, cited below).
 $ahv = Ahv::parse('756.1234.5678.97');
-assert($ahv->compact() === '7561234567897');
-assert($ahv->format(AhvFormat::Separated) === '756.1234.5678.97');
-assert(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksum);
+var_dump($ahv->compact() === '7561234567897'); // bool(true)
+var_dump($ahv->format(AhvFormat::Separated) === '756.1234.5678.97'); // bool(true)
+var_dump(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksum); // bool(true)
 ```
 
 `parse()` throws `Stdnum\CH\InvalidAhvException`. The [shared validation methods](api.md#validation) also support nullable parsing and a boolean check. The number encodes no birth date or sex. This type has no `fake()` method.
