@@ -22,7 +22,7 @@ REQUIRED = {
     'resources/doctrine/types.generated.php', 'resources/gs1/dictionary.php',
     'resources/gs1/gs1-syntax-dictionary.txt', 'resources/eu/nace-rev2.php',
     'resources/eu/nace-rev2-labels.php', 'resources/eu/nace-rev21.php',
-    'resources/eu/nace-rev21-labels.php', 'resources/it/README.md', 'resources/it/belfiore.php',
+    'resources/eu/nace-rev21-labels.php', 'resources/eu/nace-matches.php', 'resources/it/README.md', 'resources/it/belfiore.php',
     'resources/it/belfiore.comuni.tsv', 'resources/it/belfiore.esteri.tsv',
     'resources/it/belfiore.esteri-historical.tsv', 'resources/ro/caen-rev2-labels.php',
     'resources/ro/caen-rev3-labels.php', 'resources/us/naics-2022.php',

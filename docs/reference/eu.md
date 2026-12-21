@@ -403,7 +403,7 @@ Both native Fakers sample all four levels with one local draw over the edition�
 
 The builder extracts the English Official Journal annexes, preserving hierarchy order and normalizing typographic whitespace. It removes the section/code prefix from headings and applies English corrigendum 2025/90757 to the Rev. 2.1 section U title. Earlier Rev. 2 corrigenda concern other languages. The code/parent maps support validation and generation independently of the English labels. Eurostat's SKOS-AP-EU distributions (versions 2 and 2.1, portal modification 19 November 2025) independently confirm every code and parent. After removing code prefixes, 23 English Rev. 2 titles and two Rev. 2.1 titles differ from Eurostat’s display text. The label accessor follows the corrected legal text. [Corrigendum 32023R0137R(07)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0137R%2807%29) · [Eurostat Rev. 2 data](https://data.europa.eu/data/datasets/nace2) · [Eurostat Rev. 2.1 data](https://data.europa.eu/data/datasets/nace2-1)
 
-To reproduce the legal inputs, request the English XHTML manifestations with `Accept: application/xhtml+xml`. The RDF/XML distributions below identify the Eurostat publication manifestations. The builder pins all five complete source digests and the four output digests. Supply originals under the names `<first 16 digest digits>-<source filename>`. [Rev. 2 XHTML](https://publications.europa.eu/resource/cellar/361cc2e8-c462-4088-8e87-ba6c99b84588.0005.03/DOC_1) · [Rev. 2.1 XHTML](https://publications.europa.eu/resource/cellar/edbdf035-9865-11ed-b508-01aa75ed71a1.0006.03/DOC_1) · [Corrigendum XHTML](https://publications.europa.eu/resource/cellar/abd9d760-9e5e-11f0-97c8-01aa75ed71a1.0001.03/DOC_1) · [Rev. 2 SKOS](https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2F29793eb7-0760-11ed-acce-01aa75ed71a1.0001.01%2FDOC_1&fileName=ESTAT-NACE2-skos-ap-eu.rdf) · [Rev. 2.1 SKOS](https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2Fbeb2efec-da9a-11ed-a05c-01aa75ed71a1.0001.01%2FDOC_1&fileName=ESTAT-NACE2.1-skos-ap-eu.rdf) · [Builder and digests](../../bin/generate-nace.py)
+To reproduce the legal inputs, request the English XHTML manifestations with `Accept: application/xhtml+xml`. The RDF/XML distributions below identify the Eurostat publication manifestations. The builder pins all five complete source digests and the five output digests. Supply originals under the names `<first 16 digest digits>-<source filename>`. [Rev. 2 XHTML](https://publications.europa.eu/resource/cellar/361cc2e8-c462-4088-8e87-ba6c99b84588.0005.03/DOC_1) · [Rev. 2.1 XHTML](https://publications.europa.eu/resource/cellar/edbdf035-9865-11ed-b508-01aa75ed71a1.0006.03/DOC_1) · [Corrigendum XHTML](https://publications.europa.eu/resource/cellar/abd9d760-9e5e-11f0-97c8-01aa75ed71a1.0001.03/DOC_1) · [Rev. 2 SKOS](https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2F29793eb7-0760-11ed-acce-01aa75ed71a1.0001.01%2FDOC_1&fileName=ESTAT-NACE2-skos-ap-eu.rdf) · [Rev. 2.1 SKOS](https://op.europa.eu/o/opportal-service/euvoc-download-handler?cellarURI=http%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcellar%2Fbeb2efec-da9a-11ed-a05c-01aa75ed71a1.0001.01%2FDOC_1&fileName=ESTAT-NACE2.1-skos-ap-eu.rdf) · [Builder and digests](../../bin/generate-nace.py)
 
 ```sh
 python3 bin/generate-nace.py
@@ -417,3 +417,33 @@ The first command checks the distributed resources offline. The second independe
 [source-3]: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/germany-tin.pdf
 [source-4]: https://echa.europa.eu/en/about-ec-and-list-numbers
 [source-5]: https://www.legislation.gov.uk/eur/2008/1272/annex/VI/data.xht
+
+## NACE correspondences
+
+`NaceRev2::rev21Matches()` returns a list of `NaceRev21` objects.
+`NaceRev21::rev2Matches()` returns a list of `NaceRev2` objects. These
+are **SOURCED** [Eurostat correspondences](https://ec.europa.eu/eurostat/web/nace/correspondence-tables),
+in code order, restricted to the same hierarchy level. The two
+[edition datasets](#eu-nace-classification) in the pinned distributions
+(schemes modified 30 October 2026, issued 18 November 2026) publish 1,597 reciprocal
+`skos:closeMatch` pairs. In the Rev. 2.1 distribution, XKOS association
+`NACE2.1_NACE2_4689` specifies “1:0”. Class 46.89 has no prior match.
+An empty list signals that absence. A single link still requires review
+of the applicable definitions. Matches do not establish the correct
+classification for an enterprise or act as transitive equivalences.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\EU\NaceRev2;
+
+$old = new NaceRev2('47.19');
+$review = $old->rev21Matches();
+var_dump(array_map(strval(...), $review) === ['47.12', '47.91']); // bool(true)
+echo $old->toCaen()?->value(), PHP_EOL; // 4719
+```
+
+For class codes only, `toCaen()` returns the [paired Romanian class](ro.md#ro-caen-classification)
+in Rev. 2 or Rev. 3 respectively. Other levels return null.

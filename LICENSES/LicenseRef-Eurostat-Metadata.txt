@@ -1,0 +1,12 @@
+Eurostat statistical metadata reuse
+
+Source: https://ec.europa.eu/eurostat/help/copyright-notice
+General principles, second paragraph, and exceptions.
+
+Eurostat authorises commercial and non-commercial reuse of statistical
+metadata with acknowledgement of the source. Identify modifications and
+include a disclaimer of Eurostat responsibility. Third-party material,
+logos and trademarks are outside this permission.
+
+Commission Decision 2011/833/EU on reuse of Commission documents:
+https://eur-lex.europa.eu/eli/dec/2011/833/oj/eng

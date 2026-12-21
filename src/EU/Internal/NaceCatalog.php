@@ -10,6 +10,7 @@ namespace Stdnum\EU\Internal;
 
 use Stdnum\EU\NaceRev2;
 use Stdnum\EU\NaceRev21;
+use Stdnum\MissingResourceException;
 use Stdnum\Support\BundledData;
 
 /** @internal Edition-pinned annex tables. English headings are loaded only on request. */
@@ -40,5 +41,20 @@ final class NaceCatalog
         }
 
         return self::$tables[$name];
+    }
+
+    /** @return list<string> */
+    public static function matches(#[\SensitiveParameter] NaceRev2|NaceRev21 $code): array
+    {
+        $path = __DIR__.'/../../../resources/eu/nace-matches.php';
+        if (! isset(self::$tables['matches'])) {
+            /** @var array<string, string> $matches */
+            $matches = BundledData::table($path);
+            self::$tables['matches'] = $matches;
+        }
+        $key = ($code instanceof NaceRev2 ? '2:' : '21:').$code->value();
+        $row = self::$tables['matches'][$key] ?? throw new MissingResourceException($path);
+
+        return $row === '' ? [] : explode(' ', $row);
     }
 }

@@ -31,4 +31,10 @@ final readonly class CaenRev2 implements Detectable, Fakeable, Formattable, Json
     private const LABELS = 'caen-rev2-labels';
 
     private const EXCEPTION = InvalidCaenRev2Exception::class;
+
+    /** Same class in the paired EU edition, preserving leading zeros. */
+    public function toNace(): NaceRev2
+    {
+        return new NaceRev2(substr($this->value, 0, 2).'.'.substr($this->value, 2));
+    }
 }

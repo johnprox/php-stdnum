@@ -447,3 +447,26 @@ The national-format Faker covers the J register in 2025, the first full calendar
 [source-3]: https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm
 [source-4]: https://static.anaf.ro/static/10/Anaf/Declaratii_R/AplicatiiDec/D300_v12.0.2_12022026.pdf
 [source-5]: https://www.onrc.ro/documente/Legea%20nr.%20265_2022.pdf
+
+## Romanian and European activity codes
+
+`CaenRev2::toNace(): NaceRev2` and `CaenRev3::toNace(): NaceRev21`
+insert the class dot. Each [NACE class](eu.md#eu-nace-classification)
+converts back with `toCaen()`. The [INS annexes and membership checks](#ro-caen-classification)
+establish the exact 615 and 651 class keys in the corresponding editions.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\RO\CaenRev3;
+
+$class = CaenRev3::parse('0111');
+echo $class->toNace()->value(), PHP_EOL; // 01.11
+var_dump($class->toNace()->toCaen() == $class); // bool(true)
+```
+
+Keep the filing edition. [Eurostat close matches](eu.md#nace-correspondences)
+are useful for research across editions. They cannot select a Romanian
+filing code or replace the national correspondence instructions.
