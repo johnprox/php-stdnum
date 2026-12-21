@@ -19,16 +19,20 @@ Each locale has one editable `translations/<locale>.json` with 52 canonical slot
 
 ## Review and corrections
 
-English and Romanian are the reference languages. The original 50 messages in the 74 additional locales were AI-drafted and independently AI-reviewed. Serbian Latin was largely transliterated from Serbian Cyrillic, with six reworded slots. Follow-up review corrected field and identifier terms, grammar, CNP requirements and presentation errors. The two contextual requirement messages use the same terminology for identifiers. All 76 pairs received AI review for the difference between a failed comparison and insufficient information. Fluent human review remains outstanding for every locale.
+English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. This includes `requirement_mismatch` and `requirement_unavailable`, the two new messages for personal requirements.
 
-Start fluent review with the Dzongkha term for configuration in `invalid_context` and the spelling of “identifier” in Dhivehi, including the two comparison messages. These are open wording questions. Also review the following areas.
+**Fluent in a supported language?** [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to find your locale, check its review status and comment on a single message or the whole catalogue. If everything reads well, tell us which version you checked. No PHP experience is needed.
+
+The original 50 messages in the 74 additional locales were AI-drafted and independently AI-reviewed. Serbian Latin was largely transliterated from Serbian Cyrillic, with six reworded slots. Follow-up review corrected field and identifier terms, grammar, CNP requirements and presentation errors. Both new messages received AI review in all 76 locales to check the distinction between a failed comparison and insufficient information.
+
+Two questions need particular attention. Is the Dzongkha term for configuration in `invalid_context` appropriate? Is “identifier” spelled correctly in Dhivehi, including in the two comparison messages?
 
 - Check negation and verbs in Pashto, sentence structure in Persian, object terminology in Faroese and pronunciation of CNP in Luxembourgish.
 - Review checksum terms in Haitian Creole, Khmer, Burmese and Sinhala, developer vocabulary in Dhivehi and Kyrgyz, and technical usage in `am`, `az`, `dz`, `ga`, `kk`, `lo`, `lt`, `mn`, `mt`, `sw`, `tg`, `tk` and `uz`.
-- Compare English and Romanian on insufficient information, how the age was derived and the exact type required by `invalid_target`.
-- The [French review](https://github.com/php-stdnum/php-stdnum/issues/16) covers the original 50 messages. Also review `requirement_mismatch` and `requirement_unavailable` in the [French catalogue](../../translations/fr.json).
+- Compare each translation with English and Romanian. Check how it explains insufficient information, how it describes age calculations and which type `invalid_target` requires.
+- The original French invitation covered 50 messages in v0.3.0. The [current French reference](https://php-stdnum.org/localization/fr.html#messages) also includes both new messages.
 
-Fluent speakers can [submit a correction by pull request](../../CONTRIBUTING.md#3-open-a-pull-request). Include the locale, canonical ID, existing text, intended meaning, proposed wording and a synthetic rendered example. Explain any uncertainty, cite relevant usage and identify your language or technical experience. Check related messages for the same issue. Keep real identifiers and request data out of the pull request.
+To [submit a correction by pull request](../../CONTRIBUTING.md#3-open-a-pull-request), follow the editing steps below and use `Refs #16` to keep the invitation open. Include the locale, canonical ID, existing text, intended meaning, proposed wording and a synthetic rendered example. Explain any uncertainty, cite relevant usage and identify your language or technical experience. Check related messages for the same issue. Keep real identifiers and request data out of the pull request.
 
 A choice between understandable terms can stay open with its rationale recorded. A missing translation, known material error or uncertain validation condition blocks release until resolved. A passing checker establishes structural integrity only.
 

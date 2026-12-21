@@ -2,7 +2,11 @@
 
 Use `Stdnum\Localization\ValidationMessages` to display a failure in plain PHP. It is optional and immutable. No framework, translation service or additional runtime dependency is needed. In a [Laravel](../integrations/laravel.md#messages-and-reasons) or [Symfony](../integrations/symfony.md#messages-and-privacy) application, the native adapters use the host translator and its own fallback rules.
 
-The package bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country. English and Romanian are the references. The original messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two comparison messages received AI review in all 76 locales. Fluent human review remains outstanding in every locale. We welcome corrections, especially for [open wording questions](../development/translations.md#review-and-corrections).
+The package bundles [76 locales](../development/translations.md#bundled-locales) across 73 primary language codes, including all 24 official EU languages. Choose the reader's language independently of the identifier's country.
+
+English and Romanian are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. The original 50 messages in the other 74 locales were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales.
+
+[Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to suggest a change to one message or review a whole catalogue. The translation guide lists [open wording questions](../development/translations.md#review-and-corrections).
 
 ## Display a typed reason
 
