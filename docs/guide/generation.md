@@ -3,6 +3,10 @@
 Call the type's native `fake()` method for a fixture you can pass directly to your application. No FakerPHP installation is required.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 
 $book = Isbn10::fake(seed: 42);
@@ -18,6 +22,10 @@ Pin the package to the version that produced the fixture (for this example, `com
 Record the selector, native options, seed and, for date-dependent generators, the reference date **with its timezone** alongside the failed assertion. The same instant can fall on different civil dates in different timezones. These two fixtures can be recreated independently of the order in which the tests run.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Iban;
 use Stdnum\RO\Cnp\Cnp;
 
@@ -27,7 +35,7 @@ $iban = Iban::fake(country: 'RO', seed: $seed);
 $cnp = Cnp::fake(seed: $seed, now: $now);
 
 echo $iban->compact(), PHP_EOL; // RO82PLWR6I9MVH8VQB7IOL0G
-echo $cnp->compact(), PHP_EOL;  // 2700925426704
+echo $cnp->compact(), PHP_EOL; // 2700925426704
 ```
 
 With the [FakerPHP provider](../integrations/fakerphp.md) registered, `$faker->stdnumIdentifier('ro.cnp', seed: $seed, now: $now)` reproduces the CNP above. The formatter accepts the selector, seed and reference time. Choose the native IBAN method to specify Romania, since the provider uses the native default country (Germany). For a validator-only selector such as `ch.ahv`, the provider raises `InvalidArgumentException`. Use the issuer’s worked check-digit example for a positive fixture. [Swiss AHV](../reference/ch.md#ch-ahv-provenance)
@@ -41,12 +49,25 @@ For an explicit CNP county of `'47'` or `'48'`, choose a birth date or an age wi
 To select the encoded sex on a [South African identity number](../reference/za.md#za-idnr-provenance), pass the enum to the native generator. This narrows the sequence draw. The date field omits the century, so this generator has no age option.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\ZA\Idnr;
 
 $number = Idnr::fake(seed: 42, now: new DateTimeImmutable('2026-03-01 UTC'), sex: EncodedSex::Female);
-assert($number->encodedSex() === EncodedSex::Female);
+var_dump($number->encodedSex() === EncodedSex::Female); // bool(true)
 ```
+
+### Explicit birth dates
+
+All 13 generators with age bounds also accept `birthDate`. Another nine accept a birth date without age bounds. Use the date range and calendar rules for the selected type. The presence of an input option does not guarantee that the identifier encodes a full, unambiguous date.
+
+| Options on `fake()` | Selectors |
+| --- | --- |
+| `birthDate`, `minAge` and `maxAge` | `be.bis`, `be.rrn`, `bg.egn`, `cn.ric`, `cz.rc`, `dk.cpr`, `ee.isikukood`, `fi.hetu`, `hu.adoazonosito`, `lt.asmens_kodas`, `pl.pesel`, `ro.cnp`, `sk.rc` |
+| `birthDate` only among these three options | `at.vnr`, `cz.vat`, `fr.nir`, `gr.amka`, `it.codice_fiscale`, `lu.matricule`, `se.personnummer`, `se.samordningsnummer`, `si.emso` |
 
 ### Encoded sex options
 
@@ -69,19 +90,23 @@ The window intersects each scheme's supported dates. The BIS and RRN age draws r
 An explicit date takes precedence after validation of the bounds, even if its age falls outside them. Use a separate comparison when you must enforce both. A 29 February anniversary falls on 1 March in a common year.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\FI\Hetu;
 use Stdnum\Semantic\CivilAge;
 
 $at = new DateTimeImmutable('2026-03-01 UTC');
 $code = Hetu::fake(sex: 'female', seed: 42, now: $at, minAge: 24, maxAge: 24);
-assert(CivilAge::years($code, $at) === 24);
+var_dump(CivilAge::years($code, $at) === 24); // bool(true)
 ```
 
 For a boundary test that checks the generated reading, see [generate an age-constrained fixture](personal-requirements.md#generate-an-age-constrained-fixture).
 
 ## What a fixture guarantees
 
-The generation catalogue identifies which selectors implement `Stdnum\Contract\Fakeable` and the construction domain for each. Some generators construct only the field's spelling. Others enforce documented components or compute specific check digits. A published specimen pool has its own permitted use, such as the payment card generator's four Visa Acceptance sandbox numbers. Validator-only types offer no `fake()` method. [Generation by identifier](../reference/faker-quality.md#registered-generation-domains)
+The generation catalogue identifies which selectors implement `Stdnum\Contract\Fakeable` and the construction domain for each. Some generators construct only the field's spelling. Others enforce documented components or compute specific check digits. A published specimen pool has its own permitted use, such as the four Visa Acceptance sandbox numbers selected for the payment card generator. Validator-only types offer no `fake()` method. [Generation by identifier](../reference/faker-quality.md#registered-generation-domains)
 
 Generated values can repeat and can coincide with issued identifiers. Generating one establishes neither uniqueness nor a holder's identity, allocation, registration or nonassignment. OIB and NIP, for example, can identify natural persons as well as other entities. Keep synthetic test data out of live issuer and verification services.
 

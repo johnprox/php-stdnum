@@ -2,20 +2,24 @@
 
 Use `PersonalRequirements` to check whether an identifier agrees with facts you already have. For example, a form can compare a date entered separately with the date encoded in a Polish PESEL. A match establishes consistency only. It cannot verify a person's identity, gender, residency or entitlement.
 
-[See all 30 supported selectors](../reference/api.md#comparing-personal-fields). Seventeen types can supply a birth date and 27 can supply an encoded sex marker, with 14 supporting both. Individual layouts can leave a reading unavailable. Each example uses synthetic data and runs separately after [installation](compatibility.md) and loading Composer's `vendor/autoload.php`.
+[See all 30 supported selectors](../reference/api.md#comparing-personal-fields). Seventeen types can supply a birth date and 27 can supply an encoded sex marker, with 14 supporting both. Individual layouts can leave a reading unavailable. Each example uses synthetic data and runs separately after [installation](compatibility.md).
 
 ## Read a birth date and calculate age
 
 Parse using the intended validation day. Pass a reference day to `CivilAge::years()` to calculate completed years. These two clocks can differ. Here the birthday falls the day after the assessment.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\CivilAge;
 
 $at = new DateTimeImmutable('2026-03-01 Europe/Warsaw');
 $code = Pesel::parse('06230260140', now: $at);
 echo $code->encodedBirthDate()->format('Y-m-d'), PHP_EOL; // 2006-03-02
-echo CivilAge::years($code, $at), PHP_EOL;                // 19
+echo CivilAge::years($code, $at), PHP_EOL; // 19
 echo CivilAge::years($code, $at->modify('+1 day')), PHP_EOL; // 20
 ```
 
@@ -26,6 +30,10 @@ A complete [PESEL](../reference/pl.md#pl-pesel-provenance) birth date is a civil
 Supply only the conditions your application needs. The minimum and maximum ages are inclusive. Date equality compares the year, month and day in each date's own timezone. Read the sex marker as a code defined by the register. It can be historical and provides no evidence of someone's current gender.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
@@ -60,6 +68,10 @@ Construct a new policy for each moving assessment date. `reference()` returns th
 A complete Belgian RRN can admit two historical years. A minimum age can hold for both dates even though no exact age is available. If the dates disagree about the whole condition, the comparison is unavailable.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\BE\Rrn;
 use Stdnum\Semantic\CivilAge;
 use Stdnum\Semantic\PersonalRequirements;
@@ -74,18 +86,24 @@ var_dump(CivilAge::years($number, $at)); // NULL
 $adult = new PersonalRequirements($at, minAge: 18);
 $band = new PersonalRequirements($at, minAge: 18, maxAge: 65);
 $young = new PersonalRequirements($at, maxAge: 30);
-var_dump($adult->failure($number));              // NULL
-echo $band->failure($number)?->value, PHP_EOL;  // requirement_unavailable
+var_dump($adult->failure($number)); // NULL
+echo $band->failure($number)?->value, PHP_EOL; // requirement_unavailable
 echo $young->failure($number)?->value, PHP_EOL; // requirement_mismatch
 ```
 
 Only [Belgian RRN](../reference/be.md#be-rrn-provenance) and [BIS](../reference/be.md#be-bis-provenance) implement `EncodesBirthDateCandidates`. An empty list cannot establish the date. A BIS creation date has a different meaning. Never choose the first candidate by default. For a [Romanian CNP](../reference/ro.md#ro-cnp-provenance), an inferred century can give a compatibility date through `getBirthDate()` while `encodedBirthDate()` and shared civil age remain unavailable.
+
+A CNP in category 7 or 8 has its own `getBirthDateCandidates()` helper. The shared policy does not use it. A [Mexican CURP](../reference/mx.md#mx-curp-provenance) with a digit at position 17 also lacks a unique encoded birth date. In either case a date or age test alone returns `Unavailable`, even if you could deduce the same minimum age result for every plausible century. Ask for independent evidence when you need a decision. [Compare with an unambiguous CNP](recipes.md#check-a-romanian-cnp).
 
 ## Localize a comparison failure
 
 For the [South African identity number](../reference/za.md#za-idnr-provenance), the six date digits omit the century. A known sex marker can still establish a mismatch. Branch on the typed outcome and pass its string value to the presenter.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\Semantic\EncodedSex;
 use Stdnum\Semantic\PersonalRequirements;
@@ -112,6 +130,10 @@ Keep the input, expected fields and actual readings out of public errors. Protec
 A fixed day, seed and age window create a reproducible boundary test for the same package version. PESEL's native generator takes its own `Sex` enum. The shared policy uses `EncodedSex`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\PL\Pesel\Enum\Sex;
 use Stdnum\PL\Pesel\Pesel;
 use Stdnum\Semantic\CivilAge;
@@ -119,7 +141,7 @@ use Stdnum\Semantic\CivilAge;
 $at = new DateTimeImmutable('2026-03-01 UTC');
 $fixture = Pesel::fake(sex: Sex::Female, minAge: 18, maxAge: 18, seed: 7, now: $at);
 echo CivilAge::years($fixture, $at), PHP_EOL; // 18
-echo $fixture->encodedSex()->name, PHP_EOL;   // Female
+echo $fixture->encodedSex()->name, PHP_EOL; // Female
 ```
 
 Supplying an explicit birth date overrides age-based **generation** after validating the bounds. A **comparison** requires every requested condition to hold. Check the [13 generators with age bounds](generation.md#dates-and-type-specific-options) and [accepted sex arguments](generation.md#encoded-sex-options) before reusing this test with another type. Keep fixtures offline. They can coincide with issued numbers.
