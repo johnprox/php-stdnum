@@ -2,11 +2,11 @@
 
 Validate, normalize and format identifiers in PHP before you import a file, accept a form submission or store a value. php-stdnum covers **606 identifier types**, including VAT and company numbers, personal codes, bank accounts, payment cards, passports, ISBNs and postal codes.
 
-The core works offline with no third-party runtime dependencies. Detect possible types, generate synthetic fixtures for **594 types**, extract encoded fields from **189 types** and display validation errors in **76 locales**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
+The core provides **typed validation failures** and works offline with no third-party runtime dependencies. Detect possible types, generate synthetic fixtures for **594 types**, extract encoded fields from **189 types** and display validation errors in **76 locales**. Laravel, Symfony, Doctrine and FakerPHP integrations are optional.
 
 [Documentation website](https://php-stdnum.org/) · [Search the identifier catalogue](https://php-stdnum.org/identifiers.html) · [Browse the inventory](https://github.com/php-stdnum/php-stdnum/blob/main/IDENTIFIERS.md)
 
-[PHP recipes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/recipes.md) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
+[Guides and examples](https://github.com/php-stdnum/php-stdnum/blob/main/docs/README.md#guides) · [Birth dates and age checks](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) · [Localization](#localized-validation-messages) · [Optional integrations](#optional-integrations) · [Online VIES verification](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md)
 
 ## Installation
 
@@ -48,15 +48,19 @@ Use the PHP class for the field you expect. The inventory pairs each class with 
 | The first failed check | `Isbn10::check($input)` | A typed reason, or `null` on success |
 | Canonical text or a display form | `$book->compact()`, `$book->format($format)` | String, preserving significant zeros |
 
-[Normalize and mask a value](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/recipes.md#normalize-before-storage-and-mask-for-display) · [Import a CSV](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#import-identifiers-from-a-csv) · [Handle typed errors](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-invalid-input)
+[Normalize and mask a value](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/serialization.md#choose-a-representation) · [Import a CSV](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#import-identifiers-from-a-csv) · [Handle typed errors](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-invalid-input)
 
-Run the following examples separately with Composer’s autoloader loaded.
+Save each of the following examples in a separate file beside `composer.json`.
 
 ## Read encoded fields
 
-Use [semantic extraction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/components.md) to read bank, company, personal or document fields. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
+Use [semantic extraction](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#discover-encoded-components) to read bank, company, personal or document fields. Keep leading zeros when joining on a code. For example, this synthetic Czech bank account carries a four-digit payment system code.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\CZ\BankAccount;
 
 $account = BankAccount::parse('27/0071');
@@ -66,6 +70,10 @@ echo $account->paymentSystemCode(), PHP_EOL; // 0071
 For [30 personal identifier types](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields), you can compare a date, age or sex marker after structural validation. This synthetic Polish PESEL encodes a complete birth date. The example uses a fixed day so that the result is reproducible.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\IT\CodiceFiscale\CodiceFiscale;
 use Stdnum\Localization\ValidationMessages;
 use Stdnum\PL\Pesel\Pesel;
@@ -90,13 +98,17 @@ $italian = CodiceFiscale::fake(seed: 42, now: $day);
 var_dump($policy->failure($italian) === RequirementFailure::Unavailable); // bool(true)
 ```
 
-A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [Handling ambiguous dates](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/personal-requirements.md#handle-an-ambiguous-century)
+A comparison returns `null` on success, `Mismatch` for a known difference and `Unavailable` for insufficient evidence. [Personal requirements](https://github.com/php-stdnum/php-stdnum/blob/main/docs/reference/api.md#comparing-personal-fields) also support a birth date, an upper age limit and encoded sex. A field describes how the identifier was formed. It cannot establish a person’s identity, gender or legal eligibility. [Handling ambiguous dates](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/usage.md#handle-uncertain-readings)
 
 ## Detect possible types
 
 If an import mixes several identifier types, supply the scope you expect. Here the field contains an international publication identifier.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Detection\Scope;
 use Stdnum\Stdnum;
 
@@ -111,14 +123,22 @@ echo $matches->best()?->id, PHP_EOL; // Stdnum\Global\Isbn10
 Within a package version, a fixed seed and the same options reproduce the same native value. For date-dependent types, also supply a fixed `now`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Stdnum\Global\Isbn10;
 
 echo Isbn10::fake(seed: 42)->compact(), PHP_EOL; // 064861526X
 ```
 
-For FakerPHP, install `composer require --dev fakerphp/faker` and register php-stdnum’s provider on your generator. The formatter returns the same native object type.
+For FakerPHP, install `composer require --dev fakerphp/faker` and register php-stdnum’s provider on each generator in your test setup or development factory. Keep that setup out of application boot code that also runs without development packages. The formatter returns the same native object type.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 use Faker\Factory;
 use Stdnum\FakerPHP\IdentifierProvider;
 
@@ -150,9 +170,13 @@ Choose from **76 locales across 73 primary language codes**. [See the complete l
 In [plain PHP](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/localization.md), pass a typed reason to `ValidationMessages`. Locale lookup accounts for compatible scripts and regions and falls back to English. For Chinese, specify a script or region such as `zh_CN` or `zh_TW`.
 
 ```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
 $reason = Stdnum\Global\Isbn10::check('0-395-36341-2');
 if ($reason !== null) {
-    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason);
+    echo (new Stdnum\Localization\ValidationMessages('ro'))->message($reason), PHP_EOL;
     // Suma de control a identificatorului este incorectă.
 }
 ```
