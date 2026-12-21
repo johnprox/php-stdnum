@@ -66,7 +66,7 @@ $faker = Faker\Factory::create('en_US');
 $now = new DateTimeImmutable('2026-06-15 UTC');
 $person = $factory($faker, $now);
 $id = Isikukood::parse($person['personal_code'], now: $now);
-$age = CivilAge::fromDate($id->encodedBirthDate(), $now);
+$age = CivilAge::years($id, $now);
 var_dump($id->encodedSex() === EncodedSex::Female); // bool(true)
 var_dump($age >= 21 && $age <= 30); // bool(true)
 ```
