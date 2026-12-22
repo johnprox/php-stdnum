@@ -146,6 +146,21 @@ CI runs eight representative application hosts on manual dispatch and for each m
 
 The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
 
+### Local application matrix
+
+The [local runner](../../tests/Integration/run-host-matrix.py) defines 51 application profiles. Eight cover Laravel, 14 Symfony and 29 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. CI resolves the requested Laravel majors independently.
+
+For one profile, set up a [workspace](#workspaces) and run the following commands. Use a fresh directory for each run. The runner needs only the selected PHP binaries and their SQLite extensions. Use `--sqlite86` with a directory containing matching `pdo_sqlite.so` and `sqlite3.so` modules if PHP 8.6 does not load them by default.
+
+```sh
+python3 tests/Integration/run-host-matrix.py --list
+python3 tests/Integration/run-host-matrix.py \
+  --work-dir="$STDNUM_VERIFY_ROOT/laravel86" --only=laravel13-php8.6-current \
+  --php86=php8.6 --allow-package-downloads
+```
+
+Omit `--only` for the full run. Supply `--tooling83`, `--tooling84` and `--tooling85` pointing to compatible development installations for the three separate no-dev consumers. Choose a short work path for the private database sockets. By default Composer uses cached downloads. Audits still require Packagist access. Check `passed` and `complete_matrix` in `execution-summary.json` after successful shutdown. A selected run skips the three consumers and leaves `complete_matrix` false.
+
 ## Mutation testing
 
 The Composer commands run native Pest mutations in parallel. Enable PCOV for PHP and child processes and limit CPU affinity to the available worker budget. The observer checks the installed versions and source bytes of the components it instruments.

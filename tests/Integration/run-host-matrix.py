@@ -10,6 +10,7 @@ disabled; actual installed-lock audits still query Packagist.
 from pathlib import Path
 from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from operator import itemgetter
 import argparse
 import json
 import os
@@ -60,7 +61,7 @@ def graphs():
         rows.append({'name': name, 'kind': kind, 'php': php, 'arguments': list(arguments)})
 
     for major, version, runtimes in [('12', '12.77.0', ['8.3', '8.4', '8.5']),
-                                     ('13', '13.46.0', ['8.3', '8.4', '8.5'])]:
+                                     ('13', '13.46.0', ['8.3', '8.4', '8.5', '8.6'])]:
         for php in runtimes:
             add(f'laravel{major}-php{php}-current', 'laravel', php,
                 '--framework='+major, '--framework-version='+version)
@@ -103,11 +104,16 @@ def graphs():
     add('minimum-orm3', 'doctrine', '8.3', '--dbal=3.10', '--orm-version=3.7.0', '--with-package=doctrine/dbal:3.10.0')
     add('orm3-dbal3-php83', 'doctrine', '8.3', '--dbal=3.10')
     add('orm3-dbal4-php85', 'doctrine', '8.5', '--dbal=4.5')
-    expected = {'laravel': 7, 'symfony': 14, 'doctrine': 29}
+    expected = {'laravel': 8, 'symfony': 14, 'doctrine': 29}
     if len({r['name'] for r in rows}) != sum(expected.values()) or {k: sum(r['kind'] == k for r in rows) for k in expected} != expected:
         raise RuntimeError('The supported release graph definition is incomplete or duplicated')
     return rows
 
+
+def qualify_population(selected, measured):
+    by_name = itemgetter('name')
+    if sorted(measured, key=by_name) != sorted(selected, key=by_name):
+        raise RuntimeError('The measured graph population differs from the selection')
 
 
 def run_graph_isolated(row, run_graph, database_locks):
@@ -336,13 +342,17 @@ def main():
     parser.add_argument('--cached-repository', type=Path)
     parser.add_argument('--repository-url', help='Qualified loopback dependency transport repository')
     parser.add_argument('--pg-bin', type=Path, default=Path('/usr/lib/postgresql/16/bin'))
-    for version in ['83', '84', '85']:
-        parser.add_argument('--php'+version, default='php8.'+version[1])
+    rows = graphs()
+    consumers = ['8.3', '8.4', '8.5']
+    for runtime in sorted({row['php'] for row in rows}):
+        version = runtime.replace('.', '')
+        parser.add_argument('--php'+version, default='php'+runtime)
         parser.add_argument('--sqlite'+version, type=Path, help='Qualified directory with matching pdo_sqlite.so and sqlite3.so')
+    for runtime in consumers:
+        version = runtime.replace('.', '')
         parser.add_argument('--tooling'+version, type=Path, help='Compatible external dev tooling for the no-dev consumer')
     args = parser.parse_args()
     if args.cached_repository and args.repository_url: parser.error('Choose one explicit dependency repository')
-    rows = graphs()
     if args.list: print(json.dumps(rows, indent=2)); return
     if args.work_dir is None: parser.error('--work-dir is required for execution')
     names = {r['name'] for r in rows}
@@ -355,9 +365,11 @@ def main():
     environment['COMPOSER_AUTH'] = '{}'
     if not args.allow_package_downloads and not args.repository_url: environment['COMPOSER_DISABLE_NETWORK'] = '1'
     runtime_env = {}; runtime_rows = {}
-    for version in ['83', '84', '85']:
+    for runtime in sorted({row['php'] for row in rows}):
+        version = runtime.replace('.', '')
         php = shutil.which(getattr(args, 'php'+version))
         if php is None: raise RuntimeError('Requested runtime is absent: '+version)
+        php = os.path.abspath(php)
         env = dict(environment)
         modules = getattr(args, 'sqlite'+version)
         if modules:
@@ -367,8 +379,8 @@ def main():
             (scan/'sqlite.ini').write_text('extension='+str(modules/'pdo_sqlite.so')+'\nextension='+str(modules/'sqlite3.so')+'\n')
             env['PHP_INI_SCAN_DIR'] = env.get('PHP_INI_SCAN_DIR', '')+os.pathsep+str(scan)
         observed = json.loads(checked_run([php, '-r', 'echo json_encode([PHP_VERSION,extension_loaded("pdo_sqlite"),extension_loaded("sqlite3")]);'], source, env, manager.work/('runtime'+version+'.log')))
-        if not observed[0].startswith('8.'+version[1]+'.') or not all(observed[1:]): raise RuntimeError('Runtime/SQLite qualification failed: '+str(observed))
-        runtime_env['8.'+version[1]] = (php, env)
+        if not observed[0].startswith(runtime+'.') or not all(observed[1:]): raise RuntimeError('Runtime/SQLite qualification failed: '+str(observed))
+        runtime_env[runtime] = (php, env, observed[0])
         runtime_rows[version] = {'binary': php, 'sha256': digest(Path(php).resolve()), 'observed': observed,
                                  'sqlite': {file: digest(modules/file) for file in ['pdo_sqlite.so', 'sqlite3.so']} if modules else None}
     (manager.work/'runtimes.json').write_text(json.dumps(runtime_rows, indent=2)+'\n')
@@ -379,7 +391,7 @@ def main():
     with matrix_session(manager, databases) as summary:
         configs = databases.start(selected_databases) if selected_databases else {}
         def run_graph(row):
-            php, env = runtime_env[row['php']]
+            php, env, version = runtime_env[row['php']]
             env = dict(env)
             work = manager.work/row['name']
             arguments = []
@@ -390,6 +402,8 @@ def main():
             if args.repository_url: command.append('--repository-url='+args.repository_url)
             checked_run(command, source, env, manager.work/(row['name']+'.log'))
             result = json.loads((work/'result.json').read_bytes())
+            if result['php'] != version or Path(result['php_binary']).resolve() != Path(php).resolve():
+                raise RuntimeError('The application used a different PHP runtime: '+row['name'])
             audit = None
             if row['kind'] in ['laravel', 'symfony']:
                 checked_run([sys.executable, str(source/'tests/Integration/laravel/audit.py'), '--app-dir='+str(work), '--out='+str(work/'actual-audit'), '--php='+php], source, env, manager.work/(row['name']+'-audit.log'))
@@ -410,19 +424,21 @@ def main():
                 print(json.dumps({'completed': len(results), 'selected': len(rows), 'graph': row['name']}), flush=True)
         cores = []
         if not args.only:
-            for version in ['83', '84', '85']:
+            for runtime in consumers:
+                version = runtime.replace('.', '')
                 tooling = getattr(args, 'tooling'+version)
                 if tooling is None: raise RuntimeError('A complete run requires compatible --tooling'+version)
-                php, env = runtime_env['8.'+version[1]]; work = manager.work/('core'+version)
+                php, env, expected_php = runtime_env[runtime]
+                work = manager.work/('core'+version)
                 command = [sys.executable, str(source/'tests/Integration/verification_storage.py'), 'core', '--php='+php, '--work-dir='+str(work), '--tooling-dir='+str(tooling.resolve())]
                 checked_run(command, source, env, manager.work/('core'+version+'.log'))
                 result = json.loads((work/'result.json').read_bytes())
+                if result['php'] != expected_php: raise RuntimeError('The consumer used a different PHP runtime: '+runtime)
                 audit = checked_run([php, shutil.which('composer'), 'audit', '--locked', '--format=json'], work, dict(env, COMPOSER_DISABLE_NETWORK='0'), manager.work/('core'+version+'-audit.log'))
                 qualify_core_audit(audit)
                 cores.append({'command': command, 'result': result, 'lock_sha256': installed_lock(work)})
         tool_changes = qualify_tool_changes(initial_source, source_identity(source))
-        expected = {r['name'] for r in rows}
-        if {r['graph']['name'] for r in results} != expected or len(results) != len(rows): raise RuntimeError('The measured graph population is incomplete')
+        qualify_population(rows, [result['graph'] for result in results])
         summary.update({'passed': True, 'complete_matrix': not args.only, 'application_hosts': len(results), 'no_dev_consumers': len(cores),
                    'workers_per_host': 28, 'simultaneous_hosts': args.jobs, 'graphs': sorted(results, key=lambda r: r['graph']['name']), 'cores': cores,
                    'unconsumed_tool_changes': tool_changes, 'full_snapshot_current': not tool_changes, 'host_reuse_allowed': False})

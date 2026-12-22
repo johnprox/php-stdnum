@@ -46,17 +46,39 @@ class HostMatrixTests(unittest.TestCase):
 
     def test_supported_application_population(self):
         rows = host_matrix.graphs()
-        self.assertEqual(50, len(rows))
+        self.assertEqual(51, len(rows))
         expected = {
             f'laravel{major}-php{php}-current': (php, [f'--framework={major}', f'--framework-version={version}'])
             for major, version in [(12, '12.77.0'), (13, '13.46.0')]
             for php in ['8.3', '8.4', '8.5']
         }
+        expected['laravel13-php8.6-current'] = ('8.6', ['--framework=13', '--framework-version=13.46.0'])
         expected['laravel13-faker-php8.4'] = ('8.4', ['--framework=13', '--fakerphp=1.24.1'])
         self.assertEqual(expected, {r['name']: (r['php'], r['arguments']) for r in rows if r['kind'] == 'laravel'})
         self.assertEqual(14, sum(r['kind'] == 'symfony' for r in rows))
         self.assertEqual(29, sum(r['kind'] == 'doctrine' for r in rows))
         self.assertEqual({'symfony', 'doctrine'}, {r['kind'] for r in rows if '--symfony=8.2' in r['arguments']})
+
+    def test_measured_hosts_must_match_each_selected_profile(self):
+        rows = host_matrix.graphs()
+        php86 = next(row for row in rows if row['name'] == 'laravel13-php8.6-current')
+        others = [row for row in rows if row != php86]
+        host_matrix.qualify_population(rows, rows[::-1])
+        for changed in [[], [others[0]], [php86, php86], [dict(php86, php='8.4')],
+                        [dict(php86, arguments=['--framework=12'])]]:
+            with self.subTest(changed=changed), self.assertRaises(RuntimeError):
+                host_matrix.qualify_population(rows, [*others, *changed])
+
+    def test_only_looks_up_runtimes_for_selected_hosts(self):
+        for profile, version in [('laravel13-php8.6-current', '86'), ('laravel12-php8.4-current', '84')]:
+            with self.subTest(profile=profile), mock.patch.object(host_matrix, 'Workspace'):
+                argv = ['run-host-matrix.py', '--work-dir', 'unused', '--only', profile,
+                        '--php86=local86', '--sqlite86=modules', '--php84=local84']
+                with mock.patch.object(sys, 'argv', argv), \
+                        mock.patch.object(host_matrix.shutil, 'which', return_value=None) as lookup, \
+                        self.assertRaisesRegex(RuntimeError, 'absent: '+version):
+                    host_matrix.main()
+                lookup.assert_called_once_with('local'+version)
 
     def test_supported_hosts_require_clean_installed_audits(self):
         clean = {'installed_matches_lock': True, 'abandoned': [], 'exit': 0,
@@ -315,7 +337,7 @@ finally:
         db, monitor = self.database(31)
         manager = mock.Mock(work=db.work)
         with host_matrix.matrix_session(manager, db) as results:
-            results.update(passed=True, complete_matrix=True, application_hosts=50)
+            results.update(passed=True, complete_matrix=True, application_hosts=51)
         self.assertFalse(monitor.is_alive())
         self.assertTrue(json.loads((db.work/'teardown.json').read_text())['passed'])
         manager.complete_external.assert_called_once_with(results)
@@ -326,9 +348,9 @@ finally:
         manager = mock.Mock(work=db.work)
         with self.assertRaisesRegex(host_matrix.TeardownError, 'monitor'):
             with host_matrix.matrix_session(manager, db) as results:
-                results.update(passed=True, complete_matrix=True, application_hosts=50)
+                results.update(passed=True, complete_matrix=True, application_hosts=51)
         result = json.loads((db.work/'execution-summary.json').read_text())
-        self.assertEqual(50, result['application_hosts'])
+        self.assertEqual(51, result['application_hosts'])
         self.assertFalse(result['passed'])
         self.assertFalse(result['complete_matrix'])
         self.assertFalse(json.loads((db.work/'teardown.json').read_text())['passed'])

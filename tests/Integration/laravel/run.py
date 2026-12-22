@@ -132,6 +132,8 @@ def main():
     actual_major = versions["laravel/framework"].lstrip("v").split(".")[0]
     if args.fakerphp and versions["fakerphp/faker"].lstrip("v") != args.fakerphp:
         raise RuntimeError("The installed FakerPHP version differs from the selected release.")
+    if framework_pin and versions["laravel/framework"].lstrip("v") != framework_pin:
+        raise RuntimeError("The installed Laravel version differs from the selected release.")
     if actual_major != args.framework:
         raise RuntimeError("The selected framework constraint resolved a different major.")
     inventory = [{key: package.get(key) for key in ["name", "version", "require", "source", "dist"]} for package in packages]
