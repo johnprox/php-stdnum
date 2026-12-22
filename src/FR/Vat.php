@@ -36,42 +36,35 @@ use Stringable;
 /**
  * French VAT number (n° TVA — numéro de TVA intracommunautaire) value object.
  *
- * A standalone national VAT validator — usable directly, and the node the
- * {@see \Stdnum\EU\Vat} dispatcher routes `FR…` to. The number is a two-character
- * key followed by the nine-digit SIREN (11 characters).
+ * Use this validator directly or through the {@see \Stdnum\EU\Vat} dispatcher.
+ * The national value has a two-character key (`[0-9A-Z]{2}`) and a nine-digit body.
  *
- * Enforced:
- *   - structure: a 2-character key (`[0-9A-Z]`) + a 9-digit SIREN;
- *   - for an **all-numeric** key, the formula `key == (SIREN·100 + 12) mod 97`
- *     [CORROBORATED:fr-vat-numeric-key]: no competent formation equation was
- *     obtained from the inspected DGFiP/EU texts. Every numeric-key row in the
- *     dated DGFiP exports of 2026-07-21 and 2026-10-25 satisfies it (docs/reference/fr.md#fr-tva-provenance);
- *   - on the **alphanumeric**-key branch only, the SIREN's Luhn check — except for
- *     the `000`-prefixed pseudo-SIRENs issued to Monaco businesses, which are valid
- *     n° TVA but not Luhn-valid SIRENs [UNSOURCED:fr-vat-monaco-000].
+ * For a two-digit key, the parser verifies `key == (body × 100 + 12) mod 97`,
+ * even when the body starts with `000` [CORROBORATED:fr-vat-numeric-key].
+ * The inspected DGFiP and EU texts did not supply the formula. Every numeric-key
+ * row in the DGFiP exports of 2026-07-21 and 2026-10-25 satisfies it
+ * (docs/reference/fr.md#fr-tva-provenance).
  *
- * The SIREN's Luhn check is deliberately **not** a necessary condition on the
- * numeric-key branch (docs/reference/fr.md#fr-vat-key-width-and-siren-luhn) [UNSOURCED:fr-vat-siren-luhn-removed]. It is INSEE's rule for the SIREN, not DGFiP's rule
- * for the VAT number, and reality falsifies it as a VAT validity condition:
- * `61050377419` is DGFiP-active and VIES-VALID with a correct mod-97 key over a
- * SIREN that fails Luhn. python-stdnum and stdnum-js reject it too — perfect
- * three-way agreement on a value the issuing authority publishes as active, which
- * is what a rule copied across a shared lineage looks like. On the alphanumeric
- * branch no competent key equation was obtained, so Luhn remains the body check.
- * None of the 120,247 alpha-key rows in the 2026-07-21 DGFiP export fails it.
- * That finite corroboration does not establish that INSEE's SIREN rule is a
- * necessary VAT condition for every alphanumeric key; the applicability gap
- * remains explicit in fr.vat, French VAT keys and SIREN arithmetic.
+ * The numeric branch does not require Luhn [UNSOURCED:fr-vat-siren-luhn-removed].
+ * On 21 July 2026, DGFiP listed `61050377419` as active and VIES confirmed its
+ * registration. Its key is correct, yet the body fails INSEE’s SIREN check.
+ * Earlier implementations, including python-stdnum and stdnum-js, rejected it.
+ * Agreement between related implementations cannot establish a VAT rule.
+ * See docs/reference/fr.md#fr-vat-key-width-and-siren-luhn.
  *
- * Deferred to VIES ([UNSOURCED:fr-vat-alphanumeric-key], Vat and online verification): the **alphanumeric** (new-style) key
- * algorithm. Neither competent issuer key computation was obtained (the numeric
- * one has the population corroboration above); for the letter key, libraries carry a
- * reverse-engineered version. Rather
- * than risk a false negative on a valid new-style number, an alphanumeric key is
- * accepted on structure + SIREN Luhn alone; registration/existence is left to
- * VIES, which does not establish the missing formation equation.
- * For the same reason the `I`/`O` key-letter exclusion (unsourced) is not
- * enforced. Both are documented false-positive exposures (docs/reference/fr.md#fr-tva-provenance).
+ * For a key containing a letter, the parser skips key verification
+ * [UNSOURCED:fr-vat-alphanumeric-key]. It checks the body with Luhn unless it
+ * starts with `000`. In that case the parser checks structure alone
+ * [UNSOURCED:fr-vat-monaco-000]. The prefix alone cannot establish jurisdiction
+ * or SIREN assignment. All 120,247 bodies with a letter in the key passed Luhn
+ * in the 2026-07-21 DGFiP export. This observation does not establish a universal
+ * Luhn requirement for VAT numbers.
+ *
+ * The material reviewed supplied no issuer equation for keys containing letters.
+ * Enforcing a reverse-engineered rule could reject valid numbers. The parser
+ * accepts `I` and `O` too. As a result, incorrect keys can pass. VIES can report
+ * intra-EU registration of a complete number at the time of the check. It cannot
+ * establish a key equation (docs/development/architecture.md#vat-and-online-verification).
  *
  * BOFiP's illustrated `FR + 31 + 734820078` model differs from the numeric
  * equation's result `28`. Its intended checksum validity is unresolved: the
@@ -79,13 +72,11 @@ use Stringable;
  * false rejection. It is recorded as a documentary discrepancy in fr.vat.
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `FR`
- * prefix; all are stripped/upper-cased to the canonical 11-character form. The
- * prefix is resolved by **width**, not by a duplicate-prefix ban: 13 characters
- * are one outer `FR` + an 11-character national body, and an 11-character value is
- * the national body itself — whose key may legitimately BE `FR` (`FR218718708`, a
- * live DGFiP registration; BOFiP calls the key a *"clé informatique
- * alpha-numérique"*, so `FR` is a lawful key and cannot be reserved as an
- * impossible duplicate).
+ * prefix. After removing separators and converting letters to uppercase, the
+ * parser strips `FR` only from a 13-character value. The first two characters
+ * of an 11-character value are the key, even when they are `FR`. BOFiP calls
+ * the key a *"clé informatique alpha-numérique"*. The DGFiP export of 21 July
+ * 2026 included `FR218718708` with the key `FR`.
  *
  * Rules, sources and grades: docs/reference/fr.md#fr-tva-provenance
  *
@@ -111,7 +102,7 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     /** The two-character check key. */
     public string $key;
 
-    /** The nine-digit SIREN embedded in the number. */
+    /** The nine-digit VAT body. Use toSiren() for standalone SIREN validation. */
     public string $siren;
 
     /**
@@ -132,22 +123,15 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
 
             $normalized = VatSeparators::strip($value);
 
-            // Parse by structural WIDTH, not by a categorical duplicate-prefix ban.
-            // A full VAT is 13 characters: one outer `FR` + an 11-character national
-            // body. The national body is key(2) + SIREN(9) — and the key may itself be
-            // the two letters `FR`, which is why an 11-character value is never
-            // prefix-stripped. `FR218718708` is a live DGFiP registration whose key IS
-            // `FR`; a strip-then-ban parse reads its key as a doubled country prefix
-            // and rejects an active holder.
+            // Strip only the outer prefix. The eleven national characters
+            // comprise a two-character key and a nine-digit body. Stripping FR
+            // again would remove the key from the observed value FR218718708.
             if (strlen($normalized) === 13 && str_starts_with($normalized, 'FR')) {
                 $normalized = substr($normalized, 2);
             }
 
-            // Canonical guard order (docs/development/architecture.md#validation-and-typed-failures): character class before length. The VAT
-            // body is an alphanumeric key(2) + a 9-digit SIREN, so the alphabet is
-            // digits plus A-Z; empty or anything else is InvalidFormat, a wrong-length
-            // in-alphabet value is InvalidLength, and the key/SIREN split stays
-            // InvalidFormat.
+            // Check the alphabet before length, then require digits throughout
+            // the body (docs/development/architecture.md#validation-and-typed-failures).
             if ($normalized === '' || preg_match('/[^0-9A-Z]/', $normalized) === 1) {
                 throw InvalidVatException::invalidFormat($normalized);
             }
@@ -174,27 +158,14 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
                 throw InvalidVatException::invalidChecksum($normalized);
             }
 
-            // The SIREN's own Luhn check is INSEE's rule for the SIREN, not DGFiP's
-            // rule for the VAT number, and it is NOT a necessary condition for a VAT
-            // whose numeric key clears the relation: `61050377419` is DGFiP-active and
-            // VIES-VALID with a correct mod-97 key over a non-Luhn VAT body (all three
-            // stdnum implementations rejected it, a shared-lineage rule, not an
-            // authority rule). So Luhn only runs on the alphanumeric-key branch, where
-            // no competent key equation was obtained. The retained VAT applicability
-            // of Luhn is inferred, with finite corroboration: 0 of the 120,247
-            // alphanumeric-key rows in that dated active population fail it.
-            // 000-prefixed Monaco pseudo-SIRENs (8,486 live rows) are exempt — valid
-            // n° TVA, not Luhn-valid SIRENs (docs/reference/fr.md#fr-tva-provenance).
+            // The 21 July 2026 export was reported to contain 8,486 rows with
+            // VAT bodies starting with 000. For such bodies with a letter in the
+            // key, the parser skips both checks (docs/reference/fr.md#fr-tva-provenance).
             if (! $numericKey && ! str_starts_with($siren, '000') && ! Luhn::isValid($siren)) {
                 throw InvalidVatException::invalidChecksum($normalized);
             }
 
-            // Branch-level corroboration: a checksum is only *cleared* when a
-            // checksum dimension actually ran. It did unless BOTH exemptions
-            // apply at once — a 000-prefixed Monaco pseudo-SIREN (Luhn skipped) with an
-            // alphanumeric key (the mod-97 key formula skipped, deferred to VIES). In
-            // that single case the value is accepted on structure alone, so it
-            // corroborates no checksum and must not outrank a value that cleared one.
+            // Credit a checksum in detect() only if mod 97 or Luhn ran.
             $checksumCleared = $numericKey || ! str_starts_with($siren, '000');
 
             $this->value = $normalized;
@@ -223,12 +194,10 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     /**
      * National-only parse for the EU dispatcher (no prefix strip).
      *
-     * A national body is exactly 11 characters, so an 11-character value leading
-     * with `FR` is a legitimate `FR` key (the live `FR218718708`), not a doubled
-     * prefix — the dispatcher has already removed the one outer `FR`. A *longer*
-     * value still leading with `FR` is the doubled prefix `FRFRFR…` and is
-     * rejected here, which is the guard the constructor's width rule cannot make
-     * on its own (Vat and online verification; one prefix policy, Vat and online verification).
+     * The dispatcher has already removed the outer `FR`. An eleven-character
+     * national value can have `FR` as its key, as in `FR218718708`. Reject a
+     * remaining `FR` prefix on an input of any other length.
+     * See docs/development/architecture.md#vat-and-online-verification.
      */
     public static function fromNationalNumber(#[\SensitiveParameter] string $number): self
     {
@@ -271,7 +240,7 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
      * Corroboration surface (maximal): the checksum.
      * See docs/development/architecture.md#registry-and-detection. The per-value
      * {@see corroborations()} refines this to `[]` for the one structure-only
-     * branch (000-prefixed pseudo-SIREN with an alphanumeric key).
+     * branch (a VAT body starting with `000` and a key containing a letter).
      *
      * @return list<Corroboration>
      */
@@ -281,11 +250,10 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     }
 
     /**
-     * Branch-level corroboration (docs/development/architecture.md#registry-and-detection): `[Checksum]` when the SIREN
-     * Luhn or the numeric-key mod-97 formula was validated, `[]` for a value
-     * accepted on structure alone (a 000-prefixed pseudo-SIREN with an alphanumeric
-     * key — both checksum dimensions skipped). This keeps `detect()` from crediting
-     * a checksum the accepting branch never ran.
+     * Return `[Checksum]` when the body passed Luhn or the numeric key passed
+     * mod 97. Return `[]` for a VAT body starting with `000` and a key containing
+     * a letter, so `detect()` credits only checks the parser performed.
+     * See docs/development/architecture.md#registry-and-detection.
      *
      * @return list<Corroboration>
      */
@@ -294,7 +262,7 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
         return $this->branchCorroborations;
     }
 
-    /** Skip ambiguous pseudo-SIRENs and bodies outside the independent INSEE validator. */
+    /** Return null if the body starts with `000` or fails standalone SIREN validation. */
     public function toSiren(): ?Siren
     {
         return str_starts_with($this->siren, '000') ? null : Siren::tryParse($this->siren);
@@ -306,8 +274,8 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     }
 
     /**
-     * Construct a Luhn-valid SIREN and its CORROBORATED numeric VAT key.
-     * The nonzero-leading subset excludes Monaco-shaped bodies; now is ignored.
+     * Construct a body passing the SIREN check and its CORROBORATED numeric VAT key.
+     * The first digit of the generated body is 1–9. The generator ignores `$now`.
      * Assignment, registration, reservation and non-issuance are not guaranteed.
      */
     public static function fake(#[\SensitiveParameter] ?int $seed = null, #[\SensitiveParameter] ?DateTimeImmutable $now = null): static
@@ -316,7 +284,7 @@ final readonly class Vat implements BranchCorroborated, Detectable, Fakeable, Na
     }
 
     /**
-     * Canonical form: the fixed 11 characters, no separators .
+     * The canonical form has eleven characters and no separators.
      */
     public function compact(): string
     {
