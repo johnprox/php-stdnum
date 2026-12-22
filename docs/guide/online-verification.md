@@ -109,7 +109,7 @@ Timeouts, rate limits, unavailable member states, malformed responses and contra
 
 ### Eligible VAT types
 
-`verify()` takes a `Stdnum\Verification\ExistenceVerifiable` object. In v0.4.0 the [registry](../reference/api.md#registry-and-detection) has 28 implementing types. Use `eu.vat` or one of the following national selectors.
+`verify()` takes a `Stdnum\Verification\ExistenceVerifiable` object. The [registry](../reference/api.md#registry-and-detection) has 28 implementing types. Use `eu.vat` or one of the following national selectors.
 
 - `at.vat`, `be.vat`, `bg.vat`, `cy.vat`, `cz.vat`, `de.vat`, `dk.vat`, `ee.vat`, `es.vat`
 - `fi.vat`, `fr.vat`, `gr.vat`, `hr.vat`, `hu.vat`, `ie.vat`, `it.partita_iva`, `lt.vat`, `lu.vat`

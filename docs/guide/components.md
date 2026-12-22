@@ -6,7 +6,7 @@ Each example runs independently after [installation](compatibility.md). All inpu
 
 ## Find a type with the fields you need
 
-Find the register and selector in the [inventory](../../IDENTIFIERS.md), then open the [type's reference](../reference/README.md) for historical limits. Follow the PHP class in the inventory to inspect its exact methods and return types. In v0.4.0, 189 registered classes implement `SemanticExtractor`. This interface marks types with specific fields. It declares no shared getters.
+Find the register and selector in the [inventory](../../IDENTIFIERS.md), then open the [type's reference](../reference/README.md) for historical limits. Follow the PHP class in the inventory to inspect its exact methods and return types. Of the registered classes, 189 implement `SemanticExtractor`. This interface marks types with specific fields. It declares no shared getters.
 
 For dynamic forms, inspect the class named by the registry before you offer a particular operation. For example, the South African ID number carries a six-digit date code without a century.
 
