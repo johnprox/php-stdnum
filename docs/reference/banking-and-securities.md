@@ -761,8 +761,7 @@ National BBAN checks, historical formats absent from the current registry,
 assignment, ownership, current account status, bank membership, SEPA/payment
 reachability and IBAN-to-BIC correspondence are outside this contract. A passing
 string or generated specimen establishes none of them and may coincide with an
-issued account. Bare BBANs are separate national identifiers, not accepted as IBANs;
-Parsing an IBAN performs no lookup and does not produce a BIC. A BIC is a separate identifier (`global.bic`). To [build an IBAN](#building-and-reading-an-iban), supply the country and complete domestic field to `Iban::fromBban()`. Confirm the account and any domestic check digits independently.
+issued account. The IBAN parser rejects a bare BBAN. It performs no lookup and does not produce a BIC. A BIC is a separate identifier (`global.bic`). To [build an IBAN](#building-and-reading-an-iban), supply the country and complete domestic field to `Iban::fromBban()`. Confirm the account and any domestic check digits independently.
 
 [ISO 13616-1:2020](https://www.iso.org/standard/81090.html), second edition,
 2020-09, was reviewed and confirmed in 2026. The public

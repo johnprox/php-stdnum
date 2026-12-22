@@ -138,7 +138,7 @@ Further source material: [INSEE 6665190](https://www.insee.fr/fr/information/666
 - When the key contains a letter (including 'FR'; I and O not excluded), the library does not calculate the key. It checks the SIREN body with Luhn unless it starts with `000`. Confirm VAT registration separately (`fr-vat-alphanumeric-key`). **Unsourced**.
 - On the numeric-key branch the SIREN Luhn check is not applied: a numeric-key value whose body fails Luhn is accepted on the mod-97 key alone (`fr-vat-siren-luhn-removed`). **Unsourced**.
 - On the alphanumeric-key branch the SIREN must pass Luhn (unless it starts '000'), else InvalidChecksum (`fr-vat-alphanumeric-key`). **Unsourced**. The retained VAT-branch necessity is an inference corroborated by 0 failures among 120,247 alpha-key rows in the dated DGFiP census.
-- A SIREN beginning '000' (Monaco pseudo-SIREN) is exempt from the Luhn check; with an alphanumeric key such a value is accepted on structure alone (corroborations() = []) (`fr-vat-monaco-000`). **Unsourced**.
+- When the nine-digit body begins with `000` and the key contains a letter, the VAT parser checks the structure alone. It skips Luhn and does not verify the key. The prefix cannot establish a connection to Monaco (`fr-vat-monaco-000`). **Unsourced**.
 - Dispatcher-path entry fromNationalNumber() (reached after EU\Vat removed one 'FR'): a normalised remainder that is not exactly 11 characters and still starts 'FR' is a doubled prefix, InvalidFormat; an 11-character remainder starting 'FR' is a lawful 'FR' key. **Library policy**.
 
 **Rule sources**
