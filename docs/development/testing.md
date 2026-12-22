@@ -14,13 +14,14 @@ Use a separate compatible dependency installation for each supported 64-bit PHP 
 vendor/bin/pest --parallel
 composer stan
 composer stan:adapters
+vendor/bin/phpstan analyse -c tests/Integration/laravel/phpstan-clock.neon
 composer lint
 composer validate --strict
 php bin/reality-check
 reuse lint
 ```
 
-The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. Both PHPStan configurations include the clock rules. Pint requires extensionless bin scripts to be named in the lint and fix commands.
+The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. The core and adapter PHPStan configurations include the clock rules. The separate clock check covers the Laravel casts and HTTP resources. Real Laravel applications check those files at the maximum PHPStan level with their framework dependencies installed. Pint requires extensionless bin scripts to be named in the lint and fix commands.
 
 ## Generated files and fixtures
 

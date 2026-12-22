@@ -263,6 +263,9 @@ jobs:
         # (host application is authoritative there); this checks the adapter glue.
         run: composer stan:adapters
 
+      - name: Check clock access in Laravel casts and HTTP resources
+        run: vendor/bin/phpstan analyse -c tests/Integration/laravel/phpstan-clock.neon
+
       - name: Test standalone Laravel validation rules with contracts only
         run: |
           consumer="$(mktemp -d "$RUNNER_TEMP/laravel-contracts.XXXXXX")"
