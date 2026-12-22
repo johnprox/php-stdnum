@@ -14,7 +14,7 @@
 
 `lk.nic` · `Stdnum\LK\Nic`
 
-**Encoded fields.** The [ICT Agency discussion with the Registration of Persons Department](https://life.gov.lk/index.php?Itemid=127&id=13&lang=en&option=com_content&view=article) describes the ten-position “Current National Identity Card Number (NICN)” of that period. This CORROBORATED layout gives `birthYearDigits(): ?string` (two digits), `dayCode(): ?string` (three), `serialNumber(): ?string` (three), `checkDigit(): ?string` (one) and `voterCode(): ?string` (V or X). The paper describes a day offset of 500. The library keeps the supplied code without inferring sex, century, complete date or voter eligibility. All five readings return null on the twelve-digit form. Sex comparisons remain unavailable on both layouts pending DRP confirmation of the bands, exceptional assignments and issue periods for each layout. The paper’s proposed replacement layouts cannot establish the rules for that generation.
+**Encoded fields.** The [ICT Agency discussion with the Registration of Persons Department](https://life.gov.lk/index.php?Itemid=127&id=13&lang=en&option=com_content&view=article) describes the ten-position “Current National Identity Card Number (NICN)” of that period. The layout described in that paper is CORROBORATED. It gives `birthYearDigits(): ?string` (two digits), `dayCode(): ?string` (three), `serialNumber(): ?string` (three), `checkDigit(): ?string` (one) and `voterCode(): ?string` (V or X). The paper describes a day offset of 500. The library keeps the supplied code without inferring sex, century, complete date or voter eligibility. All five readings return null on the twelve-digit form. Sex comparisons remain unavailable on both layouts pending DRP confirmation of the bands, exceptional assignments and issue periods for each layout. The paper’s proposed replacement layouts cannot establish the rules for that generation.
 
 Nine digits followed by V or X, or twelve digits in the later DRP series.
 
@@ -32,7 +32,7 @@ The issuer limits its NIC verification service to registered external institutio
 
 **Native generation.**
 
-Post-2016 twelve-position Sri Lankan NIC spelling, fixed 1985 and eight opaque decimal positions. After 1985 draw 0–99999999 once and pad to eight places. The year is a fixed visual profile. The library does not encode an ordinal day, sex, legacy conversion or a terminal control. No consent-based verification is performed. [Synthetic fixture policy and collision limits](../development/architecture.md#deterministic-generation-and-time)
+Post-2016 twelve-position Sri Lankan NIC spelling, fixed 1985 and eight opaque decimal positions. After 1985 draw 0–99999999 once and pad to eight places. The year is a fixed visual profile. The generator does not encode an ordinal day, sex or a check digit. To convert a legacy NIC, pass the matching four-digit year in the 1900s to `toNic12()`. This drops the last letter. To try the reverse conversion, supply the original uppercase `V` or `X` to `toLegacyCandidate()`. It returns `null` unless the twelve digits start with `19` and have a zero in position eight. No consent-based verification is performed. [Synthetic fixture policy and collision limits](../development/architecture.md#deterministic-generation-and-time)
 
 <a id="lk-passport-provenance"></a>
 

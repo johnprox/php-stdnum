@@ -140,7 +140,7 @@ These exact IRS sources were re-read on 2026-11-07. The PDF's named rows were
 checked both visually and with layout-preserving extraction, avoiding an
 accidental shift of a field from the neighbouring SSN or ATIN row.
 
-- **Nine digits, leading 9 and the four group ranges.** SOURCED. IRS, IRM 21.2.4.3.30(3), section dated 2018-10-01: “An Individual Taxpayer Identification Number (ITIN) is a nine digit number issued by the IRS”. Its following sentence supplies the leading digit and exact groups. [Master File Accounts Maintenance](https://www.irs.gov/irm/part21/irm_21-002-004r).
+- **Nine digits, leading 9 and a middle pair in 50–65, 70–88, 90–92 or 94–99.** SOURCED. IRS, IRM 21.2.4.3.30(3), section dated 2018-10-01: “An Individual Taxpayer Identification Number (ITIN) is a nine digit number issued by the IRS”. Its following sentence supplies the leading digit and exact groups. [Master File Accounts Maintenance](https://www.irs.gov/irm/part21/irm_21-002-004r).
 
 - **Area 900–999, exact groups and serial 0000–9999.** SOURCED for structural acceptance. IRS, *Publication 4164*, Rev 12-2025, Processing Year 2026, §13.6 Exhibit 6, Table 13-16, printed p.253 / PDF index 252. The row is headed “Individual Taxpayer Identification Numbers (ITIN)”. [MeF guide](https://www.irs.gov/pub/irs-pdf/p4164.pdf). This is a structural intake range, not an allocation census.
 
@@ -214,7 +214,7 @@ identifier of its holder.
    AAMVA publishes an administrative data dictionary, rather than the State
    Department's issuance specification. The issuer's
    [8 FAM 505.2-14, Endorsement 14 (Regular Passports)](https://fam.state.gov/fam/08FAM/08FAM050502.html)
-   provides the illustrative us.atin456789. These sources do not qualify an
+   gives the fictional example `123456789`. These sources do not qualify an
    allocation range or a lower numeric bound.
 
 3. **Historical letter plus seven digits — CORROBORATED.** Pennsylvania's

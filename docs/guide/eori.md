@@ -1,12 +1,14 @@
 # EORI and national registration numbers
 
-Use `Stdnum\EU\Eori` for the [customs envelope](../reference/eu.md#eu-eori-provenance). Parsing checks the envelope, retaining the exact national body. The operations below are explicit. Choose an assignment route only when you know it applies. A customs office can issue a different number. Neither a constructed spelling nor a successful comparison confirms an assignment, VAT registration, eligibility, ownership or a common holder.
+Use `Stdnum\EU\Eori` for the [customs envelope](../reference/eu.md#eu-eori-provenance). Parsing checks the prefix, length and permitted characters. It preserves the national body without validating it as a separate national identifier. The operations below are explicit. Choose an assignment route only when you know it applies. A customs office can issue a different number. Neither a constructed spelling nor a successful comparison confirms an assignment, VAT registration, eligibility, ownership or a common holder.
 
 All `from…` methods are static factories on `Eori`. Other operations run on a parsed `Eori`. Factory names here often use the national type name. For example, `fromOrgnr()` and the [SEPA factory](sepa.md) `fromSwedishOrganisationNumber()` both take a Swedish `Orgnr`. Check the parameter names for each route when using named arguments. A leading `?` on a result means `null` when the profile is unavailable or target validation fails. Invalid string arguments raise `InvalidArgumentException`. Always preserve the original for audit or for reconstructing discarded fields. Treat the result as sensitive whenever it includes a personal reference. Like other identifiers it serializes to its full canonical value.
 
 ## Importing national tax data
 
-`Eori::fromEuVat(Stdnum\EU\Vat $vat): ?Eori` constructs a domestic customs spelling for the profiles below. For a registered national VAT object, use `Vat::fromNational()` first. `$eori->toEuVatCandidate(DateTimeImmutable $now): ?Stdnum\EU\Vat` returns the **candidate tax spelling** on the indicated routes. The reference day governs Latvian personal data. Customs bodies must already have the exact national form. The reverse never folds case, normalizes separators or pads missing digits.
+`Eori::fromEuVat(Stdnum\EU\Vat $vat): ?Eori` constructs a domestic customs spelling for the profiles below. Other VAT profiles return `null`, even when the VAT number is valid. For example, France has separate [SIREN and SIRET factories](#business-and-personal-identifiers). If you start with a national VAT type supported by the EU wrapper, call `Vat::fromNational($national)` first. For Bulgarian, Czech and Latvian objects, including company numbers, use `Vat::fromNational($national, $day)` with a `DateTimeImmutable`. Supplying the day does not add an EORI route.
+
+`$eori->toEuVatCandidate(DateTimeImmutable $now): ?Stdnum\EU\Vat` returns the **candidate tax spelling** on the indicated routes. The reference day governs Latvian personal data. Customs bodies must already have the exact national form. The reverse never folds case, normalizes separators or pads missing digits.
 
 For an ERP import, compare a Romanian CUI with a customs field only on the domestic CUI route. Preserve `null` as an undetermined result.
 
@@ -124,6 +126,8 @@ echo $slovak?->value(), PHP_EOL; // SK0I00135791
 echo $slovak?->toSlovakIco()?->value(), PHP_EOL; // 00135791
 ```
 
+The French office EORI contains a SIRET, so `toSiren()` returns `null`. Read the company number through `$office->toSiret()?->toSiren()` instead.
+
 The next factories are **one-way**. Prefix and shape alone cannot select a holder category.
 
 | Factory → result | Required assignment |
@@ -162,3 +166,6 @@ $xi = $gb?->withUkPrefix('XI');
 echo $xi?->value(), PHP_EOL; // XI012345620007
 var_dump($xi->withUkPrefix('GB')?->value() === $gb->value()); // bool(true)
 ```
+
+Both calls succeed for these fixed inputs. For imported data, check that
+`$gb` and `$xi` are both non-null before comparing the two numbers.

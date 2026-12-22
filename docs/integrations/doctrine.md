@@ -109,7 +109,7 @@ Here the class is already loaded and requested by name. In an application, suppl
 
 ## Symfony and DoctrineBundle
 
-Keep the bundles already listed in `config/bundles.php`, make sure FrameworkBundle and DoctrineBundle are among them and add StdnumBundle. Then enable Doctrine in the package configuration.
+If DoctrineBundle is missing, install it with `composer require doctrine/doctrine-bundle`. Keep the existing entries in `config/bundles.php`, check that FrameworkBundle and DoctrineBundle are listed and add StdnumBundle. Enable the Doctrine integration in `config/packages/stdnum.yaml`.
 
 ```php
 return [

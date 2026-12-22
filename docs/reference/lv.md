@@ -181,8 +181,8 @@ The sources describe the historical and current formats. No personal-register ch
 
 - Whitespace and hyphens (including the conventional - after the sixth digit) are stripped before any check. **No separate grade**.
 - Alphabet: after normalisation the value must be non-empty and all digits, else InvalidFormat. **Sourced**.
-- Length: exactly 11 digits, else InvalidLength. **Sourced**. 98 (repealed 01.06.2017) section 4 independently fixes the 11-digit structure; EU and OECD TIN sheets corroborate).
-- New form: a code starting 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone (branch corroboration []). **Sourced**.
+- Length: exactly 11 digits, else InvalidLength. **Sourced**. Section 4 of MK noteikumi Nr. 98 (repealed on 1 June 2017) also specified eleven digits. The EU and OECD TIN sheets corroborate this width.
+- New form: a code starting 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone without further checks. **Sourced**.
 - Old form, component domain: a day field above 31 (a legal-entity shape) or a seventh digit above 2 (outside the century markers 0, 1, 2) -> InvalidComponent. **Sourced**.
 - Old form, birth date: positions 1-6 (ddmmyy) with the century from the seventh digit (0 -> 1800s, 1 -> 1900s, 2 -> 2000s) must form a real calendar date, else InvalidDate (checked before the check digit). **Sourced**.
 - future birth date policy: an old-form birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
@@ -241,7 +241,7 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 - National value has eleven digits. **Sourced for the generated modern personal subset**.
 - Legal-entity branch: a first digit above 3 (4-9) routes the value to the legal-entity check. **No separate grade**.
 - Legal-entity check: the weighted sum of all eleven digits with weights 9,1,4,8,3,10,2,5,7,6, 1 must be 3 mod 11, else InvalidChecksum (`lv-vat-legalentity-checksum`). **Corroborated**.
-- New personal code: a first digit 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone (branch corroboration []). **Sourced**.
+- New personal code: a first digit 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone without further checks. **Sourced**.
 - In the dated personal branch positions 1–6 must form a real date (DDMMYY), else `InvalidComponent`. The year is `1800 + 100 × digit 7 + YY`. Century digits 0–2 are supported for the old personal code. The VAT parser also extrapolates digits 3–9, an [unsourced extension](../../PROVENANCE.md#lv-vat-century-extrapolation).
 - future birth date policy: an old-personal-code birth date later than the reference date (now, injectable; default the current UTC date; calendar dates compared, not instants) -> InvalidDate. **Library policy**.
 - Old personal code, check digit: position 11 = (1 + sum of d_i*w_i over the first ten digits, w = 10,5,8,4,2,1,6,3,7,9) mod 11 mod 10, else InvalidChecksum (`lv-personaskods-legacy-checkdigit`). **Corroborated**.
@@ -254,7 +254,7 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 - no VID or Enterprise Register publication; python-stdnum and vat-validator agree and the anchor 52000000000 computes to 3.
 - Fizisko personu reģistra likums, Art. 6(2).
 - EU-Commission and OECD TIN country sheets, VID and MK noteikumi Nr. 98 (2009; repealed 01.06.2017), as cited in lv.vat; in force: Fizisko personu reģistra likums, transitional provision 4.
-- none published (the personal algorithm is restricted-access); corroborated by python-stdnum, the Wikipedia 1101 form, the 2006 laacz.lv write-up and the anchors.
+- The 2009 rules restricted access to the personal algorithm until their repeal in 2017. Independent evidence for the calculation includes python-stdnum, the Wikipedia 1101 form, the 2006 laacz.lv write-up and the anchors.
 
 ### Limits of the evidence
 
@@ -268,7 +268,7 @@ Eleven national digits cover legal entities, legacy personal codes and modern ra
 
 - **Issuing authority:** Valsts ieņēmumu dienests (VID)
 - **English name:** Registration number in the State Revenue Service VAT payers register
-- **Structure as published:** VID 31 July 2025 p24 directly composes the VAT number from the registration number or personal code with LV. Natural Persons Register Act 6(2) independently supplies the modern eleven-digit personal code. Earlier universal absence statements are superseded; no legal or legacy checksum is inferred.
+- **Structure as published:** VID 31 July 2025 p24 directly composes the VAT number from the registration number or personal code with LV. Natural Persons Register Act 6(2) independently supplies the modern eleven-digit personal code. The parser also checks legal entities and older personal codes using the separate checksum rules described above. These two format sources do not specify those algorithms.
 
 **Uses in the registry**
 

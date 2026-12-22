@@ -175,7 +175,7 @@ non-allocation. The personal existence-oracle risk remains open under issued-exa
 - A bare 10- or 12-digit value gains the canonical '-' before its last four digits, fixing the separator position. **No separate grade**.
 - Length: 11 or 13 characters including the separator (a 10-digit short form or a 12-digit long form), else InvalidLength. **Sourced**.
 - 12-digit form only: the century prefix must be 18, 19 or 20, else InvalidDate. **Sourced**. SKV 270 states the centuries in a technical description for one filing channel; not tested against issued numbers (open risk, issued-example).
-- NOT enforced: a '+' separator on the short form is read as the personnummer's 100-year marker, and a '-' / '+' inside the 12-digit form is accepted and ignored (`se-samordningsnummer-separators`). **Unsourced**.
+- Separator policy. On a short form, the parser reads `+` as the personnummer’s 100-year marker. On a twelve-digit form it accepts and ignores either `-` or `+` (`se-samordningsnummer-separators`). **Unsourced**.
 - The fifth character from the end must be the '-' or '+' separator and every other character a digit, else InvalidFormat (`se-personnummer-century`). **Corroborated**.
 - The day field (digits 5–6 of the short form) must be 60–91. Subtract 60 for the day, with zero meaning unknown. Other values give `InvalidComponent`. **Sourced**.
 - The month field must be 00–12 (00 means unknown), otherwise the result is `InvalidDate`. **Sourced**.
@@ -206,7 +206,7 @@ non-allocation. The personal existence-oracle risk remains open under issued-exa
 
 - **UNSOURCED.** The acceptance of a `+` separator (read as one century older) and of `+`/`-` inside the 12-digit form (`se-samordningsnummer-separators`). SFS 2022:1697 2 kap. 8 § takes over only the storage and "närliggande dag" paragraphs of the personnummer rule, never the one that turns the separator into "+" at 100; Skatteverket's samordningsnummer page shows only "-"; SKV 270 utg. 14 tells filers to write the 12-digit form with no -/+ sign. Nothing permits or forbids either separator, so the relaxation is declared, not turned into a rejecting rule. **Open question.** A Skatteverket statement of the separators a samordningsnummer may carry.
 
-- **UNSOURCED.** ACCEPTANCE: an individual number of 000 (`se-samordningsnummer-individnummer-000`). The statute (2 kap. 8 §), the förordning (2023:363), SKVFS 2023:6/2024:6, Skatteverket's samordningsnummer pages, Rättslig vägledning 2026.14, Navet's four descriptions and the OECD and DG TAXUD sheets give three digits and no range; the documents that state 001-999 for the samordningsnummer (SKV 707, SKV M 2010:3, prop. 1997/98:9) are withdrawn or historical. Cost: one value in 1,000 per birth time and sex. **Open question.** A current Skatteverket or statutory statement of the samordningsnummer's individual-number range.
+- **UNSOURCED.** ACCEPTANCE: an individual number of 000 (`se-samordningsnummer-individnummer-000`). The statute (2 kap. 8 §), the förordning (2023:363), SKVFS 2023:6/2024:6, Skatteverket's samordningsnummer pages, Rättslig vägledning 2026.14, Navet's four descriptions and the OECD and DG TAXUD sheets give three digits and no range; the documents that state 001-999 for the samordningsnummer (SKV 707, SKV M 2010:3, prop. 1997/98:9) are withdrawn or historical. This admits one additional value among the 1,000 three-digit serials for each date. **Open question.** A current Skatteverket or statutory statement of the samordningsnummer's individual-number range.
 
 - **UNSOURCED.** The year-granularity future birth date policy comparison on the administrative (non-calendar) branch (`se-samordningsnummer-future-year`). Navet publishes the field ranges (MM = 00-12, DD = 60-91) and nothing about how to resolve a number that carries no calendar date. Choosing the most recent non-future YEAR for those forms is a library policy, labelled as such. The branch itself is sourced (Navet) and reality-gated (192 of Skatteverket's 4,088 published test coordination numbers are not real dates). **Open question.** A Skatteverket statement of how an incomplete coordination-number date resolves.
 
@@ -244,9 +244,9 @@ Skatteverket lists SKV 707 among withdrawn brochures. SKV M 2021:9 ended applica
 
 `se.vat` · `Stdnum\SE\Vat`
 
-12 national digits:10-digit Luhn core+01;ordinary organisation and personal-date cores remain accepted by parser.
+A Swedish VAT number has a ten-digit core followed by `01`. The suffix is mandatory and lies outside the Luhn calculation. For an organisation, call `toOrgnr()`. For a sole trader, supply a known two-digit century and reference day to `toPersonnummer()`. A valid VAT number alone cannot determine which route applies.
 
-**Generation.** Organisation-shaped nine-digit body,third digit 2..9,Luhn control, fixed 01 suffix.
+**Generation.** The generator uses a nine-digit organisation number body with a third digit from 2 to 9, adds the Luhn check digit and appends `01`.
 
 ### Validation rules
 
@@ -261,7 +261,7 @@ Skatteverket lists SKV 707 among withdrawn brochures. SKV M 2021:9 ended applica
 
 - [Skatteverket, 'Momsregistreringsnummer (VAT-nummer) i EU-länderna'; se.vat also cites the EU Commission's VAT-number-format tables][source-4] — Skatteverket (the Swedish Tax Agency), retrieved 2026-07-23 (status: current). «Sverige SE 999999999999 12 siffror... De två sista siffrorna är alltid 01.»
 - [Skatteverket, 'Momsregistreringsnummer (VAT-nummer) i EU-länderna'][source-4] — Skatteverket (the Swedish Tax Agency), re-read 2026-11-05 (status: current). «De två sista siffrorna är alltid 01.»
-- [BMF, UID-Konstruktionsregeln, November 2020, p.19](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf), exact VAT formula; the issuing-authority/documentary distinction is recorded under generation above. «SE – Schwedische UID»
+- [BMF, UID-Konstruktionsregeln, November 2020, p.19](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf), VAT formula in the BMF guidance. «SE – Schwedische UID»
 
 ### Issuance and scope
 
@@ -278,15 +278,15 @@ companies or associations. That holder coverage does not establish a holder's
 identity from an arbitrary structurally valid input or a generated value.
 The declared library facet remains `Kind::Vat`; no registry metadata changes.
 
-- **Person** — VAT registration for sole traders uses the owner's ten-digit personnummer, not declared (`SE-MOMS-USE`). See the VAT-naming quotation in the generation source chain above; the following sentence expressly describes the sole-trader form.
+- **Person** — VAT registration for sole traders uses the owner's ten-digit personnummer, not declared (`SE-MOMS-USE`). See the Skatteverket guidance below for the sole-trader form.
 - **Vat** — issued for this purpose, `Kind::Vat` declared (`SE-MOMS`). «Denna sida innehåller information om momsregistreringsnummer (VAT- nummer) i EU:s medlemsländer.» — and Skatteverket's regulation SKVFS 2024:9 § 2: «VAT-nummer: det registreringsnummer för mervärdesskatt som avses i artiklarna 214–216 i rådets direktiv 2006/112/EG».
-- **Company** — VAT registration for companies and associations uses the ten-digit organisationsnummer, not declared (`SE-MOMS-USE`). See the VAT-naming quotation in the generation source chain above; the following sentences expressly describe the company/association form.
+- **Company** — VAT registration for companies and associations uses the ten-digit organisationsnummer, not declared (`SE-MOMS-USE`). See the Skatteverket guidance below for companies and associations.
 
 ### Sources
 
 - [Momsregistreringsnummer (VAT-nummer) i EU-länderna][source-4]. Skatteverket (the Swedish Tax Agency). Current, accessed 2026-07-23. `SE-MOMS`. «Sverige SE 999999999999 12 siffror... De två sista siffrorna är alltid 01.»
 
-- [Köpa tjänster från andra EU-länder, “Vad är ett VAT-nummer?”](https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/inkopfranandraeulander/kopatjansterfranandraeulander). Skatteverket (the Swedish Tax Agency). Current, accessed 2026-11-05. `SE-MOMS-USE`. VAT-naming quotation and the personnummer/organisationsnummer attachment are recorded under generation above.
+- [Köpa tjänster från andra EU-länder, “Vad är ett VAT-nummer?”](https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/inkopfranandraeulander/kopatjansterfranandraeulander). Skatteverket (the Swedish Tax Agency). Current, accessed 2026-11-05. `SE-MOMS-USE`. The guidance distinguishes the personal and organisation number forms.
 
 - [SKVFS 2024:9, Skatteverkets föreskrifter om periodisk sammanställning, 2 §](https://www4.skatteverket.se/download/18.2fa4917f1919d10a7201b6c/1725273197991/SKVFS%202024_9.pdf) (the server refused automated reads; read from a web.archive.org copy; in force 2024-10-01). Skatteverket (binding regulation under skatteförfarandeförordningen 2011:1261). Not re-verified 2026-11-02 (Skatteverket's host answers automated reads with an anti-bot page; replacement not checked), accessed 2026-10-25. `SE-SKVFS-2024-9`. «VAT-nummer: det registreringsnummer för mervärdesskatt som avses i artiklarna 214–216 i rådets direktiv 2006/112/EG av den 28 november 2006 om ett gemensamt system för mervärdesskatt»
 
@@ -389,7 +389,7 @@ including zero-leading values, with no claim of assignment, uniqueness,
 nonassignment, reservation, real-entity existence, registration or legal form.
 No generated value is submitted to an authority.
 
-Independent independent fixtures use a contribution table and exhaustive
+Independent fixtures use a contribution table and exhaustive
 control selection, plus a separately implemented mulberry32 reference. Synthetic
 numerical congruences qualify the unit examples;
 `tests/Reality/corpora/se-orgnr-issued.json` retains two directly fetched public
@@ -433,7 +433,7 @@ The separately qualified **LEXICAL_ONLY** Faker samples the illustrated modern
 `XA` plus seven decimal positions. It does not assert allocation of that family
 or guarantee issuance, nonassignment, authenticity, uniqueness or holder status.
 
-retrieval is not an effective date.
+A retrieval date does not establish when a rule took effect.
 
 1. **Identifier, historical width and modern width/category — SOURCED.**
    Polismyndigheten's announcement, *Nya pass och nationella identitetskort den

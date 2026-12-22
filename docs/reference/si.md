@@ -16,7 +16,7 @@
 
 **Encoded fields.** `birthDay(): int`, `birthMonth(): int` and
 `birthYearSuffix(): string` retain the day, month and three year digits.
-No millennium or age is inferred. `registerCode(): string` preserves
+These accessors do not supply a millennium or age. To validate the date, the parser adds 2000 to suffixes below 800 and 1000 to the rest. `registerCode(): string` preserves
 both register digits, including a leading zero. The field alone cannot
 establish geographical origin or the issuing period.
 `encodedSex(): Stdnum\Semantic\EncodedSex` reads the published serial band.
@@ -271,7 +271,7 @@ that an identifier is absent from the register.
   complete current unit representation.
 - **Published corporate witnesses — SOURCED, bounded reality evidence.** AJPES,
   [restPrsInfo developer manual](https://www.ajpes.si/Doc/AJPES/Za_razvijalce/restPrsInfo_Documentation_for_DevOps.pdf),
-  last updatedJanuary 2026, pp14–15, publishes FRUCTAL d.o.o. entity 5048664000 and
+  last updated January 2026, pp14–15, publishes FRUCTAL d.o.o. entity 5048664000 and
   units 5048664004,5048664026,5048664028. The first-seven control and each intact
   unit reference pass. These published issuer specimens support the ordinary
   rejecting rules within this population; they do not prove every historical
@@ -399,7 +399,7 @@ shared core remain separate and unchanged.
    explicitly documents P, an uppercase letter and seven digits without
    delimiters. This is Microsoft's historical DLP detection rule. Its P prefix,
    uppercase-letter position, seven-digit suffix and nine-character width each
-   reproduce the independently published 2024PB and 2026PL illustrations.
+   reproduce the independently published 2024 `PB` and 2026 `PL` illustrations.
    WITNESSES (Authority and scope — agreement, not independence): the ministry's 2024
    explanation and 2026 specimen share one Slovenian-issuer lineage; Microsoft
    is a separate technical publication with unestablished ancestry. Agreement
@@ -408,7 +408,7 @@ shared core remain separate and unchanged.
    identification-number row, which is not a passport rule.
 
 5. **Per-constant grades and exact input policy.** Width 9 is SOURCED as a
-   primary statement about the 2024 form. PrefixP, the unrestricted uppercase
+   primary statement about the 2024 form. Prefix `P`, the unrestricted uppercase
    ASCII second-letter envelope and seven decimal positions are CORROBORATED
    technical syntax, not SOURCED exhaustive allocation. Exact ASCII/case and
    canonical identity are library policies preventing ambiguous conversion.
@@ -424,7 +424,7 @@ shared core remain separate and unchanged.
    do not establish arbitrary second-letter issuance; a PB/PL-only validator
    would instead manufacture an exclusion from examples, so none is added.
    Values outside this bounded positional family are rejected without a
-   comprehensive current/historical/all-class claim. DiplomaticDB/serviceSB,
+   comprehensive current/historical/all-class claim. Diplomatic `DB` and service `SB` numbers,
    personal numbers, identity-card serials and separate MRZ controls are not
    silently treated as ordinary passport numbers; overlapping shapes cannot
    prove document class. All other historical/current shapes, reservations,

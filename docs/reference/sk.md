@@ -24,9 +24,9 @@ changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
 Only the +50 female offset applies. A ten-digit number beginning in 54
 continues to read as 1954 even under a 2054 reference.
 
-9/10 digits,historical width/century,female month+50,nonfuture calendar;ten-digit strict divisibility 11 only.
+The parser rejects future dates. Only the ten-digit form must be divisible by 11.
 
-**Generation.** Complete dates 1854..2053;female month+50;nine digits through 1953,ten from 1954 with divisibility 11.
+**Generation.** The generator uses a complete date in 1854–2053 up to the reference day and adds 50 to the month for women. It produces nine digits for years through 1953. From 1954 it produces ten digits and makes the whole number divisible by 11.
 
 ### Validation rules
 
@@ -121,9 +121,9 @@ Further source material: [Decree 55/1976, §1(2) and footnote 1](https://static.
 
 `sk.vat` · `Stdnum\SK\Vat`
 
-Exactly 10 national ASCII digits after existing normalization;parser has no checksum/positional restriction.
+After normalisation the parser requires ten ASCII digits. It applies no checksum or restrictions on individual positions.
 
-**Generation.** November 2020 subset:nonzero leading,third digit 2/3/4/7/8/9,whole number divisible 11.
+**Generation.** The generator follows the November 2020 subset. The first digit is nonzero, the third is 2, 3, 4, 7, 8 or 9, and the whole number is divisible by 11.
 
 ### Validation rules
 
@@ -192,7 +192,7 @@ The [Financial Statements Register glossary](https://registeruz.sk/cruz-public/c
 
 Six historical digits padded to eight, eight-digit organization or twelve-digit organizational-unit field. Documented grouping accepted on eight-digit forms.
 
-structural validation. Act 272/2015 §9 uses “identifikačné číslo organizácie” and “IČO” for the reference assigned in the Slovak Register of Legal Entities, Entrepreneurs and Public Authorities (RPO). Under §9(1), (3), the Ministry of the Interior determines formation and assigns the number. The Statistical Office previously performed this function. Legal persons, natural-person entrepreneurs and qualifying organizational units receive it. The `sk.ico` selector has Company and Person facets and uses the established sensitive-value policy. DIČ, IČ DPH, rodné číslo, EUID and Czech IČO identify other fields or registrations. [Act 272/2015, §§2, 9–10](https://static.slov-lex.sk/static/SK/ZZ/2015/272/20260817.print.html) · [Earlier wording](https://www.culture.gov.sk/storage/2021/03/ZZ_2015_272_20201101.pdf)
+The library checks the structure of the number. Act 272/2015 §9 uses “identifikačné číslo organizácie” and “IČO” for the reference assigned in the Slovak Register of Legal Entities, Entrepreneurs and Public Authorities (RPO). Under §9(1), (3), the Ministry of the Interior determines formation and assigns the number. The Statistical Office previously performed this function. Legal persons, natural-person entrepreneurs and qualifying organizational units receive it. The `sk.ico` selector has Company and Person facets and uses the established sensitive-value policy. DIČ, IČ DPH, rodné číslo, EUID and Czech IČO identify other fields or registrations. [Act 272/2015, §§2, 9–10](https://static.slov-lex.sk/static/SK/ZZ/2015/272/20260817.print.html) · [Earlier wording](https://www.culture.gov.sk/storage/2021/03/ZZ_2015_272_20201101.pdf)
 
 - **Ordinary and shorter form.** **SOURCED.** NBS calls the reporting unit's IČO an “osemmiestne identifikačné číslo” and gives a leading-zero example. The Labour Ministry's 2026 form explicitly directs filers to add two leading zeros to a six-digit IČO. The Justice Ministry's REPLIK guide lists six, eight and twelve digits for the populated RPO field. Six digits therefore canonicalize to eight and existing zeros remain significant. The API accepts those documented field widths. It does not repair arbitrary truncated data. [NBS reporting methodology, IČO](https://nbs.sk/_img/documents/ohp/metodika.pdf) · [Labour Ministry reporting form](https://www.mpsvr.sk/files/slovensky/ministerstvo/analyticke-centrum/2025/vykazy_2025_2026/f_va-mpsvr-sr-6-01_2026.pdf) · [Justice Ministry guide, field 35](https://www.justice.gov.sk/dokumenty/2026/02/REPLIK_veritel_uzivatelska_prirucka_v1.0.2.pdf).
 

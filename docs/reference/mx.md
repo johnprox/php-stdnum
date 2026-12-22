@@ -132,7 +132,7 @@ provided. Bank and electronic-money product meanings are not interchangeable.
 example and independent full-code congruences. Tests were authored before the
 validator: all ten controls, each data position, every institution/plaza field
 shape, leading/all zeros, checksum mutations, ASCII and length boundaries,
-redaction, masking, typed argument privacy and 2,008 independently computed seed
+redaction, masking, typed argument privacy and 2,008 independently computed seed rows.
 
 Only small factual examples and synthetic vectors are committed. No full
 regulatory PDF, bank directory, real private account data or third-party library
@@ -384,9 +384,9 @@ identified by retrieval date; no edition or effective date is invented.
 
 - **Tax purpose.** [SAT RFC verification service description](https://wwwmat.sat.gob.mx/aplicacion/79615/valida-en-linea-rfc%C2%B4s-uno-a-uno-o-de-manera-masiva-hasta-5-mil-registros) expressly names the RFC and cites Código Fiscal de la Federación art 27. SOURCED tax-register identity. The service description distinguishes 12/13 positions and states that its result concerns presence in the taxpayer register. No service query is performed.
 
-- **CFDI generic keys.** [RMF 2026, DOF 28 December 2025, issued-example.7.1.23](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf); the heading names “Clave en el RFC genérica en CFDI y con residentes en el extranjero”. SOURCED `XAXX010101000` and `XEXX010101000` and their contexts. They are prescribed literals, not checksum constructions.
+- **CFDI generic keys.** [RMF 2026, DOF 28 December 2025, rule 2.7.1.23](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf); the heading names “Clave en el RFC genérica en CFDI y con residentes en el extranjero”. SOURCED `XAXX010101000` and `XEXX010101000` and their contexts. They are prescribed literals, not checksum constructions.
 
-- **Foreign shareholder/associate generic keys.** [RMF 2026 current third-amendment compilation, 2 October 2026, issued-example.4.3](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/compiladas/Compilado_Tercera_Modificacion_a_la-Resolucion_Miscelanea_Fiscal_para_2026.pdf), p101, expressly specifies `EXT990101NI1` and `EXTF900101NI1`; issued-example.7.1.23 at p140 retains the other pair. [First amendment to Anexo 2, DOF 17 July 2026](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Primera-Modificacion-Anexo-2-DOF-17072026.pdf), pp11–12, distinguishes the natural/legal-person contexts. SOURCED current key/context confirmation. SAT warns that its compilation is explanatory; the DOF publications remain the legal texts.
+- **Foreign shareholder/associate generic keys.** [RMF 2026 current third-amendment compilation, 2 October 2026, rule 2.4.3](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/compiladas/Compilado_Tercera_Modificacion_a_la-Resolucion_Miscelanea_Fiscal_para_2026.pdf), p101, expressly specifies `EXT990101NI1` and `EXTF900101NI1`; rule 2.7.1.23 at p140 retains the other pair. [First amendment to Anexo 2, DOF 17 July 2026](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Primera-Modificacion-Anexo-2-DOF-17072026.pdf), pp11–12, distinguishes the natural/legal-person contexts. SOURCED current key/context confirmation. SAT warns that its compilation is explanatory; the DOF publications remain the legal texts.
 
 - **Current technical setting.** [SAT Anexo 20/CFDI portal](https://wwwmatnp.sat.gob.mx/consultas/35025/formato-de-factura-electronica-%28anexo-20%29) identifies CFDI 4.0 as the operative version since 1 April 2023. [SAT's current normative index](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/normatividad_rmf_rgce2026.html) lists the published first/second/third amendments 9 July/1 October/2 October 2026. Its fourth advance text 29 October and fifth advance text 5 November concern other rules, without changing these RFC generic clauses. SOURCED technical/current-context review, not an invented XSD revision date or certification of every fiscal workflow.
 
@@ -426,8 +426,7 @@ historical and special-convention evidence remains an explicit open risk;
 published specimens do not prove that every real RFC is accepted. Alternative
 widths and incomplete RFCs without homoclave are outside this technical contract.
 The [FONACOT form profile](../guide/americas-and-australia.md#mexican-forms)
-permits a literal RFC and CURP prefix comparison and an explicit CURP candidate
-with eight supplied fields. CLABE, PAN and GSTIN remain distinct.
+compares the shared prefix literally. For a non-generic personal RFC, a prefix containing `Ñ` or `&` cannot match a CURP. The comparison returns `false` and the candidate method returns `null`. To try building a CURP, supply the eight remaining characters and a reference date. CLABE, PAN and GSTIN remain distinct.
 
 **Independent tests and comparisons.**
 

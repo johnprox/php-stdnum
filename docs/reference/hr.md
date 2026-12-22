@@ -102,7 +102,7 @@ and fictional specimens, without personal lookups or verification submissions.
 
 ## OIB across personal, tax and VAT registers
 
-The Croatian *osobni identifikacijski broj* (OIB) is used for identification of people and taxpayers. For VAT purposes, `hr.vat` checks the same eleven-digit number with the ISO 7064 MOD 11,10 control. `Stdnum\HR\Vat` appears in the Vat, Person and Tax scopes. No date of birth or person/company classification can be recovered from the digits. [Croatian VAT and OIB rules](#hr-vat-provenance)
+The Croatian *osobni identifikacijski broj* (OIB) is used for identification of people and taxpayers. For VAT purposes, `hr.vat` checks the same eleven-digit number with the ISO 7064 MOD 11,10 control. `Stdnum\HR\Vat` appears in the Vat, Company, Person and Tax scopes. No date of birth or person/company classification can be recovered from the digits. [Croatian VAT and OIB rules](#hr-vat-provenance)
 
 <a id="hr-vat-provenance"></a>
 
@@ -178,6 +178,7 @@ The Croatian *osobni identifikacijski broj* (OIB) is used for identification of 
 | vat | issued for it | `Kind::Vat` declared | `HR-PDV77` | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |
 | company | issued for it | `Kind::Company` declared | `HR-PDV77` | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |
 | social_security | not issued for it | no `Kind` case (social security is outside the vocabulary, Registry and detection) | `HR-HZZO` | «– brojčanu oznaku matičnog broja osigurane osobe u obveznom zdravstvenom osiguranju (MBO)» |
+
 | id | issuer | document | retrieved | status | quote that names the identifier |
 |---|---|---|---|---|---|
 | `HR-PDV77` | Narodne novine / zakon.hr consolidated text | [Zakon o porezu na dodanu vrijednost, članak 77. (NN 73/13, 143/14, 115/16, 106/18, 121/19, 114/23, 152/24)][source-1] | 2026-07-23 | current | «(6) PDV identifikacijski broj je osobni identifikacijski broj (OIB) kojemu se dodaje predznak »HR«.» |

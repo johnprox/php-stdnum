@@ -167,7 +167,7 @@ eligibility. String conversion and JSON return canonical text. Select the masked
 
 `am.tin` · `Stdnum\AM\Tin`
 
-Eight compact decimal digits. Position eight verifies the seven-digit serial.
+Eight compact decimal digits. The eighth is a check digit for the seven-digit serial. The parser reads it without verifying it.
 
 **PARTIAL.** The State Revenue Committee (SRC) registers organisations and individuals by their taxpayer identification number (ՀՎՀՀ). The SRC states, “A taxpayer identification number (referred to as TIN) serves as a taxpayer’s ID code.” Its registration guidance identifies the State Register, Central Bank and tax authority as the routes for different categories. A person's social-services number is a distinct field. For VAT registration the tax authority uses the assigned TIN. Tax is primary, with Company and Person facets. [SRC taxpayer registration, questions 1–3](https://www.src.am/en/getMenusContents/110) · [SRC jurisdiction response](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/armenia-tin.pdf)
 

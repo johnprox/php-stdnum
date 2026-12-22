@@ -93,7 +93,7 @@ Historical [withdrawn VAT Notice 702](https://www.gov.uk/guidance/imports-and-va
 updated 9 October 2019, §8.8 names EORIs beginning HA/GD but supplies no complete
 shape or current status. It remains historical evidence, not proof those holders
 were invalid. A complete HA/GD grammar is outside this explicitly scoped API;
-inventing GBHA/GBGD or importing VAT's short forms would violate field identity/3.
+inventing GBHA/GBGD or importing VAT's short forms would violate the distinction between those fields.
 
 Registry\Provenance declares the three acceptance residuals. EU27 admit every
 case-preserved 94-symbol ASCII graphic body of length 1..15; the additional 32 printable symbols per position can be false positives against
@@ -106,7 +106,7 @@ Faker independently qualifies only the ordinary GB/XI 12-digit lexical subset,
 with GB default. It makes exactly twelve decimal draws through the portable RNG,
 uses uint32 seed normalization, preserves MT for an explicit seed, takes one MT
 seed draw for null, refuses unqualified selectors before drawing and ignores
-`now`. There is no retry, checksum, VAT-linked prefix, generated 000 suffix or
+`now`. There is no retry, checksum, VAT-linked prefix, fixed `000` suffix or
 status probe. **LEXICAL_ONLY** does not mean nationally issued: no allocation,
 registration, nonassignment, uniqueness, reservation, fictional holder or customs
 eligibility guarantee follows. Complete EU national generators are unqualified.
@@ -210,18 +210,21 @@ The European wrapper routes a prefixed number to its national validator. [Countr
 - **`DE.STEUERNUMMER` — Steuernummer** (The competent local Finanzamt). The authority issues it for: tax, company. ⚠ The quote behind company does not name the identifier. Sources: [European Commission, DG TAXUD - European TIN Portal](https://ec.europa.eu/taxation_customs/document/download/72b3eef6-59a9-4755-b1d5-b86a7252655d_en), [OECD (jurisdiction-supplied by Germany)][source-3], [Bundesministerium der Justiz / Bundesamt fuer Justiz - Gesetze im Internet][source-2].
 - **`DE.WIDNR` — Wirtschafts-Identifikationsnummer** (Bundeszentralamt fuer Steuern (BZSt)). The authority issues it for: tax, company. ⚠ The quote behind company does not name the identifier. Sources: [Bundesministerium der Justiz / Bundesamt fuer Justiz - Gesetze im Internet](https://www.gesetze-im-internet.de/ao_1977/__139a.html), [OECD (jurisdiction-supplied by Germany)][source-3], [Bundesministerium der Justiz / Bundesamt fuer Justiz - Gesetze im Internet][source-2].
 
-- **Wirtschafts-Identifikationsnummer (W-IdNr.) with Unterscheidungsmerkmal** (`de-widnr`, de.vat, eu.vat): recognised offline and reported as `unsupported_identifier_class`. `DE` + nine digits passing the USt-IdNr check + a five-digit Unterscheidungsmerkmal from `00001` (WIdV § 1(1), AO § 139c(5a)). A bare W-IdNr without its Unterscheidungsmerkmal cannot be told from a USt-IdNr offline. The separate [W-IdNr contract](de.md#de-widnr-provenance) accepts the economic identifier under its own rules.
+- **Wirtschafts-Identifikationsnummer (W-IdNr.) with Unterscheidungsmerkmal** (`de-widnr`, `de.vat`, `eu.vat`). [WIdV §1(1)](https://www.gesetze-im-internet.de/widv/__1.html) gives the base as `DE` and nine digits. [AO §139c(5a)](https://www.gesetze-im-internet.de/ao_1977/__139c.html) specifies a five-digit discriminator. The VAT parsers report `unsupported_identifier_class` when the nine digits pass the German VAT check and the discriminator differs from `00000`. The EU parser requires `DE`. The national VAT parser reports the same reason with or without the prefix.
+  The separate [W-IdNr parser](de.md#de-widnr-provenance) accepts bases that can fail the VAT check. When a bare base matches both formats, use the source field to select the parser.
+  Applying WIdV §1(2) requires separate evidence that the VAT number was issued by 30 November 2024. Appending the initial discriminator `00001` from §1(5) only constructs a candidate. [VIES](../guide/online-verification.md#check-a-registration) reports registration for intra-EU transactions. A domestically registered trader can receive a negative result. Neither result establishes W-IdNr assignment or the original VAT issue date.
 
 ### Country prefix and dispatch
 
-`Stdnum\EU\Vat::toNational()` returns the exact validated
-`NationalVatNumber` delegate. Use `instanceof` to access national operations.
-`Vat::fromNational($national, $now)` uses the registered class to select the
-prefix and validates the result. An unregistered implementation of the
+Call `toNational()` on a parsed `Stdnum\EU\Vat` to read the validated
+`NationalVatNumber` object. It takes no date. Use `instanceof` to access
+national operations. In the other direction, `Vat::fromNational($national, $now)`
+selects the prefix from the national class supported by the library and
+validates the result. An unregistered implementation of the
 interface raises `InvalidArgumentException`. For BG, CZ and LV supply a
 `DateTimeImmutable` even for company forms. Omitting it raises
 `InvalidArgumentException`. A number invalid on that day raises
-`Stdnum\EU\InvalidVatException`. Both directions preserve canonical digits.
+`Stdnum\EU\InvalidVatException`. Both directions preserve the canonical national value.
 Neither checks registration.
 
 ```php
@@ -239,7 +242,7 @@ var_dump($eu->toNational() instanceof Stdnum\RO\Vat); // bool(true)
 
 - Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
 - The normalized value must begin with a two-letter prefix. A missing or malformed prefix gives `InvalidFormat`. No separate grade is assigned to this representation rule.
-- The prefix must resolve to a member state that has a registered national VAT type (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.
+- The prefix must resolve to a member state with a national VAT type in the library registry (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.
 - Prefix 'EU' (and the Iso::EU jurisdiction) never resolves to a member state: the dispatcher refuses to route into its own jurisdiction. **Corroborated**.
 - Prefix 'EL' (Greece's VAT prefix) resolves to member state GR. **Sourced**.
 - When the prefix resolves to no member state, a value matching a declared unsupported identifier class — the non-Union OSS number ('EU' + 9 digits) or a Northern Ireland 'XI' VAT (9-digit GB-format body passing the HMRC mod-97 / mod-97-55 test, optionally + 3 digits) — is rejected UnsupportedIdentifierClass instead of InvalidComponent. **Library policy**.
@@ -375,7 +378,7 @@ Rev. 2 was adopted on 20 December 2006, published on 30 December and entered int
 
 **Edition-bound values and storage.**
 
-`47.19` belongs only to Rev. 2 and `47.12` only to Rev. 2.1. Both include `47.91` under `47.9`. In Rev. 2 it denotes retail sales by mail order or Internet. In Rev. 2.1 it denotes non-specialised retail intermediation. Detection scoped to economic activity returns both candidates for `47.91`. They tie on official table membership, so `isAmbiguous()` is true and `best()` is null. There is no unversioned selector or conversion between editions.
+`47.19` belongs only to Rev. 2 and `47.12` only to Rev. 2.1. Both include `47.91` under `47.9`. In Rev. 2 it denotes retail sales by mail order or Internet. In Rev. 2.1 it denotes non-specialised retail intermediation. Detection scoped to economic activity returns both candidates for `47.91`. They tie on official table membership, so `isAmbiguous()` is true and `best()` is null. There is no unversioned selector. To compare editions, review the [NACE correspondences](#nace-correspondences) returned by `rev21Matches()` or `rev2Matches()`. A code can have zero, one or several matches at the same level. Even a single match needs review.
 
 ```php
 <?php
@@ -396,7 +399,7 @@ echo $current->compact(), PHP_EOL; // '47.91'
 echo Registry::idFor($current::class), PHP_EOL; // 'eu.nace_rev2_1'
 ```
 
-Raw formatting, string conversion and JSON return the canonical code. `NaceFormat::Masked` masks every character. String conversion and JSON return canonical text. Select the masked format for display. A schema dedicated to one edition can bind its Eloquent cast, Symfony target class or Doctrine type to that edition. For example, `stdnum_eu_nace_rev2_1` reads and writes canonical text using the Rev. 2.1 contract. In mixed-edition storage or interchange, carry the stable selector alongside the text and resolve it on read. A bare `47.91` cannot recover its meaning. Each PHP class and its typed exception fix the edition. The core keeps its existing string storage contract. [Framework contracts](../development/architecture.md#framework-adapters)
+Raw formatting, string conversion and JSON return the canonical code. `NaceFormat::Masked` masks every character for display. A schema dedicated to one edition can bind its Eloquent cast, Symfony target class or Doctrine type to that edition. For example, `stdnum_eu_nace_rev2_1` reads and writes canonical text using the Rev. 2.1 contract. In mixed-edition storage or interchange, carry the stable selector alongside the text and resolve it on read. A bare `47.91` cannot recover its meaning. Each PHP class and its typed exception fix the edition. The core keeps its existing string storage contract. [Framework contracts](../development/architecture.md#framework-adapters)
 
 Both native Fakers sample all four levels with one local draw over the edition’s published row order. Section, division, group and class entries each occupy one index. Seed and clock arguments follow the native contract. The clock is ignored. Pinning the order preserves seeded values as well as meaning. At seed 42 Rev. 2 returns `47.6` and Rev. 2.1 returns `49.3`. [Native Faker](../guide/generation.md)
 

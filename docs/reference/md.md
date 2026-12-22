@@ -89,7 +89,7 @@ lookup, holder dataset or government form submission was performed.
    not claimed. A lexical match proves no issuance, authenticity, assignment,
    ownership, current status, expiry or travel eligibility. Complete allocations,
    original enacted-byte acquisition, history/classes and current-generation
-   exhaustiveness remain open;
+   exhaustiveness remain open.
 
 7. **Pinned comparison.** The actual stdnum-js 1.16.0 `src/md/passport.ts`,
    SHA-256 `4ea96870091180005a95d52c1294844671275e2331bc9c905b106383aeb7f7a6`,

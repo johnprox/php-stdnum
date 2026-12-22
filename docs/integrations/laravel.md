@@ -260,6 +260,8 @@ return [
 ];
 ```
 
+The fixed day makes this example reproducible. For an age check as of today, read an immutable date from your application clock on each request in the intended time zone.
+
 A PESEL encoding a birth date of 2 March 2008 fails this rule on 1 March 2026. A birth date of 1 March 2008 meets the lower bound.
 
 The comparison day controls civil age. Parsing and revalidating an object use the native validation clock. For deterministic parsing, supply `now` once, either as an adapter argument or as a supported native option. The two dates can differ. Laravel can pass null to the rule and report `invalid_type`. Use `nullable` for optional nulls and `required` for presence. Empty strings can skip a non-implicit rule. Request middleware may convert them to null.

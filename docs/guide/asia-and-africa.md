@@ -6,6 +6,8 @@ A method ending in `Candidate` gives a possible spelling under the stated assump
 
 ## India
 
+The first column gives the source selector. For example, `in.gstin` identifies `Stdnum\IN\Gstin`. See the [identifier inventory](../../IDENTIFIERS.md) for the other classes.
+
 | From | Operation | Result | Scope |
 | --- | --- | --- | --- |
 | `in.gstin` | `toPan()` | `?Pan` | A supported PAN layout with an independently valid PAN field |
@@ -16,7 +18,7 @@ The [GSTIN envelope](../reference/in.md#in-gstin-provenance) admits special regi
 
 - For normal, composite and casual registrations, position 14 is Z, 1–9, A, B or E–J. Input service distributors use S and tax collectors C. These are PAN layouts.
 - D allows a [PAN](../reference/in.md#in-pan-provenance) or [TAN](../reference/in.md#in-tan-provenance). The fifth character of the reference is a letter in a PAN and a digit in a TAN.
-- K is a further deductor layout. The [Delhi GST office, February 2026 report, p. 5](https://gstdelhizone.gov.in/new-pdfs/trade-notice-282026-regarding-gunctionality-deployment-report-february-2026.pdf#page=5) names “TDS registrations having ‘D’ and ‘K’ as the 14th character”. The PAN extension is **CORROBORATED** by [portal feature list, item 115, reproduced copy](https://carajput.com/press-releases/available-tax-payer-features-in-the-gst-portal.pdf#page=35), for more than 35 registrations on one PAN. TAN extraction under K remains unqualified.
+- K is a further deductor layout. The [Delhi GST office, February 2026 report, p. 5](https://gstdelhizone.gov.in/new-pdfs/trade-notice-282026-regarding-gunctionality-deployment-report-february-2026.pdf#page=5) names “TDS registrations having ‘D’ and ‘K’ as the 14th character”. Evidence for using K with a PAN comes from a secondary source, the [portal feature list, item 115, reproduced copy](https://carajput.com/press-releases/available-tax-payer-features-in-the-gst-portal.pdf#page=35), for more than 35 registrations on one PAN. TAN extraction under K remains unqualified.
 
 Use exactly two ASCII state digits, the two uppercase entity characters and one uppercase ASCII letter or digit for the original control. The factory throws `InvalidArgumentException` for malformed components and for a well-formed but incompatible pair such as a TAN with entity code `1Z`. The two extraction methods return `null` when a layout or embedded field does not qualify. State allocation and the GST checksum remain unchecked. A transcription error in the control can survive a round trip. A registration outside these tables can still parse even when neither projection is available.
 
@@ -97,14 +99,14 @@ var_dump($office->toNonNikNpwp16()?->toNonNikNpwp15()?->value() === $office->val
 
 Vietnam's [Circular 90/2026, article 5](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/90-btc.signed.pdf#page=5) describes “Cấu trúc mã số thuế”. The [tax-issued forms](../reference/vn.md#vn-mst-provenance) preserve N1–10, including the unverified control. N11–13 can serve dependent units and withholding arrangements. Comparing the base alone cannot prove a parent relationship.
 
-The [Turkish Ministry of Trade, question 6](https://www.ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/ticaret-sicili) names the sixteen-position “MERSİS numarası” and distinguishes legal and natural persons. The following field positions are **CORROBORATED** for the described routes.
+The [Turkish Ministry of Trade, question 6](https://www.ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/ticaret-sicili) names the sixteen-position “MERSİS numarası” and distinguishes legal and natural persons. The field positions for these two cases come from the chamber of commerce guidance below.
 
 - The [Aydın Chamber of Commerce, 28 August 2014](https://www.ayto.org.tr/tr/duyuru/228) specifies “0′la başlar, vergi numaranız gelir, son 5 hanesini sistem otomatik üretir.” Keep the assigned five digits to reconstruct a company number. The [limited-company fixture](../reference/tr.md#tr-mersis-provenance) uses one observed ending.
 - The [Sakarya Chamber of Commerce, “Şahıs firmalarında”](https://www.satso.org.tr/icerik-1307-mersis-numarasi-sorgulama.aspx) identifies the “11 haneli TC KİMLİK NUMARASI” and the ending “0-00xx”. Its illustration supplies positions only. The extracted number must also pass the [TCKN validator](../reference/tr.md#tr-tckimlik-provenance).
 
 Confirm the profile independently before projecting. Temporary and migrated registrations can use other layouts. Both projections discard the suffix. Neither the suffix allocation nor holder identity can be inferred from a match.
 
-[Morocco's OMPIC](https://www.ompic.ma/fr/identifiant-commun-de-lentreprise) names “L’Identifiant Commun de l’Entreprise” and the fields “L’Entreprise (9 positions)”, “Ses établissements (4 positions)” and “Caractères de contrôle (2 positions)”. The [ICE control](../reference/ma.md#ma-ice-provenance) is opaque. Tunisia's [supplier diagram, p. 8](https://www.finances.gov.tn/sites/default/files/2019-08/cc_bon_commandes_new.pdf#page=8) specifies the fiscal key, VAT and category letters and establishment number. Its [short reporting core](../reference/tn.md#tn-mf-provenance) lacks all three suffix fields. A twelve-place declaration omitting the VAT letter cannot fill those fields by itself.
+[Morocco's OMPIC](https://www.ompic.ma/fr/identifiant-commun-de-lentreprise) names “L’Identifiant Commun de l’Entreprise” and the fields “L’Entreprise (9 positions)”, “Ses établissements (4 positions)” and “Caractères de contrôle (2 positions)”. Supply both [ICE check digits](../reference/ma.md#ma-ice-provenance) from the record. The library preserves them without checking the arithmetic. Tunisia's [supplier diagram, p. 8](https://www.finances.gov.tn/sites/default/files/2019-08/cc_bon_commandes_new.pdf#page=8) specifies the fiscal key, VAT and category letters and establishment number. Its [short reporting core](../reference/tn.md#tn-mf-provenance) lacks all three suffix fields. A twelve-place declaration omitting the VAT letter cannot fill those fields by itself.
 
 ```php
 <?php
@@ -170,8 +172,8 @@ Keep the original record and the evidence for the transition. A candidate in the
 | Selector | Earlier to later | Later to earlier | Applicable transition |
 | --- | --- | --- | --- |
 | `bd.nid` | `toNid17($birthYear): ?Nid` | `toNid13Candidate(): ?Nid` | Year-prefixed laminated-card input only. Ten-digit smart cards give null. Supply four ASCII year digits, with no age or date inference. |
-| `cn.ric` | `toRic18($birthYear, $now): ?Ric` | `toRic15Candidate(): ?Ric` | Ordinary 19xx upgrade only. Supply a matching integer year and a `DateTimeImmutable` reference day. Invalid or future dates give null. |
-| `lk.nic` | `toNic12($birthYear): ?Nic` | `toLegacyCandidate($voterCode): ?Nic` | Ordinary 19xx replacement only. Supply the matching integer year and retain the lost V or X for reconstruction. |
+| `cn.ric` | `toRic18($birthYear, $now): ?Ric` | `toRic15Candidate(): ?Ric` | Ordinary 19xx upgrade only. Supply a matching integer year and a `DateTimeImmutable` reference day. A mismatched year, an invalid date or a future date gives `null`. |
+| `lk.nic` | `toNic12($birthYear): ?Nic` | `toLegacyCandidate($voterCode): ?Nic` | Ordinary 19xx replacement only. Supply the full year as an integer. A year that disagrees with the two year digits gives `null`. Keep the original V or X to reconstruct the number. |
 | `za.enterprise_registration_number` | `toModern(): ?EnterpriseRegistrationNumber` | `toLegacyCandidate(): ?EnterpriseRegistrationNumber` | Year-based 51–99 series only. The numeric reverse requires 1951–1999 and an initial zero in the six-digit sequence. The CK marker is lost. |
 
 - [Bangladesh Defence Finance](https://ccdfpfm.gov.bd/) instructs “Before your 13 digits NID please use year of birth to convert it to 17 digits.” Removing that supplied prefix recovers the submitted thirteen digits. The [three card generations](../reference/bd.md#bd-nid-provenance) remain independent at parse time.

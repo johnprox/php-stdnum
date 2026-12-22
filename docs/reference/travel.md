@@ -8,8 +8,8 @@
 
 The [national passport contracts](travel-and-post.md#national-passport-numbers) cover the serial fields of their documented issuing classes and editions.
 
-Provide immutable `Stdnum\TravelDocument\Td3`, independent of frameworks and the
-identifier Registry. An MRZ is a compound personal-data record, not a national
+`Stdnum\TravelDocument\Td3` is an immutable parser independent of frameworks and the
+identifier registry. An MRZ is a compound personal-data record, not a national
 identifier. It therefore has no NumberType attribute, identifier interface,
 generic Doctrine type, automatic integration, detection candidate or Faker.
 Existing identifier populations and contracts remain unchanged.

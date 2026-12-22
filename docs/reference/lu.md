@@ -123,7 +123,7 @@ remain unchanged and no new validator rejection is introduced.
 
 - **Issuing authority:** Registre national; per S3 the fallback allocator is the Centre Informatique de l'État
 - **English name:** National identification number of legal persons
-- **Structure as published:** CONFLICTED — see the AMBIGUOUS note in residuals. ACD (S2): 11 positions, AAAA FF XX XXX. OECD (S1): 11 digits, last digit a check digit over the first 10 with weights 5,4,3,2,7,6,5,4,3,2. CCSS (S3): the text says '13 positions' but its own component list enumerates 4 + 2 + 4 + 1 = 11 and its weight list gives only nine weights (5,4,3,2,7,6,5,4,3).
+- **Structure as published:** The sources disagree. ACD (S2): 11 positions, AAAA FF XX XXX. OECD (S1): 11 digits, last digit a check digit over the first 10 with weights 5,4,3,2,7,6,5,4,3,2. CCSS (S3): the text says '13 positions' but its own component list enumerates 4 + 2 + 4 + 1 = 11 and its weight list gives only nine weights (5,4,3,2,7,6,5,4,3).
 
 **Uses in the registry**
 
@@ -213,11 +213,11 @@ date or age follows from this number alone. [Article 1(d)–(f)](https://data.le
 
 - **historical 11-digit natural-person matricule (before 1 July 2014)** (`lu-historical-matricule`, lu.matricule): recognised offline and reported as `unsupported_identifier_class`. Eleven digits `AAAA MM JJ NN C`, month 00–12, day 00–31, check digit in either series of RGD 16 mars 1994 Art. 1er, which applied to natural persons until 2013-12-06 (RGD 28 novembre 2013, Art. 8). Collides with the ACD's 11-digit numéro de dossier, which no published check separates; not reality-tested (personal identifier).
 
-- **personal tax dossier number** (`lu-numero-dossier`, related type `Stdnum\LU\Matricule`): declared, not recognised offline. Sources (retrieved 2026-10-25): [Numéro de dossier - Matricule - NIF ou TIN][source-1] — Administration des contributions directes, last updated 22/08/2022. The eleven-digit file number the Administration des contributions directes gives every taxable natural person — distinct from the thirteen-digit matricule `LU\Matricule` models. ACD, *Numéro de dossier - Matricule - NIF ou TIN* (impotsdirects.public.lu, last updated 22/08/2022): «Afin d'optimiser la gestion des dossiers fiscaux et le traitement des paiements, l'Administration des contributions directes (ACD) attribue des numéros de dossier pour toutes les personnes physiques imposables au Luxembourg.» «Les personnes physiques imposables individuellement sont immatriculées avec un numéro de dossier individuel à 11 chiffres de la forme xxxx 01xx xxx.» and «Les personnes imposables collectivement (conjoints ou partenaires) se voient également attribuer un numéro de dossier commun à 11 chiffres de la forme xxxx 00xx xxx» `LU\Matricule` refuses it as `InvalidLength`. No `matches` predicate: the 00/01 pair in positions 5–6 is the only published feature and there is no check digit, so about 2 in 100 random eleven-digit values would be claimed; a dossier number whose positions 7–8 read 00–31 already satisfies the `lu-historical-matricule` matcher 2 times in 11 and is labelled that class (its residual (a)).
+- **personal tax dossier number** (`lu-numero-dossier`, related type `Stdnum\LU\Matricule`): declared, not recognised offline. Sources (retrieved 2026-10-25): [Numéro de dossier - Matricule - NIF ou TIN][source-1] — Administration des contributions directes, last updated 22/08/2022. The eleven-digit file number the Administration des contributions directes gives every taxable natural person — distinct from the thirteen-digit matricule `LU\Matricule` models. ACD, *Numéro de dossier - Matricule - NIF ou TIN* (impotsdirects.public.lu, last updated 22/08/2022): «Afin d'optimiser la gestion des dossiers fiscaux et le traitement des paiements, l'Administration des contributions directes (ACD) attribue des numéros de dossier pour toutes les personnes physiques imposables au Luxembourg.» «Les personnes physiques imposables individuellement sont immatriculées avec un numéro de dossier individuel à 11 chiffres de la forme xxxx 01xx xxx.» and «Les personnes imposables collectivement (conjoints ou partenaires) se voient également attribuer un numéro de dossier commun à 11 chiffres de la forme xxxx 00xx xxx» `LU\Matricule` normally returns `InvalidLength`. No `matches` predicate: the 00/01 pair in positions 5–6 is the only published feature and there is no check digit, so about 2 in 100 random eleven-digit values would be claimed; a dossier number whose positions 7–8 read 00–31 already satisfies the `lu-historical-matricule` matcher 2 times in 11 and is labelled that class (its residual (a)).
 
 **Open questions**
 
-- LU: any eleven-digit value with a date-shaped middle is labelled a historical matricule (known limitation)
+- An eleven-digit value with month 00–12 and day 00–31 must also pass one of the two historical check digit tests to trigger `UnsupportedIdentifierClass`. Otherwise the parser reports `InvalidLength`. A tax dossier number can match by coincidence.
 
 **Complete-date synthetic generation.**
 
@@ -323,8 +323,8 @@ every generated value.
 
 `lu.passport` · `Stdnum\LU\Passport`
 
-Current and complete historical coverage remain partial. The contract is
-`FORMAT_ONLY`; the independently qualified Faker is `LEXICAL_ONLY`.
+Current and complete historical coverage remain partial. The parser checks the format only.
+The generator uses the historical seven-digit form.
 
 `Stdnum\LU\Passport` accepts exactly one uppercase ASCII letter followed by
 five ASCII decimal digits, or exactly seven ASCII decimal digits. The first

@@ -102,7 +102,7 @@ Further source material: [official XML endpoint](https://www.riigiteataja.ee/pub
 
 ### Limits of the evidence
 
-None. The checksum residual `ee-vat-checksum` was closed on 2026-10-25 by § 59(3) of the Maksukohustuslaste registri põhimäärus ().
+None. The checksum residual `ee-vat-checksum` was closed on 2026-10-25 by § 59(3) of the Maksukohustuslaste registri põhimäärus.
 
 ### Issuance and scope
 

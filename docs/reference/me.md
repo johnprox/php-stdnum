@@ -117,8 +117,8 @@ The [Interior Ministry's original report page](https://www.gov.me/dokumenta/4d9c
 7. **Privacy and open risks.** String conversion and JSON return canonical text. Select the masked format for display. National number validation and TD3 remain
    separate. There is no personal existence oracle or issued-population
    reality test here, an explicit open risk for the rejecting rules. Original
-   Annex acquisition, complete current/history/class allocations, national
-   control qualification and  Syntax
+   Annex acquisition, complete allocation records across periods and classes, and
+   verification of the national check remain open. Syntax
    proves no issuance, authenticity, assignment/nonassignment, reservation,
    uniqueness, holder identity, document status, expiry or travel eligibility.
 

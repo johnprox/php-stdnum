@@ -132,14 +132,15 @@ Further source material: [INSEE 6665190](https://www.insee.fr/fr/information/666
 - Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
 - Prefix resolved by width: a 13-character normalised value starting 'FR' loses the one outer country prefix; an 11-character value is never prefix-stripped (its key may itself be 'FR'). **Library policy**.
 - After prefix handling the value must be non-empty and contain only 0-9 and A-Z, else InvalidFormat. **Sourced**.
-- Exactly 11 characters (2-character key + 9-digit SIREN), else InvalidLength. **Sourced**.
-- Positions 3-11 (the SIREN component) must be digits, else InvalidFormat. **Sourced**.
-- When both key characters are digits: key == (SIREN·100 + 12) mod 97, else InvalidChecksum (`fr-vat-numeric-key`). **Corroborated**.
-- When the key contains a letter (including 'FR'; I and O not excluded), no key computation is enforced: the value is accepted on structure plus the SIREN Luhn check, registration/existence left to VIES (`fr-vat-alphanumeric-key`). **Unsourced**.
-- On the numeric-key branch the SIREN Luhn check is not applied: a numeric-key value whose body fails Luhn is accepted on the mod-97 key alone (`fr-vat-siren-luhn-removed`). **Unsourced**.
-- On the alphanumeric-key branch the SIREN must pass Luhn (unless it starts '000'), else InvalidChecksum (`fr-vat-alphanumeric-key`). **Unsourced**. The retained VAT-branch necessity is an inference corroborated by 0 failures among 120,247 alpha-key rows in the dated DGFiP census.
-- A SIREN beginning '000' (Monaco pseudo-SIREN) is exempt from the Luhn check; with an alphanumeric key such a value is accepted on structure alone (corroborations() = []) (`fr-vat-monaco-000`). **Unsourced**.
+- Exactly 11 characters (a two-character key and a nine-digit body), else InvalidLength. **Sourced**.
+- Positions 3–11 must be digits, else InvalidFormat. **Sourced**.
+- A two-digit key must equal `(body × 100 + 12) % 97`, even when the body begins with `000`. A mismatch gives InvalidChecksum (`fr-vat-numeric-key`). **Corroborated**.
+- For a numeric key the parser does not require the body to pass the SIREN Luhn check (`fr-vat-siren-luhn-removed`). **Unsourced**.
+- For a key containing a letter (including `I` and `O`), the parser skips key verification. Unless the body starts with `000`, it must pass Luhn or the parser reports InvalidChecksum (`fr-vat-alphanumeric-key`). **Unsourced**. All 120,247 rows with a letter in the key in the 21 July 2026 DGFiP export passed Luhn. This observation alone cannot establish a universal requirement.
+- When the nine-digit body begins with `000` and the key contains a letter, the VAT parser checks the structure alone. It skips Luhn and does not verify the key. The prefix cannot establish a connection to Monaco (`fr-vat-monaco-000`). **Unsourced**.
 - Dispatcher-path entry fromNationalNumber() (reached after EU\Vat removed one 'FR'): a normalised remainder that is not exactly 11 characters and still starts 'FR' is a doubled prefix, InvalidFormat; an 11-character remainder starting 'FR' is a lawful 'FR' key. **Library policy**.
+
+Confirm VAT registration separately. The [conversion to a SIREN](../guide/european-business.md#establishments-and-tax-keys-in-france) can return `null` even after a successful VAT check.
 
 **Rule sources**
 
@@ -153,13 +154,13 @@ Further source material: [INSEE 6665190](https://www.insee.fr/fr/information/666
 
 ### Limits of the evidence
 
-- **UNSOURCED.** For a key containing a letter, the validator checks the SIREN with Luhn except for the `000` prefix. It does not verify the key itself. BOFiP BOI-TVA-DECLA-20-20-20-20 calls the key a “clé informatique alpha-numérique”. The complete algorithm and alphabet remain unverified. [Evidence and open question](../../PROVENANCE.md#fr-vat-alphanumeric-key)
+- **UNSOURCED.** For a key containing a letter, the validator checks the nine-digit body with Luhn unless it starts with `000`. It does not verify the key itself. BOFiP BOI-TVA-DECLA-20-20-20-20 calls the key a “clé informatique alpha-numérique”. The complete algorithm and alphabet remain unverified. [Evidence and open question](../../PROVENANCE.md#fr-vat-alphanumeric-key)
 
 - **CORROBORATED.** The numeric-key formula: when both key characters are digits, the key must equal (12 + 3 × (SIREN mod 97)) mod 97, the same as (SIREN·100 + 12) mod 97, else InvalidChecksum (`fr-vat-numeric-key`). The 2026-10-25 search covered the BOFiP corpus in force, impots.gouv.fr, the DGFiP active-VAT dataset notice, the e-invoicing specifications v3.1, the customs DEB manual, API Entreprise, service-public.fr, the CGI and annexes, insee.fr, the VIES FAQ («The European Commission cannot divulge these algorithms.») and DG TAXUD FS-TIN v7.00 — none states the formula. The DGFiP's active population corroborates it: every numeric key on 2026-07-21 and on 2026-10-25. **Open question.** A DGFiP publication of the numeric key computation for the French VAT number, or a public copy of DG TAXUD's VIES-VAT Validation Routines (FS-TIN v7.00 reference R02).
 
 - **UNSOURCED.** For numeric keys, the validator applies mod 97 without requiring SIREN Luhn. A DGFiP-listed VAT registration confirmed by VIES had a correct key over a non-Luhn body. Requiring Luhn here would exclude it. Errors preserving the numeric key can also pass. [Evidence and open question](../../PROVENANCE.md#fr-vat-siren-luhn-removed)
 
-- **UNSOURCED.** the "SIREN starting 000 = Monaco, skip the Luhn check" rule (`fr-vat-monaco-000`). No primary source documents the convention: searched insee.fr (SIRENE), ec.europa.eu/taxation_customs and DGFiP. It traces to a single lineage (python-stdnum issue 46 / commit c957318, itself from empirical VIES observation) — one witness. Retained only because it is false-positive-side (it never rejects a valid holder). **Open question.** A DGFiP/INSEE statement of the Monaco pseudo-SIREN rule.
+- **UNSOURCED.** For keys containing a letter, the parser skips Luhn on bodies beginning with `000` (`fr-vat-monaco-000`). This exception can admit errors. The prefix alone establishes neither the jurisdiction of issue nor assignment of a SIREN. The proposed link to Monaco traces to a single line of evidence from VIES observations (python-stdnum issue 46 and commit c957318). The search of insee.fr (SIRENE), ec.europa.eu/taxation_customs and DGFiP did not establish that convention. **Open question.** How do DGFiP and INSEE treat VAT bodies beginning with `000`?
 
 ### Issuance and scope
 
@@ -459,11 +460,13 @@ registration and automatic SIRET-to-VAT lookup are outside this contract.
 
 BOFiP describes a French national VAT number with a two-character “clé informatique alpha-numérique” followed by a nine-digit body. `FR` can itself be the key. An eleven-character national number starting with FR is preserved. On a thirteen-character input starting with FR the outer two characters are the country prefix. EU dispatch uses the same width distinction.
 
-**Numeric key.** The key must equal `(body × 100 + 12) % 97`. The DGFiP population of active French intra-community VAT numbers on 21 July 2026 contained 4,822,707 eleven-character rows. All 4,702,460 numeric-key rows satisfied this equation. One active VAT body failed the SIREN Luhn test despite a correct key and a positive VIES result. The numeric-key parser therefore accepts a matching mod-97 key independently of body Luhn (`fr-vat-siren-luhn-removed`, **UNSOURCED** for the extra accepted bodies). A typo in the nine-digit body can pass with a matching key. The 8,486 Monaco pseudo-SIREN bodies beginning 000 also illustrate the limits of standalone SIREN rules.
+**Numeric key.** The key must equal `(body × 100 + 12) % 97` even when the body starts with `000`. The DGFiP population of active French intra-community VAT numbers on 21 July 2026 contained 4,822,707 eleven-character rows. All 4,702,460 numeric-key rows satisfied this equation. One active VAT body failed the SIREN Luhn test despite a correct key and a positive VIES result. The numeric-key parser therefore accepts a matching mod-97 key independently of body Luhn (`fr-vat-siren-luhn-removed`, **UNSOURCED** for the extra accepted bodies). A typo in the nine-digit body can pass with a matching key.
 
-**Alphanumeric key.** Of 120,247 active rows with alphanumeric keys, 2,027 had two letters and one had the key FR. None of their bodies failed Luhn. The library's key algorithm, I/O exclusion and universal applicability of body Luhn on this branch lack complete issuer evidence. The body check retains its exception for 000-prefixed bodies. The official snapshot and dated positive VIES checks are bounded observations of issue and registration. VIES negatives say nothing about structural validity.
+**Alphanumeric key.** Of 120,247 active rows with alphanumeric keys, 2,027 had two letters and one had the key FR. None of their bodies failed Luhn. The library accepts I and O and does not calculate keys containing letters. It checks the body with Luhn except for bodies starting with `000`. The observations do not establish that Luhn is universally required on this branch. The official snapshot and dated positive VIES checks are bounded observations of issue and registration. VIES negatives say nothing about structural validity.
 
-**Generation.** Native fixtures use a Luhn-valid SIREN-shaped body and its numeric key. The equation is **CORROBORATED** for this domain. BOFiP's model body 734820078 has Luhn sum 39 and yields candidate key 28 rather than its illustrated 31. The illustration remains outside the generator's subset. The evidence does not establish a universal historic formation rule or a complete issuer exemption list. [French VAT rules and sources](#fr-tva-provenance)
+**Bodies starting with `000`.** The 21 July 2026 export was reported to contain 8,486 rows with a nine-digit body beginning with `000`. The prefix alone does not establish where a VAT number was issued or whether the body was issued as a SIREN.
+
+**Generation.** Native fixtures use a nine-digit body with a nonzero first digit and a valid Luhn check digit. The generator computes a numeric key for that body. The equation is **CORROBORATED** for this domain. BOFiP's model body 734820078 has Luhn sum 39 and yields candidate key 28 rather than its illustrated 31. The illustration remains outside the generator's subset. The evidence does not establish a universal historic formation rule or a complete issuer exemption list. [French VAT rules and sources](#fr-tva-provenance)
 
 [source-1]: https://www.ameli.fr/assure/droits-demarches/principes/numero-securite-sociale
 [source-2]: https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/france-tin.pdf

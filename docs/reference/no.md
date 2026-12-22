@@ -25,7 +25,7 @@ Issuer rules and synthetic tests qualify the structural checks. No holder-regist
 
 | Rule / facet | Exact competent source and period | Grade / limitation |
 | --- | --- | --- |
-| Eleven-digit D-number identity and +4 first-day-digit encoding | UDI D-number page; Skatteetaten D-number page; exact identity quotation above; retrieved 2026-11-08 | SOURCED; unchanged canonical digits, no fødselsnummer conversion. |
+| Eleven-digit D-number identity and +4 first-day-digit encoding | UDI D-number page; Skatteetaten D-number page; exact identity quotation below; retrieved 2026-11-08 | SOURCED; unchanged canonical digits, no fødselsnummer conversion. |
 | Administrative substitute dates and separate actual register birth data | UDI and Skatteetaten D-number guidance | SOURCED; no actual birth-date getter. |
 | Expanded individual series and changed year inference | Skatteetaten 2021 expansion table and follow-up production-date notice confirming 2021-11-16 | SOURCED period-specific extension; no old two-band global restriction. |
 | Historical and 2032 checksum constants, residues and orientation | Skatteetaten 2032 specification and exact Java/JavaScript source versions in no.fodselsnummer | SOURCED; controls computed over original D-day digits. |
@@ -140,17 +140,17 @@ The checks implement the documented formation rules. No personal-register check 
 
 | Rule / facet | Exact source and period | Grade / limitation |
 | --- | --- | --- |
-| Eleven-digit fødselsnummer identity, date-related first six positions and administrative substitution | Skatteetaten fødselsnummer page and Folkeregisterhåndboken 2025 §2-2; identity quotation above; retrieved 2026-11-08 | SOURCED; no unconditional actual birth-date inference. |
-| Original first/second control orientation, weights, modulus, zero and unusable ten | Skatteetaten 2032 technical specification, old-equation clauses; inspected issuer Java/JavaScript versions above | SOURCED; Norwegian company-number weights do not apply. |
+| Eleven-digit fødselsnummer identity, date-related first six positions and administrative substitution | Skatteetaten fødselsnummer page and Folkeregisterhåndboken 2025 §2-2; identity quotation below; retrieved 2026-11-08 | SOURCED; no unconditional actual birth-date inference. |
+| Original first/second control orientation, weights, modulus, zero and unusable ten | Skatteetaten 2032 technical specification, old-equation clauses; inspected issuer Java/JavaScript versions below | SOURCED; Norwegian company-number weights do not apply. |
 | Four expanded first-control candidates and definite second control | Same specification, expanded equations and worked examples | SOURCED for new assignments from 2032; no issuance assertion before or after that date. |
 | Parallel old/new reading, assignment-date applicability, gender/century limitations | Same issuer 2032 specification, both identifier classes explicitly named | SOURCED; no selection by year digits or wall clock. |
 | Gregorian numeric components, year projection and YY00 leap handling | Issuer JavaScript `erDatoGyldig`/`erSkuddaar`, source 39725c5, published 851f883 | SOURCED structural projection, not recovered birth century; SMART Java caveat retained. |
 | Person and Tax purpose facets | Skatteetaten identity guidance, law §2-2 and official work/tax-card guidance | SOURCED purposes; no per-value identity, eligibility, residence or fiscal-status certification. |
 | Synthetic +80 test months are distinct | Issuer test documentation, 2021 D-series examples and explicit synthetic flag in issuer source | SOURCED distinction; ordinary native types refuse test-only months. |
-| ASCII identity, native reasons, 128-byte bound and masked output | Explicit library API/privacy policy, existing InputBound/Mask and Privacy and disclosure | Library policy; no unsourced allocation restriction. |
+| ASCII identity, native reasons, 128-byte bound and optional masked output | Explicit library API/privacy policy, existing InputBound/Mask and Privacy and disclosure | Library policy; no unsourced allocation restriction. |
 | Structural generation domain and finite search | Sourced equations/calendar projection plus the structural generation policy | SOURCED formation; issuance, non-issuance, reservation and uniqueness remain unqualified. |
 
-All arithmetic/component constants have the competent issuer sources above. No
+The source notes below identify the evidence for the arithmetic and field positions. No
 missing source is concealed behind an invented allocation ban. The union policy's
 broader acceptance compared with a historical allocation checker is deliberate:
 new assignments can reuse previously unavailable individual/year combinations.
@@ -221,7 +221,7 @@ No generated value is submitted to a government endpoint.
 
 | Rule or policy | Grade | Exact source / scope |
 | --- | --- | --- |
-| VAT numeric identity is the organisation number | SOURCED | Brreg's explicit mva-nummer/organisasjonsnummer sentence above |
+| VAT numeric identity is the organisation number | SOURCED | Brreg's explicit mva-nummer/organisasjonsnummer sentence below |
 | Nine digits and last-digit control | SOURCED | Brreg technical composition, attached by that identity |
 | Weights, complement, residue zero and unusable residue one | SOURCED | Brreg worked table and modulus section; directional discrepancy retained |
 | MVA after the organisation number | SOURCED | Current Enhetsregisterloven §7-2, bookkeeping §5-1-2(2), Altinn |
@@ -251,9 +251,8 @@ identifiers remain a declared historical coverage gap; this modern type does not
 pad or convert them and makes no assertion that all historical eight-digit use was invalid.
 
 **Other neighbours.** The organisation type remains separate with unchanged
-semantics. Fødselsnummer, D-nummer and other personal/administrative references
-remain source-blocked in their existing inventory rows, including the 2032 controls.
-No current/historical personal formation is borrowed. The registration-unit
+semantics. Fødselsnummer and D-nummer have their own validators, including
+the rules for the 2032 transition. Their checks do not apply to a VAT number. The registration-unit
 [handbook §2-2.2](https://www.skatteetaten.no/rettskilder/type/handboker/merverdiavgiftshandboken/gjeldende/M-2/M-2-2/M-2-2.2/)
 covers broader units than AS/ASA; corporate acquisition limits do not narrow parsing.
 
@@ -430,7 +429,7 @@ dataset or passport/status query.
 | Rule | Grade | Source |
 | --- | --- | --- |
 | Nine decimal digits, last digit a control | SOURCED | Brreg formation pages, technical composition |
-| First-position weights 3,2,7,6,5,4,3,2 | SOURCED | Original worked-table image and first-position clause; directional discrepancy above |
+| First-position weights 3,2,7,6,5,4,3,2 | SOURCED | Original worked-table image and first-position clause; directional discrepancy below |
 | Mod11 complement; residue 0→0 and residue 1 unusable | SOURCED | Brreg modulus 11 section and worked example |
 | No leading 8/9 ban or incorporation/status inference | SOURCED | Complete formation definition and worked example; allocation is not formation |
 | Whitespace normalization, Raw/Masked/Separated | Library decision | The compact/format contract, Privacy and disclosure and this reference |
@@ -438,7 +437,7 @@ dataset or passport/status query.
 | Finite seeded construction described above | Library decision | Brreg's sourced forward-control equation |
 
 **Facets.** `Company` is the existing broad company/legal-entity register facet,
-SOURCED by the exact Brreg identity quotation above. The register also contains
+SOURCED by the exact Brreg identity quotation below. The register also contains
 subunits and broad enterprise forms; this facet does not prove incorporation or
 distinguish a holder's legal form from the digits. No `Person`, `Tax` or `Vat`
 facet is added to the base organisation identity. Brreg says a VAT-registered
@@ -461,9 +460,10 @@ endorsement is implied. The bounded collection retains no addresses or role
 information. Ordinary validation and tests perform no network checks.
 
 **Related identifiers and gaps.** Main units and subunits share the sourced
-organisation-number arithmetic and are structurally covered. A Norwegian VAT/MVA
-presentation is a separately deferred tax-capacity representation; this type does
-not strip its suffix or treat it as proof of registration. Fødselsnummer,
+organisation-number arithmetic and are structurally covered. The organisation-number
+parser does not strip an MVA suffix. Call `toVat()` to add it and
+`toOrganisasjonsnummer()` on the resulting `no.vat` object to recover the
+number. Neither operation checks VAT registration. Fødselsnummer,
 D-nummer and administrative H/FH/DUF references are distinct personal/processing
 identities outside this company-number type, with coverage recorded separately.
 No personal-number checksum, century rule or 2032 transition is borrowed here.

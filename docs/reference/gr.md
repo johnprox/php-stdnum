@@ -15,9 +15,9 @@
 
 **Encoded fields.** `dateCode(): string` returns DDMMYY. [Greek Data Protection Authority decision 24/2013 §11, p. 10](https://www.dpa.gr/sites/default/files/2019-10/24_2013_2_-_12_12a_14.pdf) describes the “Αριθµός Μητρώου Κοινωνικής Ασφάλισης (ΑΜΚΑ)” and “το πρώτο τµήµα είναι 6ψήφιο και δηλώνει την ηµεροµηνία γέννησης”. Its calendar check cannot recover a century. The serial is insufficient evidence of sex. The same provision names the “αύξοντα αριθµό καταχώρισης” and a final control. `sequenceNumber(): string` returns positions 7–10 and `checkDigit(): string` returns position 11.
 
-11 digits:DDMMYY,date policy allowing 1900/2000 projection, 4 serial digits,Luhn; no recoverable century.
+The parser checks eleven digits. It accepts a `DDMMYY` date that is possible in the 1900s or 2000s, followed by four serial digits and a Luhn check digit. The date does not identify a century.
 
-**Generation.** Complete date 1900..2099 projectedDDMMYY; positive serial 0001..9999 and Luhn control.
+**Generation.** The generator uses a complete date from 1900-01-01 through the earlier of the reference day and 2099-12-31. It writes the date as `DDMMYY`, appends a serial from `0001` through `9999` and calculates the Luhn digit.
 
 ### Validation rules
 
@@ -134,9 +134,8 @@ Further source material: [corrected AADE A.1181/2025](https://www.aade.gr/sites/
 
 `gr.passport` · `Stdnum\GR\Passport`
 
-`gr.passport` / `Stdnum\GR\Passport` is FORMAT_ONLY. Its independently
-qualified Faker is LEXICAL_ONLY. Historical completeness and allocation are
-not implied.
+The parser checks the format only. The generator samples numbers starting
+with `AA`. Neither establishes historical completeness or allocation.
 
 Accept exactly two uppercase ASCII Latin letters followed by seven ASCII
 decimal digits: `[A-Z]{2}[0-9]{7}`. Preserve significant and all-zero decimal
@@ -188,8 +187,8 @@ is added. ICAO MRZ controls belong exclusively to the separate TD3 component.
 
 5. **Issued-number evidence.** The issuer's documented grammar and synthetic vectors leave historical and special-class coverage unresolved. A wanted-passport service checks a different fact. The library has no corpus of issued personal numbers or existence check for that population.
 
-6. **Faker subset — SOURCED lexical domain, LEXICAL_ONLY.** Fix the documented
-   permitted two-letter prefix to `AA` and make seven independent decimal draws,
+6. **Generator subset.** The documented format permits two letters. The
+   generator chooses `AA` and draws seven digits independently,
    retaining leading zeroes. This is a strict lexical subset of the direct issuer
    grammar; no allocation claim follows from the chosen prefix. Generated values
    may coincide with issued numbers and are never described as unissued.
