@@ -214,10 +214,11 @@ The European wrapper routes a prefixed number to its national validator. [Countr
 
 ### Country prefix and dispatch
 
-`Stdnum\EU\Vat::toNational()` returns the exact validated
-`NationalVatNumber` delegate. Use `instanceof` to access national operations.
-`Vat::fromNational($national, $now)` uses the registered class to select the
-prefix and validates the result. An unregistered implementation of the
+Call `toNational()` on a parsed `Stdnum\EU\Vat` to read the validated
+`NationalVatNumber` object. It takes no date. Use `instanceof` to access
+national operations. In the other direction, `Vat::fromNational($national, $now)`
+selects the prefix from the national class supported by the library and
+validates the result. An unregistered implementation of the
 interface raises `InvalidArgumentException`. For BG, CZ and LV supply a
 `DateTimeImmutable` even for company forms. Omitting it raises
 `InvalidArgumentException`. A number invalid on that day raises
@@ -239,7 +240,7 @@ var_dump($eu->toNational() instanceof Stdnum\RO\Vat); // bool(true)
 
 - Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
 - The normalized value must begin with a two-letter prefix. A missing or malformed prefix gives `InvalidFormat`. No separate grade is assigned to this representation rule.
-- The prefix must resolve to a member state that has a registered national VAT type (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.
+- The prefix must resolve to a member state with a national VAT type in the library registry (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.
 - Prefix 'EU' (and the Iso::EU jurisdiction) never resolves to a member state: the dispatcher refuses to route into its own jurisdiction. **Corroborated**.
 - Prefix 'EL' (Greece's VAT prefix) resolves to member state GR. **Sourced**.
 - When the prefix resolves to no member state, a value matching a declared unsupported identifier class — the non-Union OSS number ('EU' + 9 digits) or a Northern Ireland 'XI' VAT (9-digit GB-format body passing the HMRC mod-97 / mod-97-55 test, optionally + 3 digits) — is rejected UnsupportedIdentifierClass instead of InvalidComponent. **Library policy**.
@@ -375,7 +376,7 @@ Rev. 2 was adopted on 20 December 2006, published on 30 December and entered int
 
 **Edition-bound values and storage.**
 
-`47.19` belongs only to Rev. 2 and `47.12` only to Rev. 2.1. Both include `47.91` under `47.9`. In Rev. 2 it denotes retail sales by mail order or Internet. In Rev. 2.1 it denotes non-specialised retail intermediation. Detection scoped to economic activity returns both candidates for `47.91`. They tie on official table membership, so `isAmbiguous()` is true and `best()` is null. There is no unversioned selector or conversion between editions.
+`47.19` belongs only to Rev. 2 and `47.12` only to Rev. 2.1. Both include `47.91` under `47.9`. In Rev. 2 it denotes retail sales by mail order or Internet. In Rev. 2.1 it denotes non-specialised retail intermediation. Detection scoped to economic activity returns both candidates for `47.91`. They tie on official table membership, so `isAmbiguous()` is true and `best()` is null. There is no unversioned selector. To compare editions, review the [NACE correspondences](#nace-correspondences) returned by `rev21Matches()` or `rev2Matches()`. A code can have zero, one or several matches at the same level. Even a single match needs review.
 
 ```php
 <?php

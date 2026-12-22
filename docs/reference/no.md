@@ -461,9 +461,10 @@ endorsement is implied. The bounded collection retains no addresses or role
 information. Ordinary validation and tests perform no network checks.
 
 **Related identifiers and gaps.** Main units and subunits share the sourced
-organisation-number arithmetic and are structurally covered. A Norwegian VAT/MVA
-presentation is a separately deferred tax-capacity representation; this type does
-not strip its suffix or treat it as proof of registration. Fødselsnummer,
+organisation-number arithmetic and are structurally covered. The organisation-number
+parser does not strip an MVA suffix. Call `toVat()` to add it and
+`toOrganisasjonsnummer()` on the resulting `no.vat` object to recover the
+number. Neither operation checks VAT registration. Fødselsnummer,
 D-nummer and administrative H/FH/DUF references are distinct personal/processing
 identities outside this company-number type, with coverage recorded separately.
 No personal-number checksum, century rule or 2032 transition is borrowed here.

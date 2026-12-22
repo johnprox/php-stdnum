@@ -36,7 +36,7 @@ The LEXICAL_ONLY Faker draws 0–999999 and pads to the six numeric positions of
 
 `au.abn` · `Stdnum\AU\Abn`
 
-11 ASCII digits satisfying the complete ABR congruence; leading pairs are not inferred from an ACN.
+Parsing requires all eleven ASCII digits and checks the ABR equation. [`Abn::fromRegistrationNumber()`](../guide/americas-and-australia.md#australian-company-and-registered-body-numbers) can calculate the leading pair for an ACN or ARBN when only one pair works. If two pairs work, supply the actual pair or the factory returns `null`.
 
 **Generation.** Nine-digit body residue 11..88; unique decimal leading pair 99-residue.
 

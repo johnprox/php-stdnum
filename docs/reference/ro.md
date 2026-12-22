@@ -236,7 +236,7 @@ echo $current->label(), PHP_EOL;
 echo $current->compact(), PHP_EOL; // '4791'
 ```
 
-Raw formatting, string conversion and JSON yield the same four digits. `CaenFormat::Masked` emits four asterisks. Use an edition-specific validator, cast or Doctrine type for a single-edition field. For mixed data, persist the selector alongside the text. Scope-limited detection can legitimately return both CAEN editions at the same rank. Matched NACE class resources confer neither an EU selector nor an automatic conversion. [Framework contracts](../development/architecture.md#framework-adapters)
+Raw formatting, string conversion and JSON yield the same four digits. `CaenFormat::Masked` emits four asterisks. Use an edition-specific validator, cast or Doctrine type for a single-edition field. For mixed data, persist the selector alongside the text. Scope-limited detection can legitimately return both CAEN editions at the same rank. Parsing preserves the CAEN edition. Call [`toNace()`](#romanian-and-european-activity-codes) to obtain the corresponding NACE class in Rev. 2 for CAEN Rev. 2 or Rev. 2.1 for CAEN Rev. 3. [Framework contracts](../development/architecture.md#framework-adapters)
 
 Each native Faker draws one index from its edition's complete ascending class population. An explicit seed leaves global MT untouched and wraps at 2³². A null or omitted seed consumes one global seed draw. An injected clock has no effect. Seed 42 gives `4671` in Rev. 2 and `4727` in Rev. 3. The fixture represents a published activity class. It carries no evidence that an enterprise undertakes that activity. [Native Faker](../guide/generation.md)
 

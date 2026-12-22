@@ -113,7 +113,9 @@ echo Wkn::check('PAG91')?->name, PHP_EOL; // InvalidLength
 $sample = Wkn::fake(seed: 42); // deterministic synthetic digit-led subset
 ```
 
-All-letter strings can pass the local parser even where WM's allocation patterns require a digit. The generator chooses a digit followed by five allowed characters. The API has neither a directory lookup nor a WKN-to-ISIN converter. [WKN registration and structural limits](de.md#de-wkn-provenance)
+All-letter strings can pass the local parser even where WM's allocation patterns require a digit. The generator chooses a digit followed by five allowed characters. There is no directory lookup.
+
+For a known German `DE000` assignment, [`Isin::fromWkn()`](banking-and-securities.md#national-securities-codes-and-branch-identifiers) appends the WKN to `DE000` and calculates the ISIN check digit. Call `toWkn()` on that ISIN to recover the WKN. A security with a foreign ISIN can also have a WKN. The same calculation would give a structurally valid German number that differs from the assigned foreign ISIN. [WKN registration and structural limits](de.md#de-wkn-provenance)
 
 ## CFI
 

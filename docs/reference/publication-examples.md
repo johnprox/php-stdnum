@@ -84,7 +84,7 @@ var_dump($issn->format(IssnFormat::Separated) === '0317-8471'); // bool(true)
 var_dump($issn->toGtin13()->compact() === '9770317847001'); // bool(true)
 ```
 
-`toGtin13($variant)` replaces the ISSN check character with a two-digit variant, adds prefix 977 and computes a GS1 control. The default `00` is the normal title variant. Other pairs require publisher context. The retail field preserves the variant, which cannot be discarded by an automatic inverse.
+`toGtin13($variant)` replaces the ISSN check character with a two-digit variant, adds prefix 977 and computes a GS1 control. The default `00` is the normal title variant. Other pairs require publisher context. On a 977 GTIN-13, call `toIssn()` to recover the ISSN and `serialPublicationVariant()` to read the two digits separately. Keep both to reconstruct the retail code.
 
 ISSN-L links media versions by designation. ISSN-H groups successive related titles and has a reserved block beginning with 9. The native ISSN parser accepts checksum-valid leading-9 values. The package does not assign linking or historical clusters. [ISSN controls, cluster limits and generation](publications-and-products.md#global-issn-provenance)
 

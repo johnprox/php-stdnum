@@ -234,7 +234,7 @@ Primary sources reviewed on 12 November 2026:
   Public worked `837649128` has body 42+8=50; `392690QT3` has body 47+3=50.
   The [current identifier page](https://www.cusip.com/identifiers.html) illustrates
   `303075105`, `023135106` and Canadian `008911703` embedded in an ISIN.
-  An embedded identifier is extracted only as a fixture, never as an ISIN API rule.
+  For a US or Canadian ISIN, call `toCusip()` to validate the embedded CUSIP.
 - **SOURCED — symbols, deliberately bounded.** The 2024 guide's printed p9 marks
   *=36,@=37,#=38 as PPN System values. The Resource Center also links CGS's
   [Private Placement Numbers factsheet](https://storage.pardot.com/1012812/1682043307qR8nsyJu/CGS_Private_Placement_Numbers_20230306.pdf),
@@ -262,8 +262,10 @@ Primary sources reviewed on 12 November 2026:
   allocation dataset or normative proof supports excluding all initial letters;
   no country is decoded. Full current-standard clause verification and broader
   historical/issued-population coverage remain open risks. CGS's ISIN examples
-  have an independent country prefix and control; this type neither accepts full
-  ISINs nor converts between schemes.
+  have their own country prefix and check digit. The CUSIP parser rejects full
+  ISINs. For a standard CUSIP with a known US or Canadian assignment, use
+  [`Isin::fromCusip()`](#national-securities-codes-and-branch-identifiers).
+  Private-use punctuation gives `null`.
 - **Presentation and reality limits.** Bare uppercase ASCII is canonical; neither
   lowercase folding nor separator deletion is inferred from arithmetic spacing or
   another library. Raw is identity and Masked conceals all nine positions.
@@ -760,7 +762,7 @@ assignment, ownership, current account status, bank membership, SEPA/payment
 reachability and IBAN-to-BIC correspondence are outside this contract. A passing
 string or generated specimen establishes none of them and may coincide with an
 issued account. Bare BBANs are separate national identifiers, not accepted as IBANs;
-BIC is the separate `global.bic` scheme. There is no automatic conversion or lookup.
+Parsing an IBAN performs no lookup and does not produce a BIC. A BIC is a separate identifier (`global.bic`). To [build an IBAN](#building-and-reading-an-iban), supply the country and complete domestic field to `Iban::fromBban()`. Confirm the account and any domestic check digits independently.
 
 [ISO 13616-1:2020](https://www.iso.org/standard/81090.html), second edition,
 2020-09, was reviewed and confirmed in 2026. The public
@@ -807,11 +809,11 @@ Two ASCII assignment-prefix letters, nine alphanumeric NSIN characters, one deci
 
 - **A10..Z35, digit order, body doubling from right and modulo 10 complement.** SOURCED. Same Deutsche Börse guide, Berechnung der ISIN-Prüfziffer; explicitly attached to ISO6166:2021. Published DE000BAY001 has expanded sum 33/control 7; DE000ENAG99 sum 51/control 9. The algorithm name alone is not the evidence.
 
-- **Prefix identities and special allocation contexts.** SOURCED within their periods/contexts. Versioned sources and clauses in the prefix table above.
+- **Prefix identities and special allocation contexts.** SOURCED within their periods/contexts. The prefix list below gives the sources and clauses.
 
-- **Complete finite boundary, undated former-prefix retention.** UNSOURCED policy; open reality risk. Bounded ANNA/ISO/member search above; no full historical issuance inventory or current rights enumeration acquired. Other historic codes remain unqualified.
+- **Complete finite boundary, undated former-prefix retention.** UNSOURCED policy; open reality risk. Bounded ANNA/ISO/member search; no full historical issuance inventory or current rights enumeration acquired. Other historic codes remain unqualified.
 
-- **DE000+WKN6 and historical numeric shape.** SOURCED constructive shape; no current allocation entitlement. WM current FAQ plus July 2012 rules; exact source/access distinctions above.
+- **DE000+WKN6 and historical numeric shape.** SOURCED constructive shape; no current allocation entitlement. WM current FAQ plus July 2012 rules; see the source and access notes below.
 
 - **ASCII folding, outer whitespace, input bound, masking and numeric sampling.** Library policies. Local API/privacy/test-generation policies.
 
@@ -826,11 +828,14 @@ source URL/version and retrievalUTC only. Source publications retain copyright;
 minimal factual observations do not relicense their text or databases. There is
 no bulk ANNA harvest, customer/ownership data or public-person identifier corpus.
 
-National CUSIP, SEDOL, WKN and other NSIN issuance/control rules are distinct,
-unimplemented national layers. Passing the international control can therefore
-accept a nationally unissuable NSIN; no universal domestic validity is claimed.
-UPI, CFI, FISN, bare NSINs and internal XF security references are separate
-unimplemented identifiers. [OeNB AWBET guidance](https://wiki.oenb.at/auwi/current/publication/awbet-report-cross-border-investors-and-affiliates)
+An ISIN can pass its international check digit even if the embedded national
+number is invalid. The ISIN parser does not run domestic checks. For the
+[supported national profiles](#national-securities-codes-and-branch-identifiers),
+call `toCusip()`, `toUkSedolCandidate()` or `toWkn()` explicitly. A successful
+extraction cannot confirm that the security received that number.
+
+UPI and CFI have their own types, `global.upi` and `global.cfi`. FISN, bare
+NSINs and internal XF security references fall outside the ISIN parser. [OeNB AWBET guidance](https://wiki.oenb.at/auwi/current/publication/awbet-report-cross-border-investors-and-affiliates)
 distinguishes nonunique XF references from ISO6166 ISINs; they are not declared
 meaningless merely because this parser refuses them. No ISIN-to-LEI/BIC/ticker
 mapping, issuer identity, existence, listing/trading, active issuance, ownership,
@@ -867,8 +872,8 @@ bypass were used. The clause claims below come from the readable document.
 
 - **Other letter pairs.** Unqualified by this bounded policy. No arbitrary X-prefix wildcard. The table's QZ names UPI under ISO4914, a different identifier; it supplies no ISIN authorization.
 
-`fake(country: 'DE', seed: null, now: null)` supports only exactDE, also its
-stable default. WM's current [NNA WKN/ISIN FAQ](https://www.wmdatenservice.com/de/wkn-isin/)
+`fake(country: 'DE', seed: null, now: null)` supports only the exact country code `DE`, its
+default. WM's current [NNA WKN/ISIN FAQ](https://www.wmdatenservice.com/de/wkn-isin/)
 names the DE-ISIN: “Die deutsche ISIN (DE-ISIN) enthält die Wertpapierkennnummer
 (WKN)”; it specifies DE+000+WKN6+control. Its historical
 [WKN rules, July 2012](https://www.wmdatenservice.com/wp-content/uploads/2022/10/Vergaberegeln_WKN.pdf)

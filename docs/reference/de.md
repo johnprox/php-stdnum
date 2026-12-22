@@ -571,7 +571,9 @@ the five supplied digits for an activity, business or permanent establishment,
 or null on the base alone. For example, `WIdNr::parse('DE000000097-00000')`
 returns `'00000'` from the second method. Neither that value nor any other
 five digits establish an allocation. Compact and printed forms have the same
-readings under WIdV §1 and AO §139c(5a) below. No VAT number is derived.
+readings under WIdV §1 and AO §139c(5a) below. These fields do not establish VAT registration.
+`toVatCandidate()` discards the activity discriminator and checks the base
+as a German VAT number. It returns `null` if that check fails.
 
 Uppercase DE and nine digits, alone or with a five-digit discriminator in compact or hyphenated form.
 

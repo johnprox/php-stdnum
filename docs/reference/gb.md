@@ -356,7 +356,10 @@ For numeric values, `numericCore(): ?string` reads nine digits without
 core. `suffix(): ?string` returns the three extra digits when supplied.
 `Vat::parse('GB 300 0000 18 000')->suffix()` returns `'000'` and the
 nine-digit form returns null. All three numeric readings return null for
-GD and HA, including GD000. No XI or EORI value is derived.
+GD and HA, including GD000. The getters do not produce an EORI. For an ordinary
+nine-digit VAT number without a branch suffix, `EU\Eori::fromGbVat()`
+requires three separately supplied customs digits. It builds a GB EORI.
+Changing the prefix to XI with `withUkPrefix()` cannot establish eligibility.
 
 | Rule / facet | Source and identifier / period | Grade and limit |
 | --- | --- | --- |

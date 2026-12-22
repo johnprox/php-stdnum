@@ -202,8 +202,9 @@ getter, ExistenceVerifiable or network lookup is added. Switzerland is not an EU
 VIES delegate and no EU/VIES behavior changes.
 
 **Neighbours.** Modern AHV13 is separately supported by `ch.ahv`, with generation
-still source-gated. UID-based Swiss VAT with MWST/TVA/IVA capacity is a separate
-coverage gap; no suffix is accepted by this context-free UID type. ADM references,
+still source-gated. The UID parser accepts no VAT suffix.
+Use `ch.vat` for a UID with MWST, TVA or IVA. Calling `toVat()` on a UID
+adds the canonical MWST label without checking VAT registration. ADM references,
 BUR establishment/register numbers, historical CH-ID and former VAT identifiers
 remain declared gaps in the unsupported registry. Shared numeric parts, FHIR OID
 namespaces and administrative conversion do not establish identifier identity or
