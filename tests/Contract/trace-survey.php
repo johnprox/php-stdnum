@@ -126,7 +126,6 @@ $report = [
     'executes' => (string) (new ReflectionClass(Facade::class))->getFileName(),
     'attempts' => 0,
     'thrown' => [],
-    'deprecations' => [],
     'frames' => 0,
     'redacted' => 0,
     'faults' => [],
@@ -236,7 +235,8 @@ $call = static function (string $input, callable $fn) use (&$report): mixed {
     }
 };
 
-set_error_handler(TraceSurvey::errorHandler(stdnumTraceSurveyInspect(...), $report['deprecations']));
+$deprecations = [];
+set_error_handler(TraceSurvey::errorHandler(stdnumTraceSurveyInspect(...), $deprecations));
 
 /** @return list<string> the entry methods of a registered type */
 $entryMethods = static function (string $class): array {
@@ -670,6 +670,7 @@ switch ($scenario) {
 }
 
 restore_error_handler();
+$report['deprecations'] = TraceSurvey::deprecationSummary($deprecations);
 
 // The controls: each is an unmarked argument holding a part of the input, recorded by PHP
 // in a real trace and read as a frame of the library would be, and each must be found — so

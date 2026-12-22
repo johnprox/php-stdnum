@@ -57,10 +57,11 @@ final class TraceSurvey
 
     /**
      * Inspect deprecation frames without interrupting the framework call under test.
-     * Relay counts by location only. Messages and full paths can contain private data.
+     * Only levels enabled by error_reporting() reach the inspection or throw.
+     * Keep each source path local to this scenario until deprecationSummary().
      *
      * @param  Closure(ErrorException): void  $inspect
-     * @param  array<string, int>  $deprecations
+     * @param  array<string, array<string, int>>  $deprecations
      * @return Closure(int, string, string, int): bool
      */
     public static function errorHandler(Closure $inspect, array &$deprecations): Closure
@@ -74,12 +75,40 @@ final class TraceSurvey
                 throw $error;
             }
             $inspect($error);
-            $name = $level === E_DEPRECATED ? 'E_DEPRECATED' : 'E_USER_DEPRECATED';
-            $location = $name.' '.basename($file).':'.$line;
-            $deprecations[$location] = ($deprecations[$location] ?? 0) + 1;
+            $severity = $level === E_DEPRECATED ? 'E_DEPRECATED' : 'E_USER_DEPRECATED';
+            $location = $severity.' '.basename($file).':'.$line;
+            $deprecations[$file][$location] = ($deprecations[$file][$location] ?? 0) + 1;
 
             return true;
         };
+    }
+
+    /**
+     * Give files with the same basename a stable ordinal within this scenario.
+     * Neither paths nor messages belong in the diagnostics sent to PHPUnit.
+     *
+     * @param  array<string, array<string, int>>  $deprecations
+     * @return array<string, int>
+     */
+    public static function deprecationSummary(array $deprecations): array
+    {
+        $sources = [];
+        foreach ($deprecations as $file => $locations) {
+            $sources[basename($file)][$file] = $locations;
+        }
+        $summary = [];
+        foreach ($sources as $files) {
+            ksort($files, SORT_STRING);
+            foreach (array_values($files) as $index => $locations) {
+                $ordinal = count($files) > 1 ? ' ['.($index + 1).']' : '';
+                foreach ($locations as $location => $count) {
+                    $summary[$location.$ordinal] = $count;
+                }
+            }
+        }
+        ksort($summary, SORT_STRING);
+
+        return $summary;
     }
 
     /** The data files a survey copy can be given, and how each can be damaged (Portability and shared primitives). */

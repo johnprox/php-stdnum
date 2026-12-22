@@ -112,16 +112,9 @@ function exceptionTraceSurveyReports(): array
                 : ['status' => $status, 'library' => $library, 'error' => $err.$out];
         }
         $reports['entries']['probes'] = $probes;
-        // Child processes cannot emit PHPUnit events directly. Pest can show only
-        // one deprecation per test, so relay all locations in a single message.
-        $diagnostics = [];
-        foreach ($reports as $scenario => $report) {
-            foreach ($report['deprecations'] ?? [] as $location => $count) {
-                $diagnostics[] = "Trace survey ($scenario) $location × $count";
-            }
-        }
-        if ($diagnostics !== []) {
-            trigger_error(implode(PHP_EOL, $diagnostics), E_USER_DEPRECATED);
+        $diagnostic = exceptionTraceSurveyDiagnostic($reports);
+        if ($diagnostic !== '') {
+            trigger_error($diagnostic, E_USER_DEPRECATED);
         }
     } finally {
         if (is_dir($work)) {
@@ -134,6 +127,22 @@ function exceptionTraceSurveyReports(): array
     }
 
     return $reports;
+}
+
+/**
+ * Children cannot emit PHPUnit events directly. Pest can show only one
+ * deprecation per test, so relay all scenarios and sources in one message.
+ */
+function exceptionTraceSurveyDiagnostic(array $reports): string
+{
+    $diagnostics = [];
+    foreach ($reports as $scenario => $report) {
+        foreach ($report['deprecations'] ?? [] as $location => $count) {
+            $diagnostics[] = "Trace survey ($scenario) $location × $count";
+        }
+    }
+
+    return implode(PHP_EOL, $diagnostics);
 }
 
 /** The checks every scenario shares: it ran, against the library it was meant to, and every control is found. */
@@ -312,13 +321,32 @@ it('inspects deprecations without aborting calls or disclosing messages and stil
     }, $deprecations);
     $previous = error_reporting(E_ALL);
     try {
-        foreach ([E_DEPRECATED, E_USER_DEPRECATED, E_DEPRECATED] as $severity) {
-            expect($handler($severity, 'private message', '/private/Probe.php', 17))->toBeTrue();
+        expect(exceptionTraceSurveyDiagnostic(['entries' => ['deprecations' => TraceSurvey::deprecationSummary([])]]))->toBe('');
+        foreach (['b', 'a', 'a'] as $directory) {
+            expect($handler(E_DEPRECATED, 'private message', "/private/{$directory}/Probe.php", 17))->toBeTrue();
+            expect($handler(E_USER_DEPRECATED, 'other message', '/private/Other.php', 17))->toBeTrue();
         }
-        expect($inspected)->toBe([E_DEPRECATED, E_USER_DEPRECATED, E_DEPRECATED])
-            ->and($deprecations)->toBe(['E_DEPRECATED Probe.php:17' => 2, 'E_USER_DEPRECATED Probe.php:17' => 1])
-            ->and(fn () => $handler(E_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class);
+        $handler(E_USER_DEPRECATED, 'private message', '/private/a/Probe.php', 17);
+        $handler(E_DEPRECATED, 'private message', '/private/a/Probe.php', 18);
+        expect(fn () => $handler(E_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class)
+            ->and(fn () => $handler(E_USER_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class);
+        error_reporting(E_ALL & ~E_DEPRECATED);
+        expect($handler(E_DEPRECATED, 'excluded', '/private/a/Probe.php', 17))->toBeFalse();
     } finally {
         error_reporting($previous);
     }
+
+    $diagnostic = exceptionTraceSurveyDiagnostic([
+        'helpers' => ['deprecations' => TraceSurvey::deprecationSummary($deprecations)],
+        'entries' => ['deprecations' => ['E_USER_DEPRECATED Other.php:17' => 1]],
+    ]);
+    expect(array_count_values($inspected))->toBe([E_DEPRECATED => 4, E_USER_DEPRECATED => 4])
+        ->and($diagnostic)->toBe(implode(PHP_EOL, [
+            'Trace survey (helpers) E_DEPRECATED Probe.php:17 [1] × 2',
+            'Trace survey (helpers) E_DEPRECATED Probe.php:17 [2] × 1',
+            'Trace survey (helpers) E_DEPRECATED Probe.php:18 [1] × 1',
+            'Trace survey (helpers) E_USER_DEPRECATED Other.php:17 × 3',
+            'Trace survey (helpers) E_USER_DEPRECATED Probe.php:17 [1] × 1',
+            'Trace survey (entries) E_USER_DEPRECATED Other.php:17 × 1',
+        ]));
 });
