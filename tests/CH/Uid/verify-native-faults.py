@@ -48,7 +48,7 @@ assert own == [str(tree / path) for path in paths], own
 
 
 def run(label, *, red=False, selection=None, expected_names=None,
-        test_path='tests/CH/Uid', expected_total=117):
+        test_path='tests/CH/Uid', expected_total=121):
     junit = out / (label + '.xml')
     command = [args.php, 'vendor/bin/pest', test_path, '--parallel', '--processes=28',
                '--log-junit=' + str(junit)]
