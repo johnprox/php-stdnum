@@ -201,6 +201,7 @@ it('keeps the input out of the trace when a helper is called with its preconditi
     $report = exceptionTraceSurvey('helpers');
 
     expect($report['findings'])->toBe([])
+        ->and($report['deprecations'])->toBe([])
         ->and($report['thrown'])->toHaveKeys([ErrorException::class, DivisionByZeroError::class]);
 });
 
