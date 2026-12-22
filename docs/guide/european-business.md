@@ -11,7 +11,8 @@ a key, a century or an establishment reference.
 [INSEE, NIC definition, 17 January 2022](https://www.insee.fr/fr/metadonnees/definition/c1981)
 identifies “les 5 derniers chiffres du numéro Siret” and “les neuf premiers étant ceux du Siren”.
 `Siret::toSiren(): Siren` reads the independently checked first nine digits.
-`Siren::toSiret(string $nic): Siret` requires all five ASCII digits. Use the
+`Siren::toSiret(string $nic): Siret` requires all five ASCII digits.
+A malformed NIC raises `InvalidArgumentException`. Use the
 original `$siret->nic` to reverse the projection. If the SIREN and NIC together fail the SIRET check, the method throws
 `InvalidSiretException`, including on the [special La Poste path](../reference/fr.md#fr-siret-provenance).
 
@@ -43,22 +44,24 @@ key to `toVat()`. Here `'56'` is the numeric key for the synthetic SIREN
 adds the country prefix `FR`. Supplying `'FR'` as the key would instead place
 two letters in the national field. The key can legitimately contain letters.
 
-- `Vat::toSiren(): ?Siren` returns null for a body that fails standalone validation.
-  Keep `$vat->key` to reconstruct the national VAT number.
-- `Siren::toVat(string $key): ?Vat` takes exactly two uppercase ASCII letters
-  or digits. An inconsistent numeric key raises `InvalidVatException`. The parser does
-  not recalculate a key containing letters.
+- `Vat::toSiren(): ?Siren` returns `null` if the body starts with `000`.
+  Otherwise it tries to parse the body as a SIREN and returns `null` if that
+  check fails. Keep `$vat->key` to reconstruct the national VAT number.
+- `Siren::toVat(string $key): ?Vat` first checks that the key consists of
+  exactly two characters from `A–Z` or `0–9`. A malformed key raises
+  `InvalidArgumentException`. With a well-formed key, a SIREN starting with
+  `000` returns `null`. For other SIRENs, a mismatched numeric key raises
+  `InvalidVatException`. The parser does not recalculate a key containing letters.
 - `Siren::toNumericVatCandidate(): ?Vat` computes the numeric key with
-  `(12 + 3 × (SIREN mod 97)) mod 97`. The [published data](../reference/fr.md#fr-tva-provenance)
-  support the formula. The calculation cannot recover an assigned key containing
-  letters or confirm registration.
+  `(12 + 3 × (SIREN mod 97)) mod 97` and passes it to `toVat()`. A SIREN
+  starting with `000` therefore returns `null`. The
+  [published data](../reference/fr.md#fr-tva-provenance) support the formula.
+  The calculation cannot recover an assigned key containing letters or
+  confirm registration.
 
-All three VAT conversions return `null` for bodies starting with `000` when
-the arguments are well formed. This precaution can exclude usable results.
-The prefix alone does not establish a Monaco registration. The VAT parser
-can still accept these bodies.
-
-Malformed NIC or key arguments raise `InvalidArgumentException`.
+All three conversions exclude bodies starting with `000` as a precaution.
+This can exclude usable results. The prefix alone does not establish a
+Monaco registration. The VAT parser can still accept these bodies.
 
 ## Nordic and Swiss representations
 
