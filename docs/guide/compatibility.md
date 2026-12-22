@@ -23,7 +23,7 @@ Composer keeps `^0.4` below 0.5.0. In your application, run `composer require "p
 
 ## Upgrading from v0.3.0
 
-Composer keeps `^0.3` below 0.4.0. To move to v0.4.x, run `composer require "php-stdnum/php-stdnum:^0.4.0"`, check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated application lock file. For a rollback, restore the previous manifest and lock together.
+Composer keeps `^0.3` below 0.4.0. To move to v0.4.x, run `composer require "php-stdnum/php-stdnum:^0.4.0"`. To go directly to v0.5.x, use `composer require "php-stdnum/php-stdnum:^0.5.0"` and also review [upgrading from v0.4.0](#upgrading-from-v040). Check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated application lock file. For a rollback, restore the previous manifest and lock together.
 
 - **Existing calls.** The new [component methods](../reference/api.md#discover-encoded-components) are opt-in. Preserve existing positional or named calls to `fake()`. The [new generator options](generation.md#dates-and-type-specific-options) are trailing and optional. A fixed seed also needs the same options and reference day to reproduce a date-dependent fixture.
 - **[Ghanaian organisational TINs](../reference/gh.md#gh-organisational-tin-provenance).** Some single-byte `LC_CTYPE` settings previously admitted non-ASCII bytes. Within the input limit, these now give `InvalidFormat` before length and series checks. Detection omits this candidate and native PHP restoration revalidates the text. Review affected records against the original source before reloading them. Valid ASCII values keep their uppercase canonical form and all zeros.

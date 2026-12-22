@@ -2,7 +2,7 @@
 
 Start with the [installation and quick start](../../README.md#installation). Run each example in its own PHP file beside `composer.json`. Use strings for input, even when the field contains only digits. These examples use synthetic data or the published ISBN illustration from [RFC 3187](https://www.rfc-editor.org/rfc/rfc3187.html). Keep fixtures out of live services.
 
-[VAT and VIES](#validate-an-eu-vat-number) · [Storage and masking](#normalize-before-storage-and-mask-for-display) · [Romanian CNP](#check-a-romanian-cnp) · [French errors](#display-a-validation-error-in-french) · [More examples](#find-a-worked-example)
+[VAT and VIES](#validate-an-eu-vat-number) · [SIRET to SIREN](#extract-a-siren-from-a-siret) · [Storage and masking](#normalize-before-storage-and-mask-for-display) · [Romanian CNP](#check-a-romanian-cnp) · [French errors](#display-a-validation-error-in-french) · [More examples](#find-a-worked-example)
 
 ## Validate an EU VAT number
 
@@ -111,6 +111,25 @@ foreach (['0-395-36341-2', 'XXXXXXXXXX'] as $input) {
 
 Branch on the typed reason. Escape the message for its destination. [Locale resolution](localization.md#locale-lookup-order) · [Available message IDs](localization.md#display-a-typed-reason) · [Supported languages](../development/translations.md#bundled-locales)
 
+## Extract a SIREN from a SIRET
+
+A French SIRET identifies an establishment. Its first nine digits are the company’s SIREN. `toSiren()` drops the five-digit NIC, so keep that field as a string if you need to reconstruct the SIRET.
+
+```php
+<?php
+
+require __DIR__.'/vendor/autoload.php';
+
+use Stdnum\FR\Siret;
+
+$site = Siret::parse('001 234 566 00014');
+$company = $site->toSiren();
+echo $company->value(), PHP_EOL; // 001234566
+echo $company->toSiret($site->nic)->value(), PHP_EOL; // 00123456600014
+```
+
+For a supplier invoice, [compare the SIREN with a French VAT number](relationships.md#compare-imported-fields). A match cannot confirm registration.
+
 ## Find a worked example
 
 | Task | Example and result |
@@ -135,4 +154,4 @@ Branch on the typed reason. Escape the message for its destination. [Locale reso
 - **Detection found several matches.** Check the issuing register and column definition. A higher score records more checks, without proving which field the sender intended.
 - **A translated message appears in English.** Verify the [locale code and script](localization.md#locale-lookup-order). Frameworks use their own translator and fallback configuration.
 - **A comparison did not run.** Check field presence and structural errors first. On Symfony, also check [validation groups and cached constraints](../integrations/symfony.md#cached-constraints).
-- **An older application lacks a method.** Check `composer show php-stdnum/php-stdnum` and review [upgrading from v0.3.0](compatibility.md#upgrading-from-v030).
+- **An older application lacks a method.** Check the installed version with `composer show php-stdnum/php-stdnum`. A `^0.4` constraint excludes v0.5.0, which added conversions such as `Siret::toSiren()`. Run `composer require "php-stdnum/php-stdnum:^0.5.0"` and review [upgrading from v0.4.0](compatibility.md#upgrading-from-v040).
