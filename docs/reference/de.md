@@ -297,7 +297,7 @@ String conversion and JSON return canonical text. Select the masked format for d
 Exceptions retain `[redacted]` and sensitive call parameters shield traces.
 `value()`, `compact()` and explicit Raw formatting disclose the exact supplied
 number. Application strings, reflection and third-party handling remain the
-caller's responsibility. Typed framework fields support editing and persistence.
+caller's responsibility.
 
 **Pinned JavaScript comparison.**
 

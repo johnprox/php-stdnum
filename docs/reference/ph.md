@@ -97,7 +97,7 @@ complete bare value and performs no case folding or OCR correction.
 - **Embedded national checksum, MRZ check digit, application reference or PhilSys number.** No qualifying passport-number rule. The application, chip and identity-system fields have their own meanings. An adjacent TD3 digit stays outside the national value.
 
 Direct PRADO retrieval returned HTTP 403. The publicly indexed textual
-descriptions were inspected.  13 visually inspected).
+descriptions were inspected.
 
 An unallocated series, a nonordinary passport or an unrelated identifier
 can match. Older manual/MRP and future editions can fall outside both shapes.

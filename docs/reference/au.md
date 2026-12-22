@@ -40,7 +40,7 @@ Parsing requires all eleven ASCII digits and checks the ABR equation. [`Abn::fro
 
 **Generation.** Nine-digit body residue 11..88; unique decimal leading pair 99-residue.
 
-- **Eleven decimal digits and two leading controls over a nine-digit body.** SOURCED. ABR, *Format of the ABN*, undated, retrieved 2026-11-07; identifier sentence quoted above. Current published verification domain, with no invented allocation cutoffs.
+- **Eleven decimal digits and two leading controls over a nine-digit body.** SOURCED. ABR, *Format of the ABN*, undated, retrieved 2026-11-07; identifier sentence quoted below. Current published verification domain, with no invented allocation cutoffs.
 
 - **First-digit decrement; weights `10,1,3,5,7,9,11,13,15,17,19`; modulus 89, remainder zero.** SOURCED. Same ABR page, verification steps and positional table. The complete congruence is enforced, including both arithmetic solutions where two exist.
 
@@ -101,7 +101,7 @@ and physical-source fault controls are separate from this finite reality sample.
 
 **Generation.** Eight drawn body digits including leading zeros and ASIC control.
 
-- **Exactly nine ASCII decimal digits; last digit is control.** SOURCED. ASIC, *Datastream Messages Specification* v2.80, Appendix B p.144; current ASIC ACN identity guidance quoted above.
+- **Exactly nine ASCII decimal digits; last digit is control.** SOURCED. ASIC, *Datastream Messages Specification* v2.80, Appendix B p.144; current ASIC ACN identity guidance quoted below.
 
 - **Body weights `8,7,6,5,4,3,2,1`; complement modulo 10; complement 10 becomes 0.** SOURCED. Same Appendix B, positional table and worked derivation under the ACN identity heading.
 
@@ -111,7 +111,7 @@ and physical-source fault controls are separate from this finite reality sample.
 
 - **ASCII-whitespace compaction; Masked retains first and last characters.** Project policy. Tolerance for the sourced blank-separated form; Privacy and disclosure masking. No label/prefix or punctuation removal.
 
-- **Input refusal at 128 bytes; format → length → checksum; safe original-input exceptions.** Project policy. Validation and typed failures, Tier-0, Privacy and disclosure; no national formation claim is made for the resource bound.
+- **Input refusal over 128 bytes; format → length → checksum; safe original-input exceptions.** Project policy. Validation and typed failures, Tier-0, Privacy and disclosure; no national formation claim is made for the resource bound.
 
 - **Company facet.** SOURCED. Current ASIC ACN guidance identifies company registration and issuance; no Tax, Vat or Person facet is inferred.
 
@@ -157,7 +157,7 @@ issued ACN conforms. No synthetic identifier was submitted to a live service.
 
 `au.passport` · `Stdnum\AU\Passport`
 
-for the qualified structural scope below. Country coverage
+Country coverage
 is **PARTIAL**. This is a national number capability, separate from ICAO TD3 and
 from the verification of an actual passport.
 
@@ -267,8 +267,6 @@ Typed framework fields support editing and persistence. No generic passport
 abstraction, national-to-ICAO conversion or change to `TravelDocument\Td3` is
 introduced. Structural parsing proves no authenticity or holder association.
 
-**Comparison material.**
-
 <a id="au-postcode-provenance"></a>
 
 ## Australian postcode
@@ -291,7 +289,7 @@ introduced. Structural parsing proves no authenticity or holder association.
 
 - **Nine ASCII decimal digits; ASIC registered-body identity.** SOURCED. Current ASIC ARBN glossary, retrieved 2026-11-07; exact ARBN named, width and registered-body allocation stated.
 
-- **Last-digit control; body weights `8,7,6,5,4,3,2,1`; complement modulo 10 with 10 → 0.** SOURCED. ASIC *Datastream Messages Specification* v2.80, Appendix B p.144; express ARBN construction sentence quoted above attaches the full preceding formula.
+- **Last-digit control; body weights `8,7,6,5,4,3,2,1`; complement modulo 10 with 10 → 0.** SOURCED. ASIC *Datastream Messages Specification* v2.80, Appendix B p.144; express ARBN construction sentence quoted below attaches the full preceding formula.
 
 - **Leading-zero preservation; no register-prefix whitelist.** SOURCED structure; no invented strictness. Same digit construction and the ASIC dataset's RACN/ARBN field attachment in the 2025 help file. No additional allocation filter is imposed.
 
@@ -348,9 +346,9 @@ issuance evidence, not a census or a universal no-false-negative claim.
 
 | Rule / facet | Source and period | Grade / boundary |
 | --- | --- | --- |
-| TFN identity, issuer and eight/nine-digit strings | Exact OECD TFN identity above; ANAO Report 47,31 May 2005 | SOURCED identity and width; not full arithmetic or assignment evidence. |
+| TFN identity, issuer and eight/nine-digit strings | Exact OECD TFN identity below; ANAO Report 47,31 May 2005 | SOURCED identity and width; not full arithmetic or assignment evidence. |
 | Check-digit use; ordinary three-by-three display | OECD TFN structure section | SOURCED broad control and nine-digit presentation. |
-| Nine positional weights, modulo 11 and unrepresentable 10 | Public explanation and related implementation witnesses above; current ATO access route read | CORROBORATED exact equation, `au-tfn-mod11`; no universal all-period issuer proof. |
+| Nine positional weights, modulo 11 and unrepresentable 10 | Public explanation and related implementation witnesses below; current ATO access route read | CORROBORATED exact equation, `au-tfn-mod11`; no universal all-period issuer proof. |
 | Direct first-eight weighting with width preserved | Public implementations; issuer eight-digit identity | CORROBORATED acceptance, `au-tfn-eight-digit-scope`; historical applicability remains open. |
 | Five nine-digit administrative code refusals | ATO 4.0.3§7.48; current administrative PDF for first four | SOURCED reporting-substitute identity, not payroll exemption policy. |
 | Eight-zero absence sentinel | Explicit project policy; inspected sources name nine-digit codes | UNSOURCED rejection of one congruent string, `au-tfn-eight-zero-sentinel`. |

@@ -181,7 +181,7 @@ The sources describe the historical and current formats. No personal-register ch
 
 - Whitespace and hyphens (including the conventional - after the sixth digit) are stripped before any check. **No separate grade**.
 - Alphabet: after normalisation the value must be non-empty and all digits, else InvalidFormat. **Sourced**.
-- Length: exactly 11 digits, else InvalidLength. **Sourced**. 98 (repealed 01.06.2017) section 4 independently fixes the 11-digit structure; EU and OECD TIN sheets corroborate).
+- Length: exactly 11 digits, else InvalidLength. **Sourced**. Section 4 of MK noteikumi Nr. 98 (repealed on 1 June 2017) also specified eleven digits. The EU and OECD TIN sheets corroborate this width.
 - New form: a code starting 3 followed by 2-9 carries no birth date and no check digit and is valid on its eleven-digit structure alone (branch corroboration []). **Sourced**.
 - Old form, component domain: a day field above 31 (a legal-entity shape) or a seventh digit above 2 (outside the century markers 0, 1, 2) -> InvalidComponent. **Sourced**.
 - Old form, birth date: positions 1-6 (ddmmyy) with the century from the seventh digit (0 -> 1800s, 1 -> 1900s, 2 -> 2000s) must form a real calendar date, else InvalidDate (checked before the check digit). **Sourced**.

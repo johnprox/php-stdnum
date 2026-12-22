@@ -109,7 +109,10 @@ network/existence capability.
    Consequently format-valid strings can be unallocated or outside the proven
    historical model. Modern 2021 completeness and broader historical/regional
    families require additional competent evidence. The residual is recorded in
-   Registry\Provenance;
+   `Registry\Provenance`.
+
+8. **Test fixtures.** The generator draws nine digits independently. It can
+   produce a number that was never allocated or one already in use.
 
 9. **Personal reality and sensitive policy.** No personal existence oracle,
    authenticated lookup, real-holder dataset or generated authority submission
@@ -262,7 +265,7 @@ validator; generation cannot establish holder identity.
 
 ### Limits of the evidence
 
-- **UNSOURCED.** The acceptance of an eight-digit number with a leading zero (including 00000000) that passes the mod-11 check (`dk-vat-leading-zero`). BMF p. 4 now publishes C1 > 0 for Danish VAT; a Danish issuer original covering all relevant periods was not obtained. The generation subset follows BMF while the validator retains its broader domain. Skattestyrelsen's lookup refuses values not above 10000000. Cost: all leading-zero mod-11-valid values remain accepted offline (about one in eleven of the 10,000,000 below 10000000); VIES decides existence. **Open question.** A Danish publication saying whether a CVR- or SE-nummer can start with 0.
+- **UNSOURCED.** The acceptance of an eight-digit number with a leading zero (including 00000000) that passes the mod-11 check (`dk-vat-leading-zero`). BMF p. 4 now publishes C1 > 0 for Danish VAT; a Danish issuer original covering all relevant periods was not obtained. The generation subset follows BMF while the validator retains its broader domain. Skattestyrelsen's lookup refuses values not above 10000000. Cost: all leading-zero mod-11-valid values remain accepted offline (about one in eleven of the 10,000,000 below 10000000). An optional VIES check concerns registration for cross-border VAT transactions. A negative result establishes no structural rule. **Open question.** A Danish publication saying whether a CVR- or SE-nummer can start with 0.
 
 - **CORROBORATED.** For the SE-nummer VAT branch the parser applies mod 11 with weights 2, 7, 6, 5, 4, 3, 2, 1. BMF p. 4 provides the Danish VAT calculation. The national CVR instruction covers a different field, and a specific Skattestyrelsen instruction for SE numbers remains unverified. [Evidence and open question](../../PROVENANCE.md#dk-vat-se-checkdigit)
 

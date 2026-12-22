@@ -433,7 +433,7 @@ The separately qualified **LEXICAL_ONLY** Faker samples the illustrated modern
 `XA` plus seven decimal positions. It does not assert allocation of that family
 or guarantee issuance, nonassignment, authenticity, uniqueness or holder status.
 
-retrieval is not an effective date.
+A retrieval date does not establish when a rule took effect.
 
 1. **Identifier, historical width and modern width/category — SOURCED.**
    Polismyndigheten's announcement, *Nya pass och nationella identitetskort den

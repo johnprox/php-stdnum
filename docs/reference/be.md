@@ -378,7 +378,7 @@ reserved test range, nonassignment or payment-status guarantee follows.
 issued-example uses Febelfin's published-specimen route. No public assignment/payment
 existence oracle was used; issued-population coverage remains an **open risk**.
 Local validity does not establish a real invoice, allocation, creditor, account
-or successful payment. The  No account or payment network is contacted by this type.
+or successful payment. No account or payment network is contacted by this type.
 
 [python-stdnum 2.2 `stdnum.be.ogm_vcs`](https://arthurdejong.org/python-stdnum/doc/2.2/stdnum.be.ogm_vcs.html)
 is the comparison mapping, not the authority. Its public documentation, updated
@@ -483,7 +483,7 @@ submission was used. Independent tests construct lexical strings only.
    c9b0b954ba054297733b887f875b4fefd9f8b38b, be/passport implements two letters
    plus six digits after broad Unicode/case/separator cleanup. PHP deliberately
    accepts the issuer-supported seven-digit family, requires exact ASCII and
-   preserves established sensitive-output restrictions. The actual pinned
+   hides the digits in debug output. String conversion and JSON retain the full number. The actual pinned
    mapping is PARTIAL; source identity coverage does not mean semantic parity.
 
 8. **Missing issuer examples and historical limits.** No personal existence oracle or

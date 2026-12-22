@@ -129,10 +129,9 @@ does not make it a separately evidenced tax-number type. No `Tax`, `Company` or
 `Vat` facet is declared. The class exposes no date/sex getter.
 
 **Neighbours.** The historical eleven-digit AHV number is a distinct coverage gap;
-this class neither pads it nor invents a conversion. Swiss enterprise UID,
-UID-based VAT/MWST/TVA/IVA, earlier VAT forms and ADM/BUR/CH-ID are separate
-identities outside the modern personal number. They are inventory/coverage gaps,
-not additional AHV forms. Deactivated and annulled AHV13 values retain their
+this class neither pads it nor invents a conversion. Swiss enterprise UIDs (`ch.uid`) and UID-based VAT numbers
+(`ch.vat`) have separate types. Earlier VAT forms and ADM, BUR and CH-ID
+references also fall outside AHV. Deactivated and annulled AHV13 values retain their
 formation and are accepted structurally; official status requires the issuer.
 
 **Missing issued examples.** No public personal-existence oracle is available.
@@ -370,7 +369,7 @@ passport dataset, existence submission or status query was used.
    issued-population reality test was used; this is an explicit open risk for
    the rejecting rules. No zero-false-negative claim follows from documents
    alone. Original English FAQ-byte acquisition, comprehensive historical and
-   current allocation, exceptional classes and  Syntax proves no issuance, authenticity, assignment/nonassignment,
+   current allocation data and coverage of exceptional classes remain open. Syntax proves no issuance, authenticity, assignment/nonassignment,
    ownership, uniqueness, status, expiry or travel eligibility.
 
 <a id="ch-qr-reference-provenance"></a>

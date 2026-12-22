@@ -137,8 +137,6 @@ coverage remains an open risk**, including the `000` identity inference. No
 public account-existence oracle or private account corpus was used. No universal
 absence-of-false-negatives claim follows from one illustration or synthetic data.
 
-remain explicit here.
-
 The [independent builder and tests](../../tests/AR/Cbu/README.md) enumerate full-code
 congruences, all ten possible controls in each block, positional substitutions,
 zeros, width/ASCII boundaries and 72 seed expectations without importing this
@@ -232,14 +230,12 @@ authority, registry, account or payment services.
 
 **Reality evidence and remaining risks.**
 
-**issued-example coverage is unavailable for CVU in this contract and remains
+**Issued-example coverage is unavailable for CVU in this contract and remains
 an open risk.** No complete published CVU numeric specimen was located in the
 reviewed primary sources and no public account-existence oracle or private
 customer corpus was used. The sourced personal/payment identifier rules ship
 with that declared limit; synthetic tests prove implementation against the
 documented rules, not universal absence of false negatives on issued values.
-
-pending separate authorization.
 
 The [independent builder and tests](../../tests/AR/Cvu/README.md) enumerate both
 controls, field boundaries, recomputed wrong marker/reserved cases, significant

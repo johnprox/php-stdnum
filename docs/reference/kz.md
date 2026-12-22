@@ -24,9 +24,7 @@ not make `N` compulsory for every historical or current allocation.
 
 **Exact identifier, sources and generations.**
 
-Sources were researched and read on 17 November 2026. The acquired authority
-
-they do not enter the MIT package. No personal holder dataset or status request
+Sources were researched and read on 17 November 2026. The original publications are excluded from the MIT package. No personal holder dataset or status request
 was used.
 
 1. **Current ordinary model.** Interior Minister

@@ -93,7 +93,7 @@ Historical [withdrawn VAT Notice 702](https://www.gov.uk/guidance/imports-and-va
 updated 9 October 2019, §8.8 names EORIs beginning HA/GD but supplies no complete
 shape or current status. It remains historical evidence, not proof those holders
 were invalid. A complete HA/GD grammar is outside this explicitly scoped API;
-inventing GBHA/GBGD or importing VAT's short forms would violate field identity/3.
+inventing GBHA/GBGD or importing VAT's short forms would violate the distinction between those fields.
 
 Registry\Provenance declares the three acceptance residuals. EU27 admit every
 case-preserved 94-symbol ASCII graphic body of length 1..15; the additional 32 printable symbols per position can be false positives against
@@ -106,7 +106,7 @@ Faker independently qualifies only the ordinary GB/XI 12-digit lexical subset,
 with GB default. It makes exactly twelve decimal draws through the portable RNG,
 uses uint32 seed normalization, preserves MT for an explicit seed, takes one MT
 seed draw for null, refuses unqualified selectors before drawing and ignores
-`now`. There is no retry, checksum, VAT-linked prefix, generated 000 suffix or
+`now`. There is no retry, checksum, VAT-linked prefix, fixed `000` suffix or
 status probe. **LEXICAL_ONLY** does not mean nationally issued: no allocation,
 registration, nonassignment, uniqueness, reservation, fictional holder or customs
 eligibility guarantee follows. Complete EU national generators are unqualified.
@@ -222,7 +222,7 @@ validates the result. An unregistered implementation of the
 interface raises `InvalidArgumentException`. For BG, CZ and LV supply a
 `DateTimeImmutable` even for company forms. Omitting it raises
 `InvalidArgumentException`. A number invalid on that day raises
-`Stdnum\EU\InvalidVatException`. Both directions preserve canonical digits.
+`Stdnum\EU\InvalidVatException`. Both directions preserve the canonical national value.
 Neither checks registration.
 
 ```php
@@ -397,7 +397,7 @@ echo $current->compact(), PHP_EOL; // '47.91'
 echo Registry::idFor($current::class), PHP_EOL; // 'eu.nace_rev2_1'
 ```
 
-Raw formatting, string conversion and JSON return the canonical code. `NaceFormat::Masked` masks every character. String conversion and JSON return canonical text. Select the masked format for display. A schema dedicated to one edition can bind its Eloquent cast, Symfony target class or Doctrine type to that edition. For example, `stdnum_eu_nace_rev2_1` reads and writes canonical text using the Rev. 2.1 contract. In mixed-edition storage or interchange, carry the stable selector alongside the text and resolve it on read. A bare `47.91` cannot recover its meaning. Each PHP class and its typed exception fix the edition. The core keeps its existing string storage contract. [Framework contracts](../development/architecture.md#framework-adapters)
+Raw formatting, string conversion and JSON return the canonical code. `NaceFormat::Masked` masks every character for display. A schema dedicated to one edition can bind its Eloquent cast, Symfony target class or Doctrine type to that edition. For example, `stdnum_eu_nace_rev2_1` reads and writes canonical text using the Rev. 2.1 contract. In mixed-edition storage or interchange, carry the stable selector alongside the text and resolve it on read. A bare `47.91` cannot recover its meaning. Each PHP class and its typed exception fix the edition. The core keeps its existing string storage contract. [Framework contracts](../development/architecture.md#framework-adapters)
 
 Both native Fakers sample all four levels with one local draw over the edition’s published row order. Section, division, group and class entries each occupy one index. Seed and clock arguments follow the native contract. The clock is ignored. Pinning the order preserves seeded values as well as meaning. At seed 42 Rev. 2 returns `47.6` and Rev. 2.1 returns `49.3`. [Native Faker](../guide/generation.md)
 

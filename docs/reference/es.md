@@ -208,7 +208,7 @@ round trips prove parser conformance only, not VAT registration.
 - DNI (digit-led): check letter = TRWAGMYFPDXBNJZSQVHLCKE[leading 8 digits mod 23], else InvalidChecksum. **Sourced**.
 - NIE (X/Y/Z-led): X/Y/Z -> 0/1/2, then check letter = TRWAGMYFPDXBNJZSQVHLCKE[resulting 8 digits mod 23], else InvalidChecksum. **Sourced**.
 - CIF organisation letters: A, B, C, D, E, F, G, H, J, P, Q, R, S, U, V (Spanish entities), N (foreign entity), W (permanent establishment of a non-resident). **Sourced**.
-- CIF control: the Luhn check digit computed over the middle 7 digits (`es-vat-cif-control`). **Unsourced**. 3 (repealed since 01/01/2008 by RD 1065/2007, disposición derogatoria única, apartado 1.a), RD 1065/2007 art.
+- CIF control: the Luhn check digit computed over the middle 7 digits (`es-vat-cif-control`). **Unsourced**.
 - CIF control presentation: EITHER the digit or its letter in JABCDEFGHI is accepted for every organisation letter; the per-org-type digit-vs-letter rule is not enforced (`es-vat-cif-control`). **Unsourced**.
 - Per-value facets (BranchFaceted::kinds()): [Vat, Tax, Person] when the accepting branch is a DNI, NIE or K/L/M (natural person); [Vat, Tax, Company] for a CIF. **Sourced**.
 - Dispatcher entry fromNationalNumber(): after separator stripping, a value still leading with 'ES' is a doubled prefix -> InvalidFormat (no prefix strip on this path). **Library policy**.
@@ -537,7 +537,7 @@ authenticity, expiry or travel-eligibility guarantee.
 **Sensitive boundaries, integrations and comparison.**
 
 String conversion and JSON return canonical text. Select the masked format for display. Explicit
-`value()`, `compact()` and Raw formatting disclose exact strings. String conversion and JSON return canonical text. Select the masked format for display.
+`value()`, `compact()` and Raw formatting disclose exact strings.
 
 The actual inspected stdnum-js1.16.0 `src/es/passport.ts`, pinned commit
 `c9b0b954ba054297733b887f875b4fefd9f8b38b`, accepts two or three **alphanumeric**
