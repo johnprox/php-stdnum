@@ -1,6 +1,6 @@
 # National registration and tax identifiers
 
-The register and field name determine which selector to use. A taxpayer, a business and a VAT registration can have different identifiers in the same jurisdiction.
+The register and field name determine which selector to use. A taxpayer, a business and a VAT registration can have different identifiers in the same jurisdiction. Check the [conversion guide](../guide/relationships.md) for supported directions and any extra fields you need.
 
 [Czech IČO](#czech-ičo) · [Estonian Registrikood](#estonian-registrikood) · [Finnish Business ID (Y-tunnus)](#finnish-business-id-y-tunnus) · [Indian GSTIN structural envelope](#indian-gstin-structural-envelope) · [Indian Permanent Account Number](#indian-permanent-account-number) · [Mexican RFC](#mexican-rfc) · [Polish REGON](#polish-regon) · [Slovenian matična številka](#slovenian-matična-številka) · [Swedish organisation numbers](#swedish-organisation-numbers) · [EORI](#eori)
 

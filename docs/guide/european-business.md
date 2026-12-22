@@ -12,7 +12,7 @@ a key, a century or an establishment reference.
 identifies “les 5 derniers chiffres du numéro Siret” and “les neuf premiers étant ceux du Siren”.
 `Siret::toSiren(): Siren` reads the independently checked first nine digits.
 `Siren::toSiret(string $nic): Siret` requires all five ASCII digits. Use the
-original `$siret->nic` to reverse the projection. A bad combined control throws
+original `$siret->nic` to reverse the projection. If the SIREN and NIC together fail the SIRET check, the method throws
 `InvalidSiretException`, including on the [special La Poste path](../reference/fr.md#fr-siret-provenance).
 
 ```php
@@ -38,7 +38,8 @@ if ($vat !== null) {
 
 [DGFiP's field definition and observed exceptions](../reference/fr.md#fr-tva-provenance)
 separate the two-character key from the nine-digit body. Pass the assigned
-key to `toVat()`, here `'56'` on a synthetic record. `EuVat::fromNational()`
+key to `toVat()`. Here `'56'` is the numeric key for the synthetic SIREN
+`001234566`. Do not reuse it as a default. `EuVat::fromNational()`
 adds the country prefix `FR`. Supplying `'FR'` as the key would instead place
 two letters in the national field. The key can legitimately contain letters.
 
@@ -47,18 +48,23 @@ two letters in the national field. The key can legitimately contain letters.
 - `Siren::toVat(string $key): ?Vat` takes exactly two uppercase ASCII letters
   or digits. An inconsistent numeric key raises `InvalidVatException`. A key
   containing letters is subject to the existing, limited VAT checks.
-- `Siren::toNumericVatCandidate(): ?Vat` computes only the **CORROBORATED**
-  numeric profile, `(12 + 3 × (SIREN mod 97)) mod 97`. The result for
-  `001234566` is 56. This calculation cannot confirm registration or recover an
-  assigned alphanumeric key. All three VAT operations skip ambiguous `000`
-  bodies. This precaution can hide a usable candidate. The Monaco interpretation
-  remains **UNSOURCED**. Raw properties and parsing are unchanged.
+- `Siren::toNumericVatCandidate(): ?Vat` computes the numeric key with
+  `(12 + 3 × (SIREN mod 97)) mod 97`. The [published data](../reference/fr.md#fr-tva-provenance)
+  support the formula. The calculation cannot recover an assigned key containing
+  letters or confirm registration.
+
+All three VAT conversions return `null` for bodies starting with `000` when
+the arguments are well formed. This precaution can exclude usable results.
+The prefix alone does not establish a Monaco registration. The VAT parser
+can still accept these bodies.
 
 Malformed NIC or key arguments raise `InvalidArgumentException`.
 
 ## Nordic and Swiss representations
 
 Each forward method below returns the jurisdiction's `Vat` object.
+Of these results, only the Finnish and Swedish objects can be passed to
+`EU\Vat::fromNational()`. The Norwegian and Swiss forms are outside EU VAT.
 The reverse returns the named business type. With the exception of a
 Swedish personal core, these operations preserve the entire canonical
 business number. Original punctuation and language spellings are lost at parse time.
@@ -143,8 +149,8 @@ Keep the same local day to reproduce a temporal conversion.
 equates the registered sole trader's tax reference with their PPSN.
 Applying that identity specifically to VAT is an **unconfirmed assumption**.
 Use these projections only with independent evidence for the trader's VAT
-registration and number. The PPS and VAT suffix policies are independent,
-so identical national text round-trips only in their intersection.
+registration and number. The PPS and VAT parsers accept different suffixes.
+A conversion returns `null` if the other parser rejects the same text.
 
 For both Dutch routes retain the two digits after B to reconstruct the
 original. Malformed suffixes raise `InvalidArgumentException`. A current

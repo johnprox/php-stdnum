@@ -2,7 +2,7 @@
 
 ## Postal routing
 
-Each operation returns an object of the same national type. Projecting an extended code discards its suffix. Keep that suffix if you need to restore the complete address. A `with…` method supplies or replaces the suffix on a new object. Pass exactly the ASCII digits shown, including zeros. An invalid argument raises `InvalidArgumentException`. None of these operations checks assignment or deliverability.
+These methods shorten or extend postal codes from Mongolia, Lebanon, Palestine and Nepal. A shorter code loses its suffix. Keep that suffix if you need to restore the complete address. A `with…` method supplies or replaces the suffix on a new object. Pass exactly the ASCII digits shown, including zeros. An invalid argument raises `InvalidArgumentException`. None of these operations checks assignment or deliverability.
 
 | Field | Projection | Construction | Scope |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ echo $point->toArea()->value(), PHP_EOL; // P610
 ```
 
 - **Mongolia.** The [Communications Regulatory Commission, unified postal code](https://crc.gov.mn/shuudan/suudangiin-negdsen-kod-xaiagzuulalt-2) defines the nine-digit “Шуудангийн нэгдсэн код” by adding four digits to the zoning code. The [UPU organizational address](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mngEn.pdf) illustrates both groups.
-- **Lebanon.** The [September 2004 UPU/LibanPost sheet, archived 31 January 2012](https://web.archive.org/web/20120131080013id_/http://www.upu.int/fileadmin/documentsFiles/activities/addressingUnit/lbnEn.pdf) gives the “Postcode” as “4 digits, or 8 digits” and shows the building extension separately from the box number. This **PARTIAL** historical profile makes no claim about current nationwide use. The [2018 sheet](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lbnEn.pdf) omits these codes.
+- **Lebanon.** The [September 2004 UPU/LibanPost sheet, archived 31 January 2012](https://web.archive.org/web/20120131080013id_/http://www.upu.int/fileadmin/documentsFiles/activities/addressingUnit/lbnEn.pdf) gives the “Postcode” as “4 digits, or 8 digits” and shows the building extension separately from the box number. This profile covers the September 2004 layout. It cannot establish current nationwide use. The [2018 sheet](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lbnEn.pdf) omits these codes.
 - **Palestine.** [Instructions No. 1 of 2022, articles 4–5](https://mjr.ogb.gov.ps/Decrees/ViewText/32052) allow both area and facility postcodes. The [UPU, May 2025](https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/pseEn.pdf) illustrates the four additional digits in the postal administration address.
 
 ### Nepalese editions

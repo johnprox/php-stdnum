@@ -34,7 +34,7 @@ The linked tables give both directions where available, including method signatu
 | Link company, tax and civil records | [Americas and Australia](americas-and-australia.md) including Canadian BN, GST/HST and QST, Australian ABN and Brazilian establishments. [Asia and Africa](asia-and-africa.md) including GSTIN, PAN, TAN, Turkish MERSIS, Japanese invoices and historical identity documents |
 | Maintain a product catalogue | [GTIN widths, grouping indicators and UPC-E](global-relationships.md#trade-items), [ISBN, ISBN-A, DOI, ISMN and ISSN](global-relationships.md#books-scores-and-serials), [Italian AIC barcodes](../reference/it.md#it-aic-provenance) |
 | Identify a work or device | [ISAN versions, IMEI, IMEISV and shared MEID profiles](global-relationships.md) |
-| Compare shipping or document records | [Postal areas and historical Andorran passports](address-relationships.md), [US ZIP extensions and American passport fields](americas-and-australia.md) |
+| Compare shipping or document records | [Postal areas and historical Andorran passports](address-relationships.md), [US ZIP+4 and passport numbers from Costa Rica, Ecuador and Guatemala](americas-and-australia.md) |
 | Reconcile activity classifications | [Romanian CAEN and NACE](../reference/ro.md#romanian-and-european-activity-codes), [Eurostat correspondences between NACE editions](../reference/eu.md#nace-correspondences) |
 
 ## Read the return type
@@ -45,11 +45,11 @@ The linked tables give both directions where available, including method signatu
 - A throwing construction can raise the target's [typed validation exception](../reference/api.md#validation) if the complete value is inconsistent. Reuse the original reference day for [date-dependent revalidation](../reference/eu.md#country-prefix-and-dispatch).
 - A correspondence can have zero, one or several results. For example, use `NaceRev2::rev21Matches()` to review possible classifications. The first entry has no special priority.
 
-Retain the source when you need exact reconstruction. A projection can discard a branch, a century, an issue variant or the original width. A successful round trip in one direction does not guarantee a unique inverse.
+Retain the source when you need exact reconstruction. For example, converting a SIRET to a SIREN drops the five-digit NIC. Other conversions can lose a branch, a century, an issue variant or the original width. A successful round trip in one direction does not guarantee a unique inverse.
 
 ## Compare imported fields
 
-An ERP can compare the company on a supplier invoice with a separately submitted SIREN. This synthetic invoice uses a computed numeric VAT key. The key occupies two positions before the SIREN. The EU representation adds the country prefix `FR` before that key. The calculation cannot establish registration or recover an assigned alphanumeric key. Preserve the difference between disagreement and insufficient evidence. Use the same approach in [Laravel](../integrations/laravel.md#compare-related-form-fields) and [Symfony](../integrations/symfony.md#compare-related-dto-fields).
+An ERP can compare the company on a supplier invoice with a separately submitted SIREN. For the synthetic SIREN `001234566`, the [numeric VAT calculation](european-business.md#establishments-and-tax-keys-in-france) gives the key `56`. The key occupies two positions before the SIREN. The EU representation adds the country prefix `FR` before that key. The calculation cannot establish registration or recover an assigned alphanumeric key. Preserve the difference between disagreement and insufficient evidence. Use the same approach in [Laravel](../integrations/laravel.md#compare-related-form-fields) and [Symfony](../integrations/symfony.md#compare-related-dto-fields).
 
 ```php
 <?php
@@ -75,7 +75,7 @@ if ($vat !== null) {
 }
 ```
 
-Compare values only after projection onto the same type. A [SEPA creditor comparison](sepa.md#compare-identifiers-on-import) has its own rule because the business code does not distinguish the creditor. When an application needs registry confirmation, keep it separate from structural checks.
+Both values here come from the same SIREN. With independent records, `false` means the SIRENs differ. A `null` result means the VAT body starts with `000` or fails the standalone SIREN check. Compare values only after converting both to the same type. A [SEPA creditor comparison](sepa.md#compare-identifiers-on-import) has its own rule because the business code does not distinguish the creditor. When an application needs registry confirmation, keep it separate from structural checks.
 
 ## Publish and sell a book
 

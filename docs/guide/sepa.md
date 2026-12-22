@@ -33,6 +33,9 @@ var_dump($imported->businessCode()); // NULL
 var_dump($imported->toFinnishBusinessId()?->compact() === $id->compact()); // bool(true)
 ```
 
+The imported CI uses `ZZZ` for an unused business code, so `businessCode()`
+returns `null`. The comparison ignores the difference between `ZZZ` and `A01`.
+
 For an independently supplied national number, keep the unavailable case
 separate. Here a valid CI with another issuer or an unsupported Spanish
 fiscal code yields `null`. A different supported Spanish NIF yields `false`.
@@ -62,9 +65,10 @@ non-qualifying field or a failed target check. The CI itself may still be
 valid. See the [CI parser and field definitions](../reference/banking-and-securities.md#global-sepa-creditor-identifier-provenance).
 
 - `$businessCode` is a required string where shown. Use `'ZZZ'` for an unused
-  code. Supply exactly three uppercase ASCII letters, digits or permitted
-  SEPA punctuation, without spaces or a double slash. Malta uses only
-  letters and digits. The Italian SEDA service specifies `SED` and
+  code. Supply exactly three characters from `A–Z`, `0–9` and the punctuation
+  `/ ? : ( ) . , ' + -`. Spaces and `//` are forbidden. Malta accepts only
+  letters and digits. On a qualifying route, an invalid code such as `K0!`
+  throws `InvalidArgumentException`. The Italian SEDA service specifies `SED` and
   extraction requires that designation.
 - Supply PSP fields as exact canonical strings. A malformed additional field
   on a qualifying route throws `InvalidArgumentException`. Do not invent a
@@ -78,7 +82,9 @@ valid. See the [CI parser and field definitions](../reference/banking-and-securi
 
 ### Issuance and subsequent use
 
-[EPC262-08 §4][epc] describes `ZZZ` as the default at issuance. It allows
+[EPC262-08 §4][epc] describes `ZZZ` as the default at issuance.
+`businessCode()` returns `null` for `ZZZ` and the three characters for any
+other code. The scheme allows
 a creditor to replace that code later. The code does not contribute to
 the check digits or distinguish creditors.
 

@@ -1,6 +1,6 @@
 # What validation establishes
 
-A successful parse means the input meets the selected field's documented structural checks. Issuance, authenticity, ownership, active registration and legal or transaction eligibility require independent evidence. For eligible EU VAT numbers, VIES can check current cross-border registration. A negative VIES response supplies no rule for rejecting a spelling. [Identifiers by jurisdiction](README.md) · [VIES results](../guide/online-verification.md)
+A successful parse means the input meets the selected field's documented structural checks. Issuance, authenticity, ownership, active registration and legal or transaction eligibility require independent evidence. A successful conversion also leaves open whether the two numbers were issued to the same holder. For eligible EU VAT numbers, VIES can check current cross-border registration. A negative VIES response supplies no rule for rejecting a spelling. [Identifiers by jurisdiction](README.md) · [VIES results](../guide/online-verification.md)
 
 For example, the presence of a final check digit does not tell you whether the parser can calculate it. Before accepting a payment, look up the exact field and check which tests apply. [Bank accounts and payment references](banking-examples.md) illustrates the difference between account structure and allocation.
 
