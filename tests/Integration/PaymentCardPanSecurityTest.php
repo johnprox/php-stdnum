@@ -17,6 +17,7 @@ use Stdnum\Integration\IdentifierCodec;
 use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Symfony\Form\DataTransformer\IdentifierToStringTransformer;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
+use Stdnum\Tests\Contract\ExceptionExports;
 
 // These strings are arithmetic constructions, never card/customer
 // records or a claim of nonassignment. PCI SSC FAQs 1492 and 1146 distinguish
@@ -53,40 +54,24 @@ it('roundtrips PAN through native serialization and revalidates restored text', 
 
 it('redacts PAN errors even through inherited constructors factories and input replacement', function (): void {
     expect(class_exists(PaymentCardPan::class))->toBeTrue();
-    // The check digit should be 4. Keep both the input and its prefix out of other PHPUnit data set names.
+    // The check digit should be 4.
     $raw = str_repeat('08', 7).'05';
     $oldArgs = ini_set('zend.exception_ignore_args', '0');
     $oldLength = ini_set('zend.exception_string_param_max_len', '200');
     try {
-        $errors = [
-            new InvalidPaymentCardPanException($raw, GenericInvalidReason::InvalidChecksum, 'Synthetic checksum failure.'),
-            InvalidPaymentCardPanException::invalidFormat($raw),
-            InvalidPaymentCardPanException::invalidLength($raw),
-            InvalidPaymentCardPanException::invalidChecksum($raw),
-            InvalidPaymentCardPanException::inputTooLarge(str_repeat($raw, 20)),
-        ];
-        foreach ([static fn () => new PaymentCardPan($raw), static fn () => PaymentCardPan::parse($raw)] as $parse) {
-            try {
-                $parse();
-                test()->fail('The synthetic final-digit fault must be rejected.');
-            } catch (InvalidPaymentCardPanException $error) {
-                $errors[] = $error;
+        ExceptionExports::check(PaymentCardPan::class, [$raw]);
+        foreach (ExceptionExports::panErrors($raw) as $copy) {
+            expect($copy->value === '[redacted]')->toBeTrue()->and($copy->getPrevious() === null)->toBeTrue();
+            foreach ([$copy->getMessage(), (string) $copy, json_encode(get_object_vars($copy), JSON_THROW_ON_ERROR)] as $rendered) {
+                expect(str_contains($rendered, $raw))->toBeFalse()->and(str_contains($rendered, substr($raw, 0, 12)))->toBeFalse();
             }
-        }
-        foreach ($errors as $error) {
-            foreach ([$error, $error->forInput($raw)] as $copy) {
-                expect($copy->value)->toBe('[redacted]')->and($copy->getPrevious())->toBeNull();
-                foreach ([$copy->getMessage(), (string) $copy, print_r($copy, true), json_encode(get_object_vars($copy), JSON_THROW_ON_ERROR)] as $rendered) {
-                    expect($rendered)->not->toContain($raw)->not->toContain(substr($raw, 0, 12));
+            foreach ($copy->getTrace() as $frame) {
+                if (! str_starts_with($frame['class'] ?? '', 'Stdnum\\')) {
+                    continue;
                 }
-                foreach ($copy->getTrace() as $frame) {
-                    if (! str_starts_with($frame['class'] ?? '', 'Stdnum\\')) {
-                        continue;
-                    }
-                    foreach ($frame['args'] ?? [] as $argument) {
-                        if (is_string($argument)) {
-                            expect($argument)->not->toContain($raw);
-                        }
+                foreach ($frame['args'] ?? [] as $argument) {
+                    if (is_string($argument)) {
+                        expect(str_contains($argument, $raw))->toBeFalse();
                     }
                 }
             }

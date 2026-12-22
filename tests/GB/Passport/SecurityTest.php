@@ -9,6 +9,7 @@ declare(strict_types=1);
 use Stdnum\GB\InvalidPassportException;
 use Stdnum\GB\Passport;
 use Stdnum\GB\PassportFormat;
+use Stdnum\Tests\Contract\ExceptionExports;
 
 beforeEach(function (): void {
     expect(class_exists(Passport::class))->toBeTrue();
@@ -43,30 +44,30 @@ it('preserves canonical passport text and redacts diagnostic output', function (
 it('retains no rejected input in typed exceptions or their default renderings', function (): void {
     $previous = ini_set('zend.exception_ignore_args', '0');
     try {
-        // Avoid digits used in other data set names. PHPUnit includes its result cache in the trace.
-        foreach (['private-passport-input-190465', str_repeat('83', 4), str_repeat('7', 129)] as $input) {
+        $inputs = ['private-passport-input-190465', str_repeat('83', 4), str_repeat('7', 129)];
+        ExceptionExports::check(Passport::class, $inputs);
+        foreach ($inputs as $input) {
             try {
                 Passport::parse($input);
                 test()->fail('Invalid passport input must throw a typed exception.');
             } catch (InvalidPassportException $exception) {
-                expect($exception->value)->toBe('[redacted]')->and($exception->getPrevious())->toBeNull();
-                foreach ([$exception->getMessage(), (string) $exception, $exception->getTraceAsString(), json_encode($exception, JSON_THROW_ON_ERROR),
-                    print_r($exception, true), var_export($exception, true)] as $rendered) {
-                    expect($rendered)->not->toContain($input);
+                expect($exception->value === '[redacted]')->toBeTrue()->and($exception->getPrevious() === null)->toBeTrue();
+                foreach ([$exception->getMessage(), (string) $exception, $exception->getTraceAsString(), json_encode($exception, JSON_THROW_ON_ERROR)] as $rendered) {
+                    expect(str_contains($rendered, $input))->toBeFalse();
                 }
                 $observed = 0;
                 foreach ($exception->getTrace() as $frame) {
                     if (str_starts_with($frame['class'] ?? '', 'Stdnum\\') && isset($frame['args'][0])) {
                         $observed++;
-                        expect($frame['args'][0])->toBeInstanceOf(SensitiveParameterValue::class);
+                        expect($frame['args'][0] instanceof SensitiveParameterValue)->toBeTrue();
                     }
                 }
                 expect($observed)->toBeGreaterThan(0);
             }
         }
         foreach (['invalidFormat', 'invalidLength', 'inputTooLarge'] as $factory) {
-            $error = InvalidPassportException::$factory('private-passport-input-190465');
-            expect($error->value)->toBe('[redacted]')->and($error->getMessage())->not->toContain('private-passport-input-190465');
+            $error = InvalidPassportException::$factory($inputs[0]);
+            expect($error->value === '[redacted]')->toBeTrue()->and(str_contains($error->getMessage(), $inputs[0]))->toBeFalse();
         }
     } finally {
         ini_set('zend.exception_ignore_args', $previous);
