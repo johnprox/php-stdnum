@@ -127,10 +127,10 @@ final readonly class Matricule implements SemanticExtractor, BranchCorroborated,
                 throw InvalidMatriculeException::invalidFormat($normalized);
             }
             if (strlen($normalized) !== 13) {
-                // An 11-digit value with a birth-month and day field and a check digit
+                // An 11-digit value with month 00–12, day 00–31 and a check digit
                 // in either series of RGD 16 mars 1994 Art. 1er (which applied to
-                // natural persons until 2013-12-06: RGD 28 novembre 2013, Art. 8) is the
-                // pre-2014 natural-person matricule — a declared class, not a typo.
+                // natural persons until 2013-12-06: RGD 28 novembre 2013, Art. 8) matches
+                // the historical personal matricule rules. A tax dossier number can match too.
                 // Classified at the length rejection, after the format check (docs/development/architecture.md#validation-and-typed-failures).
                 if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
                     throw InvalidMatriculeException::unsupportedIdentifierClass($normalized);
