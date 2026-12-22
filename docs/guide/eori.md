@@ -166,3 +166,6 @@ $xi = $gb?->withUkPrefix('XI');
 echo $xi?->value(), PHP_EOL; // XI012345620007
 var_dump($xi->withUkPrefix('GB')?->value() === $gb->value()); // bool(true)
 ```
+
+Both calls succeed for these fixed inputs. For imported data, check that
+`$gb` and `$xi` are both non-null before comparing the two numbers.

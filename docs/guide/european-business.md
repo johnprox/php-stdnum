@@ -46,8 +46,8 @@ two letters in the national field. The key can legitimately contain letters.
 - `Vat::toSiren(): ?Siren` returns null for a body that fails standalone validation.
   Keep `$vat->key` to reconstruct the national VAT number.
 - `Siren::toVat(string $key): ?Vat` takes exactly two uppercase ASCII letters
-  or digits. An inconsistent numeric key raises `InvalidVatException`. A key
-  containing letters is subject to the existing, limited VAT checks.
+  or digits. An inconsistent numeric key raises `InvalidVatException`. The parser does
+  not recalculate a key containing letters.
 - `Siren::toNumericVatCandidate(): ?Vat` computes the numeric key with
   `(12 + 3 × (SIREN mod 97)) mod 97`. The [published data](../reference/fr.md#fr-tva-provenance)
   support the formula. The calculation cannot recover an assigned key containing
