@@ -40,7 +40,7 @@ The issuer’s tenth-digit equation remains unresolved. The generation policy sa
 
 ## Turkish MERSİS number
 
-**Related fields.** [Chamber guidance from Aydın and Sakarya](../guide/asia-and-africa.md#business-records-and-fixtures) corroborates two layouts. Use 0 plus the VKN and five assigned digits for the corporate profile, or the TCKN plus 000 and two assigned digits for a sole proprietor. Both projections lose the suffix and can miss migrated records.
+**Related fields.** [Chamber guidance from Aydın and Sakarya](../guide/asia-and-africa.md#business-records-and-fixtures) corroborates two layouts. For a company, `fromVkn()` adds a leading zero to the VKN and appends the five digits you supply. For a sole proprietor, supply the TCKN and the full five-digit suffix to `fromTcKimlik()`, including the initial `000`. The reverse methods `toVknCandidate()` and `toTcKimlikCandidate()` discard the suffix and can miss migrated records.
 
 `tr.mersis` · `Stdnum\TR\Mersis`
 
@@ -73,8 +73,8 @@ representation (`tr-passport-historical-lexical-envelope`). This is not an
 exhaustive issuing allocation grammar or a current-generation certification.
 
 The independent **LEXICAL_ONLY** Faker constructs the chosen letter `U` and
-eight decimal draws. `U` is an illustrative subset choice, never a required or
-allocated prefix. No checksum, allocation, document class or generation can be
+eight decimal draws. The parser does not require the generator’s `U` prefix or
+check its allocation. No checksum, allocation, document class or generation can be
 inferred from a successful parse or generation.
 
 **Sources and applicable generations.**

@@ -32,7 +32,7 @@ The issuer limits its NIC verification service to registered external institutio
 
 **Native generation.**
 
-Post-2016 twelve-position Sri Lankan NIC spelling, fixed 1985 and eight opaque decimal positions. After 1985 draw 0–99999999 once and pad to eight places. The year is a fixed visual profile. The library does not encode an ordinal day, sex, legacy conversion or a terminal control. No consent-based verification is performed. [Synthetic fixture policy and collision limits](../development/architecture.md#deterministic-generation-and-time)
+Post-2016 twelve-position Sri Lankan NIC spelling, fixed 1985 and eight opaque decimal positions. After 1985 draw 0–99999999 once and pad to eight places. The year is a fixed visual profile. The generator does not encode an ordinal day, sex or a check digit. To convert a legacy NIC, pass the matching four-digit year in the 1900s to `toNic12()`. This drops the last letter. To try the reverse conversion, supply the original uppercase `V` or `X` to `toLegacyCandidate()`. It returns `null` unless the twelve digits start with `19` and have a zero in position eight. No consent-based verification is performed. [Synthetic fixture policy and collision limits](../development/architecture.md#deterministic-generation-and-time)
 
 <a id="lk-passport-provenance"></a>
 
