@@ -134,7 +134,11 @@ final readonly class Siren implements Detectable, Fakeable, Formattable, JsonSer
         return new Siret($this->value.$nic);
     }
 
-    /** Supply the exact VAT key. Skip ambiguous Monaco pseudo-SIREN bodies. */
+    /**
+     * Check the supplied VAT key format first. A malformed key raises
+     * InvalidArgumentException. Then return null for a SIREN starting with `000`.
+     * Otherwise, construct the VAT number. A wrong numeric key raises InvalidVatException.
+     */
     public function toVat(#[\SensitiveParameter] string $key): ?Vat
     {
         if (preg_match('/\A[A-Z0-9]{2}\z/D', $key) !== 1) {

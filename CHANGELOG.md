@@ -4,6 +4,10 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+Clarified conversion requirements, validation limits and test data generation. The registry now explains when a French VAT body can fail the SIREN check, which passport formats the generators use and what a VIES result can establish.
+
+Applications that display or snapshot registry explanations or the generation catalogue may see different text. Validation, detection, conversions, seeded output and localized messages are unchanged.
+
 ## [0.5.0] - 2026-12-22
 
 Extract a French company’s SIREN from an establishment’s SIRET. To reconstruct the SIRET, keep the five-digit NIC, including its leading zeros.

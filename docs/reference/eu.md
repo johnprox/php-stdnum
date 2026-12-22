@@ -240,7 +240,7 @@ var_dump($eu->toNational() instanceof Stdnum\RO\Vat); // bool(true)
 ```
 
 
-- Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
+- Separators stripped (whitespace, `-`, `.`, `/`, `,`, `:`) and the value upper-cased. **Library policy**.
 - The normalized value must begin with a two-letter prefix. A missing or malformed prefix gives `InvalidFormat`. No separate grade is assigned to this representation rule.
 - The prefix must resolve to a member state with a national VAT type in the library registry (Registry::byIso, Kind::Vat, implementing NationalVatNumber, never the dispatcher itself); otherwise InvalidComponent, unless the declared-class rule below applies. **Library policy**.
 - Prefix 'EU' (and the Iso::EU jurisdiction) never resolves to a member state: the dispatcher refuses to route into its own jurisdiction. **Corroborated**.

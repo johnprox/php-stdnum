@@ -150,7 +150,7 @@ These 30 selectors implement at least one of the two contracts. The table shows 
 It returns null before birth, on an inferred CNP century or when the date is unavailable.
 The library counts a leap-day anniversary on 1 March in a common year. Local legal rules can differ.
 
-Internally, `CivilAge::fromDate(?DateTimeImmutable $birth, DateTimeImmutable $at): ?int` applies that calculation to an already decoded date. It compares each argument's own calendar fields and returns null for a missing or future birth date. Although callable in PHP, v0.4.0 marks it `@internal`. Use `years()` for the supported identifier API.
+Internally, `CivilAge::fromDate(?DateTimeImmutable $birth, DateTimeImmutable $at): ?int` applies that calculation to an already decoded date. It compares each argument's own calendar fields and returns null for a missing or future birth date. The method is callable in PHP but marked `@internal`. Use `years()` for the supported identifier API.
 
 The generated PESEL below has age `20`. The first comparison prints `NULL` for a match and the second prints `Mismatch` for a higher minimum age. PESEL and codice fiscale map their own sex enums to `EncodedSex`. Romanian CNP retains `getGender()` and its own age API.
 

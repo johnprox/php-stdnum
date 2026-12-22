@@ -366,7 +366,7 @@ Changing the prefix to XI with `withUkPrefix()` cannot establish eligibility.
 | VAT identity, ordinary nine digits and first-seven/final-two structure | HMRC VATREG03700 and EM3058, current pages read 2026-11-08, naming VAT registration | SOURCED current format; formula details in EM3058 are withheld. |
 | MOD97 weights 8..2, decimal control orientation, +55 alternative and first-nine branch core | BMF November 2020 printed 8–9, exact GB VAT table and worked example | SOURCED for that historical formation; universal all-period applicability is not certified. |
 | GD000–499, HA500–999 and nonzero numeric core | Same exact GB table; current VATREG12450 names GD/HA identity | SOURCED supported historical forms; completeness/current range continuity remains limited. |
-| Accept either congruence without historical allocation exclusions | Structural parsing policy; see the exclusions below | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
+| Accept either congruence without historical allocation exclusions | Structural parsing policy. | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
 | Retain suffix 000 | BMF format 2 requires a positive branch suffix. | UNSOURCED as a VAT allocation. Preserving a supplied 000 can admit an unassigned suffix. |
 | GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15/16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |

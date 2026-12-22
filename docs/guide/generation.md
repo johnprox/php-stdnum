@@ -19,7 +19,7 @@ For [coherent fixtures](relationships.md#coherent-fixtures), generate one source
 
 ## Reproduce a failed fixture
 
-Pin the package to the version that produced the fixture (for this example, `composer require php-stdnum/php-stdnum:0.4.0`). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.
+Pin the package to the version that produced the fixture (for example, `composer require php-stdnum/php-stdnum:0.5.0` to replay a v0.5.0 fixture). Commit the application's `composer.lock` and use `composer install` when replaying the test. A later package version can produce a different value from the same seed.
 
 Record the selector, native options, seed and, for date-dependent generators, the reference date **with its timezone** alongside the failed assertion. The same instant can fall on different civil dates in different timezones. These two fixtures can be recreated independently of the order in which the tests run.
 

@@ -116,7 +116,7 @@ The Croatian *osobni identifikacijski broj* (OIB) is used for identification of 
 
 ### Validation rules
 
-- Strip separators (whitespace, '-', '.', '/', ',', ':') and upper-case the input via the shared VatSeparators::strip(). **Library policy**.
+- Strip separators (whitespace, `-`, `.`, `/`, `,`, `:`) and upper-case the input via the shared VatSeparators::strip(). **Library policy**.
 - An optional leading 'HR' country prefix is stripped once (constructor path). **Sourced**.
 - fromNationalNumber() (the EU\Vat dispatch entry) strips no prefix: a value still leading with 'HR' after separator stripping is a doubled prefix and is rejected as InvalidFormat. **Library policy**.
 - After normalisation and prefix strip the value must consist of digits only, else InvalidFormat. **Sourced**.

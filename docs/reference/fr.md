@@ -129,7 +129,7 @@ Further source material: [INSEE 6665190](https://www.insee.fr/fr/information/666
 
 ### Validation rules
 
-- Separators stripped (whitespace, '-', '.', '/', ',', ':') and the value upper-cased. **Library policy**.
+- Separators stripped (whitespace, `-`, `.`, `/`, `,`, `:`) and the value upper-cased. **Library policy**.
 - Prefix resolved by width: a 13-character normalised value starting 'FR' loses the one outer country prefix; an 11-character value is never prefix-stripped (its key may itself be 'FR'). **Library policy**.
 - After prefix handling the value must be non-empty and contain only 0-9 and A-Z, else InvalidFormat. **Sourced**.
 - Exactly 11 characters (a two-character key and a nine-digit body), else InvalidLength. **Sourced**.

@@ -58,10 +58,10 @@ use Stringable;
  * Declared in Registry\Provenance:
  *  - [CORROBORATED:nl-bsn-reject-all-zero] 000000000 is rejected although it passes the elfproef.
  *
- * Declared, not validated ({@see \Stdnum\Registry\UnsupportedIdentifiers}): the
- * BRP's A-nummer (`nl-a-nummer`), recognised by its published conditions and
- * reported as `unsupported_identifier_class`, and the IND's V-nummer
- * (`nl-v-nummer`), ten digits with no check, refused as `InvalidLength`.
+ * For ten digits after normalisation, `check()` reports `UnsupportedIdentifierClass`
+ * on a match with the BRP A-nummer rules (`nl-a-nummer`) and `InvalidLength` otherwise.
+ * The IND V-nummer (`nl-v-nummer`) can match by coincidence. It has no separate
+ * predicate in {@see UnsupportedIdentifiers}.
  *
  * Rules, sources and grades: docs/reference/nl.md#nl-bsn-provenance
  *
@@ -103,9 +103,9 @@ final readonly class Bsn implements Detectable, Fakeable, Formattable, JsonSeria
             }
 
             if (strlen($normalized) > 9 || strlen($normalized) < 8) {
-                // Ten digits meeting the BRP's A-nummer conditions is the administration
-                // number — a declared class, not a typo. Its width differs from the BSN's,
-                // so it can only be met here, at the length rejection (docs/development/architecture.md#validation-and-typed-failures).
+                // Only a ten-digit value can match the A-nummer rules, so we
+                // classify it here at the length check, after checking the format
+                // (docs/development/architecture.md#validation-and-typed-failures).
                 if (UnsupportedIdentifiers::isDeclaredClass(self::class, $normalized)) {
                     throw InvalidBsnException::unsupportedIdentifierClass($normalized);
                 }
