@@ -19,7 +19,7 @@ Each locale has one editable `translations/<locale>.json` with 52 canonical slot
 
 ## Review and corrections
 
-English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. This includes `requirement_mismatch` and `requirement_unavailable`, the two new messages for personal requirements.
+English and Romanian are the reference languages. The project maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues are unchanged in v0.5.0. The review included `requirement_mismatch` and `requirement_unavailable`, the two messages added for personal requirements in v0.4.0.
 
 **Fluent in a supported language?** [Join the community review](https://github.com/php-stdnum/php-stdnum/issues/16) to find your locale, check its review status and comment on a single message or the whole catalogue. If everything reads well, tell us which version you checked. No PHP experience is needed.
 

@@ -206,7 +206,7 @@ if ($reason !== null) {
 
 In Laravel, select a bundled application locale and configure the translator’s fallback. In Symfony, enable translation and load the `validators` domain. Both frameworks use their own locale rules.
 
-English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
+English (`en`) and Romanian (`ro`) are the reference languages. The maintainer reviewed all 52 messages in each catalogue for v0.4.0. All 76 catalogues are unchanged in v0.5.0. We welcome community review of the other 74 locales. Their original 50 messages were AI-drafted and independently AI-reviewed. The two new comparison messages received AI review in all 76 locales. [Translation guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/development/translations.md#review-and-corrections)
 
 <a id="framework-integrations"></a>
 
