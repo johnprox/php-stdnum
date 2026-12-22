@@ -5100,7 +5100,7 @@
             "id": "global.gln",
             "source_reference": "docs/reference/publications-and-products.md#global-gln-provenance",
             "lexical_contract": "Exactly 13 ASCII decimal digits and final GS1 MOD10 control; leading zeroes preserved. Variable company-prefix/reference allocation is not inferred.",
-            "construction_subset": "12 successive local 0..9 decimal draws and final GS1 MOD10 control; no allocated company prefix.",
+            "construction_subset": "Draw 12 digits from 0 to 9 and append the GS1 MOD 10 check digit. The generator does not check prefix allocation.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5114,7 +5114,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "12",
             "limitations": [
-                "Decimal sampling is library policy; arbitrary digits are not an authorized, licensed or allocated GS1 Company Prefix.",
+                "The sampled digits give no assurance that a GS1 Company Prefix is authorized, licensed or allocated.",
                 "No issuance, nonassignment, reservation, uniqueness, licensing, registration, ownership, existence or holder-association guarantee.",
                 "Generated text can collide with assigned keys; no lookup, retry or live submission."
             ],
@@ -5153,7 +5153,7 @@
             "id": "global.gtin12",
             "source_reference": "docs/reference/publications-and-products.md#global-gtin12-provenance",
             "lexical_contract": "Exactly 12 ASCII decimal digits and the final GS1 MOD10 control; significant zeroes preserved. Prefix allocation and product registration are outside this structural contract.",
-            "construction_subset": "11 successive local 0..9 digit draws and final GS1 MOD10 control; no allocated prefix domain.",
+            "construction_subset": "Draw 11 digits from 0 to 9 and append the GS1 MOD 10 check digit. The generator does not check prefix allocation.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5167,7 +5167,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "11",
             "limitations": [
-                "Decimal body sampling is library policy, never an allocated or reserved GS1 range.",
+                "The sampled digits cannot establish whether a GS1 range is allocated or reserved.",
                 "No issuance, nonassignment, licensing, uniqueness, fictional identity, product existence, holder association, ownership, country of manufacture, valid barcode symbol or commercial availability guarantee.",
                 "Generated values can coincide with assigned GTINs; no registry lookup or live submission."
             ],
@@ -5177,7 +5177,7 @@
             "id": "global.gtin13",
             "source_reference": "docs/reference/publications-and-products.md#global-gtin13-provenance",
             "lexical_contract": "Exactly 13 ASCII decimal digits and the final GS1 MOD10 control; significant zeroes preserved. Prefix allocation and product registration are outside this structural contract.",
-            "construction_subset": "12 successive local 0..9 digit draws and final GS1 MOD10 control; no allocated prefix domain.",
+            "construction_subset": "Draw 12 digits from 0 to 9 and append the GS1 MOD 10 check digit. The generator does not check prefix allocation.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5191,7 +5191,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "12",
             "limitations": [
-                "Decimal body sampling is library policy, never an allocated or reserved GS1 range.",
+                "The sampled digits cannot establish whether a GS1 range is allocated or reserved.",
                 "No issuance, nonassignment, licensing, uniqueness, fictional identity, product existence, holder association, ownership, country of manufacture, valid barcode symbol or commercial availability guarantee.",
                 "Generated values can coincide with assigned GTINs; no registry lookup or live submission."
             ],
@@ -5201,13 +5201,13 @@
             "id": "global.gtin14",
             "source_reference": "docs/reference/publications-and-products.md#global-gtin14-provenance",
             "lexical_contract": "Exactly 14 ASCII decimal digits and the final GS1 MOD10 control; significant zeroes preserved. Prefix allocation and product registration are outside this structural contract.",
-            "construction_subset": "One indicator 1..8 draw, twelve successive 0..9 digit draws and final GS1 MOD10 control. Fixed-grouping-shaped structure only; no existing base GTIN or packaging relationship.",
+            "construction_subset": "Draw a grouping indicator from 1 to 8, draw twelve more digits and append the GS1 MOD 10 check digit. This construction establishes no link to an existing base GTIN or packaging relationship.",
             "formation_rules": [
                 {
                     "rule": "Ordinary fixed-measure GTIN-14 grouping indicator 1–8.",
                     "evidence_grade": "SOURCED",
                     "source": "GS1 General Specifications 26.0, ratified January 2026, section 2.1.7.2 (page 98). https://ref.gs1.org/standards/genspecs/26.0.0/",
-                    "scope": "Indicator range only; its distribution and unconstrained twelve-digit remainder are local sampling policy, not allocated GS1 Company Prefixes or a grouping of an existing product."
+                    "scope": "Only the indicator range is prescribed here. The library chooses the distribution and samples the remaining twelve digits without verifying a GS1 Company Prefix or an existing product grouping."
                 }
             ],
             "control_rules": [
@@ -5222,7 +5222,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "13",
             "limitations": [
-                "Decimal body sampling is library policy, never an allocated or reserved GS1 range.",
+                "The sampled digits cannot establish whether a GS1 range is allocated or reserved.",
                 "No issuance, nonassignment, licensing, uniqueness, fictional identity, product existence, holder association, ownership, country of manufacture, valid barcode symbol or commercial availability guarantee.",
                 "Generated values can coincide with assigned GTINs; no registry lookup or live submission."
             ],
@@ -5232,7 +5232,7 @@
             "id": "global.gtin8",
             "source_reference": "docs/reference/publications-and-products.md#global-gtin8-provenance",
             "lexical_contract": "Exactly 8 ASCII decimal digits and the final GS1 MOD10 control; significant zeroes preserved. Prefix allocation and product registration are outside this structural contract.",
-            "construction_subset": "7 successive local 0..9 digit draws and final GS1 MOD10 control; no allocated prefix domain.",
+            "construction_subset": "Draw 7 digits from 0 to 9 and append the GS1 MOD 10 check digit. The generator does not check prefix allocation.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5246,7 +5246,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "7",
             "limitations": [
-                "Decimal body sampling is library policy, never an allocated or reserved GS1 range.",
+                "The sampled digits cannot establish whether a GS1 range is allocated or reserved.",
                 "No issuance, nonassignment, licensing, uniqueness, fictional identity, product existence, holder association, ownership, country of manufacture, valid barcode symbol or commercial availability guarantee.",
                 "Generated values can coincide with assigned GTINs; no registry lookup or live submission.",
                 "GTIN-8 allocation and item reference belong to Member Organisations; no universal GS1-8 company-prefix derivation."
@@ -5317,7 +5317,7 @@
             "id": "global.imei",
             "source_reference": "docs/reference/international.md#global-imei-provenance",
             "lexical_contract": "Exactly 15 ASCII decimal digits with eight TAC digits, six serial digits (SNR) and a Luhn display check digit. Leading zeros are significant. The network spare-zero representation is separate.",
-            "construction_subset": "14 local decimal draws, then sourced Luhn display control; no allocated TAC.",
+            "construction_subset": "Draw fourteen digits without checking TAC allocation, then append the Luhn display check digit.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5331,7 +5331,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "14",
             "limitations": [
-                "Local decimal sampling supplies no authorized TAC or sequential manufacturer SNR assignment.",
+                "Sampling digits locally cannot establish TAC authorization or sequential assignment of the serial number by a manufacturer.",
                 "No issuance, nonassignment, reserved test range, uniqueness, registration, authenticity, manufacturer/model or actual device/software identity guarantee.",
                 "Generated text can collide with assigned identifiers; there is no lookup or live submission."
             ],
@@ -5355,7 +5355,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "14 decimal draws + 1 SVN draw",
             "limitations": [
-                "Local decimal sampling supplies no authorized TAC or sequential manufacturer SNR assignment.",
+                "Sampling digits locally cannot establish TAC authorization or sequential assignment of the serial number by a manufacturer.",
                 "No issuance, nonassignment, reserved test range, uniqueness, registration, authenticity, manufacturer/model or actual device/software identity guarantee.",
                 "Generated text can collide with assigned identifiers; there is no lookup or live submission.",
                 "The parser accepts reserved SVN 99. The generator uses the ordinary range 00–98."
@@ -5654,7 +5654,7 @@
             "id": "global.issn",
             "source_reference": "docs/reference/publications-and-products.md#global-issn-provenance",
             "lexical_contract": "Seven ASCII digits followed by a digit or X. The MOD 11 calculation uses weights from 8 down to 2. Leading zeros are significant. Allocation is unchecked.",
-            "construction_subset": "First digit 0..8, six further decimal draws, then exact MOD11 control 0..9/X. Library sampling policy, not an allocated or reserved range.",
+            "construction_subset": "Draw a first digit from 0 to 8, then six more digits and append the MOD 11 check character (0–9 or X). The generator does not check whether a range is allocated or reserved.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5709,7 +5709,7 @@
             "id": "global.lei",
             "source_reference": "docs/reference/banking-and-securities.md#global-lei-provenance",
             "lexical_contract": "20 ASCII characters: eighteen alphanumeric body positions and two decimal controls, complete original-order MOD97 remainder one. Historical reserved/control representations retained without date verification.",
-            "construction_subset": "Fixed 5067 example prefix, reserved 00, twelve drawn 0-9A-Z characters and forward MOD97 controls 02..98. Prefix and body distribution are library sampling policy, never reserved or issuer-assigned identities.",
+            "construction_subset": "Start with the example prefix 5067 and the reserved positions 00. Draw twelve characters from 0–9 and A–Z, then compute the MOD 97 check digits in 02–98. The generator does not verify reservation or assignment.",
             "formation_rules": [
                 {
                     "rule": "Four characters identify the initial issuer, followed by reserved 00 and twelve alphanumeric entity positions. The selected prefix 5067 appears in GLEIF’s own published LEI.",
@@ -5947,7 +5947,7 @@
             "id": "global.sscc",
             "source_reference": "docs/reference/publications-and-products.md#global-sscc-provenance",
             "lexical_contract": "Exactly 18 ASCII decimal digits and final GS1 MOD10 control; leading zeroes preserved. Variable company-prefix/reference allocation is not inferred.",
-            "construction_subset": "17 successive local 0..9 decimal draws and final GS1 MOD10 control; no allocated company prefix.",
+            "construction_subset": "Draw 17 digits from 0 to 9 and append the GS1 MOD 10 check digit. The generator does not check prefix allocation.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -5961,7 +5961,7 @@
             "clock_policy": "IGNORED",
             "local_draws": "17",
             "limitations": [
-                "Decimal sampling is library policy; arbitrary digits are not an authorized, licensed or allocated GS1 Company Prefix.",
+                "The sampled digits give no assurance that a GS1 Company Prefix is authorized, licensed or allocated.",
                 "No issuance, nonassignment, reservation, uniqueness, licensing, registration, ownership, existence or holder-association guarantee.",
                 "Generated text can collide with assigned keys; no lookup, retry or live submission."
             ],
@@ -11179,7 +11179,7 @@
             "id": "tr.passport",
             "source_reference": "docs/reference/tr.md#tr-passport-provenance",
             "lexical_contract": "One uppercase ASCII Latin letter plus eight ASCII decimal digits; qualified historical ordinary 2010 envelope.",
-            "construction_subset": "Chosen illustrative U plus eight ordered decimal draws; U is not a required or allocated prefix.",
+            "construction_subset": "Use U followed by eight independently drawn digits. The parser accepts other uppercase letters. The generator does not check whether U has been allocated or reserved.",
             "formation_rules": [],
             "control_rules": [],
             "control_applicability": "NONE",
