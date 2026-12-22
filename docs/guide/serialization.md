@@ -66,7 +66,7 @@ var_dump($copy instanceof Vat && $copy->compact() === $text); // bool(true)
 
 ## Choose the normalizer deliberately
 
-The new semantic methods use explicit names such as `encodedSex()`, `birthDateCandidates()` and `addressCode()`. Ordinary Symfony `ObjectNormalizer` discovery gains no keys from these methods. It can still expose existing getters, public properties, nested dates and enum data. A custom extractor, template, reflection tool or resource that calls every public method can disclose the new readings. Allowlist the response fields and inspect nested objects and collections too.
+The semantic methods added in v0.4.0 use explicit names such as `encodedSex()`, `birthDateCandidates()` and `addressCode()`. Ordinary Symfony `ObjectNormalizer` discovery gains no keys from these methods. It can still expose existing getters, public properties, nested dates and enum data. A custom extractor, template, reflection tool or resource that calls every public method can disclose the new readings. Allowlist the response fields and inspect nested objects and collections too.
 
 For DTOs, register `IdentifierNormalizer` before `ObjectNormalizer` and `JsonSerializableNormalizer` to apply the selected representation. With `JsonSerializableNormalizer` first, a registered identifier takes its canonical JSON path and skips the identifier mask. Check the actual service priorities after enabling or disabling the bundle. [Standalone and bundled examples](../integrations/symfony.md#serializer)
 
@@ -94,6 +94,8 @@ Choose from `type`, `iso`, `scheme`, `name`, `localName`, `abbreviation` and `ki
 ## Protect diagnostics and application data
 
 Parsing and native generation return the same value-object type with the same representations. Generated values can coincide with issued identifiers. Treat serialized objects, JSON, detection results containing parsed objects, editable form data and database values as full data. Deserialize PHP objects only from a trusted source.
+
+Since v0.5.0, `print_r()` and `var_dump()` omit the digits of an IMEI object, including one obtained from a MEID. The `value` property, `value()`, string conversion, JSON, native serialization and `var_export()` still expose the digits. Keep these representations out of logs.
 
 Library-owned diagnostics use protected parameters, value-independent messages and safe framework errors. `SensitiveIdentifier` identifies types whose package exceptions also redact the input property. Existing public exception properties for other types can retain bounded input. Frameworks may retain the submitted value in request objects, form views, violation roots and profiler data. PHP can print named-argument labels in traces, so use fixed argument names and avoid unpacking request keys into them.
 

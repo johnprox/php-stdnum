@@ -343,7 +343,7 @@ In a class-level validation callback, wait for both fields to contain typed valu
 
 Deploy or roll back the application mappings and library together. Treat validator metadata as sensitive. It can include an expected birth date, sex and a fixed reference day. On every upgrade, rollback or mapping change, isolate caches per release or clear and rebuild them using the **destination** code and configuration. Include compiled PHP exports and serialized pools. Restart long-running workers and verify that a known mismatch fails under the destination policy before serving requests.
 
-On Symfony 6.4 and 7.4, **any compiled `Identifier`** from this version can call `__wakeup()` on rollback. The previous version lacks that method, even for constraints without personal requirements. Ordinary PHP serialization is different. A serialized policy carries an option marker that the older validator rejects. A plain constraint can still load.
+On Symfony 6.4 and 7.4, loading an `Identifier` constraint compiled with php-stdnum v0.4.0 or v0.5.0 can call `__wakeup()` after a rollback to php-stdnum v0.3.0. That release lacks the method. Even a compiled constraint without personal requirements can fail. With ordinary PHP serialization, the v0.3.0 validator rejects the option marker on a serialized policy, but a plain constraint can still load.
 
 A cache hit can also bypass a new requirement silently. If the cached mapping predates the policy, Symfony can reuse the plain constraint without loading the new mapping. This can happen even between deployments using the same library version. The option marker cannot protect a policy absent from the cached metadata.
 
