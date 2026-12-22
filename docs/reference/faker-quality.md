@@ -41,10 +41,10 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `ao.bi` | SOURCE_CONSTRAINED | UNKNOWN | Angolan BI with nine decimal sequence positions, two uppercase letters, two decimal version positions and one opaque control digit. | [Source](ao.md#ao-bi-provenance) |
 | `ao.nif` | SOURCE_CONSTRAINED | UNKNOWN | Fixed 5, then inclusive 0–9,999 padded to 4 digits, then inclusive 0–99,999 padded to 5 digits. This samples the 2019 AGT type-5 corporate spelling. Current foreign-person sequences, citizen BI numbers and the former type-7 field have separate histories. | [Source](ao.md#ao-nif-provenance) |
 | `ao.passport` | LEXICAL_ONLY | UNKNOWN | N + seven decimal draws | [Source](ao.md#ao-passport-provenance) |
-| `ar.cbu` | CONTROL_CONSTRAINED | ALL | Institution 001..999 followed by 4 branch and 13 account digit draws,then independent block controls. Opaque structural fields,without allocation directory. | [Source](ar.md#ar-cbu-provenance) |
+| `ar.cbu` | CONTROL_CONSTRAINED | ALL | Choose an institution code from 001 to 999, draw four branch digits and thirteen account digits, then calculate each block’s check digit independently. No allocation directory is consulted. | [Source](ar.md#ar-cbu-provenance) |
 | `ar.cpa` | SOURCE_CONSTRAINED | NONE | Draw province index 0..23 in ABCDEFGHJKLMNPQRSTUVWXYZ, locality 1000..9999, then three independent 0..25 draws for A..Z. | [Source](ar.md#ar-cpa-provenance) |
 | `ar.cuit` | SOURCE_CONSTRAINED | UNKNOWN | Argentine legal-person CUIT with prefix 30, eight entity positions and an opaque verification digit. | [Source](ar.md#ar-cuit-provenance) |
-| `ar.cvu` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Four PSP and twelve customer decimal draws;fixed 000 marker and reserved 0;two independent BCRA block controls. Structural components without allocation or nonassignment inference. | [Source](ar.md#ar-cvu-provenance) |
+| `ar.cvu` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw four PSP digits and twelve customer digits. Use the fixed 000 marker and the reserved 0, then calculate each BCRA block’s check digit independently. The components cannot establish allocation or nonassignment. | [Source](ar.md#ar-cvu-provenance) |
 | `ar.dni` | SOURCE_CONSTRAINED | UNKNOWN | Use the modern RENAPER 70-million series. Fix 70 and append six padded digits for domestic field tests. The 60-million fiscal block, historical F/M and other registration routes are outside this subset. | [Source](ar.md#ar-dni-provenance) |
 | `ar.passport` | LEXICAL_ONLY | NONE | Fixed AAL followed by six decimal draws. | [Source](ar.md#ar-passport-provenance) |
 | `at.businessid` | CONTROL_CONSTRAINED | ALL | An unpadded decimal serial from 1 through 999999 and its lowercase BMF MOD17 check letter. | [Source](at.md#at-businessid-provenance) |
@@ -74,12 +74,12 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `bb.tin` | LEXICAL_ONLY | UNKNOWN | Fixed 1, then inclusive 0–999,999 padded to 6 digits, then inclusive 0–999,999 padded to 6 digits. This samples the post-June-2018 TAMIS TIN beginning with 1. The registration reference and individual National Registration Number have separate forms. | [Source](bb.md#bb-tin-provenance) |
 | `bd.nid` | SOURCE_CONSTRAINED | UNKNOWN | Ten-digit Bangladesh smart-card NID with nine variable positions and one opaque terminal control. | [Source](bd.md#bd-nid-provenance) |
 | `bd.postcode` | LEXICAL_ONLY | NONE | One inclusive nextInt(0, 9999) draw, zero-padded to 4 digits. | [Source](bd.md#bd-postcode-provenance) |
-| `be.bis` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete dates 1900..2099; known-sex month+40; male odd 001..999/female even 000..998 counter; century-specific97 complement. | [Source](be.md#be-bis-provenance) |
+| `be.bis` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1900–2099 up to the reference day. Add 40 to the month for known sex. Choose an odd counter from 001 to 999 for males or an even counter from 000 to 998 for females. Apply the century-specific mod 97 complement. | [Source](be.md#be-bis-provenance) |
 | `be.eid` | SOURCE_CONSTRAINED | UNKNOWN | Belgian citizen fingerprint-model card serial, initial 595, seven variable digits and two opaque decimal controls. | [Source](be.md#be-eid-provenance) |
 | `be.ogm_vcs` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Ten 0..9 digit draws including leading zeros; modulo 97 control with zero represented 97. | [Source](be.md#be-ogm-vcs-provenance) |
 | `be.passport` | LEXICAL_ONLY | NONE | Two A-Z draws then six decimal draws, choosing the independently documented historical six-digit subset. | [Source](be.md#be-passport-provenance) |
 | `be.postcode` | LEXICAL_ONLY | NONE | One zero-padded four-digit draw. | [Source](be.md#be-postcode-provenance) |
-| `be.rrn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete dates 1900..2099; male odd 001..997/female even 002..998 counters; century-specific97 complement. | [Source](be.md#be-rrn-provenance) |
+| `be.rrn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1900–2099 up to the reference day. Choose an odd counter from 001 to 997 for males or an even counter from 002 to 998 for females. Apply the century-specific mod 97 complement. | [Source](be.md#be-rrn-provenance) |
 | `be.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Leading 0/1, seven further body digits, then literal control 01..97. | [Source](be.md#be-vat-provenance) |
 | `bf.code_postal` | LEXICAL_ONLY | NONE | Five digits in the 100 prefix illustrated at Ouagadougou. | [Source](bf.md#bf-code-postal-provenance) |
 | `bg.egn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete date 1800..2099; century month offsets; sex-parity serial 000..999. | [Source](bg.md#bg-egn-provenance) |
@@ -93,7 +93,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `bn.poskod` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 0 through 99, rendered with BR%02d26. | [Source](bn.md#bn-poskod-provenance) |
 | `bo.ci` | LEXICAL_ONLY | UNKNOWN | Draw a six-digit positive root from 100000 through 999999 for the SIGEP CI field. The optional duplicate complement and issuing-department extension are separate fields. | [Source](bo.md#bo-ci-provenance) |
 | `br.cep` | LEXICAL_ONLY | NONE | One eight-position zero-padded draw from 1000000–99999999. | [Source](br.md#br-cep-provenance) |
-| `br.cnpj` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Default numeric:12 decimal draws, repair an all-zero body to end 1. Alphanumeric option: first characterA-Z then 11 base36 draws. Both append official controls. | [Source](br.md#br-cnpj-provenance) |
+| `br.cnpj` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | By default, draw twelve digits. If all are zero, set the last to 1. The alphanumeric option draws one letter from A–Z followed by eleven base 36 characters. Both forms append the official check digits. | [Source](br.md#br-cnpj-provenance) |
 | `br.cpf` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Two bounded draws select eight prefix digits and a ninth digit excluding the identical-body sequence; append two CPF controls. No demographic or allocation constraints. | [Source](br.md#br-cpf-provenance) |
 | `br.nis` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | CONDITIONAL | Ten-digit PIS bodies in the 1060000000–1069999999 series with the CAIXA check digit. | [Source](br.md#br-nis-provenance) |
 | `br.passport` | LEXICAL_ONLY | NONE | Two A-Z letter draws followed by six decimal draws; lexical sampling without a series-allocation filter. | [Source](br.md#br-passport-provenance) |
@@ -116,10 +116,10 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `ca.trust_account_number` | LEXICAL_ONLY | UNKNOWN | T + inclusive 1..99999999 rendered as eight ASCII digits. T00000000 excluded by library sampling policy. | [Source](ca.md#ca-trust-account-number-provenance) |
 | `ca.ttn` | LEXICAL_ONLY | UNKNOWN | 01 or 03 chosen with one draw, then inclusive 0..9999999 rendered as seven ASCII digits. | [Source](ca.md#ca-ttn-provenance) |
 | `cd.code_postal` | LEXICAL_ONLY | NONE | One inclusive draw from 1 through 99 formatted as `1003%02d1`. | [Source](cd.md#cd-code-postal-provenance) |
-| `ch.ahv` | — | NONE | BSV WL VA/IK Rz1203 administrative own-formation guidance and approved test catalogue/purely-local generation scope remain unqualified. ZAS assignment,24 original-format test numbers and separate 900..999 reserved test identifiers do not authorize arbitrary 756 construction. | [Source](ch.md#ch-ahv-provenance) |
+| `ch.ahv` | — | NONE | The scope of BSV WL VA/IK Rz 1203 on forming your own numbers remains unresolved, including access to the approved test catalogue and purely local generation. ZAS assignment, 24 test numbers in the original format and separate reserved test identifiers in 900–999 do not authorize arbitrary numbers starting with 756. | [Source](ch.md#ch-ahv-provenance) |
 | `ch.passport` | LEXICAL_ONLY | NONE | Fixed X plus seven ordered decimal draws; deliberate synthetic subset, no historical-series assertion. | [Source](ch.md#ch-passport-provenance) |
 | `ch.plz` | LEXICAL_ONLY | NONE | One draw 1000–9999. | [Source](ch.md#ch-plz-provenance) |
-| `ch.qr_reference` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Twenty-six0..9 digit draws; an all-zero body deterministically becomes 25 zeros+1, without another draw; AnnexB control. | [Source](ch.md#ch-qr-reference-provenance) |
+| `ch.qr_reference` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw 26 digits from 0 to 9. If all are zero, set the last to 1 without another draw. Append the Annex B check digit. | [Source](ch.md#ch-qr-reference-provenance) |
 | `ch.uid` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | CHE + nonzero-leading eight-digit body selected from finite candidates with decimal modulo 11 control. | [Source](ch.md#ch-uid-provenance) |
 | `ch.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Exactly one UID Faker call with identical seed/now; append canonical MWST. | [Source](ch.md#ch-vat-provenance) |
 | `ci.passport` | LEXICAL_ONLY | UNKNOWN | Fixed 58CI and five decimal draws. | [Source](ci.md#ci-passport-provenance) |
@@ -211,12 +211,12 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `eu.oss` | SOURCE_CONSTRAINED | UNKNOWN | Non-Union scheme EU number for Austria with numeric code 040, five serial positions and an opaque decimal check. | [Source](eu.md#eu-oss-provenance) |
 | `eu.vat` | DELEGATED | DELEGATED | Selected national delegate; DE stable default; national canonical prefix added without country draw. | [Source](eu.md#eu-vat-provenance-and-dispatch) |
 | `fi.associationid` | SOURCE_CONSTRAINED | NONE | Positive unpadded decimal serial from 1 through 999999 under the association registration regime before 18 September 2019. | [Source](fi.md#fi-associationid-provenance) |
-| `fi.hetu` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete dates 1800..2099; classic +,-,A century marker; ordinary 002..899 sex-parity individual number. | [Source](fi.md#fi-hetu-provenance) |
+| `fi.hetu` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1800–2099 up to the reference day, a classic century marker (+, - or A) and an individual number from 002 to 899 with the appropriate sex parity. | [Source](fi.md#fi-hetu-provenance) |
 | `fi.passport` | LEXICAL_ONLY | NONE | Two A-Z draws then seven decimal draws. | [Source](fi.md#fi-passport-provenance) |
 | `fi.postinumero` | LEXICAL_ONLY | NONE | One inclusive draw 0–9999, zero-padded to four digits, followed by 0. | [Source](fi.md#fi-postinumero-provenance) |
 | `fi.vat` | CONTROL_CONSTRAINED | ALL | Seven body digits plus Finnish Business-ID control. | [Source](fi.md#fi-vat-provenance) |
 | `fi.veronumero` | SOURCE_CONSTRAINED | NONE | ten published file examples 999999999990 through 999999999999, first mulberry32 draw 0–9; seed 42 999999999996 | [Source](fi.md#fi-veronumero-provenance) |
-| `fi.ytunnus` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Six-digit prefix drawn inclusively 0..999999;second draw selects a final body digit with a representable control. | [Source](fi.md#fi-ytunnus-provenance) |
+| `fi.ytunnus` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw a six-digit prefix from 000000 to 999999. A second draw selects a final body digit that gives a representable check digit. | [Source](fi.md#fi-ytunnus-provenance) |
 | `fj.passport` | LEXICAL_ONLY | NONE | Six-digit Fijian visual passport field in the receiving specification and worked transaction. | [Source](fj.md#fj-passport-provenance) |
 | `fj.tin` | LEXICAL_ONLY | UNKNOWN | Fixed 29, then inclusive 0–99,999,999 padded to 8 digits. This samples the TPOS-era 29 series with eight more digits. Continued registrations in the earlier nine-place series remain separately accepted. | [Source](fj.md#fj-tin-provenance) |
 | `fo.postnummar` | LEXICAL_ONLY | NONE | Three domestic digits from 100 through 999. | [Source](fo.md#fo-postnummar-provenance) |
@@ -227,10 +227,10 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `fr.passport` | LEXICAL_ONLY | NONE | Two decimal draws, two draws from ABCDEFHIKLPRTVXYZ, then five decimal draws. Historical ANSSI letter subset is a sampling policy, not a modern rejection rule. | [Source](fr.md#fr-passport-provenance) |
 | `fr.siren` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | One inclusive eight-digit body draw 10000000..99999999 plus forward Luhn control. | [Source](fr.md#fr-siren-provenance) |
 | `fr.siret` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | One ordinary non-La-Poste SIREN body/control, four-digit sequence 0000..9999 and complete-number Luhn. Body 35600000 maps to 35600001 without another draw. | [Source](fr.md#fr-siret-provenance) |
-| `fr.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Numeric two-digit VAT key over a Luhn-valid nine-digit SIREN; one eight-digit body draw 10000000..99999999, then both controls. Initial 1..9 is library sampling policy. | [Source](fr.md#fr-tva-provenance) |
+| `fr.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw a number from 10,000,000 to 99,999,999. Append a Luhn check digit, compute the two-digit VAT key and place it before the body. The nonzero first digit is a sampling choice. | [Source](fr.md#fr-tva-provenance) |
 | `gb.company_number` | LEXICAL_ONLY | NONE | Inclusive 00000000..09999999 rendered as exactly eight digits. | [Source](gb.md#gb-company-number-provenance) |
 | `gb.nhs` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | 999, six locally drawn decimal digits and the NHS check digit. Draw a new serial for an unusable body. | [Source](gb.md#gb-nhs-provenance) |
-| `gb.nino` | SOURCE_CONSTRAINED | NONE | FixedAB prefix, inclusive 000000..999999, suffix A/B/C/D. | [Source](gb.md#gb-nino-provenance) |
+| `gb.nino` | SOURCE_CONSTRAINED | NONE | Use the fixed prefix AB, six digits from 000000 to 999999 and a suffix of A, B, C or D. | [Source](gb.md#gb-nino-provenance) |
 | `gb.passport` | LEXICAL_ONLY | NONE | Nine sequential decimal draws across the full structural envelope, without prefix, allocation or final-control restrictions. | [Source](gb.md#gb-passport-provenance) |
 | `gb.postcode` | LEXICAL_ONLY | NONE | Fixed M, two ordered digit draws and two permitted inward-letter draws. | [Source](gb.md#gb-postcode-provenance) |
 | `gb.sort_code` | LEXICAL_ONLY | NONE | Six decimal digits with leading zeros preserved. | [Source](gb.md#gb-sort-code-provenance) |
@@ -246,7 +246,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `gh.passport` | LEXICAL_ONLY | UNKNOWN | H + seven decimal draws | [Source](gh.md#gh-passport-provenance) |
 | `gh.postcode` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 0 through 999, rendered with AK%03d. | [Source](gh.md#gh-postcode-provenance) |
 | `gn.nifp` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw an eight-significant-digit body and append its standard Luhn digit. | [Source](gn.md#gn-nifp-provenance) |
-| `gr.amka` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete date 1900..2099 projectedDDMMYY; positive serial 0001..9999 and Luhn control. | [Source](gr.md#gr-amka-provenance) |
+| `gr.amka` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Choose a complete date from 1900-01-01 through the earlier of the reference day and 2099-12-31. Write it as DDMMYY, append a serial from 0001 to 9999 and calculate the Luhn digit. | [Source](gr.md#gr-amka-provenance) |
 | `gr.passport` | SOURCE_CONSTRAINED | NONE | Fixed AA plus seven ordered decimal draws. | [Source](gr.md#gr-passport-provenance) |
 | `gr.tk` | LEXICAL_ONLY | NONE | Fixed illustrated 151 prefix followed by one inclusive draw 0–99, zero-padded to two digits. | [Source](gr.md#gr-tk-provenance) |
 | `gr.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Nine-digit current entity-shaped AFM subset: body starts 7/8/9, seven further body digits including zeros, then the corroborated control. | [Source](gr.md#gr-vat-provenance) |
@@ -288,8 +288,8 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `global.isin` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | DE000 + one inclusive 0..999999 draw padded to six numeric WKN-shaped characters + international MOD10 control. | [Source](banking-and-securities.md#global-isin-provenance) |
 | `global.ismn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | 97903 + seven decimal draws + GS1 MOD10 control; four-digit registrant-shaped/four-digit item-shaped body only. Fixed 3 is library policy, not publisher allocation. | [Source](publications-and-products.md#global-ismn-provenance) |
 | `global.isni` | CONTROL_CONSTRAINED | ALL | Fifteen consecutive inclusive 0..9 digit draws followed by exact MOD11-2 control. No issuer prefix or allocation subset. | [Source](publications-and-products.md#global-isni-provenance) |
-| `global.iso6346` | CONTROL_CONSTRAINED | ALL | 3 local A-Z owner draws,1 U/J/Z choice,6 decimal serial draws,then mapped MOD11 control; remainder 10 retained; no licensed prefix. | [Source](international.md#global-iso6346-provenance) |
-| `global.isrc` | SOURCE_CONSTRAINED | NONE | Fixed USAAA prefix, fixed reference-year20 and one inclusive 0..99999 designation draw padded to five digits. AAA and 20 are sampling policy, not verified allocation or an assignment date. | [Source](publications-and-products.md#global-isrc-provenance) |
+| `global.iso6346` | CONTROL_CONSTRAINED | ALL | Draw three owner letters (A–Z), choose U, J or Z, draw six serial digits and calculate the MOD 11 check digit. A remainder of 10 gives a check digit of 0 without a redraw. The generator does not check prefix licensing. | [Source](international.md#global-iso6346-provenance) |
+| `global.isrc` | SOURCE_CONSTRAINED | NONE | Use the fixed USAAA prefix and reference year 20. Draw a number from 0 to 99999 and pad it to five digits. The generator chooses AAA and 20 without verifying allocation or an assignment date. | [Source](publications-and-products.md#global-isrc-provenance) |
 | `global.issn` | CONTROL_CONSTRAINED | ALL | First digit 0..8, six further decimal draws, then exact MOD11 control 0..9/X. Library sampling policy, not an allocated or reserved range. | [Source](publications-and-products.md#global-issn-provenance) |
 | `global.iswc` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Literal T + one inclusive 1..999999999 body draw padded to nine digits + dedicated weighted control. Local structural construction only. | [Source](publications-and-products.md#global-iswc-provenance) |
 | `global.lei` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Fixed 5067 example prefix, reserved 00, twelve drawn 0-9A-Z characters and forward MOD97 controls 02..98. Prefix and body distribution are library sampling policy, never reserved or issuer-assigned identities. | [Source](banking-and-securities.md#global-lei-provenance) |
@@ -325,7 +325,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `ie.eircode` | SOURCE_CONSTRAINED | NONE | Fixed A65 routing key followed by four independent draws 0–24 indexing 0123456789ACDEFHKNPRTVWXY in order. | [Source](ie.md#ie-eircode-provenance) |
 | `ie.passport` | LEXICAL_ONLY | NONE | One P/L draw, one A-Z draw, then seven decimal draws; historical S-six family is not generated. | [Source](ie.md#ie-passport-provenance) |
 | `ie.pps` | CONTROL_CONSTRAINED | ALL | Ordinary eight-character historical form: seven digits+PPS modulo 23 letter. | [Source](ie.md#ie-pps-provenance) |
-| `ie.vat` | CONTROL_CONSTRAINED | ALL | Modern eight-character subset: seven digits+modulo23 letter, no suffix. | [Source](ie.md#ie-vat-provenance) |
+| `ie.vat` | CONTROL_CONSTRAINED | ALL | Use the modern eight-character form with seven digits and a check letter calculated modulo 23. Omit the suffix. | [Source](ie.md#ie-vat-provenance) |
 | `il.hp` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Domestic company prefixes 51 and 52, six decimal serial positions and the SI 4186 check digit. | [Source](il.md#il-hp-provenance) |
 | `il.idnr` | CONTROL_CONSTRAINED | ALL | Draw eight decimal body positions, retaining any leading zeros, then apply the Israeli healthcare field MOD10 equation. | [Source](il.md#il-idnr-provenance) |
 | `il.mikud` | LEXICAL_ONLY | NONE | One inclusive integer 0..9999999, left padded to 7 digits | [Source](il.md#il-mikud-provenance) |
@@ -400,7 +400,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `lv.passport` | LEXICAL_ONLY | NONE | Fixed LV, as printed in the attributed EC 2017 citizen SPECIMEN, followed by seven ordered decimal draws. | [Source](lv.md#lv-passport-qualification) |
 | `lv.pasta_indekss` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 1000 through 1999, zero-padded to 4 digits. Prefix LV to the four digits. Domestic 1xxx subset. | [Source](lv.md#lv-pasta-indekss-provenance) |
 | `lv.personas_kods` | SOURCE_CONSTRAINED | NONE | Modern post-2017 form 3[2-9] plus nine random digits. | [Source](lv.md#lv-personas-kods-provenance) |
-| `lv.vat` | SOURCE_CONSTRAINED | NONE | Modern personal-code subset:one PersonasKods Faker call, national value omitsLV. | [Source](lv.md#lv-vat-provenance) |
+| `lv.vat` | SOURCE_CONSTRAINED | NONE | Use the modern personal-code subset. Call the PersonasKods generator once and omit LV from the national value. | [Source](lv.md#lv-vat-provenance) |
 | `ma.code_postal` | LEXICAL_ONLY | NONE | One inclusive nextInt(0, 99) draw formatted with 10%02d0. | [Source](ma.md#ma-code-postal-provenance) |
 | `ma.ice` | SOURCE_CONSTRAINED | UNKNOWN | Nine enterprise digits, four establishment digits and two opaque control digits of a complete ICE. | [Source](ma.md#ma-ice-provenance) |
 | `md.cod_postal` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 2000 through 2099, rendered with MD%04d. | [Source](md.md#md-cod-postal-provenance) |
@@ -452,14 +452,14 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `nl.passport` | LEXICAL_ONLY | NONE | Fixed N, one non-O letter, six draws from non-O letters and digits 1..9, then one digit 1..9. | [Source](nl.md#nl-passport-provenance) |
 | `nl.postcode` | LEXICAL_ONLY | NONE | Three draws for the numeric block, first letter and permitted final letter. | [Source](nl.md#nl-postcode-provenance) |
 | `nl.rsin` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Seven complete fictitious RSINs published by KVK for its API test environment. | [Source](nl.md#nl-rsin-provenance) |
-| `nl.vat` | CONTROL_CONSTRAINED | ALL | Modern numeric+B subset:nine digits,B,canonical MOD97,10 final pair 02..98 over NL-prefixed payload. | [Source](nl.md#nl-btw-provenance) |
-| `no.d_nummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | YY00..99,month 01..12,valid day in computational 2000+YY calendar,raisedday+40;individual 000..999 searched cyclically;historical control pair. | [Source](no.md#no-d-nummer-provenance) |
-| `no.fodselsnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | YY00..99,month 01..12,valid day in computational 2000+YY calendar,ordinaryday;individual 000..999 searched cyclically;historical control pair. | [Source](no.md#no-fodselsnummer-provenance) |
+| `nl.vat` | CONTROL_CONSTRAINED | ALL | Use nine digits and B, then compute the canonical MOD 97,10 check digits (02–98) over the payload with the NL prefix. | [Source](nl.md#nl-btw-provenance) |
+| `no.d_nummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw YY (00–99), a month (01–12) and a day valid in the year 2000 + YY. Add 40 to the day. Start at a random individual number and search 000–999 cyclically for a valid historical control pair. | [Source](no.md#no-d-nummer-provenance) |
+| `no.fodselsnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw YY (00–99), a month (01–12) and a day valid in the year 2000 + YY. Leave the day unchanged. Start at a random individual number and search 000–999 cyclically for a valid historical control pair. | [Source](no.md#no-fodselsnummer-provenance) |
 | `no.kontonummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | SEB illustration prefix 1234, ordinary series 01–89 and four individual digits, followed by the decimal MOD11 control. For an unrepresentable residue, advance the final individual digit by one or change nine to eight. | [Source](no.md#no-kontonummer-provenance) |
 | `no.organisasjonsnummer` | CONTROL_CONSTRAINED | ALL | Eight-digit body including leading zeros, selected from finite decimal-control candidates. | [Source](no.md#no-organisasjonsnummer-provenance) |
 | `no.passport` | LEXICAL_ONLY | NONE | Illustrated historical CCC plus six ordered decimal draws. | [Source](no.md#no-passport-provenance) |
 | `no.postnummer` | LEXICAL_ONLY | NONE | One inclusive draw 0–9999, zero-padded to four digits. | [Source](no.md#no-postnummer-provenance) |
-| `no.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Exactly one Organisasjonsnummer Faker call with same seed/now;appendMVA. | [Source](no.md#no-vat-provenance) |
+| `no.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Call the Organisasjonsnummer generator once with the same seed and reference time, then append MVA. | [Source](no.md#no-vat-provenance) |
 | `np.nid` | LEXICAL_ONLY | UNKNOWN | Ten-place Nepali national identification number grouped as three, three, three and one for entry. | [Source](np.md#np-nid-provenance) |
 | `np.postal_code` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 1010601 through 1010611, rendered with %07d. | [Source](np.md#np-postal-code-provenance) |
 | `nr.postcode` | LEXICAL_ONLY | NONE | Always NRU68 for the ordinary addressing profile. | [Source](nr.md#nr-postcode-provenance) |
@@ -487,15 +487,15 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `pk.postcode` | LEXICAL_ONLY | NONE | One inclusive nextInt(0, 99999) draw, zero-padded to 5 digits. | [Source](pk.md#pk-postcode-provenance) |
 | `pl.krs` | LEXICAL_ONLY | UNKNOWN | Two independent draws from 0 through 99999, each padded to five digits. Their concatenation spans the ten-position KRS spelling. | [Source](pl.md#pl-krs-provenance) |
 | `pl.passport` | LEXICAL_ONLY | NONE | Two A-Z draws then seven decimal draws, including every possible final decimal digit. | [Source](pl.md#pl-passport-provenance) |
-| `pl.pesel` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete dates 1800..2299 clipped at now,month-offset centuries,sex parity,serial 000..999;ages default 0..100. | [Source](pl.md#pl-pesel-provenance) |
+| `pl.pesel` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1800–2299 up to the reference day. Encode the century in the month, use a serial from 000 to 999 and apply sex parity. The default age range is 0–100. | [Source](pl.md#pl-pesel-provenance) |
 | `pl.pna` | LEXICAL_ONLY | NONE | One zero-padded five-digit draw. | [Source](pl.md#pl-pna-provenance) |
-| `pl.regon` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Eight decimal draws form the parent body and its control;localUnit=true adds 4 serial digits and the separate full control. | [Source](pl.md#pl-regon-provenance) |
-| `pl.vat` | CONTROL_CONSTRAINED | ALL | Nine-digit NIP body with decimal weighted-modulo11 control. | [Source](pl.md#pl-nip-vat-provenance) |
+| `pl.regon` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw eight digits and calculate the parent check digit. With localUnit=true, add four serial digits and a separate check digit for the full number. | [Source](pl.md#pl-regon-provenance) |
+| `pl.vat` | CONTROL_CONSTRAINED | ALL | Draw a nine-digit NIP body and append a decimal check digit calculated with weighted modulo 11. | [Source](pl.md#pl-nip-vat-provenance) |
 | `ps.postcode` | LEXICAL_ONLY | NONE | One inclusive draw from 0 through 9999 formatted as `P610%04d`. | [Source](ps.md#ps-postcode-provenance) |
 | `pt.citizen_card` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Mirrored eight-digit civil body, civil control 0, version ZZ and AMA whole-document control. | [Source](pt.md#pt-citizen-card-provenance) |
 | `pt.codigo_postal` | SOURCE_CONSTRAINED | NONE | One draw 1000000–9999999. | [Source](pt.md#pt-codigo-postal-provenance) |
 | `pt.passport` | LEXICAL_ONLY | NONE | Two A-Z draws then six decimal draws, selecting the current two-letter representation. | [Source](pt.md#pt-passport-provenance) |
-| `pt.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Nonzero-leading eight-digit NIF body plus weighted-modulo11 control. | [Source](pt.md#pt-vat-provenance) |
+| `pt.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use an eight-digit NIF body with a nonzero first digit and append a check digit calculated with weighted modulo 11. | [Source](pt.md#pt-vat-provenance) |
 | `py.cedula` | SOURCE_CONSTRAINED | UNKNOWN | Draw a positive seven-digit serial under the modern digit-only civil profile documented by the Policía Nacional. Duplicates with a letter and the taxpayer’s separate verifier stay outside the sample. | [Source](py.md#py-cedula-provenance) |
 | `py.codigo_postal` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 0 through 179999, zero-padded to 6 digits. | [Source](py.md#py-codigo-postal-provenance) |
 | `py.passport` | LEXICAL_ONLY | NONE | Paraguayan ordinary electronic A family observed in 2024, restricted to A0 followed by five decimal digits. | [Source](py.md#py-passport-provenance) |
@@ -505,7 +505,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `ro.caen_rev3` | SOURCE_CONSTRAINED | NONE | All 651 national catalog members in ascending code order. | [Source](ro.md#ro-caen-classification) |
 | `ro.cnp` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Birth dates in 1800–2099 through the reference day, default ages 0–100. Explicit counties 47 and 48 allow births through 3 August 1979. Every date must parse back exactly. | [Source](ro.md#ro-cnp-provenance) |
 | `ro.cod_postal` | LEXICAL_ONLY | NONE | Fixed 06 and one zero-padded four-digit draw. | [Source](ro.md#ro-cod-postal-provenance) |
-| `ro.nif` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Fixed 9000,eight drawn digits and D112 NIF control. | [Source](ro.md#ro-nif-and-district-codes) |
+| `ro.nif` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use the fixed prefix 9000, draw eight digits and compute the D112 NIF check digit. | [Source](ro.md#ro-nif-and-district-codes) |
 | `ro.onrc` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | National legal-entity register J in year 2025, a positive six-position sequence, county 00 and the terminal units control. | [Source](ro.md#ro-onrc-provenance) |
 | `ro.passport` | LEXICAL_ONLY | NONE | Nine decimal positions only, supported by the DGP 2019 illustration and independently described numeric envelope. Library lexical sampling, not issuer allocation. | [Source](ro.md#ro-passport-qualification) |
 | `ro.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Variable nonzero-leading body of 1..9 digits plus ANAF control. | [Source](ro.md#ro-cif-vat-provenance) |
@@ -522,27 +522,27 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `sa.postal_code` | LEXICAL_ONLY | NONE | One inclusive integer 10000..89999, left padded to 5 digits | [Source](sa.md#sa-postal-code-provenance) |
 | `sc.tin` | LEXICAL_ONLY | UNKNOWN | Nine decimal places in the Seychelles Revenue Commission TIN entry field. | [Source](sc.md#sc-tin-provenance) |
 | `sd.postcode` | LEXICAL_ONLY | NONE | One inclusive draw from 11100 through 11199 formatted as `%05d`. | [Source](sd.md#sd-postcode-provenance) |
-| `se.orgnr` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Nine decimal draws,third constrained 2..9,then issuer MOD10 control;no group-prefix whitelist. | [Source](se.md#se-orgnr-provenance) |
+| `se.orgnr` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Draw nine digits, limiting the third to 2–9, then append the issuer’s MOD 10 check digit. The generator uses no list of allocated group prefixes. | [Source](se.md#se-orgnr-provenance) |
 | `se.passport` | LEXICAL_ONLY | NONE | Fixed XA followed by seven ordered decimal draws, following the official 2022 illustrative specimen. | [Source](se.md#se-passport-provenance) |
-| `se.personnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Twelve digits,complete dates 1800..2099,serial 001..999 with sex parity,Luhn excluding century. | [Source](se.md#se-personnummer-provenance) |
+| `se.personnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1800–2099 up to the reference day and a serial from 001 to 999 with the appropriate sex parity. Calculate Luhn on the nine digits after the century. The result has twelve digits. | [Source](se.md#se-personnummer-provenance) |
 | `se.postnummer` | LEXICAL_ONLY | NONE | One draw 10000–98999. | [Source](se.md#se-postnummer-provenance) |
-| `se.samordningsnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Twelve digits,complete dates 1800..2099,day+60,serial 001..999 with sex parity,Luhn over raisedday. | [Source](se.md#se-samordningsnummer-provenance) |
-| `se.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Organisation-shaped nine-digit body,third digit 2..9,Luhn control,fixed 01 suffix. | [Source](se.md#se-vat-provenance) |
+| `se.samordningsnummer` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1800–2099 up to the reference day. Add 60 to the day and choose a serial from 001 to 999 with the specified sex parity. Calculate Luhn on the nine digits after the century, including the adjusted day. The result has twelve digits. | [Source](se.md#se-samordningsnummer-provenance) |
+| `se.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a nine-digit organisation number body with a third digit from 2 to 9. Append the Luhn check digit and the fixed suffix 01. | [Source](se.md#se-vat-provenance) |
 | `sg.fin` | — | UNKNOWN | The exact per-series letter domain and calculation remain unqualified for implementation. | [Source](sg.md#sg-fin-provenance) |
 | `sg.nric` | — | UNKNOWN | The exact per-series letter domain and calculation remain unqualified for implementation. | [Source](sg.md#sg-nric-provenance) |
 | `sg.passport` | LEXICAL_ONLY | NONE | Fixed E, seven decimal draws, then one A–Z draw. | [Source](sg.md#sg-passport-provenance) |
 | `sg.postal_code` | LEXICAL_ONLY | NONE | One inclusive integer 0..999999, left padded to 6 digits | [Source](sg.md#sg-postal-code-provenance) |
 | `sg.uen` | SOURCE_CONSTRAINED | UNKNOWN | ACRA’s nine-character business (ROB) form with eight decimal places and an opaque uppercase check letter. | [Source](sg.md#sg-uen-provenance) |
-| `si.emso` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Complete dates 1900..2099,register 50,serial 000..499 male/500..999 female,modulo 11 complement. | [Source](si.md#si-emso-provenance) |
+| `si.emso` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a complete date in 1900–2099 up to the reference day, register 50 and a serial in 000–499 for males or 500–999 for females. Calculate the modulo 11 complement. | [Source](si.md#si-emso-provenance) |
 | `si.maticna` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Entity subset only: six 0..9 draws, discard remainder 0, append MOD11 control and unit 000. | [Source](si.md#si-maticna-provenance) |
 | `si.passport` | LEXICAL_ONLY | NONE | Fixed PL plus seven ordered decimal draws in the independently witnessed 2026 lexical subset. | [Source](si.md#si-passport-provenance) |
 | `si.postna_stevilka` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 1000 through 1999, zero-padded to 4 digits. Ljubljana zone 1 subset. | [Source](si.md#si-postna-stevilka-provenance) |
-| `si.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Seven-digit nonzero-leading body plus modulo 11 control;remainder 1 gives 0/remainder 0 excluded. | [Source](si.md#si-vat-provenance) |
+| `si.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use a seven-digit body with a nonzero first digit. In the modulo 11 calculation, a remainder of 1 gives a check digit of 0. Exclude bodies with a remainder of 0. | [Source](si.md#si-vat-provenance) |
 | `sk.ico` | LEXICAL_ONLY | UNKNOWN | Ordinary eight-place RPO IČO with a seven-digit sequence and an opaque final digit. | [Source](sk.md#sk-ico-provenance) |
 | `sk.passport` | LEXICAL_ONLY | NONE | Fixed B followed by seven ordered decimal draws. | [Source](sk.md#sk-passport-provenance) |
 | `sk.psc` | SOURCE_CONSTRAINED | NONE | Fixed 0 routing zone followed by one inclusive draw 0–9999, zero-padded to four digits. | [Source](sk.md#sk-psc-provenance) |
-| `sk.rc` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | CONDITIONAL | Complete dates 1854..2053;female month+50;nine digits through 1953,ten from 1954 with divisibility 11. | [Source](sk.md#sk-rc-provenance) |
-| `sk.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | November 2020 subset:nonzero leading,third digit 2/3/4/7/8/9,whole number divisible 11. | [Source](sk.md#sk-vat-provenance) |
+| `sk.rc` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | CONDITIONAL | Use a complete date in 1854–2053 up to the reference day. Add 50 to the month for females. Use nine digits through 1953. From 1954, use ten digits divisible as a whole by 11. | [Source](sk.md#sk-rc-provenance) |
+| `sk.vat` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Use the November 2020 subset with a nonzero first digit and 2, 3, 4, 7, 8 or 9 as the third digit. The whole number must be divisible by 11. | [Source](sk.md#sk-vat-provenance) |
 | `sm.coe` | SOURCE_CONSTRAINED | NONE | Choose the two Finance Secretariat and HUB-SM formatting examples as SM00123 or SM01234. | [Source](sm.md#sm-coe-provenance) |
 | `sm.passport` | LEXICAL_ONLY | NONE | Fixed O plus one integer draw in 100001..999999. | [Source](sm.md#sm-passport-provenance) |
 | `sn.code_postal` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 12500 through 12599, rendered with %05d. | [Source](sn.md#sn-code-postal-provenance) |
@@ -587,17 +587,17 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `ua.rntrc` | SOURCE_CONSTRAINED | UNKNOWN | Ukrainian tax-card registration number with five birth-day-register positions, four account-card positions and an opaque decimal check. | [Source](ua.md#ua-rntrc-provenance) |
 | `ug.passport` | LEXICAL_ONLY | UNKNOWN | Fixed A and 8 independent decimal draws. | [Source](ug.md#ug-passport-qualification) |
 | `ug.postcode` | LEXICAL_ONLY | NONE | One inclusive uniform draw from 10000 through 10034, rendered with %05d. | [Source](ug.md#ug-postcode-provenance) |
-| `us.atin` | SOURCE_CONSTRAINED | NONE | Area 900..999,fixed group 93,positive serial 0001..9999. | [Source](us.md#us-atin-provenance) |
+| `us.atin` | SOURCE_CONSTRAINED | NONE | Use an area number in 900–999, group 93 and a serial in 0001–9999. | [Source](us.md#us-atin-provenance) |
 | `us.cage` | LEXICAL_ONLY | UNKNOWN | Two decimal endpoints enclosing three characters from 0123456789ABCDEFGHJKLMNPQRSTUVWXYZ. Domestic CAGE profile. | [Source](us.md#us-cage-provenance) |
-| `us.ein` | SOURCE_CONSTRAINED | NONE | Fixed prefix 20;ordinary positive first serial digit 1..5/8..9 and six further digits. | [Source](us.md#us-ein-provenance) |
-| `us.itin` | SOURCE_CONSTRAINED | NONE | Area 900..999,group 50..65/70..88/90..92/94..99,positive serial 0001..9999. | [Source](us.md#us-itin-provenance) |
+| `us.ein` | SOURCE_CONSTRAINED | NONE | Use prefix 20, a first serial digit in 1–5 or 8–9 and six further digits. | [Source](us.md#us-ein-provenance) |
+| `us.itin` | SOURCE_CONSTRAINED | NONE | Use an area number in 900–999, a group in 50–65, 70–88, 90–92 or 94–99 and a serial in 0001–9999. | [Source](us.md#us-itin-provenance) |
 | `us.mbi` | SOURCE_CONSTRAINED | NONE | Select one of two complete production-format CMS example MBIs. | [Source](us.md#us-mbi-provenance) |
 | `us.naics_2022` | SOURCE_CONSTRAINED | NONE | All 1,012 national catalog members in ascending code order. | [Source](us.md#us-naics-2022) |
 | `us.npi` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Four complete practitioner NPIs in the CMS DPC test bundle. | [Source](us.md#us-npi-provenance) |
 | `us.passport` | LEXICAL_ONLY | NONE | Modern Next Generation book shape only: one A-Z draw followed by eight sequential decimal draws. Historical parser families are not generated. | [Source](us.md#us-passport-provenance) |
 | `us.ptin` | LEXICAL_ONLY | UNKNOWN | Generate P and eight padded digits under IRS Publication 5378. As a library choice, omit the two all-zero and all-nine serials used as sentinels in return processing. This exercises preparer field formatting and grants no authority to prepare returns. | [Source](us.md#us-ptin-provenance) |
 | `us.rtn` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | One ordinary prefix 01..12 draw, one six-digit tail 000000..999999 draw, then the decimal control; no lookup or retries. | [Source](us.md#us-rtn-provenance) |
-| `us.ssn` | SOURCE_CONSTRAINED | NONE | Area 001..665/667..899,group 01..99,serial 0001..9999. | [Source](us.md#us-ssn-provenance) |
+| `us.ssn` | SOURCE_CONSTRAINED | NONE | Use an area number in 001–665 or 667–899, a group in 01–99 and a serial in 0001–9999. | [Source](us.md#us-ssn-provenance) |
 | `us.uei` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Eleven GSA alphabet draws, then the decimal control. Position one excludes zero and position five is a letter. A letter there prevents a nine-digit run through the control and rules out the domestic CAGE numeric endpoint. Further allocation exclusions remain unknown. | [Source](us.md#us-uei-provenance) |
 | `us.zip_code` | LEXICAL_ONLY | NONE | One variant draw, one five-digit draw and an additional four-digit draw for ZIP+4. | [Source](us.md#us-zip-code-provenance) |
 | `uy.cedula` | CONTROL_CONSTRAINED | ALL | Positive seven-digit serial 1000000–9999999 plus its decimal cédula control. | [Source](uy.md#uy-cedula-provenance) |
