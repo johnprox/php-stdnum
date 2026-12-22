@@ -203,7 +203,7 @@ validator.
 - Length: exactly 9 digits, else InvalidLength. **Sourced**.
 - First digit non-zero: a nine-digit value starting with 0 -> InvalidFormat. **Sourced**.
 - Checksum: weights 9,8,7,6,5,4,3, 2 over digits 1–8; 11 − residue, with complements 10 and 11 mapped to 0; mismatch is InvalidChecksum. **Corroborated**.
-- NOT enforced: no category whitelist on the leading digit(s); only the non-zero rule applies and category-prefix existence is left to VIES (`pt-vat-no-category-whitelist`). **No separate grade**.
+- The parser requires a nonzero first digit and does not check it against a list of taxpayer categories (`pt-vat-no-category-whitelist`). **No separate grade**. [VIES](https://europa.eu/youreurope/business/finance-and-tax/vat/check-vat-number-vies/index_en.htm) reports registration for intra-EU VAT transactions for a complete number. It cannot validate a category prefix.
 - Per-value facet (BranchFaceted::kinds()): a leading digit 1-4 is the natural-person range -> {Vat, Person, Tax}. **Sourced**.
 - Per-value facet (BranchFaceted::kinds()): a leading digit 5-9 is entity space -> {Vat, Tax, Company}; digit 8 is deliberately not claimed as a natural person, and the finer ranges (70x, 90x, 98x...) are not modelled. **Sourced**.
 
