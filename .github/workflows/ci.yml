@@ -41,10 +41,16 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict
 
+      - name: Locate Composer package archives
+        id: composer-cache
+        run: |
+          path="$(composer config cache-files-dir --absolute)"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
       - name: Cache Composer packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.composer/cache
+          path: ${{ steps.composer-cache.outputs.path }}
           key: composer-${{ matrix.php }}-${{ hashFiles('composer.json') }}
           restore-keys: composer-${{ matrix.php }}-
 
