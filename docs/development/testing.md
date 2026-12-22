@@ -6,7 +6,7 @@ For a single identifier, start with its tests and independent vectors. For examp
 
 ## Ordinary checks
 
-The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all seven application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
+The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all eight application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
 
 Use a separate checkout for each 64-bit PHP runtime. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
 
@@ -135,7 +135,16 @@ For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a te
 
 ## Framework hosts
 
-CI runs seven representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
+
+| Application jobs | PHP | Selection |
+| --- | --- | --- |
+| Laravel | 8.4 | 12 and 13, with FakerPHP 1.24.1 on 13 |
+| Laravel | 8.6 | 13 without the extra FakerPHP fixture |
+| Symfony | 8.4 | 6.4, 7.4 and 8.2 |
+| Doctrine | 8.4 | Symfony 8.2 and a pinned DBAL 4.6.0 graph on Symfony 8.1 |
+
+The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
 
 ## Mutation testing
 

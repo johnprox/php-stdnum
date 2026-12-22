@@ -204,7 +204,7 @@ jobs:
           fi
 
   application-hosts:
-    name: Application (${{ matrix.host }})
+    name: Application (${{ matrix.host }}, PHP ${{ matrix.php }})
     needs: application-changes
     if: needs.application-changes.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -213,13 +213,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { host: laravel-12, runner: laravel, arguments: '--framework=12' }
-          - { host: laravel-13, runner: laravel, arguments: '--framework=13 --fakerphp=1.24.1' }
-          - { host: symfony-6.4, runner: symfony, arguments: '--symfony=6.4 --phpunit' }
-          - { host: symfony-7.4, runner: symfony, arguments: '--symfony=7.4 --with-forms --with-serializer' }
-          - { host: symfony-8.2, runner: symfony, arguments: '--symfony=8.2 --with-forms --with-serializer' }
-          - { host: doctrine-symfony-8.2, runner: doctrine, arguments: '--dbal=4.6 --bundle=3 --symfony=8.2' }
+          - { host: laravel-12, php: '8.4', runner: laravel, arguments: '--framework=12' }
+          - { host: laravel-13, php: '8.4', runner: laravel, arguments: '--framework=13 --fakerphp=1.24.1' }
+          - { host: laravel-13-php86, php: '8.6', runner: laravel, arguments: '--framework=13' }
+          - { host: symfony-6.4, php: '8.4', runner: symfony, arguments: '--symfony=6.4 --phpunit' }
+          - { host: symfony-7.4, php: '8.4', runner: symfony, arguments: '--symfony=7.4 --with-forms --with-serializer' }
+          - { host: symfony-8.2, php: '8.4', runner: symfony, arguments: '--symfony=8.2 --with-forms --with-serializer' }
+          - { host: doctrine-symfony-8.2, php: '8.4', runner: doctrine, arguments: '--dbal=4.6 --bundle=3 --symfony=8.2' }
           - host: doctrine-4.6
+            php: '8.4'
             runner: doctrine
             arguments: >-
               --dbal=4.6 --bundle=3 --bundle-version=3.4.2 --orm-version=3.8.0
@@ -232,10 +234,12 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf
         with:
-          php-version: '8.4'
+          php-version: ${{ matrix.php }}
           coverage: none
           extensions: bcmath, pdo_sqlite
           tools: composer:v2
+      - name: Verify the application PHP version
+        run: test "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" = "${{ matrix.php }}"
       - name: Run application regressions
         run: >-
           python3 tests/Integration/${{ matrix.runner }}/run.py --php=php --processes=4
