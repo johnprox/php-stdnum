@@ -58,7 +58,7 @@ The canonical form has twelve digits. The parser accepts both short and long spe
 
 **Rule sources**
 
-- input tolerance mirroring the reference oracle's clean(' :') (code comment at src/SE/Personnummer.php:84).
+- input tolerance mirroring the reference oracle's `clean(' :')` (code comment at src/SE/Personnummer.php:84).
 - [Folkbokföringslag (1991:481) 18 §; Skatteverket SKV 704 for the digit structure][source-1] — Sveriges riksdag (Svensk författningssamling), retrieved 2026-07-23 (status: current). «För varje folkbokförd person fastställs ett personnummer som identitetsbeteckning.... Personnumret innehåller födelsetid, födelsenummer och kontrollsiffra.»
 - the reference oracle's compact.
 - [Skatteverket, SKV 704 utgåva 8 — Personnummer; the 12-digit storage form per SKV 704][source-2] — Skatteverket (the Swedish Tax Agency), utgåva 8, utgiven i september 2007; retrieved 2026-07-23 from the DIGG / Sweden Connect mirror (status: current).

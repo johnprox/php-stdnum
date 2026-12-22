@@ -92,7 +92,7 @@ A Hungarian EU VAT number consists of `HU` followed by the eight-digit core of t
 
 ### Validation rules
 
-- Strip separators (whitespace, '-', '.', '/', ',', ':') and upper-case the input via the shared VatSeparators::strip(). **Library policy**.
+- Strip separators (whitespace, `-`, `.`, `/`, `,`, `:`) and upper-case the input via the shared VatSeparators::strip(). **Library policy**.
 - An optional leading 'HU' country prefix is stripped once (constructor path). **Sourced**.
 - fromNationalNumber() (the EU\Vat dispatch entry) strips no prefix: a value still leading with 'HU' after separator stripping is a doubled prefix and is rejected as InvalidFormat. **Library policy**.
 - After normalisation and prefix strip the value must consist of digits only, else InvalidFormat. **Sourced**.
