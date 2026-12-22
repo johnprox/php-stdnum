@@ -117,7 +117,7 @@ The ordinary annex was actually rendered and visually read. Its biodata
   control is never interpreted as a national-number check digit.
 
 There is no accepted output domain, independent Faker seed contract or
-source-derived positive/negative parser corpus for MK. The source-derived
+source-derived positive/negative parser corpus for North Macedonian passports. The source-derived
 observations qualify document identity and partial construction only. A future
 implementation needs independent competent evidence of exact width, alphabet
 and generation applicability; an official filled specimen can witness a form

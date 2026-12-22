@@ -103,8 +103,7 @@ population is claimed.
 
 **Sensitive contract and comparison.**
 
-String conversion and JSON return canonical text. Select the masked format for display. The seven generic integrations retain their existing safe
-HTTP and storage boundaries. TD3 and shared core behavior are unchanged.
+String conversion and JSON return canonical text. Select the masked format for display. Applications must protect the canonical value in transit and in storage.
 
 The actual pinned stdnum-js1.16.0 `src/lt/passport.ts` at commit
 `c9b0b954ba054297733b887f875b4fefd9f8b38b`, SHA-256

@@ -84,7 +84,7 @@ non-omocodia subset. It constructs two implicit artificial names of the form
 `C A C A C A`, with each consonant independently drawn from
 `BCDFGHLMNPQRSTVZ`. Each name contains exactly three consonants, so both
 surname and given-name fields are their first three consonants in order.
-For example, constructed`BACADA`/`FAGAHA` correspond to`BCD`/`FGH`. There is no
+For example, constructed `BACADA`/`FAGAHA` correspond to `BCD`/`FGH`. There is no
 caller-supplied name, transliteration, name-length or place API. The internal
 construction is not a general encoder for names supplied by an application.
 
@@ -101,9 +101,9 @@ are **SOURCED** for the precise generated subset, independently of the existing
 parser. Article 6’s rightward omocodia rule was also read; omocodia generation
 is excluded rather than guessed.
 
-The fixed birthplace is`H501`/ROMA, freshly read from the Agenzia delle Entrate
+The fixed birthplace is `H501`/ROMA, freshly read from the Agenzia delle Entrate
 [official T4 endpoint](https://www1.agenziaentrate.gov.it/servizi/codici/ricerca/VisualizzaTabella.php?ArcName=00T4),
-filtered by code-letterH. Foreign/historical place tables and inferred
+filtered by the code letter `H`. Foreign/historical place tables and inferred
 allocation timing are outside generation.
 
 Complete input dates are restricted to 2000–2099 and clipped at `now`. This is
@@ -112,7 +112,7 @@ explicit civil date exactly under the parser’s existing most-recent-nonfuture
 century policy. The encoded YY still has no century and
 `getBirthDateCandidates()` can include the 1900s reading. The narrow generation
 domain does not upgrade century inference to an authority rule. A clock before
-2000, an unsupported or future birth date, or a sex other than exactly`male`/
+2000, an unsupported or future birth date, or a sex other than exactly `male`/
 `female` refuses before the PRNG is created. Every construction is bounded.
 
 Independent control tables and synthetic vectors precede implementation;
@@ -293,8 +293,7 @@ No personal issuance lookup or population-wide check was available. Issued numbe
 The **LEXICAL_ONLY** Faker fixes the explicit historical ordinary-book prefix
 **YA** and draws seven decimal positions in order. This sampling policy does not
 infer a current allocation, reserved test range, start serial or nonassignment;
-zero-filled and below-published-start lexical strings can be generated. Thirty-
-two independent Python seed anchors freeze seven portable RNG draws before the
+zero-filled and below-published-start lexical strings can be generated. Thirty-two independent Python seed anchors freeze seven portable RNG draws before the
 production Faker. Explicit seeds leave ambient MT untouched; omitted/null seeds
 use the established one global seed draw. The optional clock remains unread.
 

@@ -84,7 +84,7 @@ pilgrim, seaman and ECOWAS regional travel documents remain outside scope.
   checksum follows from an adjacent TD3 control. National class, full past and
   current allocations and the two forms' generation coverage remain open.
 
-**Independent Faker and reality gap.**
+A generated passport number can coincide with an issued number.
 
 <a id="ng-rc-provenance"></a>
 

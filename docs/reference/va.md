@@ -65,7 +65,7 @@ The publications below were inspected on 17 November 2026. They contain document
    states: “Starting 18 December 2025, the newly issued ordinary passports will
    have type code PP, instead of PV.” Its page 2 table explicitly labels these
    as passport **type** codes. This is not a rule that the passport **number**
-   must startPP, PV or KK. Page 3's numbering description concerns engraving
+   must start with PP, PV or KK. Page 3's numbering description concerns engraving
    and perforation of the same number, illustrated using a diplomatic
    document; it does not publish an ordinary allocation grammar.
 
@@ -80,7 +80,7 @@ The 2025 sheet's actual marked facsimile was visually read: `PP` is in the
 
 `[A-Z]{2}[0-9]{7}`, `KK[0-9]{7}`, `PV[0-9]{7}` and `PP[0-9]{7}` are all
 **unqualified**, not implemented. Repeated specimen shapes and receiver/MRZ
-capacity do not exhaustively enumerate national numbers. LiteralKK is not
+capacity do not exhaustively enumerate national numbers. Literal KK is not
 proven compulsory; the 2020 specimen demonstrates why it cannot be inferred
 from the 2013/2025 specimens. PP/PV type codes must not be imported as
 number prefixes. No ICAO document-number control is converted into a national
