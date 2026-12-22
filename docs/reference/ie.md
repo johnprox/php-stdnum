@@ -174,7 +174,7 @@ Current 8/9-character ordinary and historical representations,with exact old-sty
 
 **Open questions**
 
-- IE VAT: an eight-digit body is rejected although Revenue's format allows it (known limitation)
+- The Irish VAT parser rejects an eight-digit body before the check letter. Revenue’s ROS *VIES Notes on Elements* allow eight digits in the `Tradernumber` expression. This remains a coverage limit.
 
 Further source material: [BMF, *Information über die Konstruktionsregeln der Umsatzsteuer-Identifikationsnummern (UID)*, November 2020, pp. 10–11](https://www.bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf)
 

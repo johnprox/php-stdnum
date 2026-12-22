@@ -126,7 +126,7 @@ Review synthetic fixtures that explicitly request a foreign-resident birth in co
 
 `ro.vat` · `Stdnum\RO\Vat`
 
-2..10 national digits, nonzero leading,ANAF CUI/CIF control; CNP-shaped broader numeric forms remain separate.
+The national form has two to ten digits, starts with a nonzero digit and uses the ANAF CUI/CIF check. A thirteen-digit CNP is a separate identifier.
 
 **Generation.** Variable nonzero-leading body of 1..9 digits plus ANAF control.
 
@@ -378,7 +378,7 @@ allocation prefix from the single DGP illustration. Sampling uses nine decimal
 draws within a one-billion-string lexical envelope, without an allocated-series
 filter. No claim that the finite seeded PRNG reaches every string is made.
 
-Independent Python integer arithmetic freezes 32 seed anchors implementation; the committed builder never imports a passport validator or
+An independent Python calculation fixes the expected results for 32 seeds. The builder never imports a passport validator or
 Faker. Explicit seeds preserve global MT state; null seed consumes the existing
 single global seed draw. The optional clock is accepted and ignored. No
 nonassignment, reservation, fictional holder, uniqueness or valid-document
@@ -439,7 +439,7 @@ echo $converted?->value(), PHP_EOL; // J1991000019015
 echo $converted?->toCountyCandidate()?->value(), PHP_EOL; // J01/19/1991
 ```
 
-Both pinned libraries have a Romanian ONRC module. The common detection depth does not credit the modern checksum to legacy matches. The F register identifies natural persons. ONRC's allocation rules provide no qualified test-only range for generating examples. The fixture constructions use no register queries.
+Both pinned libraries have a Romanian ONRC module. The common detection depth does not credit the modern checksum to legacy matches. The F register covers authorized individuals, individual enterprises and family undertakings. The prefix cannot distinguish them. ONRC's allocation rules provide no qualified test-only range for generating examples. The fixture constructions use no register queries.
 
 The national-format Faker covers the J register in 2025, the first full calendar year after the transition. It fixes office 00 and selects a sequence from 000001 through 999999, then appends the units digit of ASCII J plus the sum of the twelve digits. The fixed year makes fixtures independent of the clock. Legacy, converted, F and C entries remain validation-only branches. The sequence represents a structural fixture and carries no registration or availability claim.
 

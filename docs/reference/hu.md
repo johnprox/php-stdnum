@@ -99,7 +99,7 @@ regional information. No individual issuance check underpins this reading.
 - A value that is not 8 digits long but is exactly 11 digits whose first 8 form a checksum-valid törzsszám (the full domestic adószám xxxxxxxx-y-zz) is rejected as UnsupportedIdentifierClass instead of InvalidLength (declared class hu-adoszam-full). **Library policy**.
 - Otherwise exactly eight digits, else InvalidLength. **Sourced**.
 - Weighted mod-10 check: the sum of wᵢ·dᵢ over all eight digits with weights 9,7,3,1,9,7,3, 1 must be ≡ 0 (mod 10), the eighth digit being the check digit, else InvalidChecksum. **Sourced**.
-- No first-digit rule: a leading 0 is admissible (00000000 is accepted offline; existence is deferred to VIES). **Sourced**.
+- A leading zero is allowed. Even `00000000` passes the offline check. A VIES query for cross-border VAT registration is separate and optional. **Sourced**.
 
 **Rule sources**
 
@@ -114,7 +114,7 @@ regional information. No individual issuance check underpins this reading.
 
 - **Issuing authority:** Nemzeti Adó- és Vámhivatal (NAV)
 - **English name:** Community (EU) tax number / VAT identification number
-- **Structure as published:** HU + the 8-digit törzsszám of the adószám (or of the group identification number), e.g. HU12345678
+- **Structure as published:** The EU form combines `HU` with the eight-digit törzsszám of the adószám or group identification number. The national parser accepts the eight-digit core, with an optional `HU` prefix. It rejects the longer domestic tax number. NAV’s `HU12345678` illustrates the format only. It fails the checksum.
 
 **Uses in the registry**
 
