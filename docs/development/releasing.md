@@ -10,7 +10,7 @@ For a change in issuer rules, identify the exact register, field, issuance perio
 
 1. Review the [changelog](../../CHANGELOG.md), [platform matrix](../guide/compatibility.md), [coverage](../../IDENTIFIERS.md) and [limitations](../../PROVENANCE.md). Use SemVer 2.0.0. Additive public capabilities are minor changes and compatible fixes are patch changes. Before 1.0, document upgrade steps for breaking minor releases. [Semantic Versioning](https://semver.org/)
 2. Agree on a version and date, place the notes under a dated version heading and retain an Unreleased section. Composer derives the version from the Git tag. The release workflow requires a lowercase `v<version>` tag, such as `v0.1.0`.
-3. Qualify the exact candidate. Check supported PHP and framework combinations, offline authority corpora, privacy boundaries, generated files and mutation outcomes. Reuse observations only when the code, fixtures, runtime, dependency locks and tools match. The hosted CI workflow must pass on the exact candidate commit; local runs do not replace it. [Maintainer testing guide](testing.md)
+3. Qualify the exact candidate. Check the [PHP and Illuminate pairs](testing.md#ordinary-checks) and the [full local application matrix](testing.md#local-application-matrix), including the separate no-dev consumers. Check offline authority corpora, privacy boundaries, generated files and mutation outcomes. Reuse observations only when the code, fixtures, runtime, dependency locks and tools match. The hosted CI workflow must pass on the exact candidate commit; local runs do not replace it. [Maintainer testing guide](testing.md)
 
 ## Check the archives
 
