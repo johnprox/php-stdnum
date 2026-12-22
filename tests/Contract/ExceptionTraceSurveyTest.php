@@ -79,6 +79,8 @@ function exceptionTraceSurveyReports(): array
             $process = proc_open(
                 [
                     PHP_BINARY,
+                    // A fresh PHP process may otherwise omit engine deprecations.
+                    '-d', 'error_reporting=-1',
                     '-d', 'zend.exception_ignore_args=0',
                     // php.ini-production sets 0, which shows every string argument as '...'.
                     '-d', 'zend.exception_string_param_max_len=1000000',
@@ -107,6 +109,17 @@ function exceptionTraceSurveyReports(): array
                 : ['status' => $status, 'library' => $library, 'error' => $err.$out];
         }
         $reports['entries']['probes'] = $probes;
+        // Child processes cannot emit PHPUnit events directly. Pest can show only
+        // one deprecation per test, so relay all locations in a single message.
+        $diagnostics = [];
+        foreach ($reports as $scenario => $report) {
+            foreach ($report['deprecations'] ?? [] as $location => $count) {
+                $diagnostics[] = "Trace survey ($scenario) $location × $count";
+            }
+        }
+        if ($diagnostics !== []) {
+            trigger_error(implode(PHP_EOL, $diagnostics), E_USER_DEPRECATED);
+        }
     } finally {
         if (is_dir($work)) {
             $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($work, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
@@ -244,4 +257,23 @@ it('lists as not the input only arguments that are the same for every input on t
 
 it('forgets the same memoised tables the suite does', function (): void {
     expect(TraceSurvey::MEMOISED)->toEqualCanonicalizing(memoisedTables());
+});
+
+it('inspects deprecations without aborting calls or disclosing messages and still throws on warnings', function (): void {
+    $inspected = [];
+    $deprecations = [];
+    $handler = TraceSurvey::errorHandler(static function (ErrorException $error) use (&$inspected): void {
+        $inspected[] = $error->getSeverity();
+    }, $deprecations);
+    $previous = error_reporting(E_ALL);
+    try {
+        foreach ([E_DEPRECATED, E_USER_DEPRECATED, E_DEPRECATED] as $severity) {
+            expect($handler($severity, 'private message', '/private/Probe.php', 17))->toBeTrue();
+        }
+        expect($inspected)->toBe([E_DEPRECATED, E_USER_DEPRECATED, E_DEPRECATED])
+            ->and($deprecations)->toBe(['E_DEPRECATED Probe.php:17' => 2, 'E_USER_DEPRECATED Probe.php:17' => 1])
+            ->and(fn () => $handler(E_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class);
+    } finally {
+        error_reporting($previous);
+    }
 });

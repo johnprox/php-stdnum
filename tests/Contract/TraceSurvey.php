@@ -11,6 +11,7 @@ namespace Stdnum\Tests\Contract;
 use BackedEnum;
 use Closure;
 use DateTimeInterface;
+use ErrorException;
 use FilesystemIterator;
 use PhpParser\Node;
 use PhpParser\NodeFinder;
@@ -36,6 +37,33 @@ use UnitEnum;
  */
 final class TraceSurvey
 {
+    /**
+     * Inspect deprecation frames without interrupting the framework call under test.
+     * Relay counts by location only. Messages and full paths can contain private data.
+     *
+     * @param  Closure(ErrorException): void  $inspect
+     * @param  array<string, int>  $deprecations
+     * @return Closure(int, string, string, int): bool
+     */
+    public static function errorHandler(Closure $inspect, array &$deprecations): Closure
+    {
+        return static function (int $level, string $message, string $file, int $line) use ($inspect, &$deprecations): bool {
+            if ((error_reporting() & $level) === 0) {
+                return false;
+            }
+            $error = new ErrorException($message, 0, $level, $file, $line);
+            if ($level !== E_DEPRECATED && $level !== E_USER_DEPRECATED) {
+                throw $error;
+            }
+            $inspect($error);
+            $name = $level === E_DEPRECATED ? 'E_DEPRECATED' : 'E_USER_DEPRECATED';
+            $location = $name.' '.basename($file).':'.$line;
+            $deprecations[$location] = ($deprecations[$location] ?? 0) + 1;
+
+            return true;
+        };
+    }
+
     /** The data files a survey copy can be given, and how each can be damaged (Portability and shared primitives). */
     public const FAULTS = [
         'belfiore' => 'resources/it/belfiore.php',

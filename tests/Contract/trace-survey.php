@@ -36,8 +36,8 @@ declare(strict_types=1);
  *                        called directly with its preconditions broken
  *            entries     the instrumented copy: every frame entered on the way through
  *                        every entry point, detect(), the CNP functions, VIES and the adapters
- * A scenario runs with every PHP error turned into an ErrorException, as Laravel's and
- * Symfony's error handlers do.
+ * Each PHP error becomes an ErrorException. Deprecations are inspected and reported to
+ * the parent without interrupting the call. Other errors throw.
  */
 
 use Stdnum\Contract\NationalVatNumber;
@@ -117,6 +117,7 @@ $report = [
     'executes' => (string) (new ReflectionClass(Facade::class))->getFileName(),
     'calls' => 0,
     'thrown' => [],
+    'deprecations' => [],
     'frames' => 0,
     'redacted' => 0,
     'faults' => [],
@@ -191,6 +192,20 @@ function stdnumTraceSurveyCount(array $frame, int $declared, bool $variadic): vo
     }
 }
 
+function stdnumTraceSurveyInspect(Throwable $error): void
+{
+    $wasOn = StdnumTraceSurveyProbe::$on;
+    StdnumTraceSurveyProbe::$on = false;
+    try {
+        $trace = $error->getTrace();
+        foreach ($trace as $i => $frame) {
+            stdnumTraceSurveyRead($frame, 'in a '.$error::class, array_slice($trace, $i));
+        }
+    } finally {
+        StdnumTraceSurveyProbe::$on = $wasOn;
+    }
+}
+
 /** Call $fn as the caller, with $input as the input; read the trace of whatever it throws. */
 $call = static function (string $input, callable $fn) use (&$report): mixed {
     StdnumTraceSurveyProbe::$forms = TraceSurvey::forms($input);
@@ -203,9 +218,7 @@ $call = static function (string $input, callable $fn) use (&$report): mixed {
         StdnumTraceSurveyProbe::$on = false;
         for ($t = $e; $t !== null; $t = $t->getPrevious()) {
             $report['thrown'][$t::class] = ($report['thrown'][$t::class] ?? 0) + 1;
-            foreach ($t->getTrace() as $i => $frame) {
-                stdnumTraceSurveyRead($frame, 'in a '.$t::class, array_slice($t->getTrace(), $i));
-            }
+            stdnumTraceSurveyInspect($t);
         }
 
         return null;
@@ -214,12 +227,7 @@ $call = static function (string $input, callable $fn) use (&$report): mixed {
     }
 };
 
-set_error_handler(static function (int $level, string $message, string $file, int $line): bool {
-    if ((error_reporting() & $level) === 0) {
-        return false;
-    }
-    throw new ErrorException($message, 0, $level, $file, $line);
-});
+set_error_handler(TraceSurvey::errorHandler(stdnumTraceSurveyInspect(...), $report['deprecations']));
 
 /** @return list<string> the entry methods of a registered type */
 $entryMethods = static function (string $class): array {
