@@ -73,7 +73,7 @@ regional information. No individual issuance check underpins this reading.
 
 - [Információs füzet 01 — Bejelentkezés a NAV-hoz: adószám és adóazonosító jel kiváltása](https://nav.gov.hu/pfile/file?path=%2Fugyfeliranytu%2Fnezzen-utana%2Finf_fuz%2F2022%2F01.-informacios-fuzet---bejelentkezes-a-nav-hoz-adoszam-es-adoazonosito-jel-kivaltasa). Nemzeti Adó- és Vámhivatal (NAV). Current, accessed 2026-07-23. `HU-NAV-F01`. «A bejelentkezett, gazdasági tevékenységet folytató adózóknak a NAV adószámot, a gazdasági tevékenységet nem folytató természetes személyeknek pedig az adóazonosító jelet állapít meg.»
 
-- [Információs füzet 27 — Tájékoztató a közösségi adószámról (Közzétéve: 2025. 01. 31.)][source-3]. Nemzeti Adó- és Vámhivatal (NAV). Current, accessed 2026-07-23. `HU-NAV-F27`. Exact quotation unverified.
+- [Információs füzet 27 — Tájékoztató a közösségi adószámról (Közzétéve: 2025. 01. 31.)][source-3]. Nemzeti Adó- és Vámhivatal (NAV). Current, accessed 2026-07-23. `HU-NAV-F27`. Section II, p. 12, describes the EU VAT number.
 
 - [TAJ kártya igénylés, kiadás][source-4]. Nemzeti Egészségbiztosítási Alapkezelő (NEAK). Current, accessed 2026-07-23. `HU-NEAK`. «Az egészségbiztosítási ellátások igénybevétele során egy sajátos azonosító számot, az ún. társadalombiztosítási azonosító jelet (közismertebb nevén TAJ) alkalmazzuk. A TAJ az egészségügyi, szociális, …»
 
@@ -86,7 +86,7 @@ regional information. No individual issuance check underpins this reading.
 
 `hu.vat` · `Stdnum\HU\Vat`
 
-8-digit community VAT core with weighted modulo 10; domestic-area/county suffix excluded.
+A Hungarian EU VAT number consists of `HU` followed by the eight-digit core of the tax number or group identification number. The national parser accepts the core with or without `HU` and stores the eight digits. It rejects the eleven-digit domestic tax number.
 
 **Generation.** Seven decimal body digits plus community VAT-core control.
 
@@ -103,8 +103,8 @@ regional information. No individual issuance check underpins this reading.
 
 **Rule sources**
 
-- [NAV Információs füzet 27 — Tájékoztató a közösségi adószámról][source-3] — Nemzeti Adó- és Vámhivatal (NAV), Közzétéve: 2025. 01. 31.; retrieved 2026-07-23. «…valamint az adószám, illetve csoportazonosító szám 8 jegyű törzsszámából épülnek fel, a következőképpen: HU12345678. A közösségi adószámot minden esetben a NAV állapítja meg.»
-- OECD/NAV TIN information sheet; NAV Online-Invoice schema (taxpayer id typed [0-9]{8}) — National Tax and Customs Administration (NAV). «The community VAT is the **eight-digit core** (törzsszám) of the eleven-digit domestic tax number `xxxxxxxx-y-zz`…»
+- [NAV, Információs füzet 27, section II, p. 12][source-3] (31 January 2025, retrieved 23 July 2026) describes the EU form. “A Magyarországon kiadott közösségi adószámok az országot azonosító "HU" kódból, valamint az adószám, illetve csoportazonosító szám 8 jegyű törzsszámából épülnek fel”.
+- [Hungary’s TIN information sheet, section II, p. 1][source-2] gives the domestic format `xxxxxxxx-y-zz` for entities and certain individuals. The first eight digits identify the taxpayer.
 - [NAV, Ajánlás számlázó programok fejlesztői számára, v1.0, footnote 5](https://nav.gov.hu/pfile/file?path=/ado/afa/Szamlazo_Fejlesztoi_Ajanlas_v1.0) — Nemzeti Adó- és Vámhivatal (NAV), v1.0, 2021-03-01.
 - NAV Online-Invoice issue 519 (github nav-gov-hu/Online-Invoice) — Nemzeti Adó- és Vámhivatal (NAV).
 
@@ -125,7 +125,7 @@ regional information. No individual issuance check underpins this reading.
 
 ### Sources
 
-- [Információs füzet 27 — Tájékoztató a közösségi adószámról (Közzétéve: 2025. 01. 31.)][source-3]. Nemzeti Adó- és Vámhivatal (NAV). Current, accessed 2026-07-23. `HU-NAV-F27`. Exact quotation unverified.
+- [Információs füzet 27 — Tájékoztató a közösségi adószámról (Közzétéve: 2025. 01. 31.)][source-3]. Nemzeti Adó- és Vámhivatal (NAV). Current, accessed 2026-07-23. `HU-NAV-F27`. Section II, p. 12, describes the EU VAT number.
 
 - [2017. évi CL. törvény az adózás rendjéről, 7. § 2. and 29. § (state in force from 2026-10-01)](https://njt.jog.gov.hu/jogszabaly/2017-150-00-00). Országgyűlés — Nemzeti Jogszabálytár (njt.jog.gov.hu). In force, accessed 2026-11-02. `HU-ART`. «2. adóazonosító szám: az adószám, a csoportazonosító szám, a közösségi adószám, a természetes személy adóazonosító jele,»
 
