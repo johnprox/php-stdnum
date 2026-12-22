@@ -18,7 +18,7 @@ use Stdnum\Integration\IdentifierPresenter;
 use Stdnum\Symfony\Form\DataTransformer\IdentifierToStringTransformer;
 use Stdnum\Symfony\Serializer\IdentifierNormalizer;
 
-// These zero-body strings are arithmetic constructions, never card/customer
+// These strings are arithmetic constructions, never card/customer
 // records or a claim of nonassignment. PCI SSC FAQs 1492 and 1146 distinguish
 // display masking from unreadable storage; none grants payment authorization.
 it('returns canonical PAN through string and JSON while the debug view retains only the last four', function (): void {
@@ -53,7 +53,8 @@ it('roundtrips PAN through native serialization and revalidates restored text', 
 
 it('redacts PAN errors even through inherited constructors factories and input replacement', function (): void {
     expect(class_exists(PaymentCardPan::class))->toBeTrue();
-    $raw = '0000000000000001';
+    // The check digit should be 4. Keep both the input and its prefix out of other PHPUnit data set names.
+    $raw = str_repeat('08', 7).'05';
     $oldArgs = ini_set('zend.exception_ignore_args', '0');
     $oldLength = ini_set('zend.exception_string_param_max_len', '200');
     try {
@@ -76,7 +77,7 @@ it('redacts PAN errors even through inherited constructors factories and input r
             foreach ([$error, $error->forInput($raw)] as $copy) {
                 expect($copy->value)->toBe('[redacted]')->and($copy->getPrevious())->toBeNull();
                 foreach ([$copy->getMessage(), (string) $copy, print_r($copy, true), json_encode(get_object_vars($copy), JSON_THROW_ON_ERROR)] as $rendered) {
-                    expect($rendered)->not->toContain($raw)->not->toContain('000000000000');
+                    expect($rendered)->not->toContain($raw)->not->toContain(substr($raw, 0, 12));
                 }
                 foreach ($copy->getTrace() as $frame) {
                     if (! str_starts_with($frame['class'] ?? '', 'Stdnum\\')) {

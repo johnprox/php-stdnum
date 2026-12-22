@@ -46,7 +46,8 @@ it('preserves both Romanian widths and redacts passport diagnostics', function (
 it('retains only redacted Romanian failures with safe traces and no unsafe cause', function (): void {
     $previous = ini_set('zend.exception_ignore_args', '0');
     try {
-        foreach (['private-romanian-passport-input-370017', '1234567', '1234567890', str_repeat('7', 129)] as $input) {
+        // Avoid digits used in other data set names. PHPUnit includes its result cache in the trace.
+        foreach (['private-romanian-passport-input-370017', str_repeat('86', 3).'5', str_repeat('86', 5), str_repeat('7', 129)] as $input) {
             try {
                 Passport::parse($input);
                 test()->fail('Outside the Romanian envelope a safe typed failure is required.');

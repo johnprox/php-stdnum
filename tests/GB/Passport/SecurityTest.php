@@ -43,7 +43,8 @@ it('preserves canonical passport text and redacts diagnostic output', function (
 it('retains no rejected input in typed exceptions or their default renderings', function (): void {
     $previous = ini_set('zend.exception_ignore_args', '0');
     try {
-        foreach (['private-passport-input-190465', '01234567', str_repeat('7', 129)] as $input) {
+        // Avoid digits used in other data set names. PHPUnit includes its result cache in the trace.
+        foreach (['private-passport-input-190465', str_repeat('83', 4), str_repeat('7', 129)] as $input) {
             try {
                 Passport::parse($input);
                 test()->fail('Invalid passport input must throw a typed exception.');
