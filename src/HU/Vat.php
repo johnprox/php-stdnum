@@ -32,11 +32,11 @@ use Stringable;
 /**
  * Hungarian VAT number (ANUM, közösségi adószám) value object.
  *
- * A standalone national VAT validator — usable directly, and the node the
- * {@see \Stdnum\EU\Vat} dispatcher routes `HU…` to. The community VAT is the
- * eight-digit core (törzsszám) of the eleven-digit domestic tax number
- * (`xxxxxxxx-y-zz`, where `y` is the VAT-area code and `zz` the county) — the
- * `y`/`zz` block is not part of the intra-EU VAT and is out of scope here.
+ * Use this validator directly or through the {@see \Stdnum\EU\Vat} dispatcher.
+ * A Hungarian EU VAT number consists of `HU` and the eight-digit core (törzsszám)
+ * of the tax number or group identification number. The national parser also
+ * accepts the core alone. It rejects the eleven-digit domestic tax number
+ * (`xxxxxxxx-y-zz`, where `y` is the VAT-area code and `zz` the county).
  *
  * Enforced (docs/reference/hu.md#hu-vat-provenance): the eight-digit structure — [OFFICIAL] (OECD/NAV TIN
  * sheet: *"a block of 8 digits which serves as the unique identifier of the
@@ -49,9 +49,9 @@ use Stringable;
  * recorded). The weighted sum is the shared {@see Weighted} primitive; HU keeps
  * its own modulus (docs/development/architecture.md#portability-and-shared-primitives).
  *
- * No first-digit rule is imposed: NAV has affirmatively declined to require a
- * non-zero leading digit (a `0…` törzsszám is admissible), so `00000000` is
- * accepted offline and deferred to VIES (Vat and online verification, hu.vat).
+ * NAV does not require a nonzero first digit. The parser accepts `00000000`
+ * offline. VIES can report registration for intra-EU transactions at the time
+ * of the check (docs/development/architecture.md#vat-and-online-verification).
  *
  * Input may carry `.` `/` `,` `-` separators, whitespace and a leading `HU`
  * prefix; all are normalized to eight digits.
