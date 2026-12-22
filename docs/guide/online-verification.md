@@ -50,7 +50,7 @@ The first line prints `DE135792460` for the synthetic supplier. Changing the las
 Install these packages in an empty Composer project to try the verifier. Guzzle supplies the PSR-18 HTTP client and its PSR-7 package supplies the PSR-17 request factory. Symfony Cache implements the PSR-16 interface from `psr/simple-cache`. The verifier requires a cache object even if you choose to store nothing. All these packages are optional for offline validation.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0" \
+composer require "php-stdnum/php-stdnum:^0.5.0" \
     "guzzlehttp/guzzle:^7.10" "guzzlehttp/psr7:^2.8" \
     "symfony/cache:^7.4" "psr/simple-cache:^3.0"
 ```

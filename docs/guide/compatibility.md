@@ -1,7 +1,7 @@
 # Installation and compatibility
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0"
+composer require "php-stdnum/php-stdnum:^0.5.0"
 ```
 
 ## Core requirements
@@ -10,13 +10,20 @@ composer require "php-stdnum/php-stdnum:^0.4.0"
 | --- | --- |
 | PHP | 64-bit, Composer constraint `^8.3`. Tested on PHP 8.3, 8.4, 8.5 and 8.6. |
 | Extensions | `ctype` and `json` |
-| Third-party runtime packages | None for offline validation, formatting, detection and native generation |
+| Third-party runtime packages | None for offline validation, formatting, detection, conversion and native generation |
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## Upgrading from v0.4.0
+
+Composer keeps `^0.4` below 0.5.0. In your application, run `composer require "php-stdnum/php-stdnum:^0.5.0"` and check the resolved version with `composer show php-stdnum/php-stdnum`. Review the changes to `composer.json` and `composer.lock`, run your tests and commit both files together. To roll back, restore the previous application code, manifest and lock file, then run `composer install`.
+
+- Call [conversions](relationships.md) explicitly. Parsing, detection and hydration do not perform them automatically. Keep any fields needed to reconstruct the original, such as a French establishment’s five-digit NIC.
+- Update tests that capture `print_r()` or `var_dump()` output for IMEI objects. Both now omit the digits. Value access, string conversion, JSON, native serialization and `var_export()` still expose them.
+
 ## Upgrading from v0.3.0
 
-Composer keeps `^0.3` below 0.4.0. Use the command above to change the constraint, check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated application lock file. For a rollback, restore the previous manifest and lock together.
+Composer keeps `^0.3` below 0.4.0. To move to v0.4.x, run `composer require "php-stdnum/php-stdnum:^0.4.0"`, check the resolved version with `composer show php-stdnum/php-stdnum` and commit the updated application lock file. For a rollback, restore the previous manifest and lock together.
 
 - **Existing calls.** The new [component methods](../reference/api.md#discover-encoded-components) are opt-in. Preserve existing positional or named calls to `fake()`. The [new generator options](generation.md#dates-and-type-specific-options) are trailing and optional. A fixed seed also needs the same options and reference day to reproduce a date-dependent fixture.
 - **[Ghanaian organisational TINs](../reference/gh.md#gh-organisational-tin-provenance).** Some single-byte `LC_CTYPE` settings previously admitted non-ASCII bytes. Within the input limit, these now give `InvalidFormat` before length and series checks. Detection omits this candidate and native PHP restoration revalidates the text. Review affected records against the original source before reloading them. Valid ASCII values keep their uppercase canonical form and all zeros.
@@ -28,7 +35,7 @@ Composer keeps `^0.3` below 0.4.0. Use the command above to change the constrain
 
 ## Upgrading validation messages from v0.2.1
 
-Composer keeps `^0.2` below 0.3.0. To move specifically to v0.3.x, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. For a direct upgrade to v0.4.0, also follow the steps above.
+Composer keeps `^0.2` below 0.3.0. To move specifically to v0.3.x, run `composer require "php-stdnum/php-stdnum:^0.3.0"`. For later versions, also review the changes in [v0.4.0](#upgrading-from-v030) and [v0.5.0](#upgrading-from-v040) up to your target version.
 
 Version 0.3.0 adds [optional plain PHP messages](localization.md) and expands the native framework catalogues. No new runtime package is required. Review text snapshots and any custom messages that mix languages. Keep program decisions tied to typed reasons and violation codes. Validation, normalization, generation, exception contracts, FakerPHP, Doctrine and VIES behavior are unchanged.
 

@@ -10,6 +10,7 @@
 - [Euro banknote serial number](#eu-banknote-provenance)
 - [European Community substance inventory number](#eu-ecnumber-provenance)
 - [NACE classification and edition identity](#eu-nace-classification)
+- [NACE correspondences](#nace-correspondences)
 
 <a id="national-civil-number-rules"></a>
 

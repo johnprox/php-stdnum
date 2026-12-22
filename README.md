@@ -13,10 +13,12 @@ The core provides **typed validation failures** and works offline with no third-
 Requires 64-bit PHP `^8.3` with the ctype and json extensions. Tested on PHP 8.3–8.6.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0"
+composer require "php-stdnum/php-stdnum:^0.5.0"
 ```
 
-Composer keeps `^0.3` below 0.4.0. [Upgrading from v0.3.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030) covers stored values and Symfony validator caches. Moving from `^0.2` also requires a constraint change. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
+Composer keeps `^0.4` below 0.5.0. [Upgrading from v0.4.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v040) covers the constraint change and IMEI diagnostics.
+
+[Upgrading from v0.3.0](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-from-v030) covers stored values and Symfony validator caches. Moving from `^0.2` also requires a constraint change. [Review message and fallback changes](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/compatibility.md#upgrading-validation-messages-from-v021) before updating snapshots or custom templates.
 
 ## Quick start
 
@@ -102,8 +104,6 @@ A comparison returns `null` on success, `Mismatch` for a known difference and `U
 
 ## Work with related identifiers
 
-This example requires the unreleased conversion API. The v0.4.0 installation above supports the other examples.
-
 Use the [relationships catalogue](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md) to find typed conversions and their limits. For example, extract a company number from a French establishment. To reconstruct that establishment, keep its five-digit NIC.
 
 ```php
@@ -119,7 +119,7 @@ echo $company->value(), PHP_EOL; // 001234566
 var_dump($company->toSiret($site->nic)->value() === $site->value()); // bool(true)
 ```
 
-A structural match cannot confirm registration or common ownership.
+Conversions run offline when you call them. [Check the return type](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/relationships.md#read-the-return-type) before using a result. Some methods can return `null` or several candidates. A structural match cannot confirm registration or common ownership.
 
 ## Detect possible types
 

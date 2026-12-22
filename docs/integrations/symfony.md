@@ -9,7 +9,7 @@ Use a standalone Validator constraint to check a field, or register the bundle i
 Install the packages for standalone validation. A translator, container, Form and Serializer are optional. Save each standalone example in a separate PHP file beside `composer.json` and run it with the PHP CLI. The examples below use synthetic values.
 
 ```sh
-composer require "php-stdnum/php-stdnum:^0.4.0" 'symfony/validator:7.4.*'
+composer require "php-stdnum/php-stdnum:^0.5.0" 'symfony/validator:7.4.*'
 ```
 
 ```php

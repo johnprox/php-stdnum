@@ -11,6 +11,7 @@
 - [Spanish excise activity and establishment code](#es-cae-provenance)
 - [Spanish passport booklet numbers: qualified current-era and historical representations](#es-passport-provenance)
 - [Spanish Social Security number (NSS/NAF)](#es-nss-provenance)
+- [Related excise and supply-point fields](#related-excise-and-supply-point-fields)
 
 <a id="es-cups-provenance"></a>
 
