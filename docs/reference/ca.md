@@ -282,7 +282,7 @@ relationship remain unresolved (`ca-nonresident-special-account` coverage gap);
 no universal special-account coverage or invented matcher is claimed.
 BN, GST/HST RT accounts, ITN, TTN and Service Canada’s SIN have separate validators. Their arithmetic does not apply to a trust account number.
 
-Trust-number formation and generation require a CRA rule specific to the TN, its historical scope and issuer guidance for constructing test numbers.
+A claim about assigned trust numbers or a reserved testing range would require CRA guidance specific to this field and period.
 
 The issuer is the **Canada Revenue Agency (CRA)**. The [enhanced trust reporting
 FAQ](https://www.canada.ca/en/revenue-agency/services/tax/trust-administrators/t3-return/enhanced-reporting-rules-trusts-bare-trusts-faq.html),
@@ -335,11 +335,12 @@ custodian trust account”** under Applying for RC and T accounts. Both were
 rechecked 2026-11-07. The custodian T branch shares this lexical domain;
 the employer's RC account does not.
 
-No complete constructive serial/control domain or public issuer-reserved test
-domain was qualified. Parser acceptance does not establish generator validity;
-the placeholder is not such a domain. There is no Fakeable marker, throwing
-stub or arbitrary account generator. The original Canadian source survey is
-not repeated. The precise sources above were rechecked; the additional
+`TrustAccountNumber::fake()` prefixes `T` to a number from 1 to 99,999,999,
+padded to eight digits. It skips the all-zero placeholder. These fixtures
+match the format but can coincide with assigned numbers. The evidence does
+not establish a reserved test range or a complete issuer checksum rule.
+
+The original Canadian source survey is not repeated. The precise sources above were rechecked; the additional
 [EFILE preparation](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4657/chapter-1.html)
 and [EFILE errors](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4657/chapter-2.html)
 remain recorded acquisition leads for an explicitly attached formation rule,
@@ -390,13 +391,14 @@ No external oracle execution or checksum corroboration is claimed.
 
 Related identities: BN9, SIN, ITN, TTN and trust accounts have separate Canadian
 types. Other CRA program accounts (including RP/RC/RR/RZ/RM), RCA and special
-account identities retain their separately declared coverage gaps. QST and other
-non-resident identifiers are outside this implementation and are not separately
-qualified here. No truncation, conversion, current status or personal/foreign
-issuing authority is inferred.
+account identities retain their separately declared coverage gaps. Call `toBusinessNumber()` on a GST/HST account to read its nine-digit BN.
+Keep the four digits from `referenceNumber()` to restore the RT account with
+`toGstHst()`. Québec has a separate `ca.qst` type. Only its nine-digit SLFI
+form supports extraction of a BN. Confirm the [assignment route](../guide/americas-and-australia.md#business-accounts-and-establishments)
+and registration status separately.
 Use explicit type selection where tax identifiers overlap.
 
-Public regression controls are independently constructed. The issuer observations used for qualification are retained privately. [Canada.ca terms](https://www.canada.ca/en/transparency/terms.html), [ABN Lookup disclaimer](https://abr.business.gov.au/Home/Disclaimer).
+Public regression controls are independently constructed. The issuer observations used for qualification are retained privately. [Canada.ca terms](https://www.canada.ca/en/transparency/terms.html).
 
 <a id="ca-passport-provenance"></a>
 

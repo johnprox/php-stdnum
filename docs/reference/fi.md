@@ -336,7 +336,7 @@ Exactly 8 ASCII digits,with optional 7-1 hyphen printing;no VAT prefix or implic
 
 - **Issued leading-zero reality specimen.** SOURCED. [Vero payment information](https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/payments/making-payments-from-other-countries/), updated 24 November 2025, agency's own explicitly named Business ID; single observation only.
 
-- **No allocation filtering, including the arithmetic all-zero string.** UNSOURCED acceptance scope. The named decree, Vero §1.1, PRH/YTJ pages were searched/read; no authoritative allocation predicate was established.9,090,909 seven-body/control combinations satisfy the equation, including 00000000. Acceptance establishes only width/control, not that any unsampled combination is issued or available.
+- **No allocation filtering, including the arithmetic all-zero string.** UNSOURCED acceptance scope. The named decree, Vero §1.1, PRH/YTJ pages were searched/read; no authoritative allocation predicate was established. 9,090,909 seven-body/control combinations satisfy the equation, including 00000000. Acceptance establishes only width/control, not that any unsampled combination is issued or available.
 
 The all-zero string has no specifically acquired issued evidence. Compared with
 a one-string zero ban, accepting it adds exactly one structurally valid string;
@@ -344,8 +344,9 @@ no sourced ban was invented. Full allocation, historic/exception completeness
 and universal issued-number coverage remain open false-positive/reality risks.
 The tests never assert absence of false negatives from the document alone.
 
-Related identities: Finnish VAT is the existing `fi.vat` sibling and may share
-the eight digits, but VAT-prefixed input does not become Y-tunnus. Finnish HETU
+The Business ID parser does not accept a VAT number prefixed with FI.
+Call `toYtunnus()` on a Finnish VAT object or `toVat()` on a Business ID.
+Both conversions preserve the eight digits. Finnish HETU
 is the existing `fi.hetu` sibling with different personal-control rules. YTJ's
 pre-18 September 2019 association registration numbers are no longer used and are
 not parsed as Business IDs. OVT/EDI0037-prefixed addresses and the Vero-described
@@ -353,8 +354,7 @@ sub-accounting-unit extensions are contextual identifiers outside this fixed
 Business-ID API; no suffix checksum or truncating conversion is invented.
 
 Source/control/format qualification and current minimal reality evidence are
-bounded.  No live registration lookup, external status validation or VAT
-capability is provided by this type.
+bounded. Neither conversion confirms VAT registration or current status.
 
 <a id="fi-associationid-provenance"></a>
 

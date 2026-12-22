@@ -554,7 +554,7 @@ ISBN-10 identifies the historical ten-position International Standard Book Numbe
 
 `global.isan` · `Stdnum\Global\Isan`
 
-16 ASCII hexadecimal body positions with one alphanumeric ISO MOD37,36 controls; significant zeros retained.
+16 ASCII hexadecimal body positions with one alphanumeric ISO MOD37,36 check character; significant zeros retained.
 
 **Generation.** 16 consecutive inclusive 0..15 hex digit draws followed by exact ISAN control.
 
@@ -617,7 +617,7 @@ The [National Library of Korea](https://www.nl.go.kr/LI/contents/L10405020000.do
 
 Examples come from standards and assigning agencies, supplemented with independent synthetics. Raw output discloses the public organizational code. An explicit masked format is available.  A generated prefix and arbitrary unit could identify an existing institution.
 
-The SOURCE_CONSTRAINED Faker selects the extended Korean unit. The National Library’s structure diagram names the expansion, organization type, area, reserved and serial fields. It shows expansion 0, area 011 and six reserved zeros. Its accompanying table assigns type 1 to public libraries. The Faker combines those fields with a positive three-digit serial from 001 through 999, a library sampling choice. The full output starts with KR-01011000000. It identifies no actual registered institution and makes no claim for other allocation agencies. [National Library of Korea, extended structure and organization types](https://www.nl.go.kr/LI/contents/L10405020000.do)
+The SOURCE_CONSTRAINED Faker selects the extended Korean unit. The National Library’s structure diagram names the expansion, organization type, area, reserved and serial fields. It shows expansion 0, area 011 and six reserved zeros. Its accompanying table assigns type 1 to public libraries. The Faker combines those fields with a positive three-digit serial from 001 through 999, a library sampling choice. The full output starts with KR-01011000000. A generated code can coincide with an assigned identifier. The example makes no claim for other allocation agencies. [National Library of Korea, extended structure and organization types](https://www.nl.go.kr/LI/contents/L10405020000.do)
 
 <a id="global-isni-provenance"></a>
 
@@ -687,7 +687,7 @@ outside Git.
 
 **Encoded fields.** `prefixCode(): string`, `referenceYearCode(): string` and `designationCode(): string` preserve the five-character prefix, two-digit assignment year and five-digit designation. [IFPI’s ISRC Handbook, fourth edition §§3.3.2–3.3.4](https://www.ifpi.org/wp-content/uploads/2021/02/ISRC_Handbook.pdf) names “Prefix Code” and “Year of Reference” and states “The Designation Code consists of five digits”. No recording date, country of origin or rights holder follows.
 
-Twelve ASCII characters: prefix 2 letters+3alphanumeric, reference-year 2 digits, designation 5 digits; October 2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.
+The twelve ASCII characters comprise two letters and three alphanumeric characters for the prefix, two digits for the reference year and five designation digits. The parser applies the October 2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.
 
 **Generation.** Fixed USAAA prefix, fixed reference-year 20 and one inclusive 0..99999 designation draw padded to five digits. AAA and 20 are sampling policy, not verified allocation or an assignment date.
 
@@ -837,7 +837,7 @@ An International Standard Book Number identifies a publication and its edition o
 | Rule | Contract |
 | --- | --- |
 | Input | Trim surrounding ASCII whitespace. Accept digit groups separated by one space or hyphen. Preserve all thirteen digits in the compact value. |
-| Prefix | Accept 978 or 979. The 979-0 namespace identifies printed music and belongs to [ISMN](#global-ismn-provenance). |
+| Prefix | Accept 978 or 979 except 979-0. The 979-0 namespace identifies printed music and belongs to [ISMN](#global-ismn-provenance). |
 | Control | Starting on the left, multiply the first twelve digits alternately by 1 and 3. The final digit makes the total divisible by ten. |
 | Failures | After the input bound, check format, length, prefix (`InvalidComponent`), then checksum. |
 | Conversion | `toIsbn10()` computes the historical counterpart for 978 and returns `null` for 979. |
@@ -1031,12 +1031,12 @@ the conflicting grouped forms are not endorsed as component-aware presentation.
 **Encoded fields.** `body(): string` returns the first 15 digits, retaining
 leading zeros. `checkCharacter(): string` returns the final digit or `X`.
 [ORCID’s structure guide](https://support.orcid.org/hc/en-us/articles/360006897674-Structure-of-the-ORCID-Identifier)
-states “The last character in the ORCID iD is a checksum.” The body is opaque.
+states “The last character in the ORCID iD is a checksum.” The first 15 digits carry no information about the holder. Reading them performs no registry lookup.
 Neither field establishes registration or the holder’s identity.
 
 | Rule | Source and scope | Grade |
 | --- | --- | --- |
-| Sixteen characters, significant zeros, opacity | ORCID structure page, current retrieval above | SOURCED |
+| Sixteen characters, significant zeros, opacity | ORCID structure page cited below | SOURCED |
 | Fifteen decimal body positions, MOD 11-2, final 0–9/X | Same ORCID page, checksum equation and three illustrations | SOURCED |
 | HTTPS production host, four hyphenated groups; recommended URI storage | Same page, expressing/storage sections; current display/integration guidance | SOURCED |
 | PublicIdentity scheme for individual humans; Registry assignment and bot prohibition | ORCID Terms, 2026-10-14; Privacy Policy, October 2026 | SOURCED |

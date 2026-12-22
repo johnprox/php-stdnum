@@ -106,7 +106,7 @@ Books outside the supported formats may fail. No holder-level, registration or
 travel-status check was performed. String conversion and JSON return canonical text. Select the masked format for display.
 Typed framework fields support editing and persistence.
 
-**CUI conversion.** Use `Cui::toPassport()` and `Passport::toCui()` only for the ordinary book profile described in IGM communiqué 4-2024. The number alone cannot establish that an earlier book used this profile. Supply both civil codes separately.
+**CUI conversion.** Use `Cui::toPassport()` and `Passport::toCui()` only for the ordinary book profile described in IGM communiqué 4-2024. The number alone cannot establish that an earlier book used this profile. Calling `toPassport()` discards the last four digits of the CUI. To restore them with `toCui()`, supply the department and municipality codes separately, each as two ASCII digits.
 
 **Native generation.**
 

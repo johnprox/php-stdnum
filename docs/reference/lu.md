@@ -323,8 +323,8 @@ every generated value.
 
 `lu.passport` · `Stdnum\LU\Passport`
 
-Current and complete historical coverage remain partial. The contract is
-`FORMAT_ONLY`; the independently qualified Faker is `LEXICAL_ONLY`.
+Current and complete historical coverage remain partial. The parser checks the format only.
+The generator uses the historical seven-digit form.
 
 `Stdnum\LU\Passport` accepts exactly one uppercase ASCII letter followed by
 five ASCII decimal digits, or exactly seven ASCII decimal digits. The first

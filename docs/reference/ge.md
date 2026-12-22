@@ -126,7 +126,7 @@ The chosen Faker domain has a nonreserved ordinary series and avoids the
    National number parsing and TD3 are separate. The missing personal
    existence oracle and population reality test remain open risks for every
    rejecting rule. Complete historical allocation, the current pattern
-   ambiguity, exceptional classes and
+   ambiguity and exceptional classes remain unresolved.
    Lexical validity proves no authenticity, issuance, assignment,
    nonassignment, reservation, uniqueness, identity, status, expiry or travel
    eligibility.
@@ -135,7 +135,7 @@ The chosen Faker domain has a nonreserved ordinary series and avoids the
 
 ## Georgian personal number
 
-**Common register fields.** The [PSDA procedure, article 14(5) and (7)](https://sda.gov.ge/wp-content/uploads/2024/11/N98.pdf) names “პირადი ნომერი” and calls the remaining six digits “ჩანაწერის რიგითი ნომერია” in the consular branch. `sequenceNumber(): string` preserves the six-digit record sequence across these and the historical layouts below. `assignmentPrefix(): string` returns the first two positions, an administrative or ministry code depending on the route. The middle three cannot be split reliably without the issuance context. A historical office digit can occupy the later control position. No office, nationality or date is inferred.
+**Common register fields.** The [PSDA procedure, article 14(5) and (7)](https://sda.gov.ge/wp-content/uploads/2024/11/N98.pdf) names “პირადი ნომერი” and calls the remaining six digits “ჩანაწერის რიგითი ნომერია” (the record sequence number) in the consular branch. `sequenceNumber(): string` preserves the six-digit record sequence across these and the historical layouts below. `assignmentPrefix(): string` returns the first two positions, an administrative or ministry code depending on the route. The middle three cannot be split reliably without the issuance context. A historical office digit can occupy the later control position. No office, nationality or date is inferred.
 
 `ge.nid` · `Stdnum\GE\Nid`
 

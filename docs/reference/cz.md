@@ -132,7 +132,7 @@ The Ministry of the Interior’s May 2011 specification for the birth-number reg
 - An optional leading `CZ` country code is removed before validation. **No separate grade**.
 - Alphabet: digits only after normalisation; an empty value or any non-digit is InvalidFormat. **Sourced (RČ form: zák. č. 133/2000 Sb. § 13; IČO form: zák. č. 111/2009 Sb. § 24 písm. c), a numeric code); corroborated (VČP form: the OECD sheet only)**.
 - Length: 8, 9 or 10 digits, dispatched to the three forms (8 → legal entity; 9 with leading 6 → special form; other 9 and all 10 → RČ form); any other length is InvalidLength. **Sourced (9 or 10 digits, RČ form: § 130 odst. 3 daňového řádu and zák. č. 133/2000 Sb. § 13 odst. 3–4); corroborated (8 digits, IČO form, `cz-vat-ico-eight-digits`; 9 digits with a leading 6, VČP form, `cz-vat-vcp-leading-6`: the OECD sheet only)**.
-- 8 digits (legal entity, IČO): check digit = (11 − Σ wᵢ·dᵢ over the first seven digits, weights 8,7,6,5,4,3,2) mod 11, mapped 0 → 1 and 10 → 0, must equal the 8th digit, else InvalidChecksum (`cz-vat-ico-checksum`). **Corroborated**. Since 2026-10-25: data element AA0017 of the Ministry of Finance's catalogue prints this formula for the IČO — serial digits weighted 2…8 from the right, remainder 0 → 1, 1 → 0 and 10 → 1 — and it agrees with the code on all 10,000,000 serials. The residual cz-vat-ico-checksum is closed.; corroborated the Ministry of Finance is not the IČO issuer, and 2 of 3,684,790 Registr osob IČOs fail the formula — `cz-vat-ico-checksum`
+- 8 digits (legal entity, IČO): check digit = (11 − Σ wᵢ·dᵢ over the first seven digits, weights 8,7,6,5,4,3,2) mod 11, mapped 0 → 1 and 10 → 0, must equal the 8th digit, else InvalidChecksum (`cz-vat-ico-checksum`). **Corroborated**. Since 2026-10-25: data element AA0017 of the Ministry of Finance's catalogue prints this formula for the IČO — serial digits weighted 2…8 from the right, remainder 0 → 1, 1 → 0 and 10 → 1 — and it agrees with the code on all 10,000,000 serials. The Ministry of Finance is not the IČO issuer, and 2 of 3,684,790 Registr osob IČOs fail the formula. The standalone IČO parser accepts such exceptions. The VAT parser enforces the check, so `toVat()` on an IČO can return `null`.
 - NOT enforced: an 8-digit number beginning with 9 is accepted when its IČO check digit is valid (python-stdnum's leading-9 rejection is not applied) (`cz-vat-ico-leading-9`). **Unsourced**.
 - 9 digits beginning with 6 (special form, no birth number): accepted on structure alone — every 9-digit value starting with 6 takes this branch, with no date, serial or check-digit test. **Corroborated (`cz-vat-vcp-leading-6`: the form is stated only by the OECD sheet; § 130 odst. 4 says when the identifier is assigned)**.
 - NOT enforced: the leading-6 special form's check digit (python-stdnum's reverse-engineered algorithm) is not computed (`cz-vat-vcp-no-checkdigit`). **Unsourced**.
@@ -166,7 +166,7 @@ The Ministry of the Interior’s May 2011 specification for the birth-number reg
 
 ### Limits of the evidence
 
-- **CORROBORATED.** The 8-digit IČO check digit (`cz-vat-ico-checksum`). The Ministry of Finance's *Katalog datových prvků*, data element AA0017, prints the formula, but the Ministry is not the IČO's issuer, and 2 of the 3,684,790 IČOs of the Registr osob fail it (). **Open question.** A publication of the IČO's administrator stating the check digit.
+- **CORROBORATED.** The 8-digit IČO check digit (`cz-vat-ico-checksum`). The Ministry of Finance's *Katalog datových prvků*, data element AA0017, prints the formula, but the Ministry is not the IČO's issuer, and 2 of the 3,684,790 IČOs of the Registr osob fail it. **Open question.** A publication of the IČO's administrator stating the check digit.
 
 - **UNSOURCED.** An IČO-form DIČ beginning with 9 is accepted (`cz-vat-ico-leading-9`). AA0017's permitted range 00000001–99999994 includes 9-leading numbers, but it is the check-digit envelope of a non-issuer. **Open question.** A statement of the IČO's administrator on its leading digit.
 
@@ -234,7 +234,7 @@ explicit generator subset: nine-digit RČ values starting 6 also match this
 parser's VČP dispatch, and would otherwise return non-personal branch metadata.
 Restricting generation to 1900 onward avoids that overlap without changing
 validation or pretending the VČP's formation is sourced. An explicit date before
-1900, after 2053, aftertoday or otherwise impossible is refused before RNG creation.
+1900, after 2053, after the reference day or otherwise impossible is refused before RNG creation.
 The method delegates the RČ formation with this narrower lower bound; explicit
 date/sex/seed calls agree with `Rc::fake()` in their shared domain. There is no
 IČO, VČP, overflow, historical remainder 10 or administrative generation mode.

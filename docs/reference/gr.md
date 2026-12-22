@@ -134,9 +134,8 @@ Further source material: [corrected AADE A.1181/2025](https://www.aade.gr/sites/
 
 `gr.passport` · `Stdnum\GR\Passport`
 
-`gr.passport` / `Stdnum\GR\Passport` is FORMAT_ONLY. Its independently
-qualified Faker is LEXICAL_ONLY. Historical completeness and allocation are
-not implied.
+The parser checks the format only. The generator samples numbers starting
+with `AA`. Neither establishes historical completeness or allocation.
 
 Accept exactly two uppercase ASCII Latin letters followed by seven ASCII
 decimal digits: `[A-Z]{2}[0-9]{7}`. Preserve significant and all-zero decimal
@@ -188,8 +187,8 @@ is added. ICAO MRZ controls belong exclusively to the separate TD3 component.
 
 5. **Issued-number evidence.** The issuer's documented grammar and synthetic vectors leave historical and special-class coverage unresolved. A wanted-passport service checks a different fact. The library has no corpus of issued personal numbers or existence check for that population.
 
-6. **Faker subset — SOURCED lexical domain, LEXICAL_ONLY.** Fix the documented
-   permitted two-letter prefix to `AA` and make seven independent decimal draws,
+6. **Generator subset.** The documented format permits two letters. The
+   generator chooses `AA` and draws seven digits independently,
    retaining leading zeroes. This is a strict lexical subset of the direct issuer
    grammar; no allocation claim follows from the chosen prefix. Generated values
    may coincide with issued numbers and are never described as unissued.

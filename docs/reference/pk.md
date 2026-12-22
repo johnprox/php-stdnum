@@ -13,7 +13,7 @@
 
 `pk.cnic` · `Stdnum\PK\Cnic`
 
-**Encoded fields.** The [FBR jurisdiction sheet, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf) describes a 13-digit CNIC. Its text gives five locality digits, “Next 7 digits” for a family number and a final marker. The diagram shows one fewer middle position. The written widths agree with NADRA’s grouping. `localityCode(): string` preserves only the first five digits (CORROBORATED). The canonical number remains available. There is no separate family accessor or inference about relationships or residence. FBR’s parity account covers endings 1–9, while the NADRA renewal illustration ends in zero. Sex comparisons remain unavailable pending NADRA allocation rules covering each adult CNIC variant and issue period, including exceptions and reissues.
+**Encoded fields.** The [FBR jurisdiction sheet, §II](https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/pakistan-tin.pdf) describes a 13-digit CNIC. Its text gives five locality digits, “Next 7 digits” for a family number and a final marker. The diagram shows one fewer middle position. The written widths agree with NADRA’s grouping. `localityCode(): string` preserves only the first five digits (CORROBORATED). The canonical number remains available. There is no separate family accessor or inference about relationships or residence. FBR’s parity account covers endings 1–9, while the NADRA renewal illustration ends in zero. The library does not infer sex from the final digit. The evidence does not settle that rule across adult CNIC series, exceptions and reissues.
 
 Adult NADRA citizen number in compact or printed form. No location lookup or checksum test.
 

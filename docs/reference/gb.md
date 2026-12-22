@@ -163,17 +163,17 @@ British passport category.
 
 `gb.company_number` · `Stdnum\GB\CompanyNumber`
 
-**Encoded prefix.** `registerPrefix(): ?string` returns `null` for numeric input, including a short number padded to eight digits. For [Companies House prefixed numbers](https://assets.publishing.service.gov.uk/media/5d08c0f340f0b6094a379078/uniformResourceIdentifiersCustomerGuide.pdf) it reads the first two letters in uppercase, including unfamiliar pairs. The guide’s “List of Company Numbers and Prefixes” (p. 7) gives `R0` for “Northern Ireland Company (pre partition)”. For `R0` followed by six digits the method retains that zero. For other accepted forms with `R` followed by seven digits the method returns `R`. [HMRC COM100](https://www.gov.uk/hmrc-internal-manuals/cotax-manual/com100) lists the historical prefix `R` under “Company Registration Number formats”. The seven-digit width comes from the library’s eight-character profile. [WebFiling help](https://ewf-legacy.companieshouse.gov.uk/help/en/stdwf/NILLP.html) illustrates `NILLP` followed by three digits. The method reports spelling alone. It makes no allocation, status, legal-form or register conversion claim.
+**Encoded prefix.** `registerPrefix(): ?string` returns `null` for numeric input, including a short number padded to eight digits. For [Companies House prefixed numbers](https://assets.publishing.service.gov.uk/media/5d08c0f340f0b6094a379078/uniformResourceIdentifiersCustomerGuide.pdf) it normally reads the first two letters in uppercase, including unfamiliar pairs. For an accepted number starting with `NILLP`, it returns all five letters. The guide’s “List of Company Numbers and Prefixes” (p. 7) gives `R0` for “Northern Ireland Company (pre partition)”. For `R0` followed by six digits the method retains that zero. For other accepted forms with `R` followed by seven digits the method returns `R`. [HMRC COM100](https://www.gov.uk/hmrc-internal-manuals/cotax-manual/com100) lists the historical prefix `R` under “Company Registration Number formats”. The seven-digit width comes from the library’s eight-character profile. [WebFiling help](https://ewf-legacy.companieshouse.gov.uk/help/en/stdwf/NILLP.html) illustrates `NILLP` followed by three digits. The method reports spelling alone. It makes no allocation, status, legal-form or register conversion claim.
 
 | Rule / facet | Source, identity and period | Grade / boundary |
 | --- | --- | --- |
-| Registrar registration-number identity; Company context | Companies Act 2006 s1066, current consolidated section read 2026-11-08; the naming sentence is quoted above | SOURCED. Identity does not prove a particular legal form, active status or tax role. |
-| Eight-character canonical representation and numeric left-padding | Companies House lookup, undated current field retrieved 2026-11-08; its company-number instruction is quoted above | SOURCED. Prefixed padding is not generalized. |
+| Registrar registration-number identity; Company context | Companies Act 2006 s1066, current consolidated section read 2026-11-08; see the naming sentence below | SOURCED. Identity does not prove a particular legal form, active status or tax role. |
+| Eight-character canonical representation and numeric left-padding | Companies House lookup, undated current field retrieved 2026-11-08; see the company-number instruction below | SOURCED. Prefixed padding is not generalized. |
 | Ordinary eight-digit numeric subset | Same registrar field and HMRC XBRL guidance updated 2017-04-19, explicitly naming CRN | SOURCED representation. No assignment or reservation claim. |
 | Historical R/R0 and suffix-bearing examples | Current official corporate overview records; historical COM100 table and dated forum leads | SOURCED observed representations. Complete historical allocation is unqualified. |
 | Eight-character NILLP spelling | Official undated NILLP WebFiling help, retrieved 2026-11-08, naming the registered-number prefix | SOURCED historical representation. The channel's NC shorthand is not a canonical conversion. |
 | Accept all two-letter/six-alphanumeric tuples, numeric zeros and R/seven-digit tuples | Library acceptance policy; HMRC COM40011 consumer description and bounded issuer observations support the shapes | UNSOURCED acceptance beyond actually witnessed formation; one explicit provenance residual. |
-| ASCII folding, six-byte outer whitespace, exact reason order and mask | Bounded library interface/presentation policies stated above | Library policy, without an issuance claim. |
+| ASCII folding, six-byte outer whitespace, exact reason order and mask | Bounded library interface and presentation policies | Library policy, without an issuance claim. |
 | No checksum or existence/status test | Chosen structural contract; none is supplied by the inspected formation descriptions | No invented arithmetic; no capability or status implication. |
 | Faker leading-zero numeric subset, one RNG draw and ignored clock | Numeric representation above plus existing Fakeable/RNG convention, Deterministic generation and time | Bounded library generation policy; not a registrar allocation distribution. |
 
@@ -255,13 +255,13 @@ code and surrounding metadata, not a relicensing of authority or third-party con
 
 `gb.utr` · `Stdnum\GB\Utr`
 
-10 digits with leading HMRC control; current visual-space and boundaryK normalization;13-digit references unsupported.
+The UTR has ten digits, starting with the HMRC check digit. The parser normalizes visual spaces and accepts a single leading or trailing `K`. It rejects thirteen-digit references.
 
 **Generation.** Nine-digit body 0..999999999 plus leading HMRC control.
 
 | Rule / facet | Source, issuer and period | Grade and limitation |
 | --- | --- | --- |
-| Unique Taxpayer Reference identity and ten-digit core | HMRC SAM001, COM100 and public Find your UTR guidance, exact UTR naming above, read 2026-11-08 | SOURCED administrative identity/width; no holder/status inference. |
+| Unique Taxpayer Reference identity and ten-digit core | HMRC SAM001, COM100 and public Find your UTR guidance, exact UTR naming below, read 2026-11-08 | SOURCED administrative identity/width; no holder/status inference. |
 | First control, weights 6,7,8,9,10,5,4,3,2, modulus 11 and every lookup entry | HMRC ReferenceChecker.scala at 9947ea0; file last-change0eb74d0,2023-01-24 | SOURCED issuer technical contract; not certification of every historic/future allocation. |
 | One leading/trailingK and ASCII case-folding | HMRC SelfAssessmentReferenceChecker at the same revision; current design pattern; payment-reference guidance | SOURCED Self Assessment presentation; canonical core carries no status inference. |
 | Visual spaces | HMRC UTR design pattern, retrieved 2026-11-08 | SOURCED supported input tolerance; exact ASCII boundary policy is library-defined. |
@@ -318,7 +318,7 @@ source-adjudicated vector replays, not a claimed executed python/stdnum-js run.
 One leading or trailing ASCII K is accepted, with ASCII k folded to K and visual
 spaces normalized first. More than one K, K at both ends or K within the digits
 is refused. HMRC's Self Assessment technical checker explicitly removes one
-boundaryK; its Corporation Tax checker uses the plain core. K is Self Assessment
+leading or trailing K. Its Corporation Tax checker uses the plain core. K is Self Assessment
 presentation context, not a new checksum or an inferred property of the canonical
 value. [HMRC payment guidance](https://www.gov.uk/pay-self-assessment-tax-bill/bank-or-building-society)
 separately describes the ten-digit UTR plus K as an eleven-character payment
@@ -366,11 +366,11 @@ Changing the prefix to XI with `withUkPrefix()` cannot establish eligibility.
 | VAT identity, ordinary nine digits and first-seven/final-two structure | HMRC VATREG03700 and EM3058, current pages read 2026-11-08, naming VAT registration | SOURCED current format; formula details in EM3058 are withheld. |
 | MOD97 weights 8..2, decimal control orientation, +55 alternative and first-nine branch core | BMF November 2020 printed 8–9, exact GB VAT table and worked example | SOURCED for that historical formation; universal all-period applicability is not certified. |
 | GD000–499, HA500–999 and nonzero numeric core | Same exact GB table; current VATREG12450 names GD/HA identity | SOURCED supported historical forms; completeness/current range continuity remains limited. |
-| Accept either congruence without historical allocation exclusions | Structural parsing policy; exclusions accurately recorded above | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
+| Accept either congruence without historical allocation exclusions | Structural parsing policy; see the exclusions below | UNSOURCED broader applicability/acceptance residual, not an issuance rule. |
 | Retain suffix 000 | BMF format 2 requires a positive branch suffix. | UNSOURCED as a VAT allocation. Preserving a supplied 000 can admit an unassigned suffix. |
 | GB versus XI contextual boundary | HMRC VAT Notice 725 paragraphs 16.15/16.18 | SOURCED distinct context; future explicit XI integration remains unimplemented. |
 | Kind::Vat only | HMRC VAT registration and special manual-record context | SOURCED VAT purpose; no Person/Company classification. |
-| ASCII grammar, canonicalGB, reason order, masking and separated presentation | Explicit bounded library interface choices above | Library policy, not administrative allocation or universal invoice syntax. |
+| ASCII grammar, canonical GB, reason order, masking and separated presentation | Explicit library interface choices | Library policy, not administrative allocation or universal invoice syntax. |
 | Faker 2000000–8999999 and MOD97 complement | BMF equation/domain plus bounded library selection and Deterministic generation and time | SOURCED arithmetic/domain avoidance; generation promises structure only. |
 
 Remaining limitations include complete pre-2020 formation, future/current issuance
@@ -537,14 +537,14 @@ DfE requires a blind pupil number with limited educational disclosure and contro
 
 2 permitted prefix letters, 6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.
 
-**Generation.** FixedAB prefix, inclusive 000000..999999, suffix A/B/C/D.
+**Generation.** Fixed `AB` prefix, inclusive 000000..999999, suffix A/B/C/D.
 
 The grades below describe individual authority rules. Library API/presentation
 choices are identified separately and have no authority grade.
 
 | Rule | Grade | Source |
 | --- | --- | --- |
-| Two prefix letters, six decimal digits, one suffix: nine characters | SOURCED | HMRC NIM39110 identity sentence above |
+| Two prefix letters, six decimal digits, one suffix: nine characters | SOURCED | HMRC NIM39110 identity sentence below |
 | The exact positional letter exclusions and seven prohibited pairs | SOURCED | NIM39110, prefix section |
 | Final suffix A–D | SOURCED | NIM39110, identity and suffix sections |
 | Accept other ordinary prefixes, including PY/PZ, without an allocation whitelist | SOURCED | NIM39110, prefix section; administrative history is not a further ordinary-prefix ban |
