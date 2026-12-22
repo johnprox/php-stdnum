@@ -18,12 +18,16 @@ env:
 
 jobs:
   test:
-    name: Test (PHP ${{ matrix.php }})
+    name: Test (PHP ${{ matrix.php }}, Illuminate ${{ matrix.illuminate }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5', '8.6']
+        include:
+          - { php: '8.3', illuminate: '12' }
+          - { php: '8.4', illuminate: '12' }
+          - { php: '8.5', illuminate: '12' }
+          - { php: '8.6', illuminate: '13' }
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,11 +55,11 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.path }}
-          key: composer-${{ matrix.php }}-${{ hashFiles('composer.json') }}
-          restore-keys: composer-${{ matrix.php }}-
+          key: composer-${{ matrix.php }}-illuminate-${{ matrix.illuminate }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.php }}-illuminate-${{ matrix.illuminate }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: bash tests/Integration/laravel/install-components.sh "${{ matrix.illuminate }}"
 
       - name: Check platform requirements and audit the installed and locked dependencies
         run: |
@@ -256,7 +260,7 @@ jobs:
       - name: Install dependencies
         # require-dev provides the framework packages (illuminate/*, symfony/*)
         # that the Laravel and Symfony adapters extend, so they can be analysed.
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: bash tests/Integration/laravel/install-components.sh 12
 
       - name: Static analysis of the Laravel/Symfony adapters (PHPStan max)
         # Separate from the main `composer stan`, which excludes the adapters
