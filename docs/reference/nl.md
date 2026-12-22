@@ -249,9 +249,9 @@ Further source material: [RvIG LO BSN download](https://www.rvig.nl/media/799/do
 
 `nl.vat` · `Stdnum\NL\Vat`
 
-9 digits+B+2 digits,satisfying historical elfproef OR full NL-prefixed MOD97,10.
+The national value has nine digits, the letter `B` and two more digits. The parser accepts the historical elfproef or the MOD 97,10 check on the full value prefixed with `NL`.
 
-**Generation.** Modern numeric+B subset:nine digits,B,canonical MOD97,10 final pair 02..98 over NL-prefixed payload.
+**Generation.** The generator uses the modern form. It draws nine digits, adds `B` and computes the two check digits (`02` through `98`) using ISO 7064 MOD 97,10. The calculation includes the `NL` prefix.
 
 ### Validation rules
 

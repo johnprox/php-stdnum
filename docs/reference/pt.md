@@ -74,7 +74,7 @@ Research used public documentation,
 without personal datasets, holder searches or submissions to an authority.
 
 1. **Current identifier, layout and width — SOURCED.** The Portuguese official
-   journal's [consolidated Decree-Law83/2000](https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2000-34461675)
+   journal's [consolidated Decree-Law 83/2000](https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2000-34461675)
    is marked in force, last amended 7 April 2025. Article 3 names
    “O passaporte eletrónico português (PEP)” and describes its serial as
    “duas letras e seis algarismos”. This is the national serial printed,

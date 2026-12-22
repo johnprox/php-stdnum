@@ -98,9 +98,9 @@ Revenue’s ROS schema covers multiple tax heads; the full generic alphabet is n
 
 `ie.vat` · `Stdnum\IE\Vat`
 
-Current 8/9-character ordinary and historical representations,with exact old-style symbols and suffix/control branches.
+The parser accepts eight or nine characters. The allowed symbols, suffixes and check letter depend on the format.
 
-**Generation.** Modern eight-character subset: seven digits+modulo23 letter, no suffix.
+**Generation.** The generator uses the modern eight-character form. It draws seven digits and calculates the check letter modulo 23. It adds no suffix.
 
 ### Validation rules
 

@@ -24,9 +24,9 @@ changes. `encodedSex(): Stdnum\Semantic\EncodedSex` reads the month band.
 Only the +50 female offset applies. A ten-digit number beginning in 54
 continues to read as 1954 even under a 2054 reference.
 
-9/10 digits,historical width/century,female month+50,nonfuture calendar;ten-digit strict divisibility 11 only.
+The parser rejects future dates. Only the ten-digit form must be divisible by 11.
 
-**Generation.** Complete dates 1854..2053;female month+50;nine digits through 1953,ten from 1954 with divisibility 11.
+**Generation.** The generator uses a complete date in 1854–2053 up to the reference day and adds 50 to the month for women. It produces nine digits for years through 1953. From 1954 it produces ten digits and makes the whole number divisible by 11.
 
 ### Validation rules
 
@@ -121,9 +121,9 @@ Further source material: [Decree 55/1976, §1(2) and footnote 1](https://static.
 
 `sk.vat` · `Stdnum\SK\Vat`
 
-Exactly 10 national ASCII digits after existing normalization;parser has no checksum/positional restriction.
+After normalisation the parser requires ten ASCII digits. It applies no checksum or restrictions on individual positions.
 
-**Generation.** November 2020 subset:nonzero leading,third digit 2/3/4/7/8/9,whole number divisible 11.
+**Generation.** The generator follows the November 2020 subset. The first digit is nonzero, the third is 2, 3, 4, 7, 8 or 9, and the whole number is divisible by 11.
 
 ### Validation rules
 

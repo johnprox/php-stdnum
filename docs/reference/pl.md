@@ -15,7 +15,7 @@
 
 `pl.pesel` · `Stdnum\PL\Pesel\Pesel`
 
-11 digits with encoded 1800..2299 month bands,nonfuture calendar,sex parity field and weighted control.
+The eleven digits encode a date in 1800–2299, a serial, a sex marker and a weighted check digit. The parser rejects future dates.
 
 `getBirthDate(): DateTimeImmutable` reads the encoded day at midnight UTC. `getSex(): Sex` retains the PESEL enum.
 `encodedSex()` maps the Polish enum to `EncodedSex`. `encodedBirthDate()` returns the same day as `getBirthDate()`.
@@ -23,7 +23,7 @@
 Before birth it returns null. A 29 February birthday advances on 1 March in common years.
 This calculation is a library convention. It establishes no legal status.
 
-**Generation.** Complete dates 1800..2299 clipped at now,month-offset centuries,sex parity,serial 000..999;ages default 0..100.
+**Generation.** The generator uses a complete date in 1800–2299 up to the reference day. For a random date the default age range is 0–100 years. The month offset encodes the century. A serial from `000` through `999` precedes the digit whose parity encodes sex.
 
 ### Validation rules
 
@@ -73,7 +73,7 @@ This calculation is a library convention. It establishes no legal status.
 
 10 national NIP digits with modulo 11 control; no tax-office allocation filter.
 
-**Generation.** Nine-digit NIP body with decimal weighted-modulo11 control.
+**Generation.** The generator chooses a nine-digit NIP body whose weighted sum modulo 11 fits in one check digit.
 
 ### Validation rules
 

@@ -18,9 +18,9 @@
 
 Native `fake()` also accepts [optional age bounds](../guide/generation.md#optional-age-bounds) (`?int $minAge = null, ?int $maxAge = null`). Omit both to preserve the original date domain.
 
-DDMMYY,recognized century marker, 3 individual digits,mod31 character; current date/artificial-series options retained.
+The parser checks a `DDMMYY` date, a recognised century marker, three individual digits and a modulo 31 check character. The reference date and handling of artificial series are configurable.
 
-**Generation.** Complete dates 1800..2099; classic +,-,A century marker; ordinary 002..899 sex-parity individual number.
+**Generation.** The generator uses a complete date in 1800–2099 up to the reference day and a classic century marker (`+`, `-` or `A`). It chooses an individual number from `002` through `899` with the appropriate parity for the encoded sex.
 
 **Encoded fields.** `encodedBirthDate(): ?DateTimeImmutable` returns the civil
 date at midnight UTC. `encodedSex(): ?Stdnum\Semantic\EncodedSex` reads the
@@ -320,9 +320,9 @@ history, class-allocation or full behavioral parity.
 
 `fi.ytunnus` · `Stdnum\FI\Ytunnus`
 
-Exactly 8 ASCII digits,with optional 7-1 hyphen printing;no VAT prefix or implicit leading-zero padding.
+Use eight ASCII digits with an optional hyphen before the last digit. The parser accepts no VAT prefix and adds no leading zeroes.
 
-**Generation.** Six-digit prefix drawn inclusively 0..999999;second draw selects a final body digit with a representable control.
+**Generation.** The generator draws a six-digit prefix from `000000` through `999999`. A second draw chooses a seventh digit for which the control fits in one digit.
 
 - **Finnish business/organisation identity; no register inference.** SOURCED. [YTJ Business ID](https://ytj.fi/en/index/businessid.html), updated 24 September 2025; business/organisation identifier issued by PRH/Tax Administration. Its format illustration alone is not a checksum positive.
 

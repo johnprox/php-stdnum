@@ -111,7 +111,7 @@ var_dump(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksu
 
 `parse()` throws `Stdnum\CH\InvalidAhvException`. The [shared validation methods](api.md#validation) also support nullable parsing and a boolean check. The number encodes no birth date or sex. This type has no `fake()` method.
 
-**Validation only.** BSV WL VA/IK Rz1203 administrative own-formation guidance and approved test catalogue/purely-local generation scope remain unqualified. ZAS assignment,24 original-format test numbers and separate 900..999 reserved test identifiers do not authorize arbitrary 756 construction.
+**Validation only.** The project has not established how BSV WL VA/IK Rz 1203 applies to local test generation. ZAS assigns AHV numbers. The 24 original-format UPI test numbers lack a verified reuse grant, and the separate test range 900–999 falls outside the required prefix `756`.
 
 | Rule | Grade | Source |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ var_dump(Ahv::check('756.1234.5678.98') === GenericInvalidReason::InvalidChecksu
 | No demographic inference or allocation/status rejection | SOURCED | ZAS, composition and status sections; structure does not determine registration status |
 | Dot/whitespace normalization, canonical scalar, native Masked and Separated | Library decision | Published BSV grouping; the compact/format contract and Privacy and disclosure govern tolerance/masking |
 | Input bound, reason order and marked safe exception paths | Library decision | Validation and typed failures / Privacy and disclosure |
-| No native generator until issuer test-generation guidance qualifies it | Library decision | BSV Rz1203 and the unresolved acquisition described above |
+| No native generator until issuer test-generation guidance qualifies it | Library decision | BSV Rz 1203 and the unresolved reuse conditions below |
 
 **Facets.** `Person` is SOURCED by the ZAS identity quotation above. AHV is an
 administrative/social-insurance identifier; its possible use in tax administration
@@ -163,10 +163,10 @@ from the left. The decimal control complements the sum to a multiple of ten,
 with an already divisible sum producing zero. Its worked illustration is
 `7561234567897`; its display illustration is `756.3047.5009.62`.
 
-BSV Rz1203 states: “Die Bildung von eigenen (andere als durch die ZAS vergebene)
+BSV Rz 1203 reads “Die Bildung von eigenen (andere als durch die ZAS vergebene)
 AHV-Nummern ist nicht möglich und untersagt.” Its administrative context and
 applicability to public structural test generation require careful distinction.
-this reference does not extrapolate it into a legal conclusion about all local
+This reference does not extrapolate it into a legal conclusion about all local
 software. It records why the project has not qualified a public AHV generator.
 
 For the first stable release, keep `ch.ahv` validator-only. The Federal Office of Justice’s Infostar interface description v1.2 (20 February 2025), §6, identifies ten test-environment records and labels the identifier column AHVN13. All ten distinct values passed the BSV control independently and the actual validator on PHP 8.3, 8.4 and 8.5. Cases 8 and 10 exercise negative service responses despite their well-formed identifiers. The document SHA-256 is `2cc2704fa11436588493de61c673fc9222ae03be9a18b07c4538f46ae4542776`. The federal copyright notice requires prior written consent for reproduction. Reopen on a rights-holder grant permitting distribution of these bare fixture values with the package, or an expressly redistributable equivalent pool. [Infostar v1.2, §6](https://www.bj.admin.ch/dam/de/sd-web/Z6nNtobyJyGp/abrufverfahren-infostar.pdf) · [Federal copyright notice](https://www.admin.ch/en/terms-and-conditions)
