@@ -52,6 +52,22 @@ reuse lint
 
 The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. The core and adapter PHPStan configurations include the clock rules. The separate clock check covers the Laravel casts and HTTP resources. Real Laravel applications check those files at the maximum PHPStan level with their framework dependencies installed. Pint requires extensionless bin scripts to be named in the lint and fix commands.
 
+### Exception trace survey
+
+Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all six scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
+
+```sh
+survey=$(mktemp -d)
+php -r 'require "vendor/autoload.php"; Stdnum\Tests\Contract\TraceSurvey::copyLibrary(".", $argv[1], true);' "$survey"
+php -d error_reporting=-1 -d zend.exception_ignore_args=0 \
+    -d zend.exception_string_param_max_len=1000000 -d memory_limit=1G \
+    tests/Contract/trace-survey.php . "$survey" helpers
+```
+
+Remove the temporary copy after inspection. The [survey](../../tests/Contract/trace-survey.php) counts attempts separately from observed entries. It checks the first body entered even when a helper throws, and inspects exception arguments. It probes locally declared concrete static methods of any visibility under `Algorithm`, `Support` and `Internal` with a named `string` first parameter and supported remaining required arguments. It skips `BundledData`, which takes a file path, and probes the function `modDecimalString` separately. The `entries` scenario checks frames throughout representative calls, including framework callbacks.
+
+The error handler respects `error_reporting()`. With all levels enabled, it inspects deprecation traces and continues. Other reported errors throw. Keep the JSON private because it identifies the installation. PHPUnit receives one aggregate diagnostic grouped by scenario, source file, severity and line. It shows basenames with local ordinals for collisions and omits directories, messages and argument values.
+
 ## Generated files and fixtures
 
 Edit the declaration or reviewed input, regenerate its output and inspect the diff. Include affected generated files and independent fixtures in the same contribution.

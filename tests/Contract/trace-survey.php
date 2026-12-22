@@ -21,8 +21,10 @@ declare(strict_types=1);
  * same for every input on that path. Prints one JSON report; a finding names the frame and
  * the position of the part, never the input.
  *
- * usage: php -d zend.exception_ignore_args=0 -d zend.exception_string_param_max_len=1000000 \
- *            tests/Contract/trace-survey.php <repo-root> <library-root> <scenario>
+ * Example from the repository root (see docs/development/testing.md for helpers):
+ *   php -d error_reporting=-1 -d zend.exception_ignore_args=0 \
+ *       -d zend.exception_string_param_max_len=1000000 -d memory_limit=1G \
+ *       tests/Contract/trace-survey.php . . validation
  *
  * scenarios: validation  every throwing entry point of every registered type, every
  *                        representative invalid input
@@ -36,8 +38,10 @@ declare(strict_types=1);
  *                        helpers called directly, including with broken preconditions
  *            entries     the instrumented copy: every frame entered on the way through
  *                        every entry point, detect(), the CNP functions, VIES and the adapters
- * Each PHP error becomes an ErrorException. Deprecations are inspected and reported to
- * the parent without interrupting the call. Other errors throw.
+ * The handler only processes levels enabled by error_reporting(). It inspects
+ * deprecation frames and reports counts without interrupting the call. Other
+ * reported errors throw ErrorException. The JSON includes a private source path
+ * to verify class loading. Only the deprecation summary goes to PHPUnit.
  */
 
 use Stdnum\Contract\NationalVatNumber;
