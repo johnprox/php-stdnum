@@ -367,14 +367,14 @@
         {
             "id": "ar.cbu",
             "source_reference": "docs/reference/ar.md#ar-cbu-provenance",
-            "lexical_contract": "Exactly22 bare ASCII digits: institution3,branch4,control1,account identification13,control1;000 identifies separate CVU and is excluded.",
+            "lexical_contract": "Exactly 22 unseparated ASCII digits. The first block contains three institution digits, four branch digits and a check digit. The second contains thirteen account digits and a check digit. The CVU marker 000 is excluded.",
             "construction_subset": "Choose an institution code from 001 to 999, draw four branch digits and thirteen account digits, then calculate each block’s check digit independently. No allocation directory is consulted.",
             "formation_rules": [
                 {
-                    "rule": "Exclude the official000 virtual-key marker from the selected CBU domain;the exclusion from all historical CBU allocations is inferred.",
+                    "rule": "The generator excludes the official 000 virtual-key marker from the CBU domain. Its exclusion from all historical CBU allocations is inferred.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BCRA SNP Servicios de Pago section2.3.1.1;explicit marker,CBU identity-separation inference recorded as ar-cbu-virtual-marker-separation.",
-                    "scope": "Every generated institution string001..999;no assignment whitelist."
+                    "source": "BCRA SNP Servicios de Pago section 2.3.1.1 documents the marker. See ar-cbu-virtual-marker-separation for the inference about CBU numbers.",
+                    "scope": "All generated institution codes from 001 to 999. No list of assigned codes is used."
                 }
             ],
             "control_rules": [
@@ -442,14 +442,14 @@
         {
             "id": "ar.cvu",
             "source_reference": "docs/reference/ar.md#ar-cvu-provenance",
-            "lexical_contract": "Exactly22 bare ASCII digits:000 marker,PSP4,control1,reserved0,customer reference12,control1;all leading zeros significant.",
+            "lexical_contract": "Exactly 22 unseparated ASCII digits. The first block contains 000, four PSP digits and a check digit. The second contains the reserved 0, twelve customer reference digits and a check digit. All leading zeros are significant.",
             "construction_subset": "Draw four PSP digits and twelve customer digits. Use the fixed 000 marker and the reserved 0, then calculate each BCRA block’s check digit independently. The components cannot establish allocation or nonassignment.",
             "formation_rules": [
                 {
-                    "rule": "CVU marker000,PSP4,reserved0 and customer12 in two blocks of8 and14 positions.",
+                    "rule": "The CVU has two blocks of eight and fourteen positions. The first contains marker 000 and four PSP digits, the second the reserved 0 and twelve customer digits. Each ends with a check digit.",
                     "evidence_grade": "SOURCED",
-                    "source": "BCRA SNP Servicios de Pago section2.3.1/2.3.2,served12November2026;A7533/A8303.",
-                    "scope": "Every generated value;no PSP allocation whitelist."
+                    "source": "BCRA SNP Servicios de Pago sections 2.3.1 and 2.3.2, served 12 November 2026. A7533 and A8303.",
+                    "scope": "All generated values. No list of allocated PSP codes is used."
                 }
             ],
             "control_rules": [
@@ -538,7 +538,7 @@
                 {
                     "rule": "Fixed AP plus seven ordered decimal draws.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMI2023 ordinary SPECIMEN AP1234567 and Vienna current two-letter/seven-digit guidance; other historical forms are accepted but not generated.",
+                    "source": "BMI 2023 ordinary SPECIMEN AP1234567 and current Vienna guidance on two letters and seven digits. The parser accepts additional historical forms.",
                     "scope": "Generated lexical subset only; no allocation or nonassignment assurance."
                 }
             ],
@@ -601,7 +601,7 @@
         {
             "id": "at.vat",
             "source_reference": "docs/reference/at.md#at-vat-provenance",
-            "lexical_contract": "U followed by8 ASCII digits, including the existing Austrian control.",
+            "lexical_contract": "U followed by 8 ASCII digits, including the existing Austrian control.",
             "construction_subset": "U + seven decimal body digits + Austrian offset-Luhn control.",
             "formation_rules": [],
             "control_rules": [
@@ -621,11 +621,11 @@
         {
             "id": "at.vnr",
             "source_reference": "docs/reference/at.md#at-vnr-provenance",
-            "lexical_contract": "10 digits, serial100..999, control in position4; remaining DDMMYY field is not calendar-restricted by the parser.",
+            "lexical_contract": "Ten digits with a serial from 100 to 999 and a check digit in position 4. The parser does not check the remaining DDMMYY field against the calendar.",
             "construction_subset": "Serial 100..999, control at position 4, DDMMYY projected from complete date 1800..2099.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary positive serial100..999 and ordinary birth-date-shaped fields.",
+                    "rule": "Ordinary positive serial 100..999 and ordinary birth-date-shaped fields.",
                     "evidence_grade": "SOURCED",
                     "source": "Dachverband VNR specification.",
                     "scope": "all generated values"
@@ -759,7 +759,7 @@
         {
             "id": "au.tfn",
             "source_reference": "docs/reference/au.md#au-tfn-provenance",
-            "lexical_contract": "Exactly8 or9 ASCII digits, width retained, with current implemented modulo11 and administrative-code refusals.",
+            "lexical_contract": "Exactly 8 or 9 ASCII digits. The parser preserves the width, checks the modulo 11 result and rejects the specified administrative codes.",
             "construction_subset": "Nine digits: body 10000000..99999999; at most one cyclic final-body adjustment for unusable control 10.",
             "formation_rules": [],
             "control_rules": [
@@ -1027,13 +1027,13 @@
         {
             "id": "be.bis",
             "source_reference": "docs/reference/be.md#be-bis-provenance",
-            "lexical_contract": "11 digits in the BIS month+20/+40 scope, two-digit97 complement, date/partial-date and century policies.",
+            "lexical_contract": "Eleven digits with the BIS month offset of 20 or 40 and a two-digit mod 97 complement. The date, partial date and century rules apply.",
             "construction_subset": "Use a complete date in 1900–2099 up to the reference day. Add 40 to the month for known sex. Choose an odd counter from 001 to 999 for males or an even counter from 000 to 998 for females. Apply the century-specific mod 97 complement.",
             "formation_rules": [
                 {
                     "rule": "Known-sex month+40 and sex counter parity.",
                     "evidence_grade": "SOURCED",
-                    "source": "Royal Decree8February1991 arts2-3.",
+                    "source": "Royal Decree of 8 February 1991, articles 2–3.",
                     "scope": "all generated values"
                 }
             ],
@@ -1078,13 +1078,13 @@
         {
             "id": "be.ogm_vcs",
             "source_reference": "docs/reference/be.md#be-ogm-vcs-provenance",
-            "lexical_contract": "Exactly12 ASCII decimal digits:10 reference digits and2 control digits; compact or Febelfin +++3/4/5+++ print form.",
+            "lexical_contract": "Exactly twelve ASCII digits with ten reference digits and two check digits. Use the compact form or the Febelfin +++3/4/5+++ layout.",
             "construction_subset": "Ten 0..9 digit draws including leading zeros; modulo 97 control with zero represented 97.",
             "formation_rules": [
                 {
                     "rule": "Ten unrestricted decimal reference digits followed by two controls.",
                     "evidence_grade": "SOURCED",
-                    "source": "Febelfin AOS OGM-VCS v1.2 Final27July2017 pp1–2.",
+                    "source": "Febelfin AOS OGM-VCS v1.2 Final, 27 July 2017, pp. 1–2.",
                     "scope": "all generated values"
                 }
             ],
@@ -1140,13 +1140,13 @@
         {
             "id": "be.rrn",
             "source_reference": "docs/reference/be.md#be-rrn-provenance",
-            "lexical_contract": "11 digits in ordinary RRN month00..12 scope,97 complement, partial-date and century policies.",
+            "lexical_contract": "Eleven digits with an ordinary RRN month field in 00–12 and a mod 97 complement. The partial date and century rules apply.",
             "construction_subset": "Use a complete date in 1900–2099 up to the reference day. Choose an odd counter from 001 to 997 for males or an even counter from 002 to 998 for females. Apply the century-specific mod 97 complement.",
             "formation_rules": [
                 {
                     "rule": "Ordinary counter range and parity for known sex.",
                     "evidence_grade": "SOURCED",
-                    "source": "IBZ I.T.000 and Royal Decree3April1984.",
+                    "source": "IBZ I.T.000 and Royal Decree of 3 April 1984.",
                     "scope": "all generated values"
                 }
             ],
@@ -1169,11 +1169,11 @@
         {
             "id": "be.vat",
             "source_reference": "docs/reference/be.md#be-vat-provenance",
-            "lexical_contract": "10 national digits beginning0/1 with literal97-complement control; optional BE input prefix.",
+            "lexical_contract": "Ten national digits starting with 0 or 1, with a literal mod 97 complement. The BE prefix is optional on input.",
             "construction_subset": "Leading 0/1, seven further body digits, then literal control 01..97.",
             "formation_rules": [
                 {
-                    "rule": "Leading0 or1 enterprise-number domain.",
+                    "rule": "The enterprise number starts with 0 or 1.",
                     "evidence_grade": "SOURCED",
                     "source": "KBO enterprise-number structure.",
                     "scope": "all generated values"
@@ -1241,7 +1241,7 @@
         {
             "id": "bg.passport",
             "source_reference": "docs/reference/bg.md#bg-passport-provenance",
-            "lexical_contract": "Exactly nine ASCII decimal digits in the corroborated historical2013 receiving-format envelope.",
+            "lexical_contract": "Exactly nine ASCII digits in the corroborated historical 2013 receiving format.",
             "construction_subset": "Nine ordered decimal draws in the historical lexical envelope.",
             "formation_rules": [],
             "control_rules": [],
@@ -1303,7 +1303,7 @@
         {
             "id": "bg.vat",
             "source_reference": "docs/reference/bg.md#bg-vat-provenance",
-            "lexical_contract": "9-digit EIK or10-digit union of EGN/LNCh/NRA checks; optional BG input prefix.",
+            "lexical_contract": "The parser accepts a nine-digit EIK or ten digits passing the EGN, LNCh or NRA checks. The BG prefix is optional on input.",
             "construction_subset": "Nine-digit EIK only: eight drawn digits and EIK control.",
             "formation_rules": [],
             "control_rules": [
@@ -1419,13 +1419,13 @@
         {
             "id": "br.cnpj",
             "source_reference": "docs/reference/br.md#br-cnpj-provenance",
-            "lexical_contract": "Fourteen positions, first12 uppercase ASCII letters/digits and last2 decimal controls; legacy all-decimal body remains accepted. Bare or complete NN.NNN.NNN/NNNN-NN envelope; all-zero value excluded.",
+            "lexical_contract": "Fourteen positions with uppercase ASCII letters or digits in the first twelve and decimal check digits in the last two. Legacy numeric bodies are accepted. Use compact text or NN.NNN.NNN/NNNN-NN. The all-zero value is excluded.",
             "construction_subset": "By default, draw twelve digits. If all are zero, set the last to 1. The alphanumeric option draws one letter from A–Z followed by eleven base 36 characters. Both forms append the official check digits.",
             "formation_rules": [
                 {
-                    "rule": "Fourteen positions: root8, establishment order4 and two decimal controls; uppercase ASCII base36 data and nonzero complete value.",
+                    "rule": "Eight root positions, four establishment positions and two decimal check digits. Use uppercase ASCII base 36 data and a nonzero complete value.",
                     "evidence_grade": "SOURCED",
-                    "source": "RFB IN2119/2022 as amended by IN2229/2024 and rectified AnnexXV; RFB/SERPRO technical manual and reference code.",
+                    "source": "RFB IN 2119/2022 as amended by IN 2229/2024 and rectified Annex XV. RFB/SERPRO technical manual and reference code.",
                     "scope": "Both numeric and alphanumeric construction domains; no root/order allocation constraints."
                 }
             ],
@@ -1455,7 +1455,7 @@
                 {
                     "rule": "Eleven decimal positions, nine body digits and two decimal controls.",
                     "evidence_grade": "SOURCED",
-                    "source": "RFB IN2172/2024 and e-Financeira REGRA_VALIDA_CPF.",
+                    "source": "RFB IN 2172/2024 and e-Financeira REGRA_VALIDA_CPF.",
                     "scope": "All generated values; the nonrepeated-body construction is a synthetic generation policy."
                 },
                 {
@@ -1791,7 +1791,7 @@
         {
             "id": "ca.sin",
             "source_reference": "docs/reference/ca.md#ca-sin-provenance",
-            "lexical_contract": "9 ASCII digits with current Luhn control; all-zero absence placeholder refused; leading0/8/9 not categorically banned.",
+            "lexical_contract": "Nine ASCII digits with a Luhn check. The parser rejects the all-zero placeholder but has no general ban on leading 0, 8 or 9.",
             "construction_subset": "Initial digit 1..7, seven drawn body digits, then forward Luhn control.",
             "formation_rules": [],
             "control_rules": [
@@ -1859,7 +1859,7 @@
         {
             "id": "ch.ahv",
             "source_reference": "docs/reference/ch.md#ch-ahv-provenance",
-            "lexical_contract": "13 ASCII digits beginning756, nine random-field positions and EAN13 control; no alternate test-prefix mode.",
+            "lexical_contract": "Thirteen ASCII digits comprising the prefix 756, nine positions for the random field and an EAN-13 check digit. The parser has no alternate test mode.",
             "construction_subset": "No generation capability.",
             "formation_rules": [],
             "control_rules": [],
@@ -1907,13 +1907,13 @@
         {
             "id": "ch.qr_reference",
             "source_reference": "docs/reference/ch.md#ch-qr-reference-provenance",
-            "lexical_contract": "Exactly27 ASCII decimal digits, nonzero;26 reference digits and recursive MOD10 control; compact or SIX2+5x5 grouping.",
+            "lexical_contract": "Exactly 27 ASCII digits, including 26 reference digits and a recursive MOD 10 check digit. The reference cannot be all zero. Use compact text or the SIX grouping of two digits followed by five groups of five.",
             "construction_subset": "Draw 26 digits from 0 to 9. If all are zero, set the last to 1 without another draw. Append the Annex B check digit.",
             "formation_rules": [
                 {
                     "rule": "Twenty-seven decimal digits, not all zero.",
                     "evidence_grade": "SOURCED",
-                    "source": "SIX QR-bill Implementation Guidelines2.3/2.4 Reference field.",
+                    "source": "SIX QR-bill Implementation Guidelines 2.3/2.4 Reference field.",
                     "scope": "all generated values"
                 }
             ],
@@ -1938,7 +1938,7 @@
         {
             "id": "ch.uid",
             "source_reference": "docs/reference/ch.md#ch-uid-provenance",
-            "lexical_contract": "CHE plus9 digits and current implemented modulo11; broader leading-zero arithmetic acceptance retained.",
+            "lexical_contract": "CHE followed by nine digits with a modulo 11 check. The parser allows leading zeros when the arithmetic holds.",
             "construction_subset": "CHE + nonzero-leading eight-digit body selected from finite candidates with decimal modulo 11 control.",
             "formation_rules": [
                 {
@@ -1973,7 +1973,7 @@
         {
             "id": "ch.vat",
             "source_reference": "docs/reference/ch.md#ch-vat-provenance",
-            "lexical_contract": "CHE plus9 digits plus canonical MWST; supported TVA/IVA input designations normalize to MWST; UID control retained.",
+            "lexical_contract": "CHE followed by nine digits and the canonical suffix MWST. TVA and IVA normalize to MWST. The UID check still applies.",
             "construction_subset": "Exactly one UID Faker call with identical seed/now; append canonical MWST.",
             "formation_rules": [
                 {
@@ -2570,7 +2570,7 @@
                 {
                     "rule": "Eight-digit IČO identity; leading zeros preserved.",
                     "evidence_grade": "SOURCED",
-                    "source": "MF catalogue1pol2026 AA0017; ČSÚ ROS2.1.1.",
+                    "source": "MF catalogue 1pol-2026, entry AA0017, and ČSÚ ROS section 2.1.1.",
                     "scope": "all generated values"
                 }
             ],
@@ -2637,7 +2637,7 @@
                 {
                     "rule": "Ordinary century/sex fields and historical width split.",
                     "evidence_grade": "SOURCED",
-                    "source": "Czech zákon133/2000 §13 and ČSSZ standard RČ checks.",
+                    "source": "Czech zákon 133/2000 § 13 and ČSSZ standard RČ checks.",
                     "scope": "all generated values"
                 }
             ],
@@ -2660,7 +2660,7 @@
         {
             "id": "cz.vat",
             "source_reference": "docs/reference/cz.md#cz-vat-provenance",
-            "lexical_contract": "8-digit IČO control branch,9-digit leading6 structure-only VČP branch,or ordinary9/10-digit RČ branch.",
+            "lexical_contract": "An eight-digit IČO with a check digit, a nine-digit VČP beginning with 6 checked for structure alone, or an ordinary nine- or ten-digit RČ.",
             "construction_subset": "Ordinary complete dates 1900..2053; female month+50. Nine digits through 1953; ten digits from 1954 with nonzero ending.",
             "formation_rules": [
                 {
@@ -2689,13 +2689,13 @@
         {
             "id": "de.id_nr",
             "source_reference": "docs/reference/de.md#de-idnr-provenance",
-            "lexical_contract": "11 digits,nonzero leading,one repeated digit twice/three times with existing adjacency rule,and MOD11,10 control.",
+            "lexical_contract": "Eleven digits with a nonzero first digit and a MOD 11,10 check. One digit occurs twice or three times, subject to the adjacency rule.",
             "construction_subset": "Nonzero-leading ten-digit body with one doubled digit and one omitted digit; ISO control.",
             "formation_rules": [
                 {
                     "rule": "One double repetition and no leading zero.",
                     "evidence_grade": "SOURCED",
-                    "source": "ELSTER Prüfung der Steuer- und Steueridentifikationsnummer sowie der Ordnungskriterien bei der Grundsteuer,2September2026;de.id_nr.",
+                    "source": "ELSTER Prüfung der Steuer- und Steueridentifikationsnummer sowie der Ordnungskriterien bei der Grundsteuer, 2 September 2026. See de.id_nr.",
                     "scope": "all generated values"
                 }
             ],
@@ -2747,7 +2747,7 @@
         {
             "id": "de.passport",
             "source_reference": "docs/reference/de.md#de-passport-provenance",
-            "lexical_contract": "Qualified historical nine digits, CFGHJK plus eight characters from historical0-9/CFGHJKLMNPRTVWXYZ, or non-O uppercase series letter plus seven digits.",
+            "lexical_contract": "Qualified historical nine digits, CFGHJK plus eight characters from historical 0-9/CFGHJKLMNPRTVWXYZ, or non-O uppercase series letter plus seven digits.",
             "construction_subset": "Current numeric-body subset: one initial CFGHJK draw followed by eight 1..9 decimal draws; no zero or all-letter current generation.",
             "local_draws": "9 draws: initial0..5, then8 numeric1..9",
             "formation_rules": [],
@@ -2859,13 +2859,13 @@
         {
             "id": "de.vat",
             "source_reference": "docs/reference/eu.md#eu-vat-provenance-and-dispatch",
-            "lexical_contract": "9 digits with MOD11,10 control; parser accepts arithmetic-leading-zero values; optional DE prefix.",
+            "lexical_contract": "Nine digits with a MOD 11,10 check. The DE prefix is optional. Leading zeros are allowed when the arithmetic holds.",
             "construction_subset": "Nonzero-leading eight-digit body and ISO control.",
             "formation_rules": [
                 {
                     "rule": "Nonzero-leading generation subset.",
                     "evidence_grade": "SOURCED",
-                    "source": "BMF Member-State-authorized UID construction rules,November2020 p3,DE table,C1>0;existing eu.vat grade retained.",
+                    "source": "BMF Member-State-authorized UID construction rules, November 2020, p. 3, DE table, C1 > 0. The eu.vat grade is unchanged.",
                     "scope": "all generated values"
                 }
             ],
@@ -2916,7 +2916,7 @@
                 {
                     "rule": "Numeric-leading nxxxxx subset from the WM allocation diagram.",
                     "evidence_grade": "SOURCED",
-                    "source": "WM WKN formation rules July2012 p1 and current WM custom-WKN page; de.wkn.",
+                    "source": "WM WKN formation rules July 2012, p. 1 and current WM custom-WKN page. See de.wkn.",
                     "scope": "Every generated value; subset selection is local sampling, never assignment."
                 }
             ],
@@ -2949,11 +2949,11 @@
         {
             "id": "dk.cpr",
             "source_reference": "docs/reference/dk.md#dk-cpr-provenance",
-            "lexical_contract": "10 digits,official seventh-digit/YY century interpretation,real nonfuture date,nonzero serial; no modulo11 requirement.",
+            "lexical_contract": "Ten digits. The seventh digit and YY determine the century under the official table. The date must be valid and no later than the reference day. The serial must be nonzero. No modulo 11 check is required.",
             "construction_subset": "Complete dates 1858..2057, official century-table seventh digit, positive serial, sex parity.",
             "formation_rules": [
                 {
-                    "rule": "Century inverse table and sex parity; no historical modulo11 requirement.",
+                    "rule": "Century lookup and sex parity without requiring the historical modulo 11 check.",
                     "evidence_grade": "SOURCED",
                     "source": "CPR-kontoret official century/sequence specification.",
                     "scope": "all generated values"
@@ -3004,14 +3004,14 @@
         {
             "id": "dk.vat",
             "source_reference": "docs/reference/dk.md#dk-vat-provenance",
-            "lexical_contract": "8 national digits with implemented weighted modulo11; checksum-valid leading-zero domain retained.",
+            "lexical_contract": "Eight national digits with a weighted modulo 11 check. Leading zeros are allowed when the check passes.",
             "construction_subset": "Nonzero-leading eight digits satisfying full weighted modulo 11.",
             "formation_rules": [
                 {
                     "rule": "Nonzero-leading eight-digit VAT construction domain.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "BMF member-state-approved UID construction rules,November2020 p4,DK table,C1 Numeric>0;no Danish issuer original obtained.",
-                    "scope": "documented November2020 VAT/SE construction subset;not universal all-period allocation"
+                    "source": "BMF member-state-approved UID construction rules, November 2020, p. 4, DK table, C1 Numeric > 0. No Danish issuer original was obtained.",
+                    "scope": "Documented November 2020 VAT/SE construction subset. Allocation across all periods remains unverified."
                 }
             ],
             "control_rules": [
@@ -3268,7 +3268,7 @@
         {
             "id": "ee.isikukood",
             "source_reference": "docs/reference/ee.md#ee-isikukood-provenance",
-            "lexical_contract": "11 digits with leading1..6,calendar/nonfuture date,and existing two-pass modulo11 control.",
+            "lexical_contract": "Eleven digits starting with 1–6, a valid date no later than the reference day and a two-pass modulo 11 check.",
             "construction_subset": "DG TAXUD Estonian personal TIN profile with one nonfuture date, sex/century digit 1–6, a same-day serial 001–710 and the two-pass control.",
             "formation_rules": [
                 {
@@ -3345,13 +3345,13 @@
         {
             "id": "ee.vat",
             "source_reference": "docs/reference/ee.md#ee-vat-provenance",
-            "lexical_contract": "9 national digits with weighted modulo10; parser imposes no10-prefix restriction.",
+            "lexical_contract": "Nine national digits with a weighted modulo 10 check. The parser does not require the prefix 10.",
             "construction_subset": "Fixed 10, six drawn body digits and weighted modulo 10 control.",
             "formation_rules": [
                 {
-                    "rule": "Prefix10 ordinary construction subset.",
+                    "rule": "The ordinary construction subset starts with 10.",
                     "evidence_grade": "SOURCED",
-                    "source": "BMF Member-State-authorized UID construction rules,November2020 p22,EE table,C1C2=10;existing ee.vat grade retained.",
+                    "source": "BMF Member-State-authorized UID construction rules, November 2020, p. 22, EE table, C1C2 = 10. The ee.vat grade is unchanged.",
                     "scope": "all generated values"
                 }
             ],
@@ -3516,7 +3516,7 @@
         {
             "id": "es.dni",
             "source_reference": "docs/reference/es.md#es-dni-nie-provenance",
-            "lexical_contract": "8 digits plus control letter,or X/Y/Z plus7 digits plus control letter,with existing normalization.",
+            "lexical_contract": "Eight digits and a check letter, or X, Y or Z followed by seven digits and a check letter. The usual normalization rules apply.",
             "construction_subset": "Default eight-digit DNI body+letter; optional exact X/Y/Z NIE+seven digits+letter.",
             "formation_rules": [],
             "control_rules": [
@@ -3622,13 +3622,13 @@
         {
             "id": "es.vat",
             "source_reference": "docs/reference/es.md#es-nif-provenance",
-            "lexical_contract": "9-character DNI/NIE/specialKLM/CIF branches with their current branch-specific controls and unsourced limits.",
+            "lexical_contract": "Nine characters in the DNI, NIE, special K/L/M or CIF formats. Each branch has its own checks and limits, including rules with no primary source.",
             "construction_subset": "Exactly one DNI/NIE Faker call; national personal NIF digits/letter only.",
             "formation_rules": [
                 {
                     "rule": "DNI/NIE is the personal tax/VAT identifier.",
                     "evidence_grade": "SOURCED",
-                    "source": "RD1065/2007 arts19,20,25.",
+                    "source": "RD 1065/2007, articles 19, 20 and 25.",
                     "scope": "all generated values"
                 }
             ],
@@ -3732,7 +3732,7 @@
         {
             "id": "eu.eori",
             "source_reference": "docs/reference/eu.md#eu-eori-provenance",
-            "lexical_contract": "EU27 issuing prefix plus1..15 opaque ASCII graphic transport characters; GB/XI numeric12..15. National formation and case identity are not established.",
+            "lexical_contract": "A prefix from one of the 27 EU countries and 1–15 ASCII graphic characters. GB and XI use 12–15 digits. The check cannot establish national formation rules or case identity.",
             "construction_subset": "GB or XI followed by 12 local decimal draws; GB default. Ordinary documented lexical subset only.",
             "formation_rules": [],
             "control_rules": [],
@@ -3837,7 +3837,7 @@
         {
             "id": "eu.vat",
             "source_reference": "docs/reference/eu.md#eu-vat-provenance-and-dispatch",
-            "lexical_contract": "Resolved EU country prefix plus the exact national parser contract; canonical Greek prefixEL; country-specific reasons retained.",
+            "lexical_contract": "The EU prefix selects the national parser and its reasons for rejection. The canonical Greek prefix is EL.",
             "construction_subset": "Selected national delegate; DE stable default; national canonical prefix added without country draw.",
             "formation_rules": [],
             "control_rules": [],
@@ -3874,7 +3874,7 @@
         {
             "id": "fi.hetu",
             "source_reference": "docs/reference/fi.md#fi-hetu-provenance",
-            "lexical_contract": "DDMMYY,recognized century marker,3 individual digits,mod31 character; current date/artificial-series options retained.",
+            "lexical_contract": "DDMMYY, a recognized century marker, three individual digits and a modulo 31 check character. The date and artificial series options apply.",
             "construction_subset": "Use a complete date in 1800–2099 up to the reference day, a classic century marker (+, - or A) and an individual number from 002 to 899 with the appropriate sex parity.",
             "formation_rules": [
                 {
@@ -3936,7 +3936,7 @@
         {
             "id": "fi.vat",
             "source_reference": "docs/reference/fi.md#fi-vat-provenance",
-            "lexical_contract": "8 national digits with Finnish Business-ID modulo11; no personal HETU conversion.",
+            "lexical_contract": "Eight national digits with the Finnish Business ID modulo 11 check. The parser does not convert personal HETU numbers.",
             "construction_subset": "Seven body digits plus Finnish Business-ID control.",
             "formation_rules": [],
             "control_rules": [
@@ -3960,7 +3960,7 @@
             "construction_subset": "ten published file examples 999999999990 through 999999999999, first mulberry32 draw 0–9; seed 42 999999999996",
             "formation_rules": [
                 {
-                    "rule": "ten published file examples 999999999990 through 999999999999, first mulberry32 draw 0–9; seed42 999999999996",
+                    "rule": "Ten published file examples from 999999999990 through 999999999999. The first mulberry32 draw is in 0–9. Seed 42 selects 999999999996.",
                     "evidence_grade": "SOURCED",
                     "source": "Finnish Tax Administration, Individual tax numbers §2.1, https://www.vero.fi/en/detailed-guidance/guidance/48791/individual-tax-numbers-and-the-public-tax-number-register2/",
                     "scope": "Only the explicitly designated examples."
@@ -3978,13 +3978,13 @@
         {
             "id": "fi.ytunnus",
             "source_reference": "docs/reference/fi.md#fi-ytunnus-provenance",
-            "lexical_contract": "Exactly8 ASCII digits,with optional7-1hyphen printing;no VAT prefix or implicit leading-zero padding.",
+            "lexical_contract": "Exactly eight ASCII digits with an optional hyphen before the last digit. The parser accepts no VAT prefix and does not add leading zeros.",
             "construction_subset": "Draw a six-digit prefix from 000000 to 999999. A second draw selects a final body digit that gives a representable check digit.",
             "formation_rules": [
                 {
-                    "rule": "Seven body positions and one control,retaining significant zeros.",
+                    "rule": "Seven body positions and one control, retaining significant zeros.",
                     "evidence_grade": "SOURCED",
-                    "source": "PRH Business ID guidance;Vero v2.0 section1.1 dated1January2023.",
+                    "source": "PRH Business ID guidance and Vero v2.0, section 1.1, dated 1 January 2023.",
                     "scope": "Every generated fixed-width Business ID."
                 }
             ],
@@ -4114,11 +4114,11 @@
         {
             "id": "fr.nir",
             "source_reference": "docs/reference/fr.md#fr-nir-provenance",
-            "lexical_contract": "15-character NIR:sex1/2,YYMM,department including2A/2B,commune/order,and97-complement key; administrative month policy retained.",
+            "lexical_contract": "A 15-character NIR with sex code 1 or 2, YYMM, department (including 2A and 2B), commune, order and a mod 97 complement. The administrative month policy applies.",
             "construction_subset": "Complete date 1900..2099 projected to YYMM; sex 1/2, fixed 77131, order 001..999 and 97 complement.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary sex1/2, metropolitan COG77131 and positive order001..999.",
+                    "rule": "Ordinary sex code 1 or 2, metropolitan COG 77131 and a positive order number in 001–999.",
                     "evidence_grade": "SOURCED",
                     "source": "INSEE NIR specification and COG.",
                     "scope": "all generated values"
@@ -4165,7 +4165,7 @@
                 {
                     "rule": "Nine-digit legal-unit identity with eight nonsignificant body positions and a final control.",
                     "evidence_grade": "SOURCED",
-                    "source": "INSEE Numéro Siren, updated21October2025; fr.siren.",
+                    "source": "INSEE Numéro Siren, updated 21 October 2025. See fr.siren.",
                     "scope": "all generated values; nonzero leading and sampling distribution are local choices, not issuer allocation"
                 }
             ],
@@ -4188,13 +4188,13 @@
         {
             "id": "fr.siret",
             "source_reference": "docs/reference/fr.md#fr-siret-provenance",
-            "lexical_contract": "Fourteen decimal ASCII digits: qualified SIREN9 plus NIC5; whole-number Luhn or the scoped La Poste alternative. Undated special applicability remains CORROBORATED.",
+            "lexical_contract": "Fourteen ASCII digits with a validated nine-digit SIREN and a five-digit NIC. The complete number must pass Luhn or the limited La Poste alternative. Applicability without a date remains CORROBORATED.",
             "construction_subset": "One ordinary non-La-Poste SIREN body/control, four-digit sequence 0000..9999 and complete-number Luhn. Body 35600000 maps to 35600001 without another draw.",
             "formation_rules": [
                 {
-                    "rule": "SIREN9 plus establishment-order4 and one complete-number control; NIC is the final five digits.",
+                    "rule": "Nine SIREN digits, four establishment order digits and a check digit for the whole number. The NIC comprises the last five digits.",
                     "evidence_grade": "SOURCED",
-                    "source": "INSEE Numéro Siret, updated4December2019; fr.siret.",
+                    "source": "INSEE Numéro Siret, updated 4 December 2019. See fr.siret.",
                     "scope": "all generated values; nonzero leading and sampling distribution are local choices, not issuer allocation"
                 }
             ],
@@ -4254,7 +4254,7 @@
         {
             "id": "gb.company_number",
             "source_reference": "docs/reference/gb.md#gb-company-number-provenance",
-            "lexical_contract": "Canonical8 characters:8 digits,2 letters+6 alphanumerics,or R+7digits; short numeric inputs left-pad only.",
+            "lexical_contract": "Eight canonical characters. The forms are eight digits, two letters followed by six letters or digits, or R followed by seven digits. Only short numeric inputs gain leading zeros.",
             "construction_subset": "Inclusive 00000000..09999999 rendered as exactly eight digits.",
             "formation_rules": [],
             "control_rules": [],
@@ -4298,7 +4298,7 @@
         {
             "id": "gb.nino",
             "source_reference": "docs/reference/gb.md#gb-nino-provenance",
-            "lexical_contract": "2 permitted prefix letters,6 digits,and A..D suffix; current prohibited pairs/letters; no checksum.",
+            "lexical_contract": "Two permitted prefix letters, six digits and a suffix from A to D. The parser excludes prohibited letters and pairs. There is no checksum.",
             "construction_subset": "Use the fixed prefix AB, six digits from 000000 to 999999 and a suffix of A, B, C or D.",
             "formation_rules": [
                 {
@@ -4396,7 +4396,7 @@
         {
             "id": "gb.utr",
             "source_reference": "docs/reference/gb.md#gb-utr-provenance",
-            "lexical_contract": "10 digits with leading HMRC control; current visual-space and boundaryK normalization;13-digit references unsupported.",
+            "lexical_contract": "Ten digits with the HMRC check digit first. The parser normalizes visual spaces and a leading or trailing K. It rejects thirteen-digit references.",
             "construction_subset": "Nine-digit body 0..999999999 plus leading HMRC control.",
             "formation_rules": [],
             "control_rules": [
@@ -4418,13 +4418,13 @@
         {
             "id": "gb.vat",
             "source_reference": "docs/reference/gb.md#gb-vat-provenance",
-            "lexical_contract": "CanonicalGB plus9/12 numeric digits with current MOD97/MOD9755 policy,or GD000..499/HA500..999 special forms.",
+            "lexical_contract": "The canonical value begins with GB. Numeric forms contain nine or twelve digits and follow the MOD97 and MOD9755 policies. Special forms use GD with 000–499 or HA with 500–999.",
             "construction_subset": "GB + seven-digit body 2000000..8999999 + ordinary MOD97 two-digit complement.",
             "formation_rules": [
                 {
                     "rule": "Body subset avoids documented MOD97 exclusions.",
                     "evidence_grade": "SOURCED",
-                    "source": "BMF UID construction rules,November2020,GB table,documented exclusions;gb.vat.",
+                    "source": "BMF UID construction rules, November 2020, GB table, documented exclusions. See gb.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -4616,13 +4616,13 @@
         {
             "id": "gr.amka",
             "source_reference": "docs/reference/gr.md#gr-amka-provenance",
-            "lexical_contract": "11 digits:DDMMYY,date policy allowing1900/2000 projection,4 serial digits,Luhn; no recoverable century.",
+            "lexical_contract": "Eleven digits with a DDMMYY date, four serial digits and a Luhn check digit. The parser tests the date in the 1900s or 2000s. The century cannot be recovered.",
             "construction_subset": "Choose a complete date from 1900-01-01 through the earlier of the reference day and 2099-12-31. Write it as DDMMYY, append a serial from 0001 to 9999 and calculate the Luhn digit.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary date-shaped field and four-digit registration ordinal;positive subset is library policy.",
+                    "rule": "The ordinary format contains a date field and a four-digit registration ordinal. The generator chooses a positive ordinal.",
                     "evidence_grade": "SOURCED",
-                    "source": "Hellenic Data Protection Authority decision24/2013§11,p10;exact AMKA six date/four serial/one control structure.",
+                    "source": "Hellenic Data Protection Authority decision 24/2013, § 11, p. 10. The AMKA has six date digits, four serial digits and one check digit.",
                     "scope": "all generated values"
                 }
             ],
@@ -4685,13 +4685,13 @@
         {
             "id": "gr.vat",
             "source_reference": "docs/reference/gr.md#gr-vat-provenance",
-            "lexical_contract": "9 national digits with existing powers-of-two modulo11/modulo10; historical8-digit input pads one zero.",
+            "lexical_contract": "Nine national digits with a powers-of-two calculation reduced modulo 11 and then modulo 10. Historical eight-digit input gains a leading zero.",
             "construction_subset": "Nine-digit current entity-shaped AFM subset: body starts 7/8/9, seven further body digits including zeros, then the corroborated control.",
             "formation_rules": [
                 {
-                    "rule": "Nine numeric AFM digits; current legal-person/entity series7/8/9.",
+                    "rule": "Nine AFM digits in the current legal-person or entity series 7, 8 and 9.",
                     "evidence_grade": "SOURCED",
-                    "source": "AADE A.1181/2025 art.1(4)/(5), corrected January2026 copy; gr.vat.",
+                    "source": "AADE A.1181/2025 article 1(4) and (5), corrected January 2026 copy. See gr.vat.",
                     "scope": "selected current construction shape; no inferred actual holder class or legal form"
                 }
             ],
@@ -4918,8 +4918,8 @@
                 {
                     "rule": "Ordinary-share voting, restriction, payment and form choices from SIX ESXXXX.",
                     "evidence_grade": "SOURCED",
-                    "source": "SIX ISO10962 current list ESXXXX, reviewed12November2026; global.cfi.",
-                    "scope": "The72-combination generated subset only; never general category/group or allocation validation."
+                    "source": "SIX ISO 10962 current list ESXXXX, reviewed 12 November 2026. See global.cfi.",
+                    "scope": "Only the 72 combinations used by the generator. General category, group and allocation validation are outside this scope."
                 }
             ],
             "control_rules": [],
@@ -4936,13 +4936,13 @@
         {
             "id": "global.cusip",
             "source_reference": "docs/reference/banking-and-securities.md#global-cusip-provenance",
-            "lexical_contract": "Nine uppercase ASCII characters, issuer6+issue2+decimal control; special symbols only in positions6-8.",
+            "lexical_contract": "Nine uppercase ASCII characters comprising six issuer positions, two issue positions and a decimal check digit. Special symbols are allowed only in positions 6–8.",
             "construction_subset": "Eight decimal draws, then the CGS control.",
             "formation_rules": [
                 {
                     "rule": "Eight-digit historical numeric body; no series/allocation simulation.",
                     "evidence_grade": "SOURCED",
-                    "source": "CGS Inside the Identification System2024 pp8-9; PPN factsheet2023 p1; global.cusip.",
+                    "source": "CGS Inside the Identification System 2024, pp. 8–9, and PPN factsheet 2023, p. 1. See global.cusip.",
                     "scope": "Every generated value; subset selection is local sampling, never assignment."
                 }
             ],
@@ -4972,7 +4972,7 @@
                 {
                     "rule": "Fixed illustrative prefix and library-chosen stdnum. suffix namespace; no allocation authorization.",
                     "evidence_grade": "UNSOURCED",
-                    "source": "Library sampling policy; DOI Foundation Handbook September2025 supplies grammar and uses10.1000 in illustrations, not a generation licence.",
+                    "source": "Library sampling policy. The DOI Foundation Handbook of September 2025 supplies the format and illustrates 10.1000 without granting a licence to generate DOIs.",
                     "scope": "all generated values; lexical construction only"
                 }
             ],
@@ -5075,7 +5075,7 @@
                 {
                     "rule": "Permitted BB provider prefix, fixed G marker and the normative body alphabet.",
                     "evidence_grade": "SOURCED",
-                    "source": "OMG FIGI1.3 sections6.1.2/8.2.4; OpenFIGI allocation illustrations; global.figi.",
+                    "source": "OMG FIGI 1.3, sections 6.1.2 and 8.2.4, and OpenFIGI allocation illustrations. See global.figi.",
                     "scope": "Every generated value; subset selection is local sampling, never assignment."
                 }
             ],
@@ -5204,9 +5204,9 @@
             "construction_subset": "One indicator 1..8 draw, twelve successive 0..9 digit draws and final GS1 MOD10 control. Fixed-grouping-shaped structure only; no existing base GTIN or packaging relationship.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary fixed-measure GTIN-14 grouping indicator1..8.",
+                    "rule": "Ordinary fixed-measure GTIN-14 grouping indicator 1–8.",
                     "evidence_grade": "SOURCED",
-                    "source": "GS1 General Specifications26.0, Ratified January2026, section2.1.7.2 (page98): https://ref.gs1.org/standards/genspecs/26.0.0/",
+                    "source": "GS1 General Specifications 26.0, ratified January 2026, section 2.1.7.2 (page 98). https://ref.gs1.org/standards/genspecs/26.0.0/",
                     "scope": "Indicator range only; its distribution and unconstrained twelve-digit remainder are local sampling policy, not allocated GS1 Company Prefixes or a grouping of an existing product."
                 }
             ],
@@ -5316,7 +5316,7 @@
         {
             "id": "global.imei",
             "source_reference": "docs/reference/international.md#global-imei-provenance",
-            "lexical_contract": "Exactly15 ASCII decimal digits: TAC8+SNR6+Luhn display check digit. Leading zeros retained; network spare-zero is a distinct representation.",
+            "lexical_contract": "Exactly 15 ASCII decimal digits with eight TAC digits, six serial digits (SNR) and a Luhn display check digit. Leading zeros are significant. The network spare-zero representation is separate.",
             "construction_subset": "14 local decimal draws, then sourced Luhn display control; no allocated TAC.",
             "formation_rules": [],
             "control_rules": [
@@ -5340,13 +5340,13 @@
         {
             "id": "global.imeisv",
             "source_reference": "docs/reference/international.md#global-imeisv-provenance",
-            "lexical_contract": "Exactly16 ASCII decimal digits: TAC8+SNR6+SVN2, without checksum. Reserved SVN99 is retained structurally and exposed by a getter.",
+            "lexical_contract": "Exactly 16 ASCII decimal digits with eight TAC digits, six serial digits (SNR) and two software version digits (SVN). There is no checksum. The parser accepts reserved SVN 99 and exposes it through a getter.",
             "construction_subset": "14 local decimal draws and one SVN draw 0..98 padded to 2 positions; reserved 99 never generated.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary software-version domain00..98; SVN99 reserved for future use.",
+                    "rule": "The ordinary software version range is 00–98. SVN 99 is reserved for future use.",
                     "evidence_grade": "SOURCED",
-                    "source": "ETSI/3GPP TS23.003 v19.8.0 October2026, clauses6.2-6.3 and normative AnnexB: https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf; GSMA TS.06 v28.1 September2025, informative AnnexC.3-C.4 https://imeidb.gsma.com/imei/resources/documents/TS.06%20v28.1%20IMEI%20Allocation%20and%20Approval%20Process.pdf",
+                    "source": "ETSI/3GPP TS 23.003 v19.8.0 October 2026, clauses 6.2–6.3 and normative Annex B. https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf; GSMA TS.06 v28.1 September 2025, informative Annex C.3–C.4 https://imeidb.gsma.com/imei/resources/documents/TS.06%20v28.1%20IMEI%20Allocation%20and%20Approval%20Process.pdf",
                     "scope": "Generated SVN only; no TAC/SNR allocation or ordinary-value issuance eligibility is inferred."
                 }
             ],
@@ -5412,7 +5412,7 @@
         {
             "id": "global.isan",
             "source_reference": "docs/reference/publications-and-products.md#global-isan-provenance",
-            "lexical_contract": "16 ASCII hexadecimal body positions with one alphanumeric ISO MOD37,36 controls; significant zeros retained.",
+            "lexical_contract": "Sixteen ASCII hexadecimal positions and one alphanumeric ISO MOD 37,36 check character. Significant zeros are preserved.",
             "construction_subset": "16 consecutive inclusive 0..15 hex digit draws followed by exact ISAN control.",
             "formation_rules": [],
             "control_rules": [
@@ -5435,13 +5435,13 @@
         {
             "id": "global.isbn10",
             "source_reference": "docs/reference/publications-and-products.md#global-isbn10-provenance",
-            "lexical_contract": "Historical nine ASCII body digits and final0..9/X, complete10..1 MOD11; allocation unchecked.",
+            "lexical_contract": "Nine historical ASCII body digits and a final digit or X. The MOD 11 check uses weights from 10 down to 1. Allocation is unchecked.",
             "construction_subset": "Group 0 + eight decimal body draws + historical MOD11 control 0..9/X.",
             "formation_rules": [
                 {
-                    "rule": "Historically attested registration-group0 shape.",
+                    "rule": "Historically attested registration group 0 shape.",
                     "evidence_grade": "SOURCED",
-                    "source": "International ISBN Agency Users Manual7 (2017; offered2018 revision), group0 context; agency prefix notice29November2019; historical ISBN agency specimens.",
+                    "source": "International ISBN Agency Users Manual 7 (2017, revision offered in 2018), group 0 context, agency prefix notice of 29 November 2019 and historical ISBN agency specimens.",
                     "scope": "all generated values; publisher allocation not established"
                 }
             ],
@@ -5466,13 +5466,13 @@
         {
             "id": "global.isbn13",
             "source_reference": "docs/reference/publications-and-products.md#global-isbn13-provenance",
-            "lexical_contract": "Thirteen ASCII digits,978/979 except9790 ISMN and GS1 MOD10; allocation unchecked.",
+            "lexical_contract": "Thirteen ASCII digits starting with 978 or 979 and ending with a GS1 MOD 10 check digit. The parser excludes the 9790 ISMN prefix. Allocation is unchecked.",
             "construction_subset": "9780 + eight decimal body draws + GS1 MOD10 control.",
             "formation_rules": [
                 {
-                    "rule": "978 book prefix and documented registration-group0 shape; no979 sampling.",
+                    "rule": "The generator uses the 978 book prefix and documented registration group 0. It omits 979.",
                     "evidence_grade": "SOURCED",
-                    "source": "International ISBN Agency Users Manual7 (2017; offered2018 revision), group0 context; agency prefix notice29November2019; historical ISBN agency specimens.",
+                    "source": "International ISBN Agency Users Manual 7 (2017, revision offered in 2018), group 0 context, agency prefix notice of 29 November 2019 and historical ISBN agency specimens.",
                     "scope": "all generated values; publisher allocation not established"
                 }
             ],
@@ -5523,9 +5523,9 @@
             "construction_subset": "DE000 + one inclusive 0..999999 draw padded to six numeric WKN-shaped characters + international MOD10 control.",
             "formation_rules": [
                 {
-                    "rule": "German DE + 000 + WKN6 embedding; historically attested numeric six-character WKN shape.",
+                    "rule": "The German form embeds a six-character WKN after DE000. The numeric WKN has historical support.",
                     "evidence_grade": "SOURCED",
-                    "source": "WM Datenservice WKN/ISIN current NNA guidance and WKN allocation rules July2012; exact scopes in global.isin.",
+                    "source": "WM Datenservice WKN/ISIN current NNA guidance and WKN allocation rules July 2012. See global.isin for the exact scope.",
                     "scope": "all generated values; no contemporary numeric allocation rights asserted"
                 }
             ],
@@ -5549,13 +5549,13 @@
         {
             "id": "global.ismn",
             "source_reference": "docs/reference/publications-and-products.md#global-ismn-provenance",
-            "lexical_contract": "Current9790 + eight ASCII decimal body digits + GS1 MOD10; historicalM + the same body/control normalizes to current13.",
+            "lexical_contract": "The current form uses 9790, eight ASCII decimal body digits and a GS1 MOD 10 check digit. Historical M followed by the same body and check digit normalizes to the current thirteen digits.",
             "construction_subset": "97903 + seven decimal draws + GS1 MOD10 control; four-digit registrant-shaped/four-digit item-shaped body only. Fixed 3 is library policy, not publisher allocation.",
             "formation_rules": [
                 {
-                    "rule": "Leading3 gives a four-digit registrant element and four-digit item element within the eight-digit numeric region.",
+                    "rule": "Leading 3 gives a four-digit registrant element and four-digit item element within the eight-digit numeric region.",
                     "evidence_grade": "SOURCED",
-                    "source": "International ISMN Agency, current ranges and Users Manual fifth revised edition2016, section2.2.",
+                    "source": "International ISMN Agency, current ranges and Users Manual fifth revised edition 2016, section 2.2.",
                     "scope": "all generated values; structural grouping only, no registrant membership"
                 }
             ],
@@ -5580,7 +5580,7 @@
         {
             "id": "global.isni",
             "source_reference": "docs/reference/publications-and-products.md#global-isni-provenance",
-            "lexical_contract": "Fifteen ASCII decimal body digits and final0-9/X; exact ISO/IEC7064 MOD11-2; significant zeros retained.",
+            "lexical_contract": "Fifteen ASCII digits followed by a digit or X under ISO/IEC 7064 MOD 11-2. Leading zeros are significant.",
             "construction_subset": "Fifteen consecutive inclusive 0..9 digit draws followed by exact MOD11-2 control. No issuer prefix or allocation subset.",
             "formation_rules": [],
             "control_rules": [
@@ -5604,7 +5604,7 @@
         {
             "id": "global.iso6346",
             "source_reference": "docs/reference/international.md#global-iso6346-provenance",
-            "lexical_contract": "Exactly11 canonical ASCII characters:ownerA-Z3,categoryU/J/Z,serial6digits,weightedMOD11control. Leading zeros retained; qualified horizontal spaces normalize.",
+            "lexical_contract": "Eleven canonical ASCII characters with three owner letters (A–Z), a category (U, J or Z), six serial digits and a weighted MOD 11 check digit. Leading zeros are significant. The parser normalizes the permitted horizontal spaces.",
             "construction_subset": "Draw three owner letters (A–Z), choose U, J or Z, draw six serial digits and calculate the MOD 11 check digit. A remainder of 10 gives a check digit of 0 without a redraw. The generator does not check prefix licensing.",
             "formation_rules": [],
             "control_rules": [
@@ -5629,13 +5629,13 @@
         {
             "id": "global.isrc",
             "source_reference": "docs/reference/publications-and-products.md#global-isrc-provenance",
-            "lexical_contract": "Twelve ASCII characters: prefix2letters+3alphanumeric, reference-year2digits, designation5digits; October2026 agency membership, TC26+ restriction and two illustrative-prefix exclusions. No checksum.",
+            "lexical_contract": "Twelve ASCII characters comprising two prefix letters, three further alphanumeric characters, two reference year digits and five designation digits. The October 2026 agency list, TC26+ restriction and two illustrative-prefix exclusions apply. There is no checksum.",
             "construction_subset": "Use the fixed USAAA prefix and reference year 20. Draw a number from 0 to 99999 and pad it to five digits. The generator chooses AAA and 20 without verifying allocation or an assignment date.",
             "formation_rules": [
                 {
                     "rule": "US is an authorized first-two-letter ISRC agency component, beyond lexical two-letter syntax.",
                     "evidence_grade": "SOURCED",
-                    "source": "IFPI Bulletin2015/01 revision3 AnnexA and Agency Code Allocations October2026; Handbook fourth edition2021 section3.3.2.",
+                    "source": "IFPI Bulletin 2015/01, revision 3, Annex A, Agency Code Allocations of October 2026 and Handbook, fourth edition 2021, section 3.3.2.",
                     "scope": "all generated values; agency membership only, no five-character prefix allocation or ownership"
                 }
             ],
@@ -5653,7 +5653,7 @@
         {
             "id": "global.issn",
             "source_reference": "docs/reference/publications-and-products.md#global-issn-provenance",
-            "lexical_contract": "Eight ASCII characters: seven decimal body digits and final0..9/X, weights8..2 MOD11. Significant zeros retained; allocation unchecked.",
+            "lexical_contract": "Seven ASCII digits followed by a digit or X. The MOD 11 calculation uses weights from 8 down to 2. Leading zeros are significant. Allocation is unchecked.",
             "construction_subset": "First digit 0..8, six further decimal draws, then exact MOD11 control 0..9/X. Library sampling policy, not an allocated or reserved range.",
             "formation_rules": [],
             "control_rules": [
@@ -5681,9 +5681,9 @@
             "construction_subset": "Literal T + one inclusive 1..999999999 body draw padded to nine digits + dedicated weighted control. Local structural construction only.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary T prefix with nine-digit work identifier in000000001..999999999.",
+                    "rule": "Ordinary T prefix with nine-digit work identifier in 000000001–999999999.",
                     "evidence_grade": "SOURCED",
-                    "source": "ISO15707:2022 edition2 December2022 public preview sections4.1..4.3 and current CISAC/ISWC code description.",
+                    "source": "ISO 15707:2022, edition 2, December 2022 public preview, sections 4.1–4.3, and current CISAC/ISWC code description.",
                     "scope": "all generated values; structural domain only, never agency allocation"
                 }
             ],
@@ -5712,9 +5712,9 @@
             "construction_subset": "Fixed 5067 example prefix, reserved 00, twelve drawn 0-9A-Z characters and forward MOD97 controls 02..98. Prefix and body distribution are library sampling policy, never reserved or issuer-assigned identities.",
             "formation_rules": [
                 {
-                    "rule": "Modern four-character initial-issuer prefix, reserved00 and twelve alphanumeric entity-specific positions; selected5067 appears in GLEIF's own published LEI.",
+                    "rule": "Four characters identify the initial issuer, followed by reserved 00 and twelve alphanumeric entity positions. The selected prefix 5067 appears in GLEIF’s own published LEI.",
                     "evidence_grade": "SOURCED",
-                    "source": "ROC Global LEI System structure; ISO17442-1:2020 section4; GLEIF published506700GE1G29325QX363.",
+                    "source": "ROC Global LEI System structure, ISO 17442-1:2020 section 4 and GLEIF’s published LEI 506700GE1G29325QX363.",
                     "scope": "modern local structural subset only; no prefix membership, assignment or current Managing LOU guarantee"
                 }
             ],
@@ -5771,14 +5771,14 @@
         {
             "id": "global.orcid",
             "source_reference": "docs/reference/publications-and-products.md#global-orcid-provenance",
-            "lexical_contract": "Fifteen ASCII decimal body digits plus final0-9/X; official MOD11-2; exact compact,hyphen4-4-4-4 or productionHTTPSURI; zeros significant.",
+            "lexical_contract": "Fifteen ASCII digits followed by a digit or X under MOD 11-2. Use compact text, hyphenated groups of 4-4-4-4 or the production HTTPS URI. Zeros are significant.",
             "construction_subset": "Fixed 00000002 + seven consecutive inclusive 0..9 decimal draws + MOD11-2 control; finite 10^7-body subset of a documented typical numbering block.",
             "formation_rules": [
                 {
-                    "rule": "0000-0002 body-prefix subset lies within the first documented typical ORCID numbering interval; fixed prefix and sampling are library policy,not allocation authority.",
+                    "rule": "The 0000-0002 prefix lies within the first documented typical ORCID numbering interval. The library chooses the prefix and samples digits without allocation authority.",
                     "evidence_grade": "SOURCED",
-                    "source": "ORCID Structure of the ORCID Identifier,Issuing ORCID iDs,current retrieval2026-11-10; typical first interval0000-0001-5000-0007..0000-0003-5000-0001.",
-                    "scope": "generated numbering context only; no reservation,assignment or human-holder guarantee"
+                    "source": "ORCID Structure of the ORCID Identifier and Issuing ORCID iDs, retrieved 2026-11-10. The first typical interval is 0000-0001-5000-0007 to 0000-0003-5000-0001.",
+                    "scope": "Generated numbering context only. No guarantee of reservation, assignment or a human holder."
                 }
             ],
             "control_rules": [
@@ -5803,13 +5803,13 @@
         {
             "id": "global.payment_card_pan",
             "source_reference": "docs/reference/banking-and-securities.md#global-payment-card-pan-provenance",
-            "lexical_contract": "Current ISO/IEC 7812 PAN:10..19 bare ASCII decimal digits and Luhn MOD10. Significant leading zeros retained; no formatting, issuer-prefix or payment-scheme inference.",
+            "lexical_contract": "The ISO/IEC 7812 PAN contains 10–19 unseparated ASCII decimal digits with a Luhn MOD 10 check. Leading zeros are significant. The parser infers no formatting, issuer prefix or payment scheme.",
             "construction_subset": "One local draw selects one of four exact published Visa Acceptance sandbox specimens; finite sample selection only, never arbitrary IIN or account generation.",
             "formation_rules": [
                 {
                     "rule": "Select an unchanged literal from the four documented sandbox test specimens.",
                     "evidence_grade": "SOURCED",
-                    "source": "Visa Acceptance Testing Guide, https://developer.visaacceptance.com/hello-world/testing-guide.html, accessed11November2026, test card numbers explicitly sandbox-only.",
+                    "source": "Visa Acceptance Testing Guide, https://developer.visaacceptance.com/hello-world/testing-guide.html, accessed 11 November 2026, test card numbers explicitly sandbox-only.",
                     "scope": "Only the four exact literals; no test-range, brand, IIN allocation or nonassignment extrapolation."
                 }
             ],
@@ -5835,7 +5835,7 @@
         {
             "id": "global.rf_creditor_reference",
             "source_reference": "docs/reference/banking-and-securities.md#global-rf-creditor-reference-provenance",
-            "lexical_contract": "Literal RF, two decimal controls,1..21 ASCII alphanumeric reference characters; body case and zeros preserved; compact or exact four-character groups.",
+            "lexical_contract": "RF followed by two decimal check digits and 1–21 ASCII alphanumeric reference characters. Use compact text or four-character groups. The parser preserves case and zeros in the body.",
             "construction_subset": "One length draw 1..21, then one draw per character from 0..9A..Za..z; canonical 02..98 control; no retries.",
             "formation_rules": [],
             "control_rules": [
@@ -5893,7 +5893,7 @@
                 {
                     "rule": "Modern first character B-Z excluding vowels; next five characters digits or B-Z excluding vowels.",
                     "evidence_grade": "SOURCED",
-                    "source": "LSEG SEDOL Masterfile Service & Technical Guide v8.9, October2026, sections9.1-9.2/9.5; v8.8 sections8.1-8.2/8.5.",
+                    "source": "LSEG SEDOL Masterfile Service & Technical Guide v8.9, October 2026, sections 9.1–9.2 and 9.5, and v8.8, sections 8.1–8.2 and 8.5.",
                     "scope": "Every generated body; historical numeric forms are parser-only."
                 }
             ],
@@ -6029,7 +6029,7 @@
         {
             "id": "global.visan",
             "source_reference": "docs/reference/publications-and-products.md#global-visan-provenance",
-            "lexical_contract": "24 ASCII hexadecimal body positions with two alphanumeric ISO MOD37,36 controls; significant zeros retained.",
+            "lexical_contract": "Twenty-four ASCII hexadecimal positions and two alphanumeric ISO MOD 37,36 check characters. Significant zeros are preserved.",
             "construction_subset": "24 consecutive inclusive 0..15 hex digit draws followed by exact ISAN and complete V-ISAN controls, excluding the first from the second calculation.",
             "formation_rules": [],
             "control_rules": [
@@ -6105,7 +6105,7 @@
         {
             "id": "hr.passport",
             "source_reference": "docs/reference/hr.md#hr-passport-provenance",
-            "lexical_contract": "Exactly nine ASCII decimal digits for the sourced2009/2015 ordinary representation.",
+            "lexical_contract": "Exactly nine ASCII decimal digits for the sourced 2009/2015 ordinary representation.",
             "construction_subset": "Nine ordered decimal draws, preserving leading zeros.",
             "formation_rules": [],
             "control_rules": [],
@@ -6138,8 +6138,8 @@
         {
             "id": "hr.vat",
             "source_reference": "docs/reference/hr.md#hr-vat-provenance",
-            "lexical_contract": "11 OIB digits with ISO7064 MOD11,10; no holder/date/leading-digit restriction.",
-            "construction_subset": "Ten decimal body digits plus OIB ISO7064 MOD11,10 control.",
+            "lexical_contract": "Eleven OIB digits with an ISO 7064 MOD 11,10 check. The parser imposes no holder, date or leading-digit restriction.",
+            "construction_subset": "Ten decimal body digits followed by the OIB ISO 7064 MOD 11,10 check digit.",
             "formation_rules": [],
             "control_rules": [
                 {
@@ -6190,13 +6190,13 @@
         {
             "id": "hu.adoazonosito",
             "source_reference": "docs/reference/hu.md#hu-adoazonosito-provenance",
-            "lexical_contract": "10 digits,initial8,5-digit elapsed day count,3 serial digits,weighted modulo11 control and current future-date policy.",
+            "lexical_contract": "Ten digits comprising an initial 8, five digits for elapsed days, three serial digits and a weighted modulo 11 check digit. The future-date policy applies.",
             "construction_subset": "Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control.",
             "formation_rules": [
                 {
-                    "rule": "Initial8 and elapsed-day field from1867-01-01.",
+                    "rule": "Initial 8 and an elapsed-day field counted from 1867-01-01.",
                     "evidence_grade": "SOURCED",
-                    "source": "1996.éviXX.törvény,1.számúmelléklet,2.pont(ActXXof1996 Annex1),consolidated2026-10-01;hu.adoazonosito.",
+                    "source": "1996. évi XX. törvény, 1. számú melléklet, 2. pont (Act XX of 1996, Annex 1), consolidated 2026-10-01. See hu.adoazonosito.",
                     "scope": "all generated values"
                 }
             ],
@@ -6248,7 +6248,7 @@
                 {
                     "rule": "Fixed AA plus seven ordered decimal draws in the ordinary lexical subset.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "ESZFK2023 FAQ ordinary two-letter/seven-digit representation, corroborating EC OCS2014; AA is sampling policy.",
+                    "source": "ESZFK 2023 FAQ on the ordinary two-letter, seven-digit format, corroborating EC OCS 2014. The generator chooses AA.",
                     "scope": "Generated lexical subset only; no allocation or nonassignment assurance."
                 }
             ],
@@ -6266,7 +6266,7 @@
         {
             "id": "hu.vat",
             "source_reference": "docs/reference/hu.md#hu-vat-provenance",
-            "lexical_contract": "8-digit community VAT core with weighted modulo10; domestic-area/county suffix excluded.",
+            "lexical_contract": "The Hungarian EU VAT number consists of HU and the eight-digit core. The national parser also accepts the core alone, applies a weighted modulo 10 check and rejects the domestic VAT-area and county suffixes.",
             "construction_subset": "Seven decimal body digits plus community VAT-core control.",
             "formation_rules": [],
             "control_rules": [
@@ -6403,7 +6403,7 @@
         {
             "id": "ie.pps",
             "source_reference": "docs/reference/ie.md#ie-pps-provenance",
-            "lexical_contract": "7 digits+[A-W] and optional permitted ninth letter,with significant/legacy second-letter control policy.",
+            "lexical_contract": "Seven digits followed by a letter from A to W and an optional permitted ninth letter. The check distinguishes significant and legacy second letters.",
             "construction_subset": "Ordinary eight-character historical form: seven digits+PPS modulo 23 letter.",
             "formation_rules": [],
             "control_rules": [
@@ -6425,7 +6425,7 @@
         {
             "id": "ie.vat",
             "source_reference": "docs/reference/ie.md#ie-vat-provenance",
-            "lexical_contract": "Current8/9-character ordinary and historical representations,with exact old-style symbols and suffix/control branches.",
+            "lexical_contract": "Eight- or nine-character ordinary and historical forms with specific old-style symbols and separate suffix and check rules.",
             "construction_subset": "Use the modern eight-character form with seven digits and a check letter calculated modulo 23. Omit the suffix.",
             "formation_rules": [],
             "control_rules": [
@@ -6661,7 +6661,7 @@
         {
             "id": "in.pan",
             "source_reference": "docs/reference/in.md#in-pan-provenance",
-            "lexical_contract": "Ten ASCII characters, published holder type and serial0001..9999; final letter opaque.",
+            "lexical_contract": "Ten ASCII characters with a published holder type and a serial in 0001–9999. The parser does not verify the final letter.",
             "construction_subset": "Three uppercase series letters, company class C, synthetic initial A, a four-place nonzero serial and an opaque alphabetic check.",
             "formation_rules": [
                 {
@@ -6899,13 +6899,13 @@
         {
             "id": "it.codice_fiscale",
             "source_reference": "docs/reference/it.md#it-codice-fiscale-provenance",
-            "lexical_contract": "16-character statutory personal code,including supported omocodia substitutions,date/Belfiore lookup and control letter.",
+            "lexical_contract": "Sixteen characters for the statutory personal code, including supported omocodia substitutions, date and Belfiore checks and a check letter.",
             "construction_subset": "Complete date 2000..2099; artificial CVCVCV surname/name consonants; sex day offset; fixed H501; ordinary control.",
             "formation_rules": [
                 {
                     "rule": "Name consonant encoding, month/day-sex fields and Belfiore birthplace.",
                     "evidence_grade": "SOURCED",
-                    "source": "D.M.23December1976 arts2..5 and Agenzia Entrate T4.",
+                    "source": "D.M. of 23 December 1976, articles 2–5, and Agenzia Entrate T4.",
                     "scope": "all generated values"
                 }
             ],
@@ -7590,13 +7590,13 @@
         {
             "id": "lt.asmens_kodas",
             "source_reference": "docs/reference/lt.md#lt-asmens-kodas-provenance",
-            "lexical_contract": "11 digits with ordinary1..6 and existing7/8-century extrapolation,date/future checks and two-pass control; ILTU separate.",
+            "lexical_contract": "Eleven digits with ordinary starting digits 1–6 or century extrapolation for 7 and 8. The parser checks the date, rejects future dates and applies a two-pass check. ILTU is separate.",
             "construction_subset": "Complete dates 1800..2099; sex/century leading 1..6; serial 001..999; two-pass control.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary1..6 sex/century rows and serial001..999.",
+                    "rule": "Ordinary sex and century codes 1–6 and serial numbers 001–999.",
                     "evidence_grade": "SOURCED",
-                    "source": "RST1185-91 first page reproduced by Registrų centras.",
+                    "source": "RST 1185-91 first page reproduced by Registrų centras.",
                     "scope": "all generated values"
                 }
             ],
@@ -7652,13 +7652,13 @@
         {
             "id": "lt.vat",
             "source_reference": "docs/reference/lt.md#lt-vat-provenance",
-            "lexical_contract": "9 historical or12 current national digits,PVM index1 in penultimate position,and existing two-pass control.",
+            "lexical_contract": "Nine historical or twelve current national digits with the PVM index 1 in the penultimate position and a two-pass check.",
             "construction_subset": "Twelve-digit form only: ten drawn sequence digits, PVM index 1, two-pass control.",
             "formation_rules": [
                 {
-                    "rule": "Ten-digit sequence plus PVM index1 in current twelve-digit layout.",
+                    "rule": "Ten-digit sequence and PVM index 1 in the current twelve-digit format.",
                     "evidence_grade": "SOURCED",
-                    "source": "VMI order178 formation provisions.",
+                    "source": "VMI order 178 formation provisions.",
                     "scope": "all generated values"
                 }
             ],
@@ -7697,13 +7697,13 @@
         {
             "id": "lu.legal_matricule",
             "source_reference": "docs/reference/lu.md#lu-legal-matricule-provenance",
-            "lexical_contract": "11 digits:year4,legal-form2,serial4,control1; Ordinary/Second/Unverified-series acceptance retained.",
+            "lexical_contract": "Eleven digits comprising four for the year, two for the legal form, four for the serial and one check digit. The parser accepts Ordinary, Second and Unverified series.",
             "construction_subset": "Ordinary series with fixed legal form 24 SARL; year 0000..9999; serial 0001..9999.",
             "formation_rules": [
                 {
-                    "rule": "Legal form24 and ordinary legal-entity layout.",
+                    "rule": "Legal form 24 and the ordinary legal-entity format.",
                     "evidence_grade": "SOURCED",
-                    "source": "RGD21December1987 art1(2),as replaced16March1994,plus CTIE legal-form code24(SARL);lu.legal_matricule, Legal-entity matricule check series.",
+                    "source": "RGD of 21 December 1987, article 1(2), as replaced on 16 March 1994, and CTIE legal form code 24 (SARL). See lu.legal_matricule, Legal-entity matricule check series.",
                     "scope": "all generated values"
                 }
             ],
@@ -7726,11 +7726,11 @@
         {
             "id": "lu.matricule",
             "source_reference": "docs/reference/lu.md#lu-matricule-provenance",
-            "lexical_contract": "13 digits:YYYYMMDD including admitted unknown components,serial3,Luhn1,Verhoeff1; current year policy retained.",
+            "lexical_contract": "Thirteen digits with a YYYYMMDD field allowing specified unknown components, a three-digit serial, one Luhn digit and one Verhoeff digit. The year policy applies.",
             "construction_subset": "Complete Gregorian date 0001..9999; serial 000..999; independent Luhn and Verhoeff over same 11-digit base.",
             "formation_rules": [
                 {
-                    "rule": "CompleteYYYYMMDD and three-digit order.",
+                    "rule": "Complete YYYYMMDD and three-digit order.",
                     "evidence_grade": "SOURCED",
                     "source": "Luxembourg competent natural-person matricule formation.",
                     "scope": "all generated values"
@@ -7779,7 +7779,7 @@
         {
             "id": "lu.vat",
             "source_reference": "docs/reference/lu.md#lu-vat-provenance",
-            "lexical_contract": "8 national digits:6-digit body and literal2-digit modulo89 control including00.",
+            "lexical_contract": "Eight national digits with a six-digit body and a literal two-digit modulo 89 check, including 00.",
             "construction_subset": "Six decimal body digits + zero-padded body modulo 89, including 00.",
             "formation_rules": [],
             "control_rules": [
@@ -7801,7 +7801,7 @@
         {
             "id": "lv.passport",
             "source_reference": "docs/reference/lv.md#lv-passport-qualification",
-            "lexical_contract": "Exactly two uppercase ASCII letters and seven decimal digits in the corroborated historical citizen-passport envelope; current2024 completeness is unqualified.",
+            "lexical_contract": "Two uppercase ASCII letters followed by seven decimal digits in the corroborated historical citizen passport format. Complete coverage of the 2024 edition remains unverified.",
             "construction_subset": "Fixed LV, as printed in the attributed EC 2017 citizen SPECIMEN, followed by seven ordered decimal draws.",
             "formation_rules": [],
             "control_rules": [],
@@ -7834,13 +7834,13 @@
         {
             "id": "lv.personas_kods",
             "source_reference": "docs/reference/lv.md#lv-personas-kods-provenance",
-            "lexical_contract": "11 digits:legacy date/century/control form or modern3[2-9] plus9 digits with no date/control.",
+            "lexical_contract": "Eleven digits in the legacy format with date, century and check digit, or the modern format beginning with 3, a digit from 2 to 9 and nine more digits without a date or check digit.",
             "construction_subset": "Modern post-2017 form 3[2-9] plus nine random digits.",
             "formation_rules": [
                 {
                     "rule": "Modern random form has no date, sex or check digit.",
                     "evidence_grade": "SOURCED",
-                    "source": "Register of Natural Persons Act art6(2).",
+                    "source": "Register of Natural Persons Act article 6(2).",
                     "scope": "all generated values"
                 }
             ],
@@ -7856,13 +7856,13 @@
         {
             "id": "lv.vat",
             "source_reference": "docs/reference/lv.md#lv-vat-provenance",
-            "lexical_contract": "11 national digits with separate legal-entity,legacy personal and modern random personal-code branches.",
+            "lexical_contract": "11 national digits with separate legal-entity, legacy personal and modern random personal-code branches.",
             "construction_subset": "Use the modern personal-code subset. Call the PersonasKods generator once and omit LV from the national value.",
             "formation_rules": [
                 {
                     "rule": "Modern personal code forms general personal VAT number.",
                     "evidence_grade": "SOURCED",
-                    "source": "VID VAT registration form attachment plus Register of Natural Persons Act art6(2).",
+                    "source": "VID VAT registration form attachment plus Register of Natural Persons Act article 6(2).",
                     "scope": "all generated values"
                 }
             ],
@@ -8000,7 +8000,7 @@
         {
             "id": "me.passport",
             "source_reference": "docs/reference/me.md#me-passport-provenance",
-            "lexical_contract": "Exactly nine uppercase ASCII alphanumeric positions; qualified historical2008 envelope, with no enforced national control.",
+            "lexical_contract": "Nine uppercase ASCII letters or digits in the historical 2008 format. The parser enforces no national check digit.",
             "construction_subset": "Fixed A plus 8 ordered decimal draws; lexical construction only.",
             "formation_rules": [],
             "control_rules": [],
@@ -8193,7 +8193,7 @@
         {
             "id": "mt.identity_card",
             "source_reference": "docs/reference/mt.md#mt-identity-card-provenance",
-            "lexical_contract": "Canonical7 digits plus A/B/G/H/L/M/P/Z; accepted short digit inputs left-pad; no control digit.",
+            "lexical_contract": "Seven canonical digits followed by A, B, G, H, L, M, P or Z. Shorter accepted inputs gain leading zeros. There is no check digit.",
             "construction_subset": "Positive annual ordinal 00001..99999; M for 1900..1999/L for 2001..2099 registration year, no later than reference year.",
             "formation_rules": [
                 {
@@ -8247,7 +8247,7 @@
         {
             "id": "mt.vat",
             "source_reference": "docs/reference/mt.md#mt-vat-provenance",
-            "lexical_contract": "8 national digits with existing modulo37 congruence; final-pair canonical formation unresolved.",
+            "lexical_contract": "Eight national digits satisfying a modulo 37 congruence. Canonical formation of the final pair remains unresolved.",
             "construction_subset": "One zero-padded six-digit body and the unique least congruent pair in 00–36.",
             "formation_rules": [],
             "control_rules": [
@@ -8339,7 +8339,7 @@
         {
             "id": "mx.clabe",
             "source_reference": "docs/reference/mx.md#mx-clabe-provenance",
-            "lexical_contract": "Exactly eighteen bare ASCII decimal digits: institution3, plaza/product3, account reference11 and weighted MOD10 control; all zeros preserved.",
+            "lexical_contract": "Exactly eighteen unseparated ASCII digits with three institution digits, three plaza or product digits, eleven account reference digits and a weighted MOD 10 check digit. All zeros are preserved.",
             "construction_subset": "Seventeen independent decimal draws, then the CLABE control. Institution, plaza/product and account fields are opaque synthetic text; no allocation directory.",
             "formation_rules": [],
             "control_rules": [
@@ -8722,7 +8722,7 @@
         {
             "id": "nl.bsn",
             "source_reference": "docs/reference/nl.md#nl-bsn-provenance",
-            "lexical_contract": "Canonical9 digits after optional8-digit left-padding;nonzero complete value and negative-final elfproef.",
+            "lexical_contract": "Nine canonical digits after adding a leading zero to eight-digit input. The number must be nonzero and satisfy the elfproef with a negative final weight.",
             "construction_subset": "Nine digits satisfying negative-final-weight elfproef; never all zero.",
             "formation_rules": [],
             "control_rules": [
@@ -8850,7 +8850,7 @@
         {
             "id": "nl.vat",
             "source_reference": "docs/reference/nl.md#nl-btw-provenance",
-            "lexical_contract": "9 digits+B+2digits,satisfying historical elfproef OR full NL-prefixed MOD97,10.",
+            "lexical_contract": "Nine digits followed by B and two digits. The number must satisfy the historical elfproef or the full MOD 97,10 check with the NL prefix.",
             "construction_subset": "Use nine digits and B, then compute the canonical MOD 97,10 check digits (02–98) over the payload with the NL prefix.",
             "formation_rules": [],
             "control_rules": [
@@ -8876,9 +8876,9 @@
             "construction_subset": "Draw YY (00–99), a month (01–12) and a day valid in the year 2000 + YY. Add 40 to the day. Start at a random individual number and search 000–999 cyclically for a valid historical control pair.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary-month Gregorian computational projection,includingYY00 leap handling.",
+                    "rule": "The Gregorian date projection uses ordinary months and treats YY 00 as a leap year.",
                     "evidence_grade": "SOURCED",
-                    "source": "Pinned Skatteetaten issuer JavaScript source39725c5/published851f883.",
+                    "source": "Skatteetaten JavaScript source 39725c5 and published version 851f883.",
                     "scope": "all generated values"
                 }
             ],
@@ -8901,13 +8901,13 @@
         {
             "id": "no.fodselsnummer",
             "source_reference": "docs/reference/no.md#no-fodselsnummer-provenance",
-            "lexical_contract": "11 digits,numeric calendar projection,Structural union of historical/2032 controls or explicit Legacy policy.",
+            "lexical_contract": "Eleven digits with a projected calendar date. The default policy accepts historical or 2032 controls. The Legacy policy accepts only the historical controls.",
             "construction_subset": "Draw YY (00–99), a month (01–12) and a day valid in the year 2000 + YY. Leave the day unchanged. Start at a random individual number and search 000–999 cyclically for a valid historical control pair.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary-month Gregorian computational projection,includingYY00 leap handling.",
+                    "rule": "The Gregorian date projection uses ordinary months and treats YY 00 as a leap year.",
                     "evidence_grade": "SOURCED",
-                    "source": "Pinned Skatteetaten issuer JavaScript source39725c5/published851f883.",
+                    "source": "Skatteetaten JavaScript source 39725c5 and published version 851f883.",
                     "scope": "all generated values"
                 }
             ],
@@ -8959,7 +8959,7 @@
         {
             "id": "no.organisasjonsnummer",
             "source_reference": "docs/reference/no.md#no-organisasjonsnummer-provenance",
-            "lexical_contract": "9 digits and issuer modulo11 control; leading zeros not categorically banned.",
+            "lexical_contract": "Nine digits with the issuer’s modulo 11 check. The parser has no general ban on leading zeros.",
             "construction_subset": "Eight-digit body including leading zeros, selected from finite decimal-control candidates.",
             "formation_rules": [],
             "control_rules": [
@@ -8981,7 +8981,7 @@
         {
             "id": "no.passport",
             "source_reference": "docs/reference/no.md#no-passport-provenance",
-            "lexical_contract": "C plus two uppercase ASCII alphanumerics plus six decimal digits; qualified historical2020 ordinary envelope.",
+            "lexical_contract": "The historical 2020 ordinary format consists of C, two uppercase ASCII letters or digits and six decimal digits.",
             "construction_subset": "Illustrated historical CCC plus six ordered decimal draws.",
             "formation_rules": [],
             "control_rules": [],
@@ -9014,7 +9014,7 @@
         {
             "id": "no.vat",
             "source_reference": "docs/reference/no.md#no-vat-provenance",
-            "lexical_contract": "9-digit organisation-number core+MVA;current optional NO/(VAT) presentation tolerance;canonical digits+MVA.",
+            "lexical_contract": "The canonical value contains the nine-digit organisation number followed by MVA. The parser also accepts an optional NO prefix and an optional (VAT) suffix.",
             "construction_subset": "Call the Organisasjonsnummer generator once with the same seed and reference time, then append MVA.",
             "formation_rules": [
                 {
@@ -9526,7 +9526,7 @@
         {
             "id": "pl.pesel",
             "source_reference": "docs/reference/pl.md#pl-pesel-provenance",
-            "lexical_contract": "11 digits with encoded1800..2299 month bands,nonfuture calendar,sex parity field and weighted control.",
+            "lexical_contract": "Eleven digits with month bands encoding years 1800–2299, a valid date no later than the reference day, sex parity and a weighted check digit.",
             "construction_subset": "Use a complete date in 1800–2299 up to the reference day. Encode the century in the month, use a serial from 000 to 999 and apply sex parity. The default age range is 0–100.",
             "formation_rules": [
                 {
@@ -9571,13 +9571,13 @@
         {
             "id": "pl.regon",
             "source_reference": "docs/reference/pl.md#pl-regon-provenance",
-            "lexical_contract": "Exactly9 entity digits or14 local-unit digits;leading zeros and first9 parent fields remain textual.",
+            "lexical_contract": "Nine digits for an entity or fourteen digits for a local unit. The parser preserves leading zeros and the first nine digits of the parent number as text.",
             "construction_subset": "Draw eight digits and calculate the parent check digit. With localUnit=true, add four serial digits and a separate check digit for the full number.",
             "formation_rules": [
                 {
-                    "rule": "Entity9 and local-unit14 with first9identical to parent;opaque4digit local serial.",
+                    "rule": "A nine-digit entity number or a fourteen-digit local-unit number. The first nine digits of a local-unit number match the parent number. The next four digits are an opaque local serial.",
                     "evidence_grade": "SOURCED",
-                    "source": "GUS Regulation30November2015 section12(3),(8);currentGUS register pages.",
+                    "source": "GUS Regulation of 30 November 2015, section 12(3) and (8), and current GUS register pages.",
                     "scope": "Both generated forms and their parent relationship."
                 }
             ],
@@ -9601,7 +9601,7 @@
         {
             "id": "pl.vat",
             "source_reference": "docs/reference/pl.md#pl-nip-vat-provenance",
-            "lexical_contract": "10 national NIP digits with modulo11 control; no tax-office allocation filter.",
+            "lexical_contract": "Ten national NIP digits with a modulo 11 check. The parser does not check tax-office allocation.",
             "construction_subset": "Draw a nine-digit NIP body and append a decimal check digit calculated with weighted modulo 11.",
             "formation_rules": [],
             "control_rules": [
@@ -9706,13 +9706,13 @@
         {
             "id": "pt.vat",
             "source_reference": "docs/reference/pt.md#pt-vat-provenance",
-            "lexical_contract": "9 national NIF digits,nonzero leading,and current weighted modulo11 control.",
+            "lexical_contract": "Nine national NIF digits with a nonzero first digit and a weighted modulo 11 check.",
             "construction_subset": "Use an eight-digit NIF body with a nonzero first digit and append a check digit calculated with weighted modulo 11.",
             "formation_rules": [
                 {
                     "rule": "Nonzero-leading nine-digit NIF formation.",
                     "evidence_grade": "SOURCED",
-                    "source": "Portugal Decreto-Lei463/79 structure.",
+                    "source": "Portugal Decreto-Lei 463/79 structure.",
                     "scope": "all generated values"
                 }
             ],
@@ -9934,11 +9934,11 @@
         {
             "id": "ro.nif",
             "source_reference": "docs/reference/ro.md#ro-nif-and-district-codes",
-            "lexical_contract": "13 national digits beginning9000;parser intentionally accepts every8-digit tail and final digit,without control enforcement.",
+            "lexical_contract": "Thirteen national digits starting with 9000. The parser allows any eight following digits and any final digit without verifying a checksum.",
             "construction_subset": "Use the fixed prefix 9000, draw eight digits and compute the D112 NIF check digit.",
             "formation_rules": [
                 {
-                    "rule": "NIF leading9000.",
+                    "rule": "NIF leading 9000.",
                     "evidence_grade": "SOURCED",
                     "source": "Romania jurisdiction TIN sheet.",
                     "scope": "all generated values"
@@ -10008,11 +10008,11 @@
         {
             "id": "ro.vat",
             "source_reference": "docs/reference/ro.md#ro-cif-vat-provenance",
-            "lexical_contract": "2..10 national digits,nonzero leading,ANAF CUI/CIF control; CNP-shaped broader numeric forms remain separate.",
+            "lexical_contract": "2..10 national digits with a nonzero first digit and the ANAF CUI/CIF check. CNP-shaped broader numeric forms remain separate.",
             "construction_subset": "Variable nonzero-leading body of 1..9 digits plus ANAF control.",
             "formation_rules": [
                 {
-                    "rule": "Two..ten national digits,nonzero leading.",
+                    "rule": "Two to ten national digits with a nonzero first digit.",
                     "evidence_grade": "SOURCED",
                     "source": "ANAF CUI/CIF format.",
                     "scope": "all generated values"
@@ -10302,14 +10302,14 @@
         {
             "id": "se.orgnr",
             "source_reference": "docs/reference/se.md#se-orgnr-provenance",
-            "lexical_contract": "Ten ASCII digits with third2..9 and final MOD10control;qualified16prefixed presentation reduces to the same core.",
+            "lexical_contract": "Ten ASCII digits with a third digit in 2–9 and a final MOD 10 check digit. The twelve-digit form beginning with 16 reduces to the same core.",
             "construction_subset": "Draw nine digits, limiting the third to 2–9, then append the issuer’s MOD 10 check digit. The generator uses no list of allocated group prefixes.",
             "formation_rules": [
                 {
-                    "rule": "Ten-digit core and thirddigit2..9.",
+                    "rule": "Ten-digit core with a third digit in 2–9.",
                     "evidence_grade": "SOURCED",
-                    "source": "SFS1974:174 section4;currentSkatteverket guidance and PISA field list v2 OrganisationsnummerTYPE.",
-                    "scope": "Every generated core;16is presentation only."
+                    "source": "SFS 1974:174 section 4, current Skatteverket guidance and PISA field list v2 OrganisationsnummerTYPE.",
+                    "scope": "All generated cores. The prefix 16 is used only for presentation."
                 }
             ],
             "control_rules": [
@@ -10338,7 +10338,7 @@
                 {
                     "rule": "Fixed XA and seven decimal positions as an illustrated current lexical subset only.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Police2022 passport security-sheet SPECIMEN XA0000001; se.passport. No complete allocating-family specification.",
+                    "source": "Police 2022 passport security sheet SPECIMEN XA0000001. See se.passport. Complete series allocation remains unspecified.",
                     "scope": "Generated lexical subset only; ten million synthetic strings, without allocation or nonassignment assurance."
                 }
             ],
@@ -10356,13 +10356,13 @@
         {
             "id": "se.personnummer",
             "source_reference": "docs/reference/se.md#se-personnummer-provenance",
-            "lexical_contract": "Canonical12 digits;accepted short/long,+/- presentation resolves current century/date/serial/Luhn rules.",
+            "lexical_contract": "Twelve canonical digits. The parser applies century, date, serial and Luhn rules to the supported short and long forms and plus or minus signs.",
             "construction_subset": "Use a complete date in 1800–2099 up to the reference day and a serial from 001 to 999 with the appropriate sex parity. Calculate Luhn on the nine digits after the century. The result has twelve digits.",
             "formation_rules": [
                 {
-                    "rule": "Explicit18/19/20centuries and positive sex-parity serial.",
+                    "rule": "Explicit century digits 18, 19 or 20 and a positive serial with sex parity.",
                     "evidence_grade": "SOURCED",
-                    "source": "SKV704 pp1..2 and current statute§18.",
+                    "source": "SKV 704, pp. 1–2, and current statute § 18.",
                     "scope": "all generated values"
                 }
             ],
@@ -10407,20 +10407,20 @@
                 {
                     "rule": "Date order, 60 added to the day, and sex parity.",
                     "evidence_grade": "SOURCED",
-                    "source": "Lag2022:1697,2kap8§,consolidated throughSFS2026:1455.",
-                    "scope": "ordinary complete-date structural generation;no actual birth-date or identity proof"
+                    "source": "Lag 2022:1697, 2 kap. 8 §, consolidated through SFS 2026:1455.",
+                    "scope": "Ordinary complete dates for structural generation. No proof of actual birth date or identity."
                 },
                 {
-                    "rule": "Ordinary individual serial001..999 and sex parity.",
+                    "rule": "Ordinary individual serial from 001 to 999 with sex parity.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteverket SKV707edition2,October2006 pp1..2;withdrawn brochure,Sweden Connect mirror.",
-                    "scope": "historical-compatible formation subset;not current allocation guidance or a parser ban on000"
+                    "source": "Skatteverket SKV 707, edition 2, October 2006, pp. 1–2. Withdrawn brochure on the Sweden Connect mirror.",
+                    "scope": "Historical formation subset. It provides no current allocation guidance and does not exclude 000 from the parser."
                 },
                 {
-                    "rule": "Canonical twelve-digit storage with centuries18/19/20 and no separators.",
+                    "rule": "Canonical twelve-digit storage with century digits 18, 19 or 20 and no separators.",
                     "evidence_grade": "SOURCED",
-                    "source": "Skatteverket SKV270edition14,5November2025 p8,explicit samordningsnummer field.",
-                    "scope": "documented canonical exchange subset;not allocation or holder-age rules"
+                    "source": "Skatteverket SKV 270, edition 14, 5 November 2025, p. 8, explicit samordningsnummer field.",
+                    "scope": "Documented canonical exchange subset only. Allocation and holder age are outside this scope."
                 }
             ],
             "control_rules": [
@@ -10442,11 +10442,11 @@
         {
             "id": "se.vat",
             "source_reference": "docs/reference/se.md#se-vat-provenance",
-            "lexical_contract": "12 national digits:10-digit Luhn core+01;ordinary organisation and personal-date cores remain accepted by parser.",
+            "lexical_contract": "Twelve national digits comprising a ten-digit core checked with Luhn and the suffix 01. The parser accepts ordinary organisation numbers and personal date forms.",
             "construction_subset": "Use a nine-digit organisation number body with a third digit from 2 to 9. Append the Luhn check digit and the fixed suffix 01.",
             "formation_rules": [
                 {
-                    "rule": "Organisation-shaped third digit2..9 and VAT suffix01.",
+                    "rule": "Organisation number with a third digit in 2–9 and VAT suffix 01.",
                     "evidence_grade": "SOURCED",
                     "source": "Skatteverket VAT-number instructions.",
                     "scope": "all generated values"
@@ -10555,11 +10555,11 @@
         {
             "id": "si.emso",
             "source_reference": "docs/reference/si.md#si-emso-provenance",
-            "lexical_contract": "13 digits,DDMMYYY,register/serial fields,implemented century interpretation,nonfuture calendar and modulo11.",
+            "lexical_contract": "Thirteen digits with DDMMYYY, register and serial fields and a modulo 11 check. The parser infers the century and requires a valid date no later than the reference day.",
             "construction_subset": "Use a complete date in 1900–2099 up to the reference day, register 50 and a serial in 000–499 for males or 500–999 for females. Calculate the modulo 11 complement.",
             "formation_rules": [
                 {
-                    "rule": "Register50,DDMMYYY and sex serial bands.",
+                    "rule": "Register 50, DDMMYYY and sex-specific serial ranges.",
                     "evidence_grade": "SOURCED",
                     "source": "Slovenian competent EMŠO formation.",
                     "scope": "all generated values"
@@ -10586,13 +10586,13 @@
             "missing_generation_reason": null,
             "id": "si.maticna",
             "source_reference": "docs/reference/si.md#si-maticna-provenance",
-            "lexical_contract": "Canonical seven-digit entity core plus three-position numeric/letter unit reference; seven-digit shorthand gains000.",
+            "lexical_contract": "A seven-digit entity number and three positions for the unit reference in digits or letters. The seven-digit shorthand gains the suffix 000.",
             "construction_subset": "Entity subset only: six 0..9 draws, discard remainder 0, append MOD11 control and unit 000.",
             "formation_rules": [
                 {
-                    "rule": "Six body digits, control, entity unit000.",
+                    "rule": "Six body digits, a check digit and the entity suffix 000.",
                     "evidence_grade": "SOURCED",
-                    "source": "Government decree30/2019 arts10/11; ZPRS-2 art55 transition.",
+                    "source": "Government decree 30/2019, articles 10 and 11, and the transition under ZPRS-2 article 55.",
                     "scope": "all generated values"
                 }
             ],
@@ -10617,9 +10617,9 @@
             "construction_subset": "Fixed PL plus seven ordered decimal draws in the independently witnessed 2026 lexical subset.",
             "formation_rules": [
                 {
-                    "rule": "Fixed PL plus seven ordered decimal draws in the independently witnessed2026 lexical subset.",
+                    "rule": "Fixed PL plus seven ordered decimal draws in the independently witnessed 2026 lexical subset.",
                     "evidence_grade": "CORROBORATED",
-                    "source": "Issuer2026 ordinary specimen PL1234571, issuer2024 PB illustration and Microsoft positional detector; no complete allocation claim.",
+                    "source": "Issuer 2026 ordinary specimen PL1234571, issuer 2024 PB illustration and Microsoft positional detector. No claim of complete allocation.",
                     "scope": "Generated lexical subset only; no allocation or nonassignment assurance."
                 }
             ],
@@ -10653,7 +10653,7 @@
         {
             "id": "si.vat",
             "source_reference": "docs/reference/si.md#si-vat-provenance",
-            "lexical_contract": "8 national digits,nonzero leading,implemented weighted modulo11 with existing remainder mapping.",
+            "lexical_contract": "Eight national digits with a nonzero first digit and a weighted modulo 11 check using the documented remainder mapping.",
             "construction_subset": "Use a seven-digit body with a nonzero first digit. In the modulo 11 calculation, a remainder of 1 gives a check digit of 0. Exclude bodies with a remainder of 0.",
             "formation_rules": [
                 {
@@ -10735,13 +10735,13 @@
         {
             "id": "sk.rc",
             "source_reference": "docs/reference/sk.md#sk-rc-provenance",
-            "lexical_contract": "9/10 digits,historical width/century,female month+50,nonfuture calendar;ten-digit strict divisibility11 only.",
+            "lexical_contract": "Nine or ten digits, with historical width and century rules, a month offset of 50 for females and a valid date no later than the reference day. Only the ten-digit form must be divisible by 11.",
             "construction_subset": "Use a complete date in 1854–2053 up to the reference day. Add 50 to the month for females. Use nine digits through 1953. From 1954, use ten digits divisible as a whole by 11.",
             "formation_rules": [
                 {
                     "rule": "Ordinary century/sex fields and historical width split.",
                     "evidence_grade": "SOURCED",
-                    "source": "Slovak zákon301/1995§2.",
+                    "source": "Slovak zákon 301/1995 § 2.",
                     "scope": "all generated values"
                 }
             ],
@@ -10764,13 +10764,13 @@
         {
             "id": "sk.vat",
             "source_reference": "docs/reference/sk.md#sk-vat-provenance",
-            "lexical_contract": "Exactly10 national ASCII digits after existing normalization;parser has no checksum/positional restriction.",
+            "lexical_contract": "Exactly ten national ASCII digits after normalization. The parser imposes no checksum or positional restriction.",
             "construction_subset": "Use the November 2020 subset with a nonzero first digit and 2, 3, 4, 7, 8 or 9 as the third digit. The whole number must be divisible by 11.",
             "formation_rules": [
                 {
-                    "rule": "Nonzero first digit and third digit2,3,4,7,8,9.",
+                    "rule": "A nonzero first digit and a third digit of 2, 3, 4, 7, 8 or 9.",
                     "evidence_grade": "SOURCED",
-                    "source": "Member-State-authorized BMF UID construction rules,November2020,SK positional table;sk.vat.",
+                    "source": "Member-State-authorized BMF UID construction rules, November 2020, SK positional table. See sk.vat.",
                     "scope": "all generated values"
                 }
             ],
@@ -11628,13 +11628,13 @@
         {
             "id": "us.atin",
             "source_reference": "docs/reference/us.md#us-atin-provenance",
-            "lexical_contract": "9 digits:area900..999,group93,serial0000..9999;no SSN restrictions or expiry check imported.",
+            "lexical_contract": "Nine digits with area 900–999, group 93 and serial 0000–9999. The parser applies no SSN restrictions or expiration check.",
             "construction_subset": "Use an area number in 900–999, group 93 and a serial in 0001–9999.",
             "formation_rules": [
                 {
-                    "rule": "ATIN-leading9/fixed93 and documented structural ranges.",
+                    "rule": "ATIN with a leading 9, fixed group 93 and the documented structural ranges.",
                     "evidence_grade": "SOURCED",
-                    "source": "IRS IRM3.13.5.24 and Publication4164Rev12-2025Table13-16.",
+                    "source": "IRS IRM 3.13.5.24 and Publication 4164, Rev. 12-2025, Table 13-16.",
                     "scope": "all generated values"
                 }
             ],
@@ -11665,13 +11665,13 @@
         {
             "id": "us.ein",
             "source_reference": "docs/reference/us.md#us-ein-provenance",
-            "lexical_contract": "9 digits,leading zeros/historical prefixes accepted;no universal current-prefix or serial-allocation filter.",
+            "lexical_contract": "Nine digits including leading zeros and historical prefixes. The parser applies no universal current-prefix or serial-allocation filter.",
             "construction_subset": "Use prefix 20, a first serial digit in 1–5 or 8–9 and six further digits.",
             "formation_rules": [
                 {
-                    "rule": "Prefix20 permitted;reserved6/7million series excluded from generator.",
+                    "rule": "Prefix 20 is permitted. The generator excludes the reserved 6 and 7 million series.",
                     "evidence_grade": "SOURCED",
-                    "source": "IRS IRM21.7.13.2.4 and Valid EINs.",
+                    "source": "IRS IRM 21.7.13.2.4 and Valid EINs.",
                     "scope": "all generated values"
                 }
             ],
@@ -11687,13 +11687,13 @@
         {
             "id": "us.itin",
             "source_reference": "docs/reference/us.md#us-itin-provenance",
-            "lexical_contract": "9 digits:area900..999,groups50..65/70..88/90..92/94..99,serial0000..9999.",
+            "lexical_contract": "Nine digits with area 900–999, group 50–65, 70–88, 90–92 or 94–99, and serial 0000–9999.",
             "construction_subset": "Use an area number in 900–999, a group in 50–65, 70–88, 90–92 or 94–99 and a serial in 0001–9999.",
             "formation_rules": [
                 {
                     "rule": "Exact ITIN area/group structural ranges.",
                     "evidence_grade": "SOURCED",
-                    "source": "IRS IRM21.2.4.3.30 and Publication4164Rev12-2025Table13-16.",
+                    "source": "IRS IRM 21.2.4.3.30 and Publication 4164, Rev. 12-2025, Table 13-16.",
                     "scope": "all generated values"
                 }
             ],
@@ -11813,11 +11813,11 @@
         {
             "id": "us.rtn",
             "source_reference": "docs/reference/us.md#us-rtn-provenance",
-            "lexical_contract": "Exactly nine bare ASCII decimal digits; prefix00..12/21..32/61..72/80 and weighted MOD10 control, with leading zeros preserved.",
+            "lexical_contract": "Exactly nine unseparated ASCII digits with prefix 00–12, 21–32, 61–72 or 80 and a weighted MOD 10 check digit. Leading zeros are preserved.",
             "construction_subset": "One ordinary prefix 01..12 draw, one six-digit tail 000000..999999 draw, then the decimal control; no lookup or retries.",
             "formation_rules": [
                 {
-                    "rule": "Ordinary Federal Reserve routing-symbol series01..12.",
+                    "rule": "Ordinary Federal Reserve routing symbol series 01–12.",
                     "evidence_grade": "SOURCED",
                     "source": "ABA Routing Number Policy, routing-number format and series; Federal Reserve Appendix A routing guide. See us.rtn for current and historical series qualifications.",
                     "scope": "All generated values; tail sampling is library construction policy, not an allocation assertion."
@@ -11843,13 +11843,13 @@
         {
             "id": "us.ssn",
             "source_reference": "docs/reference/us.md#us-ssn-provenance",
-            "lexical_contract": "9 digits:area001..665/667..899,group01..99,serial0001..9999;no geography/highest-group allocation policy.",
+            "lexical_contract": "Nine digits with area 001–665 or 667–899, group 01–99 and serial 0001–9999. The parser applies no geographic or highest-group allocation rules.",
             "construction_subset": "Use an area number in 001–665 or 667–899, a group in 01–99 and a serial in 0001–9999.",
             "formation_rules": [
                 {
-                    "rule": "SSA component exclusions000/666/900..999,group00,serial0000.",
+                    "rule": "SSA exclusions cover areas 000, 666 and 900–999, group 00 and serial 0000.",
                     "evidence_grade": "SOURCED",
-                    "source": "SSA SSN Randomization FAQs,implemented2011-06-25.",
+                    "source": "SSA SSN Randomization FAQs, implemented 2011-06-25.",
                     "scope": "all generated values"
                 }
             ],
@@ -12008,7 +12008,7 @@
         {
             "id": "uz.passport",
             "source_reference": "docs/reference/uz.md#uz-passport-provenance",
-            "lexical_contract": "Two uppercase ASCII Latin letters followed by seven ASCII decimals, historical2011 international-book representation.",
+            "lexical_contract": "Two uppercase ASCII Latin letters followed by seven ASCII digits in the historical 2011 international booklet format.",
             "construction_subset": "Illustrated historical AA plus seven ordered decimal draws.",
             "formation_rules": [],
             "control_rules": [],

@@ -311,7 +311,7 @@ The evidence grade belongs to the underlying rule. The Canadian SIN and Australi
 | `hn.codigo_postal` | LEXICAL_ONLY | NONE | The published government institutional code 11101. | [Source](hn.md#hn-postcode-source-conflict) |
 | `hr.passport` | LEXICAL_ONLY | NONE | Nine ordered decimal draws, preserving leading zeros. | [Source](hr.md#hr-passport-provenance) |
 | `hr.postanski_broj` | LEXICAL_ONLY | NONE | Fixed illustrated 100 prefix followed by one inclusive draw 0–99, zero-padded to two digits. | [Source](hr.md#hr-postanski-broj-provenance) |
-| `hr.vat` | CONTROL_CONSTRAINED | ALL | Ten decimal body digits plus OIB ISO7064 MOD11,10 control. | [Source](hr.md#hr-vat-provenance) |
+| `hr.vat` | CONTROL_CONSTRAINED | ALL | Ten decimal body digits followed by the OIB ISO 7064 MOD 11,10 check digit. | [Source](hr.md#hr-vat-provenance) |
 | `ht.code_postal` | LEXICAL_ONLY | NONE | One inclusive draw from 6100 through 6199 formatted as `HT%04d`. | [Source](ht.md#ht-code-postal-provenance) |
 | `ht.passport` | LEXICAL_ONLY | UNKNOWN | Fixed PP and seven decimal draws. | [Source](ht.md#ht-passport-provenance) |
 | `hu.adoazonosito` | SOURCE_CONSTRAINED + CONTROL_CONSTRAINED | ALL | Initial 8; day count 00000..99999 from 1867-01-01 through 2140-10-15; serial 000..999, decimal control. | [Source](hu.md#hu-adoazonosito-provenance) |
