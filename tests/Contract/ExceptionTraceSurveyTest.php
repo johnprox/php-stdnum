@@ -29,8 +29,11 @@ use Stdnum\Tests\Contract\TraceSurvey;
  *  - vies: Vies::verify() with an injected PSR-18 client, PSR-17 factory or PSR-7 stream
  *    that throws, and a PSR-16 store whose exception reaches the application's observer;
  *  - boundary: every entry point given a value of the wrong type (TypeError);
- *  - helpers: every public static helper under Algorithm, Support and Internal called
- *    directly with its preconditions broken (ErrorException, DivisionByZeroError);
+ *  - helpers: direct string probes of concrete, locally declared static methods of any
+ *    visibility under Algorithm, Support and Internal, excluding BundledData.
+ *    The first parameter must have named type string and the survey must supply
+ *    any other required arguments. Check entry and inspect exceptions, including
+ *    those from broken preconditions. Also probe modDecimalString separately;
  *  - entries: an instrumented copy of the library in which every function reads the frame
  *    it was entered with — the trace an exception created there would carry — through every
  *    entry point, detect(), the CNP functions, VIES, and the Laravel and Symfony adapters
@@ -54,7 +57,7 @@ use Stdnum\Tests\Contract\TraceSurvey;
 
 /**
  * Every scenario's report, computed once: the six run at the same time, each in its own
- * process, two of them against temporary copies of the library that are then removed.
+ * process, three of them against temporary copies of the library that are then removed.
  *
  * @return array<string, array<string, mixed>>
  */
@@ -69,7 +72,7 @@ function exceptionTraceSurveyReports(): array
     $work = sys_get_temp_dir().'/stdnum-trace-survey-'.strtr(bin2hex(random_bytes(6)), '0123456789', 'ghijklmnop');
     $plain = $work.'/plain';
     $instrumented = $work.'/instrumented';
-    $libraries = ['validation' => $root, 'faults' => $plain, 'vies' => $root, 'boundary' => $root, 'helpers' => $root, 'entries' => $instrumented];
+    $libraries = ['validation' => $root, 'faults' => $plain, 'vies' => $root, 'boundary' => $root, 'helpers' => $instrumented, 'entries' => $instrumented];
     $reports = [];
     try {
         TraceSurvey::copyLibrary($root, $plain, false);
@@ -197,10 +200,51 @@ it('keeps the input out of the trace when an entry point is given a value of the
         ->and($report['thrown'][TypeError::class] ?? 0)->toBeGreaterThanOrEqual(1_800);
 });
 
+it('selects only static helper bodies and reaches them even when they throw', function (): void {
+    $fixture = new class () {
+        public static array $entered = [];
+
+        public static function external(string $input): void
+        {
+            self::$entered[] = __FUNCTION__;
+        }
+
+        private static function internal(string $input): never
+        {
+            self::$entered[] = __FUNCTION__;
+            throw new ReflectionException('from inside the helper');
+        }
+
+        public function instance(string $input): void
+        {
+            self::$entered[] = __FUNCTION__;
+        }
+    };
+
+    $selected = [];
+    foreach (TraceSurvey::helperMethods($fixture::class) as $method) {
+        $selected[] = $method->getName();
+        try {
+            $method->invoke(null, 'probe');
+        } catch (ReflectionException $error) {
+            expect($error->getMessage())->toBe('from inside the helper');
+        }
+    }
+    expect($selected)->toEqualCanonicalizing(['external', 'internal'])
+        ->and($fixture::$entered)->toBe($selected);
+});
+
 it('keeps the input out of the trace when a helper is called with its preconditions broken', function (): void {
     $report = exceptionTraceSurvey('helpers');
+    $inputs = 5 + 2 * count(InvalidInputs::SAMPLES);
+    $entries = $report['helpers'];
 
-    expect($report['findings'])->toBe([])
+    expect($entries['public'])->not->toBeEmpty()
+        ->and($entries['private'])->not->toBeEmpty()
+        ->and($entries['function'])->toBe(['Stdnum\\Support\\modDecimalString' => $inputs])
+        ->and(array_unique(array_merge(...array_values($entries))))->toHaveCount(1)
+        ->and(array_sum(array_map('array_sum', $entries)))->toBe($report['attempts'])
+        ->and($report['findings'])->toBe([])
         ->and($report['deprecations'])->toBe([])
         ->and($report['thrown'])->toHaveKeys([ErrorException::class, DivisionByZeroError::class]);
 });

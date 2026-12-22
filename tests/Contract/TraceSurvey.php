@@ -18,7 +18,9 @@ use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use ReflectionClass;
 use ReflectionFunction;
+use ReflectionMethod;
 use RuntimeException;
 use SensitiveParameterValue;
 use UnitEnum;
@@ -37,6 +39,22 @@ use UnitEnum;
  */
 final class TraceSurvey
 {
+    /**
+     * Public and non-public static methods with their own body. The caller
+     * checks whether it can supply the arguments for a direct string probe.
+     *
+     * @param  class-string  $class
+     * @return iterable<ReflectionMethod>
+     */
+    public static function helperMethods(string $class): iterable
+    {
+        foreach ((new ReflectionClass($class))->getMethods(ReflectionMethod::IS_STATIC) as $method) {
+            if (! $method->isAbstract() && $method->getDeclaringClass()->getName() === $class) {
+                yield $method;
+            }
+        }
+    }
+
     /**
      * Inspect deprecation frames without interrupting the framework call under test.
      * Relay counts by location only. Messages and full paths can contain private data.

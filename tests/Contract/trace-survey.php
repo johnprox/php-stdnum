@@ -11,11 +11,11 @@ declare(strict_types=1);
  * string arguments recorded whole: one scenario of the trace survey, against the library
  * under <library> — the repository itself, or a temporary copy whose data files the
  * scenario damages, or one whose every function reports the frame it was entered with.
- * Every exception that reaches this script, and in the instrumented copy every frame
+ * Every exception that reaches this script, and in the entries scenario every frame
  * entered, is read argument by argument — the arguments the function declares and the
  * ones its caller passes beyond them: an argument of a frame of the library that carries
- * a part of the caller's input and is not a SensitiveParameterValue is a finding. In the
- * instrumented copy an argument the caller passes beyond the declared ones is a finding
+ * a part of the caller's input and is not a SensitiveParameterValue is a finding. In that
+ * scenario an argument the caller passes beyond the declared ones is a finding
  * whatever it holds: only a declared parameter can be marked. Every argument listed in
  * TraceSurvey::NOT_THE_INPUT is recorded with its code path, so the test can prove it the
  * same for every input on that path. Prints one JSON report; a finding names the frame and
@@ -32,8 +32,8 @@ declare(strict_types=1);
  *            vies        Vies::verify() with an injected client, factory, stream or cache
  *                        that fails
  *            boundary    every entry point given a value of the wrong type
- *            helpers     every public static helper under Algorithm, Support and Internal,
- *                        called directly with its preconditions broken
+ *            helpers     the instrumented copy: eligible public and non-public static
+ *                        helpers called directly, including with broken preconditions
  *            entries     the instrumented copy: every frame entered on the way through
  *                        every entry point, detect(), the CNP functions, VIES and the adapters
  * Each PHP error becomes an ErrorException. Deprecations are inspected and reported to
@@ -63,6 +63,9 @@ final class StdnumTraceSurveyProbe
 
     public static int $hits = 0;
 
+    /** In helpers, record the first body entered. An empty string means none so far. */
+    public static ?string $helper = null;
+
     /** What the VIES observer received: kept here, not in a variable the observer captures. */
     public static array $observed = [];
 
@@ -74,6 +77,12 @@ final class StdnumTraceSurveyProbe
     {
         if (self::$on) {
             self::$on = false;
+            if (self::$helper !== null) {
+                $frame = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1];
+                self::$helper = (isset($frame['class']) ? $frame['class'].'::' : '').$frame['function'];
+
+                return null;
+            }
             self::$hits++;
             $trace = (new Exception())->getTrace();
             $frame = $trace[1] ?? null;
@@ -115,7 +124,7 @@ $report = [
     'scenario' => $scenario,
     'exception_ignore_args' => ini_get('zend.exception_ignore_args'),
     'executes' => (string) (new ReflectionClass(Facade::class))->getFileName(),
-    'calls' => 0,
+    'attempts' => 0,
     'thrown' => [],
     'deprecations' => [],
     'frames' => 0,
@@ -206,11 +215,11 @@ function stdnumTraceSurveyInspect(Throwable $error): void
     }
 }
 
-/** Call $fn as the caller, with $input as the input; read the trace of whatever it throws. */
+/** Count attempts, including boundary calls rejected before entry. Inspect whatever they throw. */
 $call = static function (string $input, callable $fn) use (&$report): mixed {
     StdnumTraceSurveyProbe::$forms = TraceSurvey::forms($input);
     StdnumTraceSurveyProbe::$input = md5(StdnumTraceSurveyProbe::$forms['compact'] ?? $input);
-    $report['calls']++;
+    $report['attempts']++;
     StdnumTraceSurveyProbe::$on = true;
     try {
         return $fn();
@@ -501,6 +510,17 @@ switch ($scenario) {
         break;
 
     case 'helpers':
+        // The same exception class can signal a failed invocation or a helper's
+        // own rejection. Check the first statement independently, even on a throw.
+        $probe = static function (string $group, string $symbol, string $input, Closure $invoke) use ($call, &$report): void {
+            StdnumTraceSurveyProbe::$helper = '';
+            $call($input, $invoke);
+            if (StdnumTraceSurveyProbe::$helper !== $symbol) {
+                fwrite(STDERR, "Trace survey did not enter {$symbol}\n");
+                exit(1);
+            }
+            $report['helpers'][$group][$symbol] = ($report['helpers'][$group][$symbol] ?? 0) + 1;
+        };
         $strings = ['', '0', '12', 'ABC', str_repeat('7', 40)];
         foreach ($classes as $class) {
             $strings[] = InvalidInputs::SAMPLES[$class];
@@ -519,10 +539,10 @@ switch ($scenario) {
             if (! class_exists($class)) {
                 continue;
             }
-            foreach ((new ReflectionClass($class))->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_STATIC) as $method) {
+            foreach (TraceSurvey::helperMethods($class) as $method) {
                 $parameters = $method->getParameters();
                 $first = $parameters[0] ?? null;
-                if ($method->getDeclaringClass()->getName() !== $class || ! $first?->getType() instanceof ReflectionNamedType || $first->getType()->getName() !== 'string') {
+                if (! $first?->getType() instanceof ReflectionNamedType || $first->getType()->getName() !== 'string') {
                     continue;
                 }
                 // The other required parameters: small values, so no integer of two digits can
@@ -546,13 +566,15 @@ switch ($scenario) {
                 if (in_array(null, $rest, true)) {
                     continue;
                 }
+                $visibility = $method->isPublic() ? 'public' : ($method->isPrivate() ? 'private' : 'protected');
+                $symbol = $class.'::'.$method->getName();
                 foreach ($strings as $input) {
-                    $call($input, static fn () => $method->invoke(null, $input, ...$rest));
+                    $probe($visibility, $symbol, $input, static fn () => $method->invoke(null, $input, ...$rest));
                 }
             }
         }
         foreach ($strings as $input) {
-            $call($input, static fn () => Stdnum\Support\modDecimalString($input, 0));
+            $probe('function', 'Stdnum\\Support\\modDecimalString', $input, static fn () => Stdnum\Support\modDecimalString($input, 0));
         }
         break;
 
