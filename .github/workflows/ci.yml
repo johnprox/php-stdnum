@@ -138,7 +138,7 @@ jobs:
         run: composer lint
 
       - name: Ordinary tests
-        run: vendor/bin/pest --parallel --processes=4
+        run: vendor/bin/pest --parallel --processes=4 --display-deprecations
 
       - name: Qualify the optional FakerPHP formatter in independent production installations
         run: |
