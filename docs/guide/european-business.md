@@ -163,7 +163,7 @@ documents the change effective 1 January 2020.
 
 Bulgaria's [2023 amendment, §§26 and 37](https://legislation.apis.bg/doc/5368427/0/)
 changes the affected EGN and foreigner registrations to NRA service numbers
-from 1 January 2024. The old foreigner path checks the **CORROBORATED** VAT
+from 1 January 2024. The old foreigner path checks the [corroborated](../development/research.md#evidence-grades) VAT
 control even though the standalone PNF parser accepts any ten digits. An
 NRA control alone cannot establish that relationship. The two personal
 readings can overlap. Select one only with independent records.
