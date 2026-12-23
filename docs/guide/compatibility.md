@@ -14,6 +14,12 @@ composer require "php-stdnum/php-stdnum:^0.5.0"
 
 Use `composer check-platform-reqs --no-dev` under the PHP binary that will run your application.
 
+## Upgrading from v0.5.0
+
+The `^0.5.0` constraint already allows v0.5.1. If your application locks v0.5.0, `composer install` keeps that version. Run `composer update php-stdnum/php-stdnum` and check the result with `composer show php-stdnum/php-stdnum`.
+
+Review snapshots if you display registry explanations or the [generation catalogue](../reference/faker-quality.md). The wording changed. Localized validation messages and seeded identifiers are unchanged. Run your tests and commit the updated `composer.lock`. To roll back, restore the previous lock file and run `composer install`.
+
 ## Upgrading from v0.4.0
 
 Composer keeps `^0.4` below 0.5.0. In your application, run `composer require "php-stdnum/php-stdnum:^0.5.0"` and check the resolved version with `composer show php-stdnum/php-stdnum`. Review the changes to `composer.json` and `composer.lock`, run your tests and commit both files together. To roll back, restore the previous application code, manifest and lock file, then run `composer install`.
