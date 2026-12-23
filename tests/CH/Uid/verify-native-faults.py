@@ -48,7 +48,7 @@ assert own == [str(tree / path) for path in paths], own
 
 
 def run(label, *, red=False, selection=None, expected_names=None,
-        test_path='tests/CH/Uid', expected_total=117):
+        test_path='tests/CH/Uid', expected_total=121):
     junit = out / (label + '.xml')
     command = [args.php, 'vendor/bin/pest', test_path, '--parallel', '--processes=28',
                '--log-junit=' + str(junit)]
@@ -121,7 +121,7 @@ for label, path, before, after, selection in faults:
     results.append(row)
     print(json.dumps(row), flush=True)
 trace_test = 'tests/Contract/ExceptionTraceSurveyTest.php'
-trace_control, trace_names = run('trace-control', test_path=trace_test, expected_total=9)
+trace_control, trace_names = run('trace-control', test_path=trace_test, expected_total=11)
 trace_selection = 'keeps the input out of the trace when a data file of the library is damaged'
 trace_expected = sorted(name for name in trace_names if trace_selection in name)
 assert len(trace_expected) == 1
@@ -142,7 +142,7 @@ for relative in ['src/Stdnum.php', 'src/Detection/Detector.php']:
         path.write_bytes(original)
     assert path.read_bytes() == original
     restored, _ = run(label + '-restored', test_path=trace_test,
-                      expected_total=9, expected_names=trace_names)
+                      expected_total=len(trace_names), expected_names=trace_names)
     row = dict(fault=label, file=relative, applied_sha256=hashlib.sha256(changed).hexdigest(),
                restored_sha256=hashlib.sha256(original).hexdigest(), read_back=True,
                exact_restoration=True, failed=failed, restored=restored)

@@ -18,12 +18,16 @@ env:
 
 jobs:
   test:
-    name: Test (PHP ${{ matrix.php }})
+    name: Test (PHP ${{ matrix.php }}, Illuminate ${{ matrix.illuminate }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5', '8.6']
+        include:
+          - { php: '8.3', illuminate: '12' }
+          - { php: '8.4', illuminate: '12' }
+          - { php: '8.5', illuminate: '12' }
+          - { php: '8.6', illuminate: '13' }
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,15 +45,21 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict
 
+      - name: Locate Composer package archives
+        id: composer-cache
+        run: |
+          path="$(composer config cache-files-dir --absolute)"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
       - name: Cache Composer packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.composer/cache
-          key: composer-${{ matrix.php }}-${{ hashFiles('composer.json') }}
-          restore-keys: composer-${{ matrix.php }}-
+          path: ${{ steps.composer-cache.outputs.path }}
+          key: composer-${{ matrix.php }}-illuminate-${{ matrix.illuminate }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.php }}-illuminate-${{ matrix.illuminate }}-
 
       - name: Install dependencies
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: bash tests/Integration/laravel/install-components.sh "${{ matrix.illuminate }}"
 
       - name: Check platform requirements and audit the installed and locked dependencies
         run: |
@@ -132,7 +142,7 @@ jobs:
         run: composer lint
 
       - name: Ordinary tests
-        run: vendor/bin/pest --parallel --processes=4
+        run: vendor/bin/pest --parallel --processes=4 --display-deprecations
 
       - name: Qualify the optional FakerPHP formatter in independent production installations
         run: |
@@ -194,7 +204,7 @@ jobs:
           fi
 
   application-hosts:
-    name: Application (${{ matrix.host }})
+    name: Application (${{ matrix.host }}, PHP ${{ matrix.php }})
     needs: application-changes
     if: needs.application-changes.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -203,13 +213,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { host: laravel-12, runner: laravel, arguments: '--framework=12' }
-          - { host: laravel-13, runner: laravel, arguments: '--framework=13 --fakerphp=1.24.1' }
-          - { host: symfony-6.4, runner: symfony, arguments: '--symfony=6.4 --phpunit' }
-          - { host: symfony-7.4, runner: symfony, arguments: '--symfony=7.4 --with-forms --with-serializer' }
-          - { host: symfony-8.2, runner: symfony, arguments: '--symfony=8.2 --with-forms --with-serializer' }
-          - { host: doctrine-symfony-8.2, runner: doctrine, arguments: '--dbal=4.6 --bundle=3 --symfony=8.2' }
+          - { host: laravel-12, php: '8.4', runner: laravel, arguments: '--framework=12' }
+          - { host: laravel-13, php: '8.4', runner: laravel, arguments: '--framework=13 --fakerphp=1.24.1' }
+          - { host: laravel-13-php86, php: '8.6', runner: laravel, arguments: '--framework=13' }
+          - { host: symfony-6.4, php: '8.4', runner: symfony, arguments: '--symfony=6.4 --phpunit' }
+          - { host: symfony-7.4, php: '8.4', runner: symfony, arguments: '--symfony=7.4 --with-forms --with-serializer' }
+          - { host: symfony-8.2, php: '8.4', runner: symfony, arguments: '--symfony=8.2 --with-forms --with-serializer' }
+          - { host: doctrine-symfony-8.2, php: '8.4', runner: doctrine, arguments: '--dbal=4.6 --bundle=3 --symfony=8.2' }
           - host: doctrine-4.6
+            php: '8.4'
             runner: doctrine
             arguments: >-
               --dbal=4.6 --bundle=3 --bundle-version=3.4.2 --orm-version=3.8.0
@@ -222,10 +234,12 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@2001cd3148dcbaf467b7fa06cd7155ebb6d4cacf
         with:
-          php-version: '8.4'
+          php-version: ${{ matrix.php }}
           coverage: none
           extensions: bcmath, pdo_sqlite
           tools: composer:v2
+      - name: Verify the application PHP version
+        run: test "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" = "${{ matrix.php }}"
       - name: Run application regressions
         run: >-
           python3 tests/Integration/${{ matrix.runner }}/run.py --php=php --processes=4
@@ -250,12 +264,15 @@ jobs:
       - name: Install dependencies
         # require-dev provides the framework packages (illuminate/*, symfony/*)
         # that the Laravel and Symfony adapters extend, so they can be analysed.
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: bash tests/Integration/laravel/install-components.sh 12
 
       - name: Static analysis of the Laravel/Symfony adapters (PHPStan max)
         # Separate from the main `composer stan`, which excludes the adapters
         # (host application is authoritative there); this checks the adapter glue.
         run: composer stan:adapters
+
+      - name: Check clock access in Laravel casts and HTTP resources
+        run: vendor/bin/phpstan analyse -c tests/Integration/laravel/phpstan-clock.neon
 
       - name: Test standalone Laravel validation rules with contracts only
         run: |

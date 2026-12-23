@@ -11,13 +11,16 @@ namespace Stdnum\Tests\Contract;
 use BackedEnum;
 use Closure;
 use DateTimeInterface;
+use ErrorException;
 use FilesystemIterator;
 use PhpParser\Node;
 use PhpParser\NodeFinder;
 use PhpParser\ParserFactory;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use ReflectionClass;
 use ReflectionFunction;
+use ReflectionMethod;
 use RuntimeException;
 use SensitiveParameterValue;
 use UnitEnum;
@@ -36,6 +39,78 @@ use UnitEnum;
  */
 final class TraceSurvey
 {
+    /**
+     * Public and non-public static methods with their own body. The caller
+     * checks whether it can supply the arguments for a direct string probe.
+     *
+     * @param  class-string  $class
+     * @return iterable<ReflectionMethod>
+     */
+    public static function helperMethods(string $class): iterable
+    {
+        foreach ((new ReflectionClass($class))->getMethods(ReflectionMethod::IS_STATIC) as $method) {
+            if (! $method->isAbstract() && $method->getDeclaringClass()->getName() === $class) {
+                yield $method;
+            }
+        }
+    }
+
+    /**
+     * Inspect deprecation frames without interrupting the framework call under test.
+     * Only levels enabled by error_reporting() reach the inspection or throw.
+     * Keep each source path local to this scenario until deprecationSummary().
+     *
+     * @param  Closure(ErrorException): void  $inspect
+     * @param  array<string, array<string, int>>  $deprecations
+     * @return Closure(int, string, string, int): bool
+     */
+    public static function errorHandler(Closure $inspect, array &$deprecations): Closure
+    {
+        return static function (int $level, string $message, string $file, int $line) use ($inspect, &$deprecations): bool {
+            if ((error_reporting() & $level) === 0) {
+                return false;
+            }
+            $error = new ErrorException($message, 0, $level, $file, $line);
+            if ($level !== E_DEPRECATED && $level !== E_USER_DEPRECATED) {
+                throw $error;
+            }
+            $inspect($error);
+            $severity = $level === E_DEPRECATED ? 'E_DEPRECATED' : 'E_USER_DEPRECATED';
+            $location = $severity.' '.basename($file).':'.$line;
+            $deprecations[$file][$location] = ($deprecations[$file][$location] ?? 0) + 1;
+
+            return true;
+        };
+    }
+
+    /**
+     * Give files with the same basename a stable ordinal within this scenario.
+     * Neither paths nor messages belong in the diagnostics sent to PHPUnit.
+     *
+     * @param  array<string, array<string, int>>  $deprecations
+     * @return array<string, int>
+     */
+    public static function deprecationSummary(array $deprecations): array
+    {
+        $sources = [];
+        foreach ($deprecations as $file => $locations) {
+            $sources[basename($file)][$file] = $locations;
+        }
+        $summary = [];
+        foreach ($sources as $files) {
+            ksort($files, SORT_STRING);
+            foreach (array_values($files) as $index => $locations) {
+                $ordinal = count($files) > 1 ? ' ['.($index + 1).']' : '';
+                foreach ($locations as $location => $count) {
+                    $summary[$location.$ordinal] = $count;
+                }
+            }
+        }
+        ksort($summary, SORT_STRING);
+
+        return $summary;
+    }
+
     /** The data files a survey copy can be given, and how each can be damaged (Portability and shared primitives). */
     public const FAULTS = [
         'belfiore' => 'resources/it/belfiore.php',

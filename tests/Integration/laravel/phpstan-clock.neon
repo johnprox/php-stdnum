@@ -1,0 +1,11 @@
+# The Laravel hosts run PHPStan at max with the real database and HTTP types.
+# Check the shared clock rules here with the library's development dependencies.
+includes:
+    - ../../../phpstan-clock.neon
+
+parameters:
+    customRulesetUsed: true
+    paths:
+        - ../../../src/Laravel/Casts
+        - ../../../src/Laravel/Resources
+    tmpDir: ../../../build/phpstan-laravel-clock

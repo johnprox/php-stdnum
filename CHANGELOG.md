@@ -8,6 +8,8 @@ Clarified conversion requirements, validation limits and test data generation. T
 
 Applications that display or snapshot registry explanations or the generation catalogue may see different text. Validation, detection, conversions, seeded output and localized messages are unchanged.
 
+The privacy tests now report PHP deprecations while continuing to inspect framework calls. The Italian tax code helper passes exactly one byte to `ord()` even when a test calls it with an invalid argument. Normal validation already supplied one byte.
+
 ## [0.5.0] - 2026-12-22
 
 Extract a French company’s SIREN from an establishment’s SIRET. To reconstruct the SIRET, keep the five-digit NIC, including its leading zeros.

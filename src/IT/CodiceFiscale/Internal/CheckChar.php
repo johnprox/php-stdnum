@@ -71,6 +71,10 @@ final class CheckChar
      */
     private static function plainValue(#[\SensitiveParameter] string $char): int
     {
-        return ctype_digit($char) ? ord($char) - 48 : ord($char) - 65;
+        // compute() supplies one byte. Preserve the historical first-byte and
+        // empty-string values even when a direct probe breaks that precondition.
+        $byte = ord($char[0] ?? "\0");
+
+        return $byte - (ctype_digit($char) ? 48 : 65);
     }
 }

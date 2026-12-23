@@ -29,8 +29,11 @@ use Stdnum\Tests\Contract\TraceSurvey;
  *  - vies: Vies::verify() with an injected PSR-18 client, PSR-17 factory or PSR-7 stream
  *    that throws, and a PSR-16 store whose exception reaches the application's observer;
  *  - boundary: every entry point given a value of the wrong type (TypeError);
- *  - helpers: every public static helper under Algorithm, Support and Internal called
- *    directly with its preconditions broken (ErrorException, DivisionByZeroError);
+ *  - helpers: direct string probes of concrete, locally declared static methods of any
+ *    visibility under Algorithm, Support and Internal, excluding BundledData.
+ *    The first parameter must have named type string and the survey must supply
+ *    any other required arguments. Check entry and inspect exceptions, including
+ *    those from broken preconditions. Also probe modDecimalString separately;
  *  - entries: an instrumented copy of the library in which every function reads the frame
  *    it was entered with — the trace an exception created there would carry — through every
  *    entry point, detect(), the CNP functions, VIES, and the Laravel and Symfony adapters
@@ -54,7 +57,7 @@ use Stdnum\Tests\Contract\TraceSurvey;
 
 /**
  * Every scenario's report, computed once: the six run at the same time, each in its own
- * process, two of them against temporary copies of the library that are then removed.
+ * process, three of them against temporary copies of the library that are then removed.
  *
  * @return array<string, array<string, mixed>>
  */
@@ -69,7 +72,7 @@ function exceptionTraceSurveyReports(): array
     $work = sys_get_temp_dir().'/stdnum-trace-survey-'.strtr(bin2hex(random_bytes(6)), '0123456789', 'ghijklmnop');
     $plain = $work.'/plain';
     $instrumented = $work.'/instrumented';
-    $libraries = ['validation' => $root, 'faults' => $plain, 'vies' => $root, 'boundary' => $root, 'helpers' => $root, 'entries' => $instrumented];
+    $libraries = ['validation' => $root, 'faults' => $plain, 'vies' => $root, 'boundary' => $root, 'helpers' => $instrumented, 'entries' => $instrumented];
     $reports = [];
     try {
         TraceSurvey::copyLibrary($root, $plain, false);
@@ -79,6 +82,8 @@ function exceptionTraceSurveyReports(): array
             $process = proc_open(
                 [
                     PHP_BINARY,
+                    // A fresh PHP process may otherwise omit engine deprecations.
+                    '-d', 'error_reporting=-1',
                     '-d', 'zend.exception_ignore_args=0',
                     // php.ini-production sets 0, which shows every string argument as '...'.
                     '-d', 'zend.exception_string_param_max_len=1000000',
@@ -107,6 +112,10 @@ function exceptionTraceSurveyReports(): array
                 : ['status' => $status, 'library' => $library, 'error' => $err.$out];
         }
         $reports['entries']['probes'] = $probes;
+        $diagnostic = exceptionTraceSurveyDiagnostic($reports);
+        if ($diagnostic !== '') {
+            trigger_error($diagnostic, E_USER_DEPRECATED);
+        }
     } finally {
         if (is_dir($work)) {
             $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($work, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
@@ -118,6 +127,22 @@ function exceptionTraceSurveyReports(): array
     }
 
     return $reports;
+}
+
+/**
+ * Children cannot emit PHPUnit events directly. Pest can show only one
+ * deprecation per test, so relay all scenarios and sources in one message.
+ */
+function exceptionTraceSurveyDiagnostic(array $reports): string
+{
+    $diagnostics = [];
+    foreach ($reports as $scenario => $report) {
+        foreach ($report['deprecations'] ?? [] as $location => $count) {
+            $diagnostics[] = "Trace survey ($scenario) $location × $count";
+        }
+    }
+
+    return implode(PHP_EOL, $diagnostics);
 }
 
 /** The checks every scenario shares: it ran, against the library it was meant to, and every control is found. */
@@ -184,10 +209,52 @@ it('keeps the input out of the trace when an entry point is given a value of the
         ->and($report['thrown'][TypeError::class] ?? 0)->toBeGreaterThanOrEqual(1_800);
 });
 
+it('selects only static helper bodies and reaches them even when they throw', function (): void {
+    $fixture = new class () {
+        public static array $entered = [];
+
+        public static function external(string $input): void
+        {
+            self::$entered[] = __FUNCTION__;
+        }
+
+        private static function internal(string $input): never
+        {
+            self::$entered[] = __FUNCTION__;
+            throw new ReflectionException('from inside the helper');
+        }
+
+        public function instance(string $input): void
+        {
+            self::$entered[] = __FUNCTION__;
+        }
+    };
+
+    $selected = [];
+    foreach (TraceSurvey::helperMethods($fixture::class) as $method) {
+        $selected[] = $method->getName();
+        try {
+            $method->invoke(null, 'probe');
+        } catch (ReflectionException $error) {
+            expect($error->getMessage())->toBe('from inside the helper');
+        }
+    }
+    expect($selected)->toEqualCanonicalizing(['external', 'internal'])
+        ->and($fixture::$entered)->toBe($selected);
+});
+
 it('keeps the input out of the trace when a helper is called with its preconditions broken', function (): void {
     $report = exceptionTraceSurvey('helpers');
+    $inputs = 5 + 2 * count(InvalidInputs::SAMPLES);
+    $entries = $report['helpers'];
 
-    expect($report['findings'])->toBe([])
+    expect($entries['public'])->not->toBeEmpty()
+        ->and($entries['private'])->not->toBeEmpty()
+        ->and($entries['function'])->toBe(['Stdnum\\Support\\modDecimalString' => $inputs])
+        ->and(array_unique(array_merge(...array_values($entries))))->toHaveCount(1)
+        ->and(array_sum(array_map('array_sum', $entries)))->toBe($report['attempts'])
+        ->and($report['findings'])->toBe([])
+        ->and($report['deprecations'])->toBe([])
         ->and($report['thrown'])->toHaveKeys([ErrorException::class, DivisionByZeroError::class]);
 });
 
@@ -244,4 +311,42 @@ it('lists as not the input only arguments that are the same for every input on t
 
 it('forgets the same memoised tables the suite does', function (): void {
     expect(TraceSurvey::MEMOISED)->toEqualCanonicalizing(memoisedTables());
+});
+
+it('inspects deprecations without aborting calls or disclosing messages and still throws on warnings', function (): void {
+    $inspected = [];
+    $deprecations = [];
+    $handler = TraceSurvey::errorHandler(static function (ErrorException $error) use (&$inspected): void {
+        $inspected[] = $error->getSeverity();
+    }, $deprecations);
+    $previous = error_reporting(E_ALL);
+    try {
+        expect(exceptionTraceSurveyDiagnostic(['entries' => ['deprecations' => TraceSurvey::deprecationSummary([])]]))->toBe('');
+        foreach (['b', 'a', 'a'] as $directory) {
+            expect($handler(E_DEPRECATED, 'private message', "/private/{$directory}/Probe.php", 17))->toBeTrue();
+            expect($handler(E_USER_DEPRECATED, 'other message', '/private/Other.php', 17))->toBeTrue();
+        }
+        $handler(E_USER_DEPRECATED, 'private message', '/private/a/Probe.php', 17);
+        $handler(E_DEPRECATED, 'private message', '/private/a/Probe.php', 18);
+        expect(fn () => $handler(E_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class)
+            ->and(fn () => $handler(E_USER_WARNING, 'warning', '/private/Probe.php', 21))->toThrow(ErrorException::class);
+        error_reporting(E_ALL & ~E_DEPRECATED);
+        expect($handler(E_DEPRECATED, 'excluded', '/private/a/Probe.php', 17))->toBeFalse();
+    } finally {
+        error_reporting($previous);
+    }
+
+    $diagnostic = exceptionTraceSurveyDiagnostic([
+        'helpers' => ['deprecations' => TraceSurvey::deprecationSummary($deprecations)],
+        'entries' => ['deprecations' => ['E_USER_DEPRECATED Other.php:17' => 1]],
+    ]);
+    expect(array_count_values($inspected))->toBe([E_DEPRECATED => 4, E_USER_DEPRECATED => 4])
+        ->and($diagnostic)->toBe(implode(PHP_EOL, [
+            'Trace survey (helpers) E_DEPRECATED Probe.php:17 [1] × 2',
+            'Trace survey (helpers) E_DEPRECATED Probe.php:17 [2] × 1',
+            'Trace survey (helpers) E_DEPRECATED Probe.php:18 [1] × 1',
+            'Trace survey (helpers) E_USER_DEPRECATED Other.php:17 × 3',
+            'Trace survey (helpers) E_USER_DEPRECATED Probe.php:17 [1] × 1',
+            'Trace survey (entries) E_USER_DEPRECATED Other.php:17 × 1',
+        ]));
 });

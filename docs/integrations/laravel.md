@@ -277,6 +277,6 @@ After the individual fields pass validation, compare typed values in a form requ
 
 ## Upgrade notes
 
-Check the [tested combinations](../guide/compatibility.md#application-profiles) when upgrading. Laravel 11 is outside the release test matrix. Laravel 11.0.0, 11.34.2 or 12.0.0 with Symfony Console 7.4.23 can fail during the framework's own discovery step.
+Check the [tested combinations](../guide/compatibility.md#application-profiles) when upgrading. On PHP 8.6, the [application tests](../development/testing.md#framework-hosts) exercise Laravel 13. Laravel 12 supports PHP through 8.5. Laravel 11 is outside the release test matrix. Laravel 11.0.0, 11.34.2 or 12.0.0 with Symfony Console 7.4.23 can fail during the framework's own discovery step.
 
 **Upgrading from v0.2.1.** English framework messages now describe the required sex and the age calculated from the field. The public `CnpServiceProvider::MESSAGE` remains `The :attribute must be :requirement.` for compatibility. The provider registers a private marker to recognize its own defaults. Do not copy that marker into application messages. Direct calls to `CnpRule::requirement()` retain English. `CnpRule::failureMessage()` returns null on success, legacy English templates for ordinary failures and the localized size refusal for oversized input. Use framework validation to obtain localized errors.

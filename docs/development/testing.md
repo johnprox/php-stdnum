@@ -6,21 +6,67 @@ For a single identifier, start with its tests and independent vectors. For examp
 
 ## Ordinary checks
 
-The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all seven application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
+The **CI** workflow runs on pushes to `main` and on pull requests. To run the ordinary checks and all eight application hosts on demand, use **Actions → CI → Run workflow** or `gh workflow run ci.yml --ref main`. [CI workflow](../../.github/workflows/ci.yml)
 
-Use a separate compatible dependency installation for each supported 64-bit PHP runtime (8.3–8.6). Arithmetic reference tests require BCMath and the database tests use PDO SQLite. On PHP 8.6, Illuminate Support can emit an upstream `mb_split()` deprecation. The number of tests reporting it depends on the dependency versions and worker assignment.
+Use a separate checkout for each 64-bit PHP runtime. The arithmetic reference tests require BCMath and the database tests use PDO SQLite. The library tests install individual Illuminate components. The [application hosts](#framework-hosts) install the full framework separately.
+
+| PHP | Full Pest suite in CI | Additional local adapter checks |
+| --- | --- | --- |
+| 8.3, 8.4, 8.5 | Illuminate 12 | Illuminate 13 |
+| 8.6 | Illuminate 13 | Covered by the full suite |
+
+To reproduce a test job, put the selected PHP first on `PATH` in a clean checkout. Use `major=13` on PHP 8.6 and `major=12` on PHP 8.3–8.5.
+
+```sh
+major=12
+composer validate --strict
+bash tests/Integration/laravel/install-components.sh "$major"
+composer check-platform-reqs
+composer --no-cache audit
+composer --no-cache audit --locked
+vendor/bin/pest --parallel --processes=4 --display-deprecations
+```
+
+The library does not track `composer.lock`. With no lock, the script uses [temporary Composer constraints](https://getcomposer.org/doc/03-cli.md#update-u-upgrade) on Contracts, Support, Translation and Validation. It installs an existing lock as written and checks all four installed majors in either case. A plain `composer install` without a lock can select Illuminate 13 on any supported PHP. Use a fresh checkout to change families. The adapter analysis job keeps Illuminate 12 on PHP 8.3. The contracts-only consumer has its own production manifest.
+
+For the additional checks on PHP 8.3–8.5, run the same installation steps with `major=13` and replace the Pest command with the following selection.
+
+```sh
+vendor/bin/pest --parallel --processes=28 --display-deprecations --filter='LaravelValidationTest|CnpRuleTest|CnpServiceProviderTest|AdapterBoundariesTest|AdapterConfigurationTest|ComparisonClocksTest|TranslationCataloguesTest|IdentifierResolutionTest|NationalPassportsTest|ExceptionTraceSurveyTest|PaymentCardPanSecurityTest|GB.*Passport.*SecurityTest|RO.*Passport.*SecurityTest'
+```
+
+On PHP 8.6.1, [Illuminate Support 12.78.0](https://github.com/laravel/framework/blob/v12.78.0/src/Illuminate/Support/Str.php#L1720-L1732) calls the deprecated `mb_split()` from `Str::studly()`. Worker assignment and the per-process cache affect which tests report it. Using a supported pair in CI leaves that upstream call unchanged. To reassess a new 12.x patch, repeat the selection above on PHP 8.6 with each major in separate checkouts and `error_reporting=-1` in the CLI configuration inherited by workers. Compare reported locations and the ten validation callbacks. Check standalone `Str::studly()`, container closure construction and HTTP session handling separately.
+
+Other local checks include the following.
 
 ```sh
 vendor/bin/pest --parallel
 composer stan
 composer stan:adapters
+vendor/bin/phpstan analyse -c tests/Integration/laravel/phpstan-clock.neon
 composer lint
 composer validate --strict
 php bin/reality-check
 reuse lint
 ```
 
-The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. Both PHPStan configurations include the clock rules. Pint requires extensionless bin scripts to be named in the lint and fix commands.
+The ordinary suite includes manifest, architecture, registry, typed-failure and native generation contracts. The core and adapter PHPStan configurations include the clock rules. The separate clock check covers the Laravel casts and HTTP resources. Real Laravel applications check those files at the maximum PHPStan level with their framework dependencies installed. Pint requires extensionless bin scripts to be named in the lint and fix commands.
+
+### Exception trace survey
+
+Run `vendor/bin/pest tests/Contract/ExceptionTraceSurveyTest.php --parallel` for all six scenarios. To inspect the direct helper probes alone, make an instrumented copy from the repository root with development dependencies installed.
+
+```sh
+survey=$(mktemp -d)
+php -r 'require "vendor/autoload.php"; Stdnum\Tests\Contract\TraceSurvey::copyLibrary(".", $argv[1], true);' "$survey"
+php -d error_reporting=-1 -d zend.exception_ignore_args=0 \
+    -d zend.exception_string_param_max_len=1000000 -d memory_limit=1G \
+    tests/Contract/trace-survey.php . "$survey" helpers
+```
+
+Remove the temporary copy after inspection. The [survey](../../tests/Contract/trace-survey.php) counts attempts separately from observed entries. It checks the first body entered even when a helper throws, and inspects exception arguments. It probes locally declared concrete static methods of any visibility under `Algorithm`, `Support` and `Internal` with a named `string` first parameter and supported remaining required arguments. It skips `BundledData`, which takes a file path, and probes the function `modDecimalString` separately. The `entries` scenario checks frames throughout representative calls, including framework callbacks.
+
+The error handler respects `error_reporting()`. With all levels enabled, it inspects deprecation traces and continues. Other reported errors throw. Keep the JSON private because it identifies the installation. PHPUnit receives one aggregate diagnostic grouped by scenario, source file, severity and line. It shows basenames with local ordinals for collisions and omits directories, messages and argument values.
 
 ## Generated files and fixtures
 
@@ -105,7 +151,31 @@ For a confirmed change, fetch with `php bin/fetch-belfiore-comuni.php` into a te
 
 ## Framework hosts
 
-CI runs seven representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+CI runs eight representative application hosts on manual dispatch and for each main push or pull request that changes `src/`, `resources/`, `composer.json`, `.gitattributes`, `tests/Integration/`, `tests/Contract/TraceSurvey.php`, the shared `tests/RO/Cnp/TestVectors.php` fixture or the workflows. With hosts enabled, CI has 14 jobs including four library suites, the path selector and adapter analysis.
+
+| Application jobs | PHP | Selection |
+| --- | --- | --- |
+| Laravel | 8.4 | 12 and 13, with FakerPHP 1.24.1 on 13 |
+| Laravel | 8.6 | 13 without the extra FakerPHP fixture |
+| Symfony | 8.4 | 6.4, 7.4 and 8.2 |
+| Doctrine | 8.4 | Symfony 8.2 and a pinned DBAL 4.6.0 graph on Symfony 8.1 |
+
+The Laravel jobs resolve the current compatible patch for each major. List application profiles with `python3 tests/Integration/run-host-matrix.py --list`. Use the runner's `--help` for per-host arguments. Each host checks its actual dependency graph, PHP platform, loaded sources, fixtures and applicable database behavior. Doctrine uses SQLite and selected PostgreSQL and MariaDB configurations. Install the matching PDO driver and local server tools for those profiles. Core and FakerPHP probes use isolated production installations. [Compatibility](../guide/compatibility.md) · [Core consumer](../../tests/Integration/core/README.md) · [FakerPHP runner](../../tests/Integration/fakerphp/run.py)
+
+### Local application matrix
+
+The [local runner](../../tests/Integration/run-host-matrix.py) defines 51 application profiles. Eight cover Laravel, 14 Symfony and 29 Doctrine. The standard Laravel profiles pin 12.77.0 on PHP 8.3–8.5 and 13.46.0 on PHP 8.3–8.6. A separate PHP 8.4 profile resolves Laravel 13 with FakerPHP 1.24.1. CI resolves the requested Laravel majors independently.
+
+For one profile, set up a [workspace](#workspaces) and run the following commands. Use a fresh directory for each run. The runner needs only the selected PHP binaries and their SQLite extensions. Use `--sqlite86` with a directory containing matching `pdo_sqlite.so` and `sqlite3.so` modules if PHP 8.6 does not load them by default.
+
+```sh
+python3 tests/Integration/run-host-matrix.py --list
+python3 tests/Integration/run-host-matrix.py \
+  --work-dir="$STDNUM_VERIFY_ROOT/laravel86" --only=laravel13-php8.6-current \
+  --php86=php8.6 --allow-package-downloads
+```
+
+Omit `--only` for the full run. Supply `--tooling83`, `--tooling84` and `--tooling85` pointing to compatible development installations for the three separate no-dev consumers. Choose a short work path for the private database sockets. By default Composer uses cached downloads. Audits still require Packagist access. Check `passed` and `complete_matrix` in `execution-summary.json` after successful shutdown. A selected run skips the three consumers and leaves `complete_matrix` false.
 
 ## Mutation testing
 
