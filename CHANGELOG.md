@@ -4,11 +4,24 @@ Changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
-Clarified conversion requirements, validation limits and test data generation. The registry now explains when a French VAT body can fail the SIREN check, which passport formats the generators use and what a VIES result can establish.
+## [0.5.1] - 2026-12-23
 
-Applications that display or snapshot registry explanations or the generation catalogue may see different text. Validation, detection, conversions, seeded output and localized messages are unchanged.
+### Changed
 
-The privacy tests now report PHP deprecations while continuing to inspect framework calls. The Italian tax code helper passes exactly one byte to `ord()` even when a test calls it with an invalid argument. Normal validation already supplied one byte.
+- The [conversion guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/european-business.md) explains when a French VAT number yields no SIREN and which fields to keep for a reverse conversion. The [VIES guide](https://github.com/php-stdnum/php-stdnum/blob/main/docs/guide/online-verification.md) distinguishes a negative registration result from an inconclusive check. Neither proves a number is malformed.
+- Review snapshots of registry explanations and the generation catalogue. The wording now distinguishes what validators accept from what generators produce. Validation, detection, conversions, seeded output and localized messages are unchanged.
+
+### Fixed
+
+- The internal Italian tax code helper now passes one byte to `ord()` even when tests call it with invalid arguments. Normal validation already supplied one byte.
+
+### Testing
+
+- Privacy tests report PHP deprecations while continuing to inspect exception traces. CI now runs the PHP 8.6 suite with Illuminate 13 and tests a Laravel 13 application on PHP 8.6.
+
+### Upgrade notes
+
+If `composer.lock` pins v0.5.0 and your constraint is `^0.5.0`, run `composer update php-stdnum/php-stdnum`. Review and commit the updated lock file.
 
 ## [0.5.0] - 2026-12-22
 
@@ -135,7 +148,8 @@ Install v0.2.x, or update an existing application's `^0.1.0` requirement to allo
 - Read and store registered identifiers canonically through native PHP and framework integrations. Select a mask explicitly for display. Validation errors and diagnostic surfaces retain their input protections.
 - Check eligible VAT registrations with an optional VIES client. Offline validators document their source rules, scope and known limitations. [Provenance register](PROVENANCE.md)
 
-[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.0...main
+[Unreleased]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.1...main
+[0.5.1]: https://github.com/php-stdnum/php-stdnum/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/php-stdnum/php-stdnum/compare/v0.2.1...v0.3.0

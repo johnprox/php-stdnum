@@ -1,6 +1,6 @@
 # Performance and memory
 
-**Installed size.** The v0.5.0 Composer distribution contains 2,771 package files (9,921,236 bytes unpacked, about 9.46 MiB) before autoloader generation. The timing and memory benchmarks below were measured on v0.1.0 and have not been repeated for v0.5.0.
+**Installed size.** The v0.5.1 Composer distribution contains 2,771 package files (9,936,581 bytes unpacked, about 9.48 MiB) before autoloader generation. The timing and memory benchmarks below were measured on v0.1.0 and have not been repeated for v0.5.1.
 
 When a field already identifies its type, call that type directly. On the same prefixed German VAT input, php-stdnum 0.1.0 took **1.18 µs** for a warm `Vat::isValid()` call, **45.4 µs** for German-scoped detection and **1.96 ms** for unrestricted detection. Detection tries the types in scope, constructs candidates and ranks the matches. [Choosing a detection scope](usage.md#detect-possible-types)
 
