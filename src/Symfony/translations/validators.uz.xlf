@@ -26,7 +26,7 @@
       </trans-unit>
       <trans-unit id="invalid_component" resname="stdnum.invalid_component">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="unsupported_identifier_class" resname="stdnum.unsupported_identifier_class">
         <source>This identifier is not supported here.</source>
@@ -38,23 +38,23 @@
       </trans-unit>
       <trans-unit id="invalid_gender" resname="stdnum.invalid_gender">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="invalid_county" resname="stdnum.invalid_county">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="defunct_county" resname="stdnum.defunct_county">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="invalid_sequence" resname="stdnum.invalid_sequence">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="invalid_type" resname="stdnum.invalid_type">
         <source>The value must be a string or a matching identifier object.</source>
-        <target>Qiymat belgilar satri yoki mos turdagi identifikator obyekti boʻlishi kerak.</target>
+        <target>Qiymat satr yoki mos identifikator obyekti boʻlishi kerak.</target>
       </trans-unit>
       <trans-unit id="wrong_identifier_type" resname="stdnum.wrong_identifier_type">
         <source>The identifier is of a different type.</source>
@@ -82,7 +82,7 @@
       </trans-unit>
       <trans-unit id="standalone_5">
         <source>The identifier has an invalid component.</source>
-        <target>Identifikatorning bir qismi notoʻgʻri.</target>
+        <target>Identifikatorning tarkibiy qismi notoʻgʻri.</target>
       </trans-unit>
       <trans-unit id="standalone_6">
         <source>This identifier belongs to an unsupported identifier class.</source>
@@ -94,7 +94,7 @@
       </trans-unit>
       <trans-unit id="standalone_8">
         <source>The value must be a string or a matching identifier object.</source>
-        <target>Qiymat belgilar satri yoki mos turdagi identifikator obyekti boʻlishi kerak.</target>
+        <target>Qiymat satr yoki mos identifikator obyekti boʻlishi kerak.</target>
       </trans-unit>
       <trans-unit id="standalone_9">
         <source>The identifier object has the wrong registered type.</source>
@@ -106,7 +106,7 @@
       </trans-unit>
       <trans-unit id="invalid_target" resname="stdnum.invalid_target">
         <source>The target must match the registered identifier class exactly.</source>
-        <target>Maqsadli sinf identifikator uchun roʻyxatdan oʻtgan sinfga toʻliq mos kelishi kerak.</target>
+        <target>Maqsad roʻyxatdan oʻtgan identifikator sinfiga aynan mos kelishi kerak.</target>
       </trans-unit>
       <trans-unit id="invalid_context" resname="stdnum.invalid_context">
         <source>The identifier configuration is invalid.</source>
@@ -142,7 +142,7 @@
       </trans-unit>
       <trans-unit id="requirement_unavailable" resname="stdnum.requirement_unavailable">
         <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
-        <target>Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq.</target>
+        <target>Identifikator talabga mos kelish-kelmasligini aniqlash uchun yetarli maʼlumot bermaydi.</target>
       </trans-unit>
       <trans-unit id="standalone_10">
         <source>The identifier does not meet the requirement.</source>
@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="standalone_11">
         <source>The identifier does not provide enough information to determine whether the requirement is met.</source>
-        <target>Talab bajarilganini tekshirish uchun identifikatorda yetarli maʼlumot yoʻq.</target>
+        <target>Identifikator talabga mos kelish-kelmasligini aniqlash uchun yetarli maʼlumot bermaydi.</target>
       </trans-unit>
     </body>
   </file>
